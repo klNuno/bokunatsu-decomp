@@ -62,6 +62,10 @@ typedef struct {
     u8 pad_00[0x16];
 } D_8007A174_t;
 extern D_8007A174_t D_8007A174[];
+typedef struct {
+    u8 pad_00[0x16];
+} D_8007A1A0_t;
+extern D_8007A1A0_t D_8007A1A0[];
 
 void func_80079A0C(void) {
     s32 temp_s2;
@@ -151,7 +155,46 @@ void func_80079B94(void) {
     }
 }
 
-INCLUDE_ASM("asm/ovl/bumper/nonmatchings/bumper", func_80079D20);
+void func_80079D20(void) {
+    s32 base;
+    s16 i;
+    
+
+    base = D_8002593C + 0x7FFC;
+    if (D_8007A1CC == 0) {
+        switch (D_8007A1D0) {
+        case 0:
+            if (D_8007A1D2 <= 0) {
+                if (D_8007A1CE < 0x78) {
+                    D_8007A1CE++;
+                } else {
+                    D_8007A1D0 = 1;
+                }
+            } else {
+                if (D_8007A1D4 == 1) {
+                    D_8007A1D2 -= 0x10;
+                } else {
+                    D_8007A1D2 -= 4;
+                }
+            }
+            break;
+        case 1:
+            if (D_8007A1D2 >= 0x80) {
+                D_8007A1CC = 1;
+            } else {
+                if (D_8007A1D4 == 1) {
+                    D_8007A1D2 += 0x10;
+                } else {
+                    D_8007A1D2 += 4;
+                }
+            }
+            break;
+        }
+    }
+    for (i = 0; i < 2; i++) {
+        func_80036A3C(base, &D_8007A1A0[i], 0, 0, D_8007A1D2, D_8007A1D2, D_8007A1D2, 0);
+    }
+}
 
 void func_80079E88(s32 *arg0) {
     Struct_80079E88 sp10;

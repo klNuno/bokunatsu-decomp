@@ -26,7 +26,7 @@ extern char D_80072484[];
 extern char D_8007249C[];
 extern char D_800724B4[];
 void exit();
-void func_8005D06C();
+s32 func_8005D06C(s32 arg0, s32 arg1, s32 arg2);
 extern char D_80072370[];
 extern char D_8007238C[];
 extern char D_800723B8[];
@@ -44,8 +44,59 @@ s32 func_8005CF08(s32 arg0, s32 arg1, s32 arg2);
 extern char D_80072654[];
 s32 PCread(s32, s32, s32);
 extern s8 D_80072418[];
+s32 PCwrite(s32, s32, s32);
+extern char D_80072434[];
+extern s32 D_8007228C;
+extern u8 D_800722C0[12];
+extern char D_800722CC[];
+extern char D_800722E8[];
+extern char D_80072314[];
+extern char D_80072334[];
 
-INCLUDE_ASM("asm/main/nonmatchings/pcfile", func_8005CD44);
+s32 func_8005CD44(char *arg0, u8 *arg1) {
+    s32 fd;
+    s32 size;
+    s32 n;
+    s32 i;
+    s32 j;
+    s32 k;
+    u8 *dst;
+    s32 temp;
+
+    temp = 1;
+    if (D_80072290 > 0) {
+        do {
+        fd = PCopen(arg0, 0, 0);
+        temp = 0;
+        if (fd == -1) {
+            printf(D_800722CC);
+            printf(D_800722E8, arg0);
+            exit(1);
+        }
+        } while (0);
+    }
+    if (temp == 1) {
+        printf(D_80072314, arg0);
+        return 0;
+    }
+    size = PClseek(fd, 0, 2);
+    PClseek(fd, 0, 0);
+    dst = arg1;
+    k = 0;
+    n = size + D_8007228C - 1;
+    n /= D_8007228C;
+    for (i = 0; i < n; i++) {
+        for (j = 0; j < D_8007228C; j++) {
+            *dst++ = D_800722C0[k];
+            k++;
+            k %= 8;
+        }
+    }
+    func_8005CF08(fd, (s32)arg1, size);
+    PCclose(fd);
+    printf(D_80072334, arg0, size, size, arg1, arg1 + size - 1);
+    return size;
+}
 
 s32 func_8005CF08(s32 arg0, s32 arg1, s32 arg2) {
     s32 i;
@@ -84,7 +135,42 @@ s32 func_8005CF08(s32 arg0, s32 arg1, s32 arg2) {
     return arg2;
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/pcfile", func_8005D06C);
+s32 func_8005D06C(s32 arg0, s32 arg1, s32 arg2) {
+    s32 i;
+    s32 j;
+    s32 ok;
+    s32 ret;
+    s32 rem;
+
+    for (i = 0; i < arg2 / 0x8000;) {
+        ok = 1;
+        for (j = 0; j < D_80072290; j += D_80072294) {
+            ret = PCwrite(arg0, arg1, 0x8000);
+            if (ret == 0x8000) {
+                ok = 0;
+                arg1 += ret;
+                break;
+            }
+        }
+        i++;
+        if (ok == 1) {
+            printf(D_80072434, arg0);
+            return 0;
+        }
+    }
+    ok = 1;
+    for (j = 0; j < D_80072290; j += D_80072294) {
+        rem = arg2 - ((arg2 / 0x8000) << 15);
+        if (PCwrite(arg0, arg1, rem) == rem) {
+            ok = 0;
+            break;
+        }
+    }
+    if (ok == 1) {
+        printf(D_80072434, arg0);
+        return 0;
+    }
+}
 
 s32 func_8005D1D4(void) {
     s32 temp_s0;
