@@ -1,5 +1,11 @@
 #include "common.h"
 
+typedef struct {
+    s16 unk_00;
+    s16 unk_02;
+    s16 unk_04;
+    s16 unk_06;
+} func_8007A2BC_rect_t;
 typedef struct { s32 w[0x66]; } T198;
 extern T198 *D_8007CDF8[];
 extern u8 D_8003E094;
@@ -15,13 +21,13 @@ void func_8005DDE8();
 extern s32 D_800237EC;
 extern s32 D_800459DC;
 void func_8007BA30(void);
-void func_8007B73C();
+void func_8007B73C(void);
 void func_8007BAC0();
 void func_8007BC0C();
 void func_8007A5F4();
 void func_8007A7E8();
 void func_8007AA00(void);
-void func_8007AA9C();
+void func_8007AA9C(void);
 void func_80037F70();
 void func_80042AF0();
 extern u8 *D_8002593C;
@@ -31,15 +37,15 @@ void func_8007C2A0(void);
 void func_8007C338();
 void func_8007C38C(void);
 void func_8007C3F0(void);
-void func_8007C1D0();
-void func_8007C4B8();
+void func_8007C1D0(void);
+void func_8007C4B8(void);
 typedef struct {
     s16 unk_00;
     s16 unk_02;
     s16 unk_04;
     s16 unk_06;
 } Struct_8007B86C;
-s32 func_8007A2BC();
+s32 func_8007A2BC(s32 arg0, s32 *arg1, func_8007A2BC_rect_t *arg2);
 typedef struct {
     s16 unk_00;
     s16 unk_02;
@@ -100,6 +106,76 @@ typedef struct {
     s16 unk_06;
 } func_8007A3D8_t;
 extern u8 D_80028FA1;
+extern s16 D_8007CCDC[];
+extern u8 D_80028FC1;
+typedef struct {
+    u8 unk_00;
+    u8 unk_01;
+    u8 unk_02;
+} D_8003DF90_t;
+extern D_8003DF90_t D_8003DF90[];
+extern u8 D_8007CCA4;
+extern s16 D_8007CCA8[];
+extern u8 D_8007CCB8[];
+extern u8 D_80046130[];
+extern s16 D_8007CC88[];
+extern s32 D_8007CD2C;
+extern s32 D_8007CD34;
+extern s32 D_8007CD3C;
+extern s32 D_8007CD40;
+extern s32 D_8007CDEC;
+typedef struct {
+    u16 unk_00;
+    u16 unk_02;
+    u16 unk_04;
+} D_8007CE00_e;
+typedef struct {
+    s32 unk_00;
+    D_8007CE00_e unk_04[1];
+} D_8007CE00_t;
+typedef struct {
+    u8 pad_00[0x254];
+    s32 unk_254;
+} D_80024698_t;
+void func_8004B1EC();
+extern D_8007CE00_t *D_8007CE00;
+extern D_80024698_t *D_80024698[];
+extern char D_800278B8[];
+extern char D_80079A0C[];
+extern s32 D_80048018;
+typedef struct {
+    u32 unk_00;
+    u8 unk_04;
+    u8 unk_05;
+    u8 unk_06;
+    u8 unk_07;
+    s16 unk_08;
+    s16 unk_0A;
+    u8 unk_0C;
+    u8 unk_0D;
+    u16 unk_0E;
+    s16 unk_10;
+    s16 unk_12;
+    u8 unk_14;
+    u8 unk_15;
+    u16 unk_16;
+    s16 unk_18;
+    s16 unk_1A;
+    u8 unk_1C;
+    u8 unk_1D;
+    u16 unk_1E;
+    s16 unk_20;
+    s16 unk_22;
+    u8 unk_24;
+    u8 unk_25;
+    u16 unk_26;
+} D_8007D048_t;
+extern u8 D_80025940;
+extern D_8007D048_t D_8007D048[];
+typedef struct {
+    s32 unk_00[0x6D];
+} func_8007A2BC_t;
+void func_8002A500();
 
 void func_8007A054(void) {
     T198 *temp = (T198 *)D_800258E0;
@@ -117,11 +193,59 @@ void func_8007A07C(T198 *arg0, s32 arg1) {
 
 INCLUDE_ASM("asm/ovl/zukan/nonmatchings/zukan", func_8007A0D4);
 
-INCLUDE_ASM("asm/ovl/zukan/nonmatchings/zukan", func_8007A180);
+s32 func_8007A180(s32 arg0) {
+    s32 *p;
+    D_8007CE00_e *e;
+    s32 i;
+    s32 n;
+    s32 temp;
+
+    p = (s32 *)D_800258E0;
+    D_8007CE00 = (D_8007CE00_t *)p;
+    func_800129E0(0x96, p);
+    D_800258E0 = (s32)(p + func_80012D64(0x96));
+    n = *p;
+    e = D_8007CE00->unk_04;
+    for (i = 0; i < n; i++, e++) {
+        if (arg0 == e->unk_00) {
+            temp = D_80048018;
+            D_80024698[1]->unk_254 = temp + e->unk_04;
+            D_80024698[2]->unk_254 = e->unk_02;
+            func_8004B1EC(D_800278B8, D_80079A0C, e->unk_00);
+            D_80024698[4]->unk_254 = (s32)D_800278B8;
+            return 1;
+        }
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/ovl/zukan/nonmatchings/zukan", func_8007A280);
 
-INCLUDE_ASM("asm/ovl/zukan/nonmatchings/zukan", func_8007A2BC);
+s32 func_8007A2BC(s32 arg0, s32 *arg1, func_8007A2BC_rect_t *arg2) {
+    func_8007A2BC_rect_t temp;
+    func_8007A2BC_t *temp2;
+    s32 *temp3;
+
+    temp3 = arg1;
+    func_800129E0(arg0, temp3);
+    func_8003FA20(temp3);
+    temp3++;
+    temp2 = (func_8007A2BC_t *)*temp3;
+    D_80047EB8 = (s32)temp2;
+    *(func_8007A2BC_t *)D_8007CE08 = *temp2;
+    temp.unk_00 = arg2->unk_00;
+    temp.unk_02 = arg2->unk_02;
+    temp.unk_04 = arg2->unk_04;
+    temp.unk_06 = arg2->unk_06;
+    func_8002A500(temp2, temp.unk_00, temp.unk_02, temp.unk_04, temp.unk_06);
+    temp.unk_00 = arg2->unk_00;
+    temp.unk_02 = arg2->unk_02;
+    temp.unk_04 = arg2->unk_04;
+    temp.unk_06 = arg2->unk_06;
+    temp3 += 2;
+    func_80014C98(*temp3, &temp);
+    return (s32)temp3;
+}
 
 void func_8007A3D8(s32 arg0) {
     func_8007A3D8_t rect;
@@ -185,7 +309,29 @@ void func_8007AA00(void) {
     }
 }
 
-INCLUDE_ASM("asm/ovl/zukan/nonmatchings/zukan", func_8007AA9C);
+void func_8007AA9C(void) {
+    s32 a;
+    s32 b;
+
+    a = D_80046130[D_8007CD24 + 1] == 0;
+    b = 0;
+    if (D_8007CD24 == 0x1F) {
+        a = 1;
+    }
+    if (D_8007CD24 == 0) {
+        b = 1;
+    }
+    if (D_80028FA0 != 1) {
+        func_80042AF0(D_8002593C + 0x2C, D_8007CDEC, 2, D_8007CC88[4], D_8007CC88[5], a);
+        func_80042AF0(D_8002593C + 0x2C, D_8007CDEC, 3, D_8007CC88[6], D_8007CC88[7], b);
+    }
+    if (D_8007CD40 != 0) {
+        func_80042ABC(D_8002593C + 0x2C, D_8007CDEC, 0, D_8007CC88[0], D_8007CC88[1] + D_8007CD2C);
+    }
+    if (D_8007CD3C != 0) {
+        func_80042AF0(D_8002593C + 0x2C, D_8007CDEC, 1, D_8007CC88[2], D_8007CC88[3] + D_8007CD34, 1);
+    }
+}
 
 void func_8007AC14(void) {
     func_8007AA9C();
@@ -202,6 +348,8 @@ void func_8007AC4C(s32 arg0) {
     func_8007A8F8();
     func_8007AA00();
 }
+
+INCLUDE_RODATA("asm/ovl/zukan/nonmatchings/zukan", D_80079A0C);
 
 INCLUDE_ASM("asm/ovl/zukan/nonmatchings/zukan", func_8007AC90);
 
@@ -229,7 +377,17 @@ void func_8007B704(s32 arg0) {
     func_8005153C(D_8007D030, D_80047EB8, arg0 * 12);
 }
 
-INCLUDE_ASM("asm/ovl/zukan/nonmatchings/zukan", func_8007B73C);
+void func_8007B73C(void) {
+    s32 temp;
+
+    func_80042AF0(D_8002593C + 4, D_8007D030, 1, D_8007CCA8[2], D_8007CCA8[3], 1);
+    temp = D_8007CCA4 == 8;
+    func_80042AF0(D_8002593C + 4, D_8007D030, 2, D_8007CCA8[4], D_8007CCA8[5], D_8007CCA4 == 0);
+    func_80042AF0(D_8002593C + 4, D_8007D030, 3, D_8007CCA8[6], D_8007CCA8[7], temp);
+    if (D_8003DF90[D_8007CCB8[D_8007CCA4] - 1].unk_02 != 0) {
+        func_80042ABC(D_8002593C + 4, D_8007D030, 0, D_8007CCA8[0], D_8007CCA8[1]);
+    }
+}
 
 void func_8007B86C(s32 arg0) {
     Struct_8007B86C sp10;
@@ -241,7 +399,26 @@ void func_8007B86C(s32 arg0) {
     D_800258E0 = func_8007A2BC(arg0, D_800258E0, &sp10);
 }
 
-INCLUDE_ASM("asm/ovl/zukan/nonmatchings/zukan", func_8007B8B4);
+void func_8007B8B4(void) {
+    s32 temp;
+
+    temp = D_800258E0;
+    D_8007D02C = temp;
+    if (D_80028FC1 >= 0x13) {
+        D_8007CFC8 = 0;
+    } else {
+        D_8007CFC8 = 1;
+    }
+    func_800129E0(D_8007CFC8 + 0x89, temp);
+    func_8003FA20(temp);
+    temp = temp + ((func_80012D64(0x89) >> 2) << 2);
+    temp = ((temp + 3) >> 2) << 2;
+    D_8007D028 = temp;
+    func_800129E0(0x87, temp);
+    func_8003FA20(temp);
+    temp = temp + ((func_80012D64(0x87) >> 2) << 2);
+    D_800258E0 = temp;
+}
 
 void func_8007B97C(T8007B97C *arg0, s32 arg1) {
     T8007B97C_rect temp;
@@ -337,7 +514,16 @@ s32 func_8007C188(void) {
     return r;
 }
 
-INCLUDE_ASM("asm/ovl/zukan/nonmatchings/zukan", func_8007C1D0);
+void func_8007C1D0(void) {
+    s32 temp_s0;
+    s32 temp_s2;
+
+    temp_s0 = D_8007CCEC == 7;
+    temp_s2 = D_8007CCEC == 0;
+    func_80042AF0(D_8002593C + 4, D_8007D030, 0, D_8007CCDC[0], D_8007CCDC[1], 1);
+    func_80042AF0(D_8002593C + 4, D_8007D030, 1, D_8007CCDC[2], D_8007CCDC[3], temp_s0);
+    func_80042AF0(D_8002593C + 4, D_8007D030, 2, D_8007CCDC[4], D_8007CCDC[5], temp_s2);
+}
 
 void func_8007C2A0(void) {
     D_8007D03C = 0;
@@ -378,7 +564,38 @@ void func_8007C44C(void) {
     D_800258E0 = temp;
 }
 
-INCLUDE_ASM("asm/ovl/zukan/nonmatchings/zukan", func_8007C4B8);
+void func_8007C4B8(void) {
+    D_8007D048_t *p;
+    u8 *ot;
+
+    ot = D_8002593C;
+    p = &D_8007D048[D_80025940];
+    ((u8 *)p)[3] = 9;
+    p->unk_07 = 0x2C;
+    p->unk_04 = 0x80;
+    p->unk_05 = 0x80;
+    p->unk_06 = 0x80;
+    p->unk_0C = 0;
+    p->unk_0D = 0;
+    p->unk_14 = 0xF4;
+    p->unk_15 = 0;
+    p->unk_1C = 0;
+    p->unk_1D = 0xBA;
+    p->unk_24 = 0xF4;
+    p->unk_25 = 0xBA;
+    p->unk_08 = 0x26;
+    p->unk_0A = 0x17;
+    p->unk_10 = 0x11A;
+    p->unk_12 = 0x17;
+    p->unk_18 = 0x26;
+    p->unk_1A = 0xD1;
+    p->unk_20 = 0x11A;
+    p->unk_22 = 0xD1;
+    p->unk_16 = 0x8E;
+    p->unk_0E = 0x4390;
+    p->unk_00 = (p->unk_00 & 0xFF000000) | (*(u32 *)(ot + 4) & 0xFFFFFF);
+    *(u32 *)(ot + 4) = (*(u32 *)(ot + 4) & 0xFF000000) | ((u32)p & 0xFFFFFF);
+}
 
 void func_8007C5A4(void) {
     s32 i;

@@ -25,6 +25,34 @@ void func_800560FC();
 void func_8005617C();
 void func_800561CC();
 void func_8005620C();
+void func_80011A98();
+void func_8001218C();
+void func_800124EC();
+void func_80013EA4();
+void func_8004A56C();
+void func_80053340();
+extern s32 D_80025938;
+extern s32 D_8003DE10;
+extern u16 D_80072766;
+extern void (*D_8007A13C[])();
+extern s16 D_8007A1CC;
+extern s16 D_8007A1D0;
+extern s16 D_8007A1D2;
+extern s16 D_8007A1D4;
+extern s16 D_8007A1D6;
+typedef struct {
+    s16 unk_00;
+    s16 unk_02;
+    s16 unk_04;
+    s16 unk_06;
+} Struct_80079F78;
+void func_80079E88(s32 *arg0);
+void func_80079ED0(void);
+void func_800129E0();
+void func_8005355C();
+extern s32 *D_800258E0;
+extern s32 D_800237EC;
+extern s16 D_8007A1CE;
 
 INCLUDE_ASM("asm/ovl/bumper/nonmatchings/bumper", func_80079A0C);
 
@@ -66,6 +94,53 @@ void func_80079ED0(void) {
     D_800258F0 = p;
 }
 
-INCLUDE_ASM("asm/ovl/bumper/nonmatchings/bumper", func_80079F78);
+void func_80079F78(void) {
+    Struct_80079F78 sp10;
+    s32 *temp;
 
-INCLUDE_ASM("asm/ovl/bumper/nonmatchings/bumper", func_8007A044);
+    temp = D_800258E0;
+    func_800129E0(0x105, temp);
+    func_80079E88(temp);
+    D_8003DE10 = 0;
+    D_800237EC = 0;
+    D_8007A1CC = 0;
+    D_8007A1CE = 0;
+    D_8007A1D0 = 0;
+    D_8007A1D6 = 0;
+    D_8007A1D4 = 0;
+    D_8007A1D2 = 0x80;
+    func_800124EC(7, 0x400);
+    func_80079ED0();
+    sp10.unk_04 = 0x280;
+    sp10.unk_00 = 0;
+    sp10.unk_02 = 0;
+    sp10.unk_06 = 0x1E0;
+    func_8005355C(&sp10, 0, 0, 0);
+    func_800533D8(0);
+    func_80053340(1);
+}
+
+void func_8007A044(void) {
+    u16 temp;
+
+    func_8004A56C();
+    temp = D_80072766;
+    D_8007A13C[D_8003DE10]();
+    if (D_8007A1CC == 0) {
+        if (D_80025938 == 1 && (temp & 0x820)) {
+            D_8007A1D4 = 1;
+            D_8007A1D0 = 1;
+        }
+    } else if (D_8007A1D2 >= 0x80) {
+        if (D_8007A1D6 == 0) {
+            func_80013EA4(2, 0xFF);
+            func_80053340(0);
+            D_8007A1D6 = 1;
+        } else {
+            func_800124EC(1, 0x400);
+            func_8001218C();
+            D_8003DE10 = 0;
+            func_80011A98(2);
+        }
+    }
+}

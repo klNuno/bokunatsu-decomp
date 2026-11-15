@@ -14,14 +14,14 @@ options:
   src_path: src/ovl/hhon
   build_path: build
   ld_script_path: linker/ovl/hhon/hhon.ld
-  symbol_addrs_path: []
+  symbol_addrs_path: [config/ovl/hhon.syms.txt]
   undefined_funcs_auto_path: linker/ovl/hhon/undefined_funcs_auto.txt
   undefined_syms_auto_path: linker/ovl/hhon/undefined_syms_auto.txt
 
   gp_value: 0x8007220C
   ld_gp_expression: "0x8007220C"
   find_file_boundaries: True
-  migrate_rodata_to_functions: False
+  migrate_rodata_to_functions: True
   disassemble_all: True
   use_legacy_include_asm: False
   include_asm_macro_style: maspsx_hack
@@ -49,7 +49,8 @@ segments:
     start: 0x0
     vram: 0x80079A08
     subsegments:
-      - [0x0, rodata, hhon]
+      - [0x0, rodata, hhon_head]   # the overlay number word, before the object's .rdata
+      - [0x4, .rodata, hhon]
       - [0x30, c, hhon]
       - [0x4E48, data, hhon]
   - [0x6C0C]

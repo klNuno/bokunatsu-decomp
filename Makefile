@@ -113,10 +113,12 @@ $(BUILD)/asm/%.s.o: asm/%.s
 	@mkdir -p $(@D)
 	$(PYTHON) -I tools/sjis.py $< | $(AS) $(ASFLAGS) -o $@
 
-split linker/boku.ld: $(SPLAT) $(OVLS:%=config/ovl/%.yaml) config/symbol_addrs.txt config/symbol_addrs.psyq.txt | $(EXTRACT)/$(EXE)
+split linker/boku.ld: $(SPLAT) $(OVLS:%=config/ovl/%.yaml) $(wildcard config/ovl/*.syms.txt) config/symbol_addrs.txt config/symbol_addrs.psyq.txt | $(EXTRACT)/$(EXE)
 	rm -rf asm linker
 	$(PYTHON) -m splat split $(SPLAT)
 	for o in $(OVLS); do $(PYTHON) -m splat split config/ovl/$$o.yaml; done
+	# Read-only data comes from the C units: order their INCLUDE_RODATA lines after each split.
+	$(PYTHON) -I tools/rodata.py --all
 
 extract: $(EXTRACT)/$(EXE)
 

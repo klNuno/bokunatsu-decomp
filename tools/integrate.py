@@ -216,6 +216,14 @@ def main():
     patched = normalize(patched)
     with open(path, "w", encoding="utf-8") as f:
         f.write(patched)
+    # The function may now own rodata the compiler emits: reorder the unit's INCLUDE_RODATA lines.
+    r = subprocess.run([sys.executable, "-I", os.path.join(ROOT, "tools/rodata.py"), ovl or os.path.basename(path)[:-2]],
+                       cwd=ROOT, capture_output=True, text=True)
+    if r.returncode:
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(unit)
+        print(f"{func}: rodata order FAILED, {os.path.relpath(path, ROOT)} restored\n{(r.stdout + r.stderr).strip()}")
+        sys.exit(1)
     if "--no-check" in sys.argv:
         print(f"{func}: written to {os.path.relpath(path, ROOT)} (not checked)")
         return

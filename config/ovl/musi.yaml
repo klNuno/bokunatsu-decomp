@@ -21,7 +21,7 @@ options:
   gp_value: 0x8007220C
   ld_gp_expression: "0x8007220C"
   find_file_boundaries: True
-  migrate_rodata_to_functions: False
+  migrate_rodata_to_functions: True
   disassemble_all: True
   use_legacy_include_asm: False
   include_asm_macro_style: maspsx_hack
@@ -49,7 +49,8 @@ segments:
     start: 0x0
     vram: 0x80079A08
     subsegments:
-      - [0x0, rodata, musi]
+      - [0x0, rodata, musi_head]   # the overlay number word, before the object's .rdata
+      - [0x4, .rodata, musi]
       - [0x141C, c, musi]
       - [0x1544C, data, musi]
   - [0x15992]

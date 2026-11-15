@@ -1,0 +1,2 @@
+// Symbols of TAKO.OVL and the executable symbols it reaches (read by splat).
+D_80081245 = 0x80081245; // size:0x1 // own byte, func_8007E2AC
