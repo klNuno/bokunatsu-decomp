@@ -1,0 +1,2 @@
+// Symbols of MUSI.OVL and the executable symbols it reaches (read by splat).
+D_8007AAD8 = 0x8007AAD8; // align:4 // after the initializer arrays of func_80087EE0, word aligned

@@ -49,8 +49,10 @@ def rodata_labels(path):
 
 
 def write_loose(folder, sym, stext):
-    """Copy SYM's block (nonmatching .. enddlabel) out of a function's .s into folder/SYM.s."""
-    m = re.search(r"^nonmatching " + sym + r"\b.*?^enddlabel " + sym + r"\b[^\n]*\n", stext, re.M | re.S)
+    """Copy SYM's block ([.align] nonmatching .. enddlabel) out of a function's .s into folder/SYM.s.
+
+    The .align splat writes before an aligned item stays: C data before the item may end unaligned."""
+    m = re.search(r"^(?:\.align \d+\n)?nonmatching " + sym + r"\b.*?^enddlabel " + sym + r"\b[^\n]*\n", stext, re.M | re.S)
     if not m:
         sys.exit(f"rodata.py: no block for {sym}")
     body = ".section .rodata\n\n" + m.group(0)

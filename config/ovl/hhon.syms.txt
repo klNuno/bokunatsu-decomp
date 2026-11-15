@@ -1,3 +1,4 @@
 // Symbols of HHON.OVL and the executable symbols it reaches (read by splat).
 D_800802B2 = 0x800802B2; // size:0x2 // own halfword, func_8007A3C4
 D_800802B6 = 0x800802B6; // size:0x2 // own halfword, func_8007A464
+D_80047E52 = 0x80047E52; // size:0x2 // executable u16, func_8007AE08 stores it with its own lui

@@ -1,0 +1,2 @@
+// Symbols of TITLE.OVL and the executable symbols it reaches (read by splat).
+D_80079A98 = 0x80079A98; // align:4 // string after the strings of func_80079EBC, word aligned as every cc1 string

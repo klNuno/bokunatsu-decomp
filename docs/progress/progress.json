@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "commit": "c8b8792",
+ "commit": "d3ff8f4",
  "tracked_tree_dirty": true,
  "metric": "Code bytes of each function (.text of the link maps), executable and overlays. asm: still assembly; c: matching C with names left to find; read: every name ours.",
  "totals": {
@@ -8,12 +8,12 @@
   "game_bytes": 390392,
   "levels": {
    "asm": {
-    "functions": 95,
-    "bytes": 62812
+    "functions": 89,
+    "bytes": 57172
    },
    "c": {
-    "functions": 1289,
-    "bytes": 327580
+    "functions": 1295,
+    "bytes": 333220
    },
    "read": {
     "functions": 0,
@@ -21,10 +21,10 @@
    }
   },
   "unknowns": {
-   "unk_fields": 3773,
-   "m2c_names": 1846,
-   "d_globals": 4516,
-   "func_calls": 2394
+   "unk_fields": 3783,
+   "m2c_names": 1857,
+   "d_globals": 4579,
+   "func_calls": 2425
   },
   "sony_symbols": 488,
   "sony_bytes": 88884
@@ -3834,7 +3834,11 @@
      "name": "func_8002DD4C",
      "address": "0x8002DD4C",
      "bytes": 1104,
-     "level": "asm"
+     "unk_fields": 1,
+     "m2c_names": 0,
+     "d_globals": 19,
+     "func_calls": 4,
+     "level": "c"
     },
     {
      "name": "func_8002E19C",
@@ -12628,7 +12632,11 @@
      "name": "func_8007AE08",
      "address": "0x8007AE08",
      "bytes": 500,
-     "level": "asm"
+     "unk_fields": 0,
+     "m2c_names": 1,
+     "d_globals": 12,
+     "func_calls": 1,
+     "level": "c"
     },
     {
      "name": "func_8007AFFC",
@@ -13534,7 +13542,7 @@
    "unit": "src/ovl/musi/musi_2.c",
    "part": "MUSI.OVL",
    "game": true,
-   "bytes": 61268,
+   "bytes": 58596,
    "functions": [
     {
      "name": "func_8007FF00",
@@ -14348,7 +14356,11 @@
      "name": "func_80087EE0",
      "address": "0x80087EE0",
      "bytes": 604,
-     "level": "asm"
+     "unk_fields": 1,
+     "m2c_names": 6,
+     "d_globals": 0,
+     "func_calls": 2,
+     "level": "c"
     },
     {
      "name": "func_8008813C",
@@ -14801,12 +14813,24 @@
      "d_globals": 42,
      "func_calls": 0,
      "level": "c"
-    },
+    }
+   ]
+  },
+  {
+   "unit": "src/ovl/musi/musi_3.c",
+   "part": "MUSI.OVL",
+   "game": true,
+   "bytes": 2672,
+   "functions": [
     {
      "name": "func_8008E3E4",
      "address": "0x8008E3E4",
      "bytes": 2672,
-     "level": "asm"
+     "unk_fields": 8,
+     "m2c_names": 3,
+     "d_globals": 19,
+     "func_calls": 10,
+     "level": "c"
     }
    ]
   },
@@ -15362,7 +15386,11 @@
      "name": "func_80079EBC",
      "address": "0x80079EBC",
      "bytes": 588,
-     "level": "asm"
+     "unk_fields": 0,
+     "m2c_names": 1,
+     "d_globals": 7,
+     "func_calls": 13,
+     "level": "c"
     },
     {
      "name": "func_8007A108",
@@ -16196,7 +16224,11 @@
      "name": "func_8007A0D4",
      "address": "0x8007A0D4",
      "bytes": 172,
-     "level": "asm"
+     "unk_fields": 0,
+     "m2c_names": 0,
+     "d_globals": 6,
+     "func_calls": 1,
+     "level": "c"
     },
     {
      "name": "func_8007A180",

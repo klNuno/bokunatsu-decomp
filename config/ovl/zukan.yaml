@@ -14,7 +14,7 @@ options:
   src_path: src/ovl/zukan
   build_path: build
   ld_script_path: linker/ovl/zukan/zukan.ld
-  symbol_addrs_path: []
+  symbol_addrs_path: [config/ovl/zukan.syms.txt]
   undefined_funcs_auto_path: linker/ovl/zukan/undefined_funcs_auto.txt
   undefined_syms_auto_path: linker/ovl/zukan/undefined_syms_auto.txt
 

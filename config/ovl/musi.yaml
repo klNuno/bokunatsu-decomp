@@ -14,7 +14,7 @@ options:
   src_path: src/ovl/musi
   build_path: build
   ld_script_path: linker/ovl/musi/musi.ld
-  symbol_addrs_path: []
+  symbol_addrs_path: [config/ovl/musi.syms.txt]
   undefined_funcs_auto_path: linker/ovl/musi/undefined_funcs_auto.txt
   undefined_syms_auto_path: linker/ovl/musi/undefined_syms_auto.txt
 
@@ -52,7 +52,9 @@ segments:
       - [0x0, rodata, musi_head]   # the overlay number word, before the object's .rdata
       - [0x4, .rodata, musi]
       - [0xE10, .rodata, musi_2]   # 0x8007A818: its jump tables are 0 mod 8 from here
+      - [0x1328, .rodata, musi_3]  # 0x8007AD30
       - [0x141C, c, musi]
       - [0x64F8, c, musi_2]        # 0x8007FF00: second source file
+      - [0x149DC, c, musi_3]       # 0x8008E3E4: third source file, its ">>" string is not merged with musi_2 one
       - [0x1544C, data, musi]
   - [0x15992]

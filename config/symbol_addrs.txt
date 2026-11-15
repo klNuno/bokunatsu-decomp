@@ -15,3 +15,4 @@ PCread = 0x8005DA84; // type:func // LIBSN READ.OBJ 3.3-4.6 exact, calls _SN_rea
 PCwrite = 0x8005DB5C; // type:func // LIBSN WRITE.OBJ 3.3-4.6 exact, calls _SN_write
 D_80045B3E = 0x80045B3E; // size:0x2 // own halfword, func_800408D0 reads it apart from D_80045B3C
 D_80047E52 = 0x80047E52; // size:0x2 // own u16, func_800411BC and zukan func_8007A0D4 load it with its own lui
+D_80029E08 = 0x80029E08; // align:4 // string after the strings of func_8002DD4C, word aligned as every cc1 string

@@ -439,7 +439,7 @@ typedef struct {
 extern D_8007A36C_t D_8007A36C[];
 void func_80087C78(Struct_80087C28 *arg0);
 void func_80087D74(Struct_80087C28 *arg0);
-void func_80087EE0();
+void func_80087EE0(Struct_80087C28 *arg0);
 void func_8008813C(Struct_80087C28 *arg0);
 void func_80088398(Struct_80087C28 *arg0);
 typedef struct {
@@ -4015,7 +4015,26 @@ void func_80087D74(Struct_80087C28 *arg0) {
     func_80087C28(arg0);
 }
 
-INCLUDE_ASM("asm/ovl/musi/nonmatchings/musi_2", func_80087EE0);
+void func_80087EE0(Struct_80087C28 *arg0) {
+    u8 sp10[13] = { 0x41, 0x50, 0x55, 0x46, 0x41, 0x37, 0x37, 0x55, 0x3C, 0x4B, 0x3C, 0x50, 0x50 };
+    u8 sp20[13] = { 0x46, 0x5A, 0x5A, 0x50, 0x46, 0x3C, 0x3C, 0x5F, 0x46, 0x5F, 0x41, 0x5F, 0x5A };
+    u8 sp30[13] = { 0x4B, 0x64, 0x64, 0x64, 0x5F, 0x41, 0x41, 0x64, 0x64, 0x64, 0x4B, 0x64, 0x64 };
+    u8 sp40[13] = { 3, 0, 3, 3, 3, 3, 3, 0, 0, 0, 3, 0, 0 };
+    u8 sp50[13] = { 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 1, 1 };
+    s16 temp;
+
+    temp = func_8004A56C() % 100;
+    if (temp < sp10[((u8 *)arg0)[1]]) {
+        arg0->unk_1E = 2;
+    } else if (temp < sp20[((u8 *)arg0)[1]]) {
+        arg0->unk_1E = sp40[((u8 *)arg0)[1]];
+    } else if (temp < sp30[((u8 *)arg0)[1]]) {
+        arg0->unk_1E = sp50[((u8 *)arg0)[1]];
+    } else {
+        arg0->unk_1E = 1;
+    }
+    func_80087C28(arg0);
+}
 
 void func_8008813C(Struct_80087C28 *arg0) {
     func_80088398_t sp10;
@@ -5834,8 +5853,6 @@ void func_8008E290(void) {
     D_8008F384 = 0;
 }
 
-INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007AAB8);
-INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007AAC8);
 INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007AAD8);
 INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007AAE8);
 INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007AAF8);
@@ -5866,6 +5883,3 @@ INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007AC78);
 INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007ACAC);
 INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007ACE0);
 INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007AD08);
-INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007AD30);
-
-INCLUDE_ASM("asm/ovl/musi/nonmatchings/musi_2", func_8008E3E4);

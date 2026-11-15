@@ -501,10 +501,88 @@ void func_8007C8EC();
 extern s32 D_800477E0;
 extern D_8008162C_t D_8008162C[];
 extern D_8008162C_t D_800816B0[];
+void func_8007A108(void);
+void func_8001D2C4();
+void func_80020DA0();
+void func_80045894();
+void func_8002DD4C();
+void func_80017CE8();
+void func_80045990();
+void func_800175E4();
+void func_80036780();
+void func_80020D80();
+extern s32 D_800813BC;
+extern s32 D_80025050;
+extern s32 D_800246B8;
+extern char *D_800813C0[];
+extern u16 D_8007277E;
+extern u8 D_800813F0[];
 
 INCLUDE_RODATA("asm/ovl/title/nonmatchings/title", D_80079A0C);
 
-INCLUDE_ASM("asm/ovl/title/nonmatchings/title", func_80079EBC);
+void func_80079EBC(void) {
+    u16 temp_s1;
+
+    func_8001D2C4();
+    temp_s1 = D_80072760[3];
+    if (D_80072760[5] & 8) {
+        D_800813BC++;
+    }
+    if (D_80072760[5] & 4) {
+        D_800813BC--;
+    }
+    if (D_800813BC < -1) {
+        D_800813BC = -1;
+    }
+    if (D_800813BC >= 12) {
+        D_800813BC = 11;
+    }
+    if (D_800813BC < 0) {
+        func_80022C38(0xE, 0xE, "DEMO GAME");
+        if (temp_s1 & 0x800) {
+            func_80020DA0();
+        }
+        if (temp_s1 & 0x10) {
+            D_80025050 ^= 1;
+        }
+        if (D_80025050 != 0) {
+            func_80022C38(0xF, 0x11, "AMI ON");
+        } else {
+            func_80022C38(0xF, 0x11, "AMI OFF");
+        }
+        return;
+    }
+    if (D_800813BC == 0) {
+        func_8007A108();
+    }
+    if (D_800813BC == 4) {
+        func_80045894();
+    }
+    if (temp_s1 & 0x800) {
+        func_80011A98(D_800813BC + 5);
+        D_800246B8 = 0;
+        if (D_800813BC == 0) {
+            func_8002DD4C();
+            func_8007A108();
+            func_80017CE8();
+        }
+        if (D_800813BC == 4) {
+            func_80045990();
+        }
+        if (D_800813BC == 10) {
+            func_80013D34(3);
+        }
+        if (D_800813BC == 2) {
+            func_800175E4();
+            func_80036780();
+        }
+    }
+    func_80022C38(0x10, 0xE, "%s", D_800813C0[D_800813BC]);
+    temp_s1 = D_8007277E;
+    if (temp_s1 & 0x10) {
+        func_80020D80(D_800813F0);
+    }
+}
 
 void func_8007A108(void) {
     u16 temp;

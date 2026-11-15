@@ -1,0 +1,2 @@
+// Symbols of ZUKAN.OVL and the executable symbols it reaches (read by splat).
+D_80047E52 = 0x80047E52; // size:0x2 // executable u16, func_8007A0D4 stores it with its own lui

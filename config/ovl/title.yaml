@@ -14,7 +14,7 @@ options:
   src_path: src/ovl/title
   build_path: build
   ld_script_path: linker/ovl/title/title.ld
-  symbol_addrs_path: []
+  symbol_addrs_path: [config/ovl/title.syms.txt]
   undefined_funcs_auto_path: linker/ovl/title/undefined_funcs_auto.txt
   undefined_syms_auto_path: linker/ovl/title/undefined_syms_auto.txt
 
