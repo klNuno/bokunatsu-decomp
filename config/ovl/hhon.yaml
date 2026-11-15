@@ -1,0 +1,55 @@
+# splat config for \_DATA\HHON.OVL, an overlay of SCPS_100.88 loaded at 0x80079A08 (the area after
+# the executable's bss). Layout: one word (overlay number 14), .rdata, .text 0x80079A38..0x8007E850, .data.
+# Calls into the executable stay addresses (linker/ovl/hhon/undefined_*_auto.txt) for now.
+name: HHON.OVL
+sha1: 5c8f27d7820d2a35e18ac65e0a9aef1a52396277
+options:
+  basename: hhon
+  platform: psx
+  compiler: GCC
+  base_path: ../..
+  target_path: extract/_DATA/HHON.OVL
+  asm_path: asm/ovl/hhon
+  asset_path: assets/ovl/hhon
+  src_path: src/ovl/hhon
+  build_path: build
+  ld_script_path: linker/ovl/hhon/hhon.ld
+  symbol_addrs_path: []
+  undefined_funcs_auto_path: linker/ovl/hhon/undefined_funcs_auto.txt
+  undefined_syms_auto_path: linker/ovl/hhon/undefined_syms_auto.txt
+
+  gp_value: 0x8007220C
+  ld_gp_expression: "0x8007220C"
+  find_file_boundaries: True
+  migrate_rodata_to_functions: False
+  disassemble_all: True
+  use_legacy_include_asm: False
+  include_asm_macro_style: maspsx_hack
+  o_as_suffix: False
+
+  asm_function_macro: glabel
+  asm_jtbl_label_macro: jlabel
+  asm_data_macro: dlabel
+  asm_end_label: endlabel
+
+  section_order: [".rodata", ".text", ".data", ".sdata", ".sbss", ".bss"]
+  subalign: 4
+  ld_bss_is_noload: True
+  ld_align_section_vram_end: False
+  ld_align_segment_vram_end: False
+
+  string_encoding: SHIFT-JIS
+  data_string_encoding: SHIFT-JIS
+  rodata_string_guesser_level: 2
+  data_string_guesser_level: 2
+
+segments:
+  - name: hhon
+    type: code
+    start: 0x0
+    vram: 0x80079A08
+    subsegments:
+      - [0x0, rodata, hhon]
+      - [0x30, c, hhon]
+      - [0x4E48, data, hhon]
+  - [0x6C0C]

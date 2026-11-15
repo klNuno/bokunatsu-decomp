@@ -1,0 +1,55 @@
+# splat config for \_DATA\TAKO.OVL, an overlay of SCPS_100.88 loaded at 0x80079A08 (the area after
+# the executable's bss). Layout: one word (overlay number 9), .rdata, .text 0x8007A100..0x80080B9C, .data.
+# Calls into the executable stay addresses (linker/ovl/tako/undefined_*_auto.txt) for now.
+name: TAKO.OVL
+sha1: 1244d8fbe63d9243bc3ba9d86df4654d8de3f867
+options:
+  basename: tako
+  platform: psx
+  compiler: GCC
+  base_path: ../..
+  target_path: extract/_DATA/TAKO.OVL
+  asm_path: asm/ovl/tako
+  asset_path: assets/ovl/tako
+  src_path: src/ovl/tako
+  build_path: build
+  ld_script_path: linker/ovl/tako/tako.ld
+  symbol_addrs_path: []
+  undefined_funcs_auto_path: linker/ovl/tako/undefined_funcs_auto.txt
+  undefined_syms_auto_path: linker/ovl/tako/undefined_syms_auto.txt
+
+  gp_value: 0x8007220C
+  ld_gp_expression: "0x8007220C"
+  find_file_boundaries: True
+  migrate_rodata_to_functions: False
+  disassemble_all: True
+  use_legacy_include_asm: False
+  include_asm_macro_style: maspsx_hack
+  o_as_suffix: False
+
+  asm_function_macro: glabel
+  asm_jtbl_label_macro: jlabel
+  asm_data_macro: dlabel
+  asm_end_label: endlabel
+
+  section_order: [".rodata", ".text", ".data", ".sdata", ".sbss", ".bss"]
+  subalign: 4
+  ld_bss_is_noload: True
+  ld_align_section_vram_end: False
+  ld_align_segment_vram_end: False
+
+  string_encoding: SHIFT-JIS
+  data_string_encoding: SHIFT-JIS
+  rodata_string_guesser_level: 2
+  data_string_guesser_level: 2
+
+segments:
+  - name: tako
+    type: code
+    start: 0x0
+    vram: 0x80079A08
+    subsegments:
+      - [0x0, rodata, tako]
+      - [0x6F8, c, tako]
+      - [0x7194, data, tako]
+  - [0x7856]

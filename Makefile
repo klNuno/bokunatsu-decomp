@@ -1,0 +1,126 @@
+# bokunatsu-decomp: matching decompilation of Boku no Natsuyasumi (SCPS-10088).
+#   make             build build/SCPS_100.88 and the 7 overlays build/ovl/*.OVL from src/ and asm/
+#   make check       build, then compare every sha1 with the retail files
+#   make split       regenerate asm/ and linker/ (and missing src/ stubs) with splat
+#   make check-disk  extract the disc and the hidden \_DATA files, check the retail executable
+#   make clean       remove build/; make distclean also removes extract/, asm/, linker/
+
+SHELL       := /bin/bash
+.SHELLFLAGS := -eo pipefail -c
+
+EXE     := SCPS_100.88
+DISK    ?= disks/bokunatsu.cue
+EXTRACT := extract
+BUILD   := build
+TOOLS   := tools/bin
+PYTHON  := .venv/bin/python
+SPLAT   := config/splat.yaml
+# Overlays from \_DATA\*.OVL, each with its own splat config, linker script and sha1 (config/ovl/).
+OVLS    := bumper endoti hhon musi tako title zukan
+# Byte sizes: splat drops a data tail shorter than 4 bytes (musi and tako end in 2 zero bytes).
+OVL_SIZE_bumper := 2000
+OVL_SIZE_endoti := 1832
+OVL_SIZE_hhon := 27660
+OVL_SIZE_musi := 88466
+OVL_SIZE_tako := 30806
+OVL_SIZE_title := 34532
+OVL_SIZE_zukan := 13968
+# PS-X EXE header t_size 0x7F800 plus the 0x800 header: the file keeps the zeroed bss and overlay area.
+EXE_SIZE := 524288
+
+# Game code, exe parts and overlays alike: GCC 2.8.1 (2.8.0 gives the same bytes) at -O2 -G0, and an
+# ASPSX of 2.56 or later (no function found yet tells 2.56 from 2.86 apart).
+GCC_VER   ?= 2.8.1-psx
+ASPSX_VER ?= 2.56
+CPP       := tools/gcc/$(GCC_VER)/cpp
+CC1       := tools/gcc/$(GCC_VER)/cc1
+MASPSX    := $(PYTHON) tools/src/maspsx/maspsx.py
+# tools/setup.sh installs wrappers in tools/bin/ when the system has no MIPS binutils.
+CROSS     := $(if $(wildcard tools/bin/mipsel-linux-gnu-as),tools/bin/,)mipsel-linux-gnu-
+AS        := $(CROSS)as
+LD        := $(CROSS)ld
+OBJCOPY   := $(CROSS)objcopy
+
+CPPFLAGS    := -Iinclude -undef -lang-c -nostdinc -Dmips -D__mips__ -D__mips -D__GNUC__=2 -D__OPTIMIZE__ \
+               -Dpsx -D__psx__ -D__psx -D_PSYQ -D__EXTENSIONS__ -D_MIPSEL -D_LANGUAGE_C -DLANGUAGE_C
+CFLAGS      := -quiet -O2 -G0 -funsigned-char -w $(CFLAGS_EXTRA)
+MASPSXFLAGS := --aspsx-version=$(ASPSX_VER) --expand-div -G0 --use-comm-section $(MASPSX_EXTRA)
+ASFLAGS     := -Iinclude -march=r3000 -mtune=r3000 -no-pad-sections -O1 -G0
+LDFLAGS     := -nostdlib --no-check-sections -T linker/boku.ld -T linker/undefined_syms_auto.txt \
+               -T linker/undefined_funcs_auto.txt -Map $(BUILD)/boku.map
+
+C_SRCS  := $(shell find src -name '*.c' -not -path 'src/ovl/*' 2>/dev/null)
+S_SRCS  := $(shell find asm/main -name '*.s' -not -path '*/nonmatchings/*' -not -path '*/matchings/*' 2>/dev/null)
+OBJS    := $(C_SRCS:%=$(BUILD)/%.o) $(S_SRCS:%=$(BUILD)/%.o)
+ELF     := $(BUILD)/boku.elf
+TARGET  := $(BUILD)/$(EXE)
+OVL_TARGETS := $(OVLS:%=$(BUILD)/ovl/%.OVL)
+ovl_objs = $(patsubst %,$(BUILD)/%.o,$(shell find src/ovl/$(1) -name '*.c' 2>/dev/null) \
+             $(shell find asm/ovl/$(1) -name '*.s' -not -path '*/nonmatchings/*' -not -path '*/matchings/*' 2>/dev/null))
+
+.PHONY: all check split extract check-disk clean distclean
+.DELETE_ON_ERROR:
+.SECONDARY:
+
+all: $(TARGET) $(OVL_TARGETS)
+
+check: $(TARGET) $(OVL_TARGETS)
+	@{ echo "$$(cat config/$(EXE).sha1)  $(TARGET)"; \
+	   for o in $(OVLS); do echo "$$(cat config/ovl/$$o.sha1)  $(BUILD)/ovl/$$o.OVL"; done; } | sha1sum -c -
+
+$(TARGET): $(ELF)
+	$(OBJCOPY) -O binary $< $@
+	truncate -s $(EXE_SIZE) $@
+
+$(OBJS): Makefile
+
+$(ELF): $(OBJS) linker/boku.ld
+	$(LD) $(LDFLAGS) -o $@
+
+# One rule per overlay: its objects are known only after make split, hence the second expansion.
+.SECONDEXPANSION:
+$(BUILD)/ovl/%.elf: $$(call ovl_objs,$$*) linker/boku.ld
+	@mkdir -p $(@D)
+	$(LD) -nostdlib --no-check-sections -T linker/ovl/$*/$*.ld -T linker/ovl/$*/undefined_syms_auto.txt \
+	  -T linker/ovl/$*/undefined_funcs_auto.txt -Map $(BUILD)/ovl/$*.map -o $@
+
+$(BUILD)/ovl/%.OVL: $(BUILD)/ovl/%.elf Makefile
+	$(OBJCOPY) -O binary $< $@
+	truncate -s $(OVL_SIZE_$*) $@
+
+# A C unit includes asm/ files (INCLUDE_ASM, INCLUDE_RODATA) that make cannot see: depending on
+# linker/boku.ld rebuilds every unit after make split. sjis.py inlines those files in Shift-JIS.
+$(BUILD)/%.c.o: %.c linker/boku.ld
+	@mkdir -p $(@D)
+	$(CPP) $(CPPFLAGS) $< | $(CC1) $(CFLAGS) | $(MASPSX) $(MASPSXFLAGS) | $(PYTHON) -I tools/sjis.py - | $(AS) $(ASFLAGS) -o $@
+
+# splat writes the game's Shift-JIS strings as UTF-8: encode them back before assembling.
+$(BUILD)/asm/%.s.o: asm/%.s
+	@mkdir -p $(@D)
+	$(PYTHON) -I tools/sjis.py $< | $(AS) $(ASFLAGS) -o $@
+
+split linker/boku.ld: $(SPLAT) $(OVLS:%=config/ovl/%.yaml) config/symbol_addrs.txt config/symbol_addrs.psyq.txt | $(EXTRACT)/$(EXE)
+	rm -rf asm linker
+	$(PYTHON) -m splat split $(SPLAT)
+	for o in $(OVLS); do $(PYTHON) -m splat split config/ovl/$$o.yaml; done
+
+extract: $(EXTRACT)/$(EXE)
+
+$(EXTRACT)/$(EXE):
+	@test -f "$(DISK)" || { echo "no disc: put your own dump in disks/ (see disks/README.md)"; exit 1; }
+	$(TOOLS)/dumpsxiso -x $(EXTRACT) -s $(EXTRACT)/layout.xml "$(DISK)"
+	$(PYTHON) -I tools/extract_data.py
+
+check-disk: extract
+	@{ echo "$$(cat config/$(EXE).sha1)  $(EXTRACT)/$(EXE)"; \
+	   for o in $(OVLS); do echo "$$(cat config/ovl/$$o.sha1)  $(EXTRACT)/_DATA/$${o^^}.OVL"; done; } | sha1sum -c -
+
+clean:
+	rm -rf $(BUILD)
+
+# Used by tools/fmatch.py so that one function is built exactly like the game.
+print-%:
+	@echo '$($*)'
+
+distclean: clean
+	rm -rf $(EXTRACT) asm linker

@@ -1,0 +1,77 @@
+# splat config for SCPS_100.88 (retail, sha1 below). Bounds read on our exe (2026-11-15):
+# .rodata 0x80010000, text 0x80011a50..0x80068af0 (last jr ra 0x80068ae8), gp set at 0x800491d4 to
+# 0x8007220c (= start of .sdata), startup clears bss 0x80072670..0x80079a08. The file then holds zeros
+# up to its t_size (0x8008f800): the overlay area 0x80079a08..0x8008f800, where \_DATA\*.OVL load.
+name: Boku no Natsuyasumi (SCPS-10088)
+sha1: 959ddf98806648a689eeafaaabbff2a4ec0bfbbb
+options:
+  basename: boku
+  platform: psx
+  compiler: GCC
+  base_path: ..
+  target_path: extract/SCPS_100.88
+  asm_path: asm/main
+  asset_path: assets/main
+  src_path: src
+  build_path: build
+  ld_script_path: linker/boku.ld
+  symbol_addrs_path:
+    - config/symbol_addrs.txt
+    - config/symbol_addrs.psyq.txt
+  undefined_funcs_auto_path: linker/undefined_funcs_auto.txt
+  undefined_syms_auto_path: linker/undefined_syms_auto.txt
+
+  gp_value: 0x8007220C
+  ld_gp_expression: main_SDATA_START
+  find_file_boundaries: True
+  migrate_rodata_to_functions: False
+  disassemble_all: True
+  use_legacy_include_asm: False
+  include_asm_macro_style: maspsx_hack
+  o_as_suffix: False
+
+  asm_function_macro: glabel
+  asm_jtbl_label_macro: jlabel
+  asm_data_macro: dlabel
+  asm_end_label: endlabel
+
+  section_order: [".rodata", ".text", ".data", ".sdata", ".sbss", ".bss"]
+  subalign: 4
+  ld_bss_is_noload: True
+  ld_align_section_vram_end: False
+  ld_align_segment_vram_end: False
+
+  string_encoding: SHIFT-JIS
+  data_string_encoding: SHIFT-JIS
+  rodata_string_guesser_level: 2
+  data_string_guesser_level: 2
+
+segments:
+  - name: header
+    type: header
+    start: 0x0
+
+  - name: main
+    type: code
+    start: 0x800
+    vram: 0x80010000
+    bss_size: 0x7398
+    subsegments:
+      # The executable is five parts linked one after the other, each [.rdata][.text][.data]: four game
+      # modules m1..m4, then Sony's PSY-Q libraries. Code of each part reads mostly the data block that
+      # follows it, and jump tables of part k+1 sit at the end of block k.
+      # A data block keeps its place between two text blocks through linker_section_order.
+      - [0x800, rodata, m1]                  # 0x80010000 m1 .rdata: file names, strings
+      - [0x2250, c, m1]                    # 0x80011A50 m1 text (main at 0x80022144)
+      - { start: 0x13EBC, type: data, name: m1, linker_section_order: .text }   # 0x800236BC m1 data, m2 rdata (file table)
+      - [0x1ABA4, c, m2]                   # 0x8002A3A4 m2 text
+      - { start: 0x25F88, type: data, name: m2, linker_section_order: .text }   # 0x80035788 m2 data, m3 rdata
+      - [0x26F80, c, m3]                   # 0x80036780 m3 text
+      - { start: 0x2DA00, type: data, name: m3, linker_section_order: .text }   # 0x8003D200 m3 data, m4 rdata
+      - [0x2EDE4, c, m4]                   # 0x8003E5E4 m4 text
+      - { start: 0x361B0, type: data, name: m4, linker_section_order: .text }   # 0x800459B0 m4 data, PSY-Q rdata
+      - [0x3994C, asm, psyq]                 # 0x8004914C __main, __SN_ENTRY_POINT, then PSY-Q 4.6/4.7 libraries
+      - [0x592F0, data, psyq]                # 0x80068AF0 PSY-Q data
+      - [0x62A0C, sdata, main]               # 0x8007220C .sdata (gp), shared by every part
+      - { type: bss, vram: 0x80072670, name: main }
+  - [0x62E70]

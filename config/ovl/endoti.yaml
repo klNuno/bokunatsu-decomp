@@ -1,0 +1,55 @@
+# splat config for \_DATA\ENDOTI.OVL, an overlay of SCPS_100.88 loaded at 0x80079A08 (the area after
+# the executable's bss). Layout: one word (overlay number 15), .rdata, .text 0x80079A20..0x8007A0C4, .data.
+# Calls into the executable stay addresses (linker/ovl/endoti/undefined_*_auto.txt) for now.
+name: ENDOTI.OVL
+sha1: 09d2301b13c46b4d75c74340f321417a1e0f1d97
+options:
+  basename: endoti
+  platform: psx
+  compiler: GCC
+  base_path: ../..
+  target_path: extract/_DATA/ENDOTI.OVL
+  asm_path: asm/ovl/endoti
+  asset_path: assets/ovl/endoti
+  src_path: src/ovl/endoti
+  build_path: build
+  ld_script_path: linker/ovl/endoti/endoti.ld
+  symbol_addrs_path: []
+  undefined_funcs_auto_path: linker/ovl/endoti/undefined_funcs_auto.txt
+  undefined_syms_auto_path: linker/ovl/endoti/undefined_syms_auto.txt
+
+  gp_value: 0x8007220C
+  ld_gp_expression: "0x8007220C"
+  find_file_boundaries: True
+  migrate_rodata_to_functions: False
+  disassemble_all: True
+  use_legacy_include_asm: False
+  include_asm_macro_style: maspsx_hack
+  o_as_suffix: False
+
+  asm_function_macro: glabel
+  asm_jtbl_label_macro: jlabel
+  asm_data_macro: dlabel
+  asm_end_label: endlabel
+
+  section_order: [".rodata", ".text", ".data", ".sdata", ".sbss", ".bss"]
+  subalign: 4
+  ld_bss_is_noload: True
+  ld_align_section_vram_end: False
+  ld_align_segment_vram_end: False
+
+  string_encoding: SHIFT-JIS
+  data_string_encoding: SHIFT-JIS
+  rodata_string_guesser_level: 2
+  data_string_guesser_level: 2
+
+segments:
+  - name: endoti
+    type: code
+    start: 0x0
+    vram: 0x80079A08
+    subsegments:
+      - [0x0, rodata, endoti]
+      - [0x18, c, endoti]
+      - [0x6BC, data, endoti]
+  - [0x728]

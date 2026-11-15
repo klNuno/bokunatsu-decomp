@@ -1,0 +1,36 @@
+# bokunatsu-decomp
+
+A matching decompilation of **Boku no Natsuyasumi** (PlayStation, Sony Computer Entertainment / Millennium Kitchen, 2000), retail release SCPS-10088 (the PlayStation the Best reprint SCPS-91232 is the same disc image, redump 4890).
+
+The goal is C that rebuilds the retail executable `SCPS_100.88` and the seven overlays of `\_DATA\*.OVL` byte for byte, then readable code that explains how the game works.
+
+## Status
+
+Set-up stage: the build splits and relinks every file to the retail bytes, with the code still in assembly.
+
+- `SCPS_100.88` (524,288 bytes): four game modules (175,772 bytes of code, 820 functions), then 129,444 bytes of libraries: Sony's PSY-Q 4.6/4.7 and its anti-modchip check (88,884 bytes), plus 40,560 bytes of other code, mostly an HD/SQ sound driver that programs the SPU itself.
+- Seven overlays loaded at 0x80079A08 (174,060 bytes of code, 441 functions): `BUMPER`, `ENDOTI`, `HHON`, `MUSI`, `TAKO`, `TITLE`, `ZUKAN`.
+- C, compiled by GCC 2.8.1 at `-O2 -G0` and assembled by ASPSX 2.56 or later, for the executable and the overlays alike (28 calibration functions match).
+
+## Building
+
+You need Linux x86-64 with `make`, `git`, `curl`, `ar`, a C compiler (`gcc`), Python 3 with `venv` and stable Rust (for `mipsmatch`), about 1.5 GB of disk, plus your own dump of the game disc. MIPS binutils come from the system (`binutils-mipsel-linux-gnu`) or, when missing, from Debian's package that `tools/setup.sh` unpacks. In-game checks also need a Japanese PS1 BIOS. No game or BIOS file is provided here.
+
+```sh
+git config core.hooksPath tools/hooks
+tools/setup.sh                  # pinned toolchain into tools/ and .venv/
+# put bokunatsu.bin and bokunatsu.cue in disks/ (see disks/README.md)
+make check-disk                 # extracts the disc and the hidden \_DATA files, checks the sha1s
+make split                      # splits the executable and the overlays into asm/
+make check                      # builds them and compares the 8 sha1s
+```
+
+`make check` must print `OK` for `build/SCPS_100.88` and for each `build/ovl/*.OVL`.
+
+## Legal
+
+Fan project, not affiliated with Sony Interactive Entertainment or Millennium Kitchen. It ships no game asset: no executable, no disc data, no audio, no dump of the game's text or images. You need your own copy of the game to build anything.
+
+## Credits
+
+Built with splat, spimdisasm, maspsx, m2c, decomp-permuter, asm-differ, mipsmatch, objdiff, mkpsxiso, old-gcc and PCSX-Redux; Sony's library functions are identified with lab313ru's psx_psyq_signatures. `include/include_asm.h`, `macro.inc`, `labels.inc` and `gte_macros.inc` are splat's generated files (MIT, Copyright (c) 2021 Ethan Roseman). The disc layout agrees with jeapostrophe's boku-ps1 research notes.

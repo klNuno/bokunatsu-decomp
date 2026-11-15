@@ -1,0 +1,55 @@
+# splat config for \_DATA\TITLE.OVL, an overlay of SCPS_100.88 loaded at 0x80079A08 (the area after
+# the executable's bss). Layout: one word (overlay number 11), .rdata, .text 0x80079EBC..0x800813BC, .data.
+# Calls into the executable stay addresses (linker/ovl/title/undefined_*_auto.txt) for now.
+name: TITLE.OVL
+sha1: 5b611e053ed880543875aca5d165809aef68bc30
+options:
+  basename: title
+  platform: psx
+  compiler: GCC
+  base_path: ../..
+  target_path: extract/_DATA/TITLE.OVL
+  asm_path: asm/ovl/title
+  asset_path: assets/ovl/title
+  src_path: src/ovl/title
+  build_path: build
+  ld_script_path: linker/ovl/title/title.ld
+  symbol_addrs_path: []
+  undefined_funcs_auto_path: linker/ovl/title/undefined_funcs_auto.txt
+  undefined_syms_auto_path: linker/ovl/title/undefined_syms_auto.txt
+
+  gp_value: 0x8007220C
+  ld_gp_expression: "0x8007220C"
+  find_file_boundaries: True
+  migrate_rodata_to_functions: False
+  disassemble_all: True
+  use_legacy_include_asm: False
+  include_asm_macro_style: maspsx_hack
+  o_as_suffix: False
+
+  asm_function_macro: glabel
+  asm_jtbl_label_macro: jlabel
+  asm_data_macro: dlabel
+  asm_end_label: endlabel
+
+  section_order: [".rodata", ".text", ".data", ".sdata", ".sbss", ".bss"]
+  subalign: 4
+  ld_bss_is_noload: True
+  ld_align_section_vram_end: False
+  ld_align_segment_vram_end: False
+
+  string_encoding: SHIFT-JIS
+  data_string_encoding: SHIFT-JIS
+  rodata_string_guesser_level: 2
+  data_string_guesser_level: 2
+
+segments:
+  - name: title
+    type: code
+    start: 0x0
+    vram: 0x80079A08
+    subsegments:
+      - [0x0, rodata, title]
+      - [0x4B4, c, title]
+      - [0x79B4, data, title]
+  - [0x86E4]
