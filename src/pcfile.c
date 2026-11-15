@@ -10,6 +10,15 @@ extern char D_8007255C[];
 extern char D_80072584[];
 s32 PCclose(s32);
 s32 printf(const char *, ...);
+extern char D_800725A4[];
+extern char D_800725D0[];
+s32 PCcreat(char *, s32);
+extern char D_80072514[];
+extern char D_80072538[];
+s32 PCopen(char *, s32, s32);
+extern char D_800724CC[];
+extern char D_800724F0[];
+s32 PCopen();
 
 INCLUDE_ASM("asm/main/nonmatchings/pcfile", func_8005CD44);
 
@@ -28,7 +37,26 @@ INCLUDE_ASM("asm/main/nonmatchings/pcfile", func_8005D320);
 
 INCLUDE_ASM("asm/main/nonmatchings/pcfile", func_8005D40C);
 
-INCLUDE_ASM("asm/main/nonmatchings/pcfile", func_8005D528);
+s32 func_8005D528(char *arg0) {
+    s32 fd;
+    s32 i = 0;
+    s32 fail = 1;
+
+    for (i = 0; i < D_80072290; i += D_80072294) {
+        fd = PCopen(arg0, 0, 0);
+        if (fd != -1) {
+            fail = 0;
+            break;
+        }
+    }
+    if (fail == 1) {
+        printf(D_800724CC, arg0);
+        return -1;
+    }
+    PCclose(fd);
+    printf(D_800724F0, arg0);
+    return 0;
+}
 
 INCLUDE_ASM("asm/main/nonmatchings/pcfile", func_8005D5EC);
 
@@ -73,9 +101,46 @@ s32 func_8005D7D4(s32 fd) {
     return fd;
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/pcfile", func_8005D884);
+s32 func_8005D884(char *arg0) {
+    s32 temp;
+    s32 i;
+    s32 temp2;
 
-INCLUDE_ASM("asm/main/nonmatchings/pcfile", func_8005D948);
+    temp2 = 1;
+    for (i = 0; i < D_80072290; i += D_80072294) {
+        temp = PCopen(arg0, 0, 0);
+        if (temp != -1) {
+            temp2 = 0;
+            break;
+        }
+    }
+    if (temp2 == 1) {
+        printf(D_80072514, arg0);
+        return -1;
+    }
+    printf(D_80072538, arg0);
+    return temp;
+}
+
+s32 func_8005D948(char *arg0) {
+    s32 temp;
+    s32 i;
+    s32 temp2;
+
+    temp2 = 1;
+    for (i = 0; i < D_80072290; i += D_80072294) {
+        if (PCcreat(arg0, 0) != -1) {
+            temp2 = 0;
+            break;
+        }
+    }
+    if (temp2 == 1) {
+        printf(D_800725A4, arg0);
+        return -1;
+    }
+    printf(D_800725D0, arg0);
+    return temp;
+}
 
 void func_8005DA04(u8 a0) {
     D_800722BC = a0;

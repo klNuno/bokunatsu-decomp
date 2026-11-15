@@ -1,2 +1,15 @@
 // Our own names, each with its evidence. Sony names live in symbol_addrs.psyq.txt.
 main = 0x80022144; // type:func // called by __SN_ENTRY_POINT after InitHeap
+// Sony functions whose PSY-Q signature hits two copies; the copy is told apart by its callers or callee.
+CdIntToPos = 0x8004CAEC; // type:func // LIBCD S_002.OBJ 4.6/4.7 exact, called by StGetBackloc
+DsIntToPos = 0x8005246C; // type:func // LIBDS D3_005.OBJ 4.6/4.7 exact, called by DS_reset_members
+DsPosToInt = 0x8005257C; // type:func // LIBDS D3_006.OBJ 4.6/4.7 exact, called by _DsPacket2
+CdPosToInt = 0x80066860; // type:func // LIBCD SYS.OBJ 4.6/4.7 exact, called by StGetBackloc
+DS_sync = 0x8005217C; // type:func // LIBDS D1_001.OBJ 4.6/4.7 exact, calls CD_sync, called by DsSync
+DS_ready = 0x800521AC; // type:func // LIBDS D1_002.OBJ 4.6/4.7 exact, calls CD_ready, called by DsReady
+DsGetSector = 0x8005223C; // type:func // LIBDS D3_002.OBJ 4.6/4.7 exact, calls CD_getsector
+DsGetSector2 = 0x8005235C; // type:func // LIBDS D3_003.OBJ 4.6/4.7 exact, calls CD_getsector2
+DsDataCallback = 0x8005279C; // type:func // LIBDS DSCB_4.OBJ 4.6/4.7 exact, called by DsRead and DsRead2
+CdDataCallback = 0x80067670; // type:func // LIBCD S_023.OBJ 4.6/4.7 exact, called by StUnSetRing
+PCread = 0x8005DA84; // type:func // LIBSN READ.OBJ 3.3-4.6 exact, calls _SN_read
+PCwrite = 0x8005DB5C; // type:func // LIBSN WRITE.OBJ 3.3-4.6 exact, calls _SN_write
