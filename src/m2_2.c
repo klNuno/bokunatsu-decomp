@@ -634,6 +634,15 @@ typedef struct {
 extern u16 D_8002911C;
 extern s16 D_80029120[];
 void SetPolyG4();
+typedef struct {
+    u8 unk_00;
+    u8 unk_01;
+    s16 unk_02;
+} Struct_8002F14C;
+void func_8001D200();
+void func_8001D274();
+void func_8001D434();
+void func_8001D60C();
 
 void func_8002E520(s32 arg0, s16 arg1, s16 arg2) {
     func_80065FD8(D_80024788[arg0], arg1, arg2);
@@ -826,7 +835,35 @@ u8 *func_8002F0C0(u8 *arg0, s32 *arg1) {
     return arg0 + arg0[1] * 2;
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/m2_2", func_8002F14C);
+u16 *func_8002F14C(Struct_8002F14C *arg0, s32 *arg1) {
+    Struct_8002F14C *temp = arg0;
+
+    switch ((s16)(temp->unk_02 / 100)) {
+    case 6:
+        func_8001D60C((s16)(temp->unk_02 % 100), 0x1E, 0x78);
+        break;
+    case 5:
+        func_8001D60C((s16)(temp->unk_02 % 100), 0xA, 0x78);
+        break;
+    case 4:
+        func_8001D60C((s16)(temp->unk_02 % 100), 0x3C, 0x78);
+        break;
+    case 3:
+        func_8001D274((s16)(temp->unk_02 % 100));
+        break;
+    case 2:
+        func_8001D60C((s16)(temp->unk_02 % 100), 0x5A, 0x78);
+        break;
+    case 1:
+        func_8001D200((s16)(temp->unk_02 % 100), 0x78, 0);
+        break;
+    case 0:
+        func_8001D434(temp->unk_02);
+        break;
+    }
+    *arg1 = 0;
+    return (u16 *)arg0 + arg0->unk_01;
+}
 
 u8 *func_8002F35C(u8 *arg0, s32 *arg1) {
     s16 temp;

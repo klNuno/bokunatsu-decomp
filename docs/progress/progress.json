@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "commit": "85bf799",
+ "commit": "7cad827",
  "tracked_tree_dirty": true,
  "metric": "Code bytes of each function (.text of the link maps), executable and overlays. asm: still assembly; c: matching C with names left to find; read: every name ours.",
  "totals": {
@@ -8,12 +8,12 @@
   "game_bytes": 390392,
   "levels": {
    "asm": {
-    "functions": 309,
-    "bytes": 202484
+    "functions": 268,
+    "bytes": 159600
    },
    "c": {
-    "functions": 1075,
-    "bytes": 187908
+    "functions": 1116,
+    "bytes": 230792
    },
    "read": {
     "functions": 0,
@@ -21,10 +21,10 @@
    }
   },
   "unknowns": {
-   "unk_fields": 2424,
-   "m2c_names": 1283,
-   "d_globals": 3069,
-   "func_calls": 1599
+   "unk_fields": 2742,
+   "m2c_names": 1339,
+   "d_globals": 3481,
+   "func_calls": 1851
   },
   "sony_symbols": 488,
   "sony_bytes": 88884
@@ -534,7 +534,11 @@
      "name": "func_80013308",
      "address": "0x80013308",
      "bytes": 840,
-     "level": "asm"
+     "unk_fields": 7,
+     "m2c_names": 4,
+     "d_globals": 13,
+     "func_calls": 32,
+     "level": "c"
     },
     {
      "name": "func_80013650",
@@ -792,7 +796,11 @@
      "name": "func_80014014",
      "address": "0x80014014",
      "bytes": 1296,
-     "level": "asm"
+     "unk_fields": 3,
+     "m2c_names": 2,
+     "d_globals": 6,
+     "func_calls": 0,
+     "level": "c"
     },
     {
      "name": "func_80014524",
@@ -3338,7 +3346,11 @@
      "name": "func_8002B598",
      "address": "0x8002B598",
      "bytes": 916,
-     "level": "asm"
+     "unk_fields": 0,
+     "m2c_names": 3,
+     "d_globals": 16,
+     "func_calls": 4,
+     "level": "c"
     },
     {
      "name": "func_8002B92C",
@@ -3874,7 +3886,11 @@
      "name": "func_8002F14C",
      "address": "0x8002F14C",
      "bytes": 528,
-     "level": "asm"
+     "unk_fields": 2,
+     "m2c_names": 2,
+     "d_globals": 0,
+     "func_calls": 4,
+     "level": "c"
     },
     {
      "name": "func_8002F35C",
@@ -5380,7 +5396,11 @@
      "name": "func_80034110",
      "address": "0x80034110",
      "bytes": 968,
-     "level": "asm"
+     "unk_fields": 1,
+     "m2c_names": 0,
+     "d_globals": 9,
+     "func_calls": 2,
+     "level": "c"
     },
     {
      "name": "func_800344D8",
@@ -5990,7 +6010,11 @@
      "name": "func_800398B8",
      "address": "0x800398B8",
      "bytes": 772,
-     "level": "asm"
+     "unk_fields": 0,
+     "m2c_names": 2,
+     "d_globals": 4,
+     "func_calls": 8,
+     "level": "c"
     },
     {
      "name": "func_80039BBC",
@@ -6092,7 +6116,11 @@
      "name": "func_8003A90C",
      "address": "0x8003A90C",
      "bytes": 808,
-     "level": "asm"
+     "unk_fields": 0,
+     "m2c_names": 1,
+     "d_globals": 12,
+     "func_calls": 5,
+     "level": "c"
     },
     {
      "name": "func_8003AC34",
@@ -6184,7 +6212,11 @@
      "name": "func_8003B348",
      "address": "0x8003B348",
      "bytes": 940,
-     "level": "asm"
+     "unk_fields": 3,
+     "m2c_names": 0,
+     "d_globals": 7,
+     "func_calls": 1,
+     "level": "c"
     },
     {
      "name": "func_8003B6F4",
@@ -7342,13 +7374,21 @@
      "name": "func_80042DDC",
      "address": "0x80042DDC",
      "bytes": 1328,
-     "level": "asm"
+     "unk_fields": 4,
+     "m2c_names": 1,
+     "d_globals": 23,
+     "func_calls": 13,
+     "level": "c"
     },
     {
      "name": "func_8004330C",
      "address": "0x8004330C",
      "bytes": 348,
-     "level": "asm"
+     "unk_fields": 0,
+     "m2c_names": 0,
+     "d_globals": 3,
+     "func_calls": 11,
+     "level": "c"
     },
     {
      "name": "func_80043468",
@@ -7516,7 +7556,11 @@
      "name": "func_800444C8",
      "address": "0x800444C8",
      "bytes": 1144,
-     "level": "asm"
+     "unk_fields": 2,
+     "m2c_names": 5,
+     "d_globals": 14,
+     "func_calls": 6,
+     "level": "c"
     },
     {
      "name": "func_80044940",
@@ -10238,7 +10282,11 @@
      "name": "func_8005BBBC",
      "address": "0x8005BBBC",
      "bytes": 480,
-     "level": "asm"
+     "unk_fields": 0,
+     "m2c_names": 1,
+     "d_globals": 3,
+     "func_calls": 0,
+     "level": "c"
     },
     {
      "name": "func_8005BD9C",
@@ -10660,7 +10708,11 @@
      "name": "func_8005DE3C",
      "address": "0x8005DE3C",
      "bytes": 1440,
-     "level": "asm"
+     "unk_fields": 3,
+     "m2c_names": 0,
+     "d_globals": 7,
+     "func_calls": 28,
+     "level": "c"
     },
     {
      "name": "func_8005E3DC",
@@ -10672,7 +10724,11 @@
      "name": "func_8005EBB0",
      "address": "0x8005EBB0",
      "bytes": 1920,
-     "level": "asm"
+     "unk_fields": 52,
+     "m2c_names": 1,
+     "d_globals": 10,
+     "func_calls": 7,
+     "level": "c"
     },
     {
      "name": "func_8005F330",
@@ -10712,7 +10768,11 @@
      "name": "func_800604C8",
      "address": "0x800604C8",
      "bytes": 1604,
-     "level": "asm"
+     "unk_fields": 14,
+     "m2c_names": 3,
+     "d_globals": 2,
+     "func_calls": 0,
+     "level": "c"
     },
     {
      "name": "func_80060B0C",
@@ -10872,13 +10932,21 @@
      "name": "func_80061D3C",
      "address": "0x80061D3C",
      "bytes": 788,
-     "level": "asm"
+     "unk_fields": 19,
+     "m2c_names": 1,
+     "d_globals": 8,
+     "func_calls": 1,
+     "level": "c"
     },
     {
      "name": "func_80062050",
      "address": "0x80062050",
      "bytes": 816,
-     "level": "asm"
+     "unk_fields": 23,
+     "m2c_names": 1,
+     "d_globals": 8,
+     "func_calls": 2,
+     "level": "c"
     },
     {
      "name": "func_80062380",
@@ -10904,7 +10972,11 @@
      "name": "func_800625C8",
      "address": "0x800625C8",
      "bytes": 932,
-     "level": "asm"
+     "unk_fields": 14,
+     "m2c_names": 4,
+     "d_globals": 4,
+     "func_calls": 4,
+     "level": "c"
     },
     {
      "name": "func_8006296C",
@@ -11306,7 +11378,11 @@
      "name": "func_80065114",
      "address": "0x80065114",
      "bytes": 800,
-     "level": "asm"
+     "unk_fields": 8,
+     "m2c_names": 4,
+     "d_globals": 10,
+     "func_calls": 5,
+     "level": "c"
     },
     {
      "name": "func_80065434",
@@ -11958,7 +12034,11 @@
      "name": "func_80079DAC",
      "address": "0x80079DAC",
      "bytes": 792,
-     "level": "asm"
+     "unk_fields": 0,
+     "m2c_names": 4,
+     "d_globals": 10,
+     "func_calls": 9,
+     "level": "c"
     }
    ]
   },
@@ -12728,7 +12808,11 @@
      "name": "func_8007AE24",
      "address": "0x8007AE24",
      "bytes": 3676,
-     "level": "asm"
+     "unk_fields": 3,
+     "m2c_names": 0,
+     "d_globals": 6,
+     "func_calls": 0,
+     "level": "c"
     },
     {
      "name": "func_8007BC80",
@@ -12914,7 +12998,11 @@
      "name": "func_8007E670",
      "address": "0x8007E670",
      "bytes": 1508,
-     "level": "asm"
+     "unk_fields": 15,
+     "m2c_names": 0,
+     "d_globals": 7,
+     "func_calls": 11,
+     "level": "c"
     },
     {
      "name": "func_8007EC54",
@@ -13036,7 +13124,11 @@
      "name": "func_8007FF00",
      "address": "0x8007FF00",
      "bytes": 1176,
-     "level": "asm"
+     "unk_fields": 3,
+     "m2c_names": 1,
+     "d_globals": 42,
+     "func_calls": 0,
+     "level": "c"
     },
     {
      "name": "func_80080398",
@@ -13376,13 +13468,21 @@
      "name": "func_80082E64",
      "address": "0x80082E64",
      "bytes": 672,
-     "level": "asm"
+     "unk_fields": 5,
+     "m2c_names": 0,
+     "d_globals": 4,
+     "func_calls": 2,
+     "level": "c"
     },
     {
      "name": "func_80083104",
      "address": "0x80083104",
      "bytes": 788,
-     "level": "asm"
+     "unk_fields": 2,
+     "m2c_names": 0,
+     "d_globals": 7,
+     "func_calls": 6,
+     "level": "c"
     },
     {
      "name": "func_80083418",
@@ -13686,7 +13786,11 @@
      "name": "func_800868FC",
      "address": "0x800868FC",
      "bytes": 812,
-     "level": "asm"
+     "unk_fields": 5,
+     "m2c_names": 0,
+     "d_globals": 9,
+     "func_calls": 1,
+     "level": "c"
     },
     {
      "name": "func_80086C28",
@@ -13708,7 +13812,11 @@
      "name": "func_80086D48",
      "address": "0x80086D48",
      "bytes": 1368,
-     "level": "asm"
+     "unk_fields": 12,
+     "m2c_names": 0,
+     "d_globals": 20,
+     "func_calls": 12,
+     "level": "c"
     },
     {
      "name": "func_800872A0",
@@ -13834,13 +13942,21 @@
      "name": "func_800893A4",
      "address": "0x800893A4",
      "bytes": 852,
-     "level": "asm"
+     "unk_fields": 10,
+     "m2c_names": 1,
+     "d_globals": 0,
+     "func_calls": 2,
+     "level": "c"
     },
     {
      "name": "func_800896F8",
      "address": "0x800896F8",
      "bytes": 808,
-     "level": "asm"
+     "unk_fields": 10,
+     "m2c_names": 1,
+     "d_globals": 0,
+     "func_calls": 2,
+     "level": "c"
     },
     {
      "name": "func_80089A20",
@@ -13886,7 +14002,11 @@
      "name": "func_8008A1E4",
      "address": "0x8008A1E4",
      "bytes": 940,
-     "level": "asm"
+     "unk_fields": 10,
+     "m2c_names": 1,
+     "d_globals": 0,
+     "func_calls": 2,
+     "level": "c"
     },
     {
      "name": "func_8008A590",
@@ -14044,7 +14164,11 @@
      "name": "func_8008CA78",
      "address": "0x8008CA78",
      "bytes": 888,
-     "level": "asm"
+     "unk_fields": 13,
+     "m2c_names": 3,
+     "d_globals": 3,
+     "func_calls": 3,
+     "level": "c"
     },
     {
      "name": "func_8008CDF0",
@@ -14114,7 +14238,11 @@
      "name": "func_8008DF80",
      "address": "0x8008DF80",
      "bytes": 784,
-     "level": "asm"
+     "unk_fields": 18,
+     "m2c_names": 2,
+     "d_globals": 43,
+     "func_calls": 0,
+     "level": "c"
     },
     {
      "name": "func_8008E290",
@@ -14338,7 +14466,11 @@
      "name": "func_8007C75C",
      "address": "0x8007C75C",
      "bytes": 820,
-     "level": "asm"
+     "unk_fields": 19,
+     "m2c_names": 0,
+     "d_globals": 9,
+     "func_calls": 5,
+     "level": "c"
     },
     {
      "name": "func_8007CA90",
@@ -14686,7 +14818,11 @@
      "name": "func_8007AADC",
      "address": "0x8007AADC",
      "bytes": 1048,
-     "level": "asm"
+     "unk_fields": 9,
+     "m2c_names": 4,
+     "d_globals": 6,
+     "func_calls": 14,
+     "level": "c"
     },
     {
      "name": "func_8007AEF4",
@@ -15030,7 +15166,11 @@
      "name": "func_8007D33C",
      "address": "0x8007D33C",
      "bytes": 2600,
-     "level": "asm"
+     "unk_fields": 5,
+     "m2c_names": 0,
+     "d_globals": 22,
+     "func_calls": 7,
+     "level": "c"
     },
     {
      "name": "func_8007DD64",
@@ -15082,7 +15222,11 @@
      "name": "func_8007E7B4",
      "address": "0x8007E7B4",
      "bytes": 1100,
-     "level": "asm"
+     "unk_fields": 2,
+     "m2c_names": 0,
+     "d_globals": 19,
+     "func_calls": 9,
+     "level": "c"
     },
     {
      "name": "func_8007EC00",
@@ -15146,7 +15290,11 @@
      "name": "func_8007F164",
      "address": "0x8007F164",
      "bytes": 868,
-     "level": "asm"
+     "unk_fields": 2,
+     "m2c_names": 3,
+     "d_globals": 8,
+     "func_calls": 5,
+     "level": "c"
     },
     {
      "name": "func_8007F4C8",
@@ -15182,7 +15330,11 @@
      "name": "func_8007F818",
      "address": "0x8007F818",
      "bytes": 400,
-     "level": "asm"
+     "unk_fields": 14,
+     "m2c_names": 1,
+     "d_globals": 9,
+     "func_calls": 7,
+     "level": "c"
     },
     {
      "name": "func_8007F9A8",
@@ -15214,7 +15366,11 @@
      "name": "func_8007FC3C",
      "address": "0x8007FC3C",
      "bytes": 908,
-     "level": "asm"
+     "unk_fields": 2,
+     "m2c_names": 0,
+     "d_globals": 7,
+     "func_calls": 2,
+     "level": "c"
     },
     {
      "name": "func_8007FFC8",
@@ -15298,7 +15454,11 @@
      "name": "func_80080CB0",
      "address": "0x80080CB0",
      "bytes": 364,
-     "level": "asm"
+     "unk_fields": 0,
+     "m2c_names": 0,
+     "d_globals": 7,
+     "func_calls": 3,
+     "level": "c"
     },
     {
      "name": "func_80080E1C",
@@ -15314,7 +15474,11 @@
      "name": "func_80080E8C",
      "address": "0x80080E8C",
      "bytes": 1044,
-     "level": "asm"
+     "unk_fields": 4,
+     "m2c_names": 0,
+     "d_globals": 15,
+     "func_calls": 17,
+     "level": "c"
     },
     {
      "name": "func_800812A0",

@@ -116,7 +116,7 @@ extern s32 D_80035C04;
 extern s32 D_80035C08;
 extern s32 D_80035C0C;
 void func_8002B4E4();
-void func_8002B598();
+void func_8002B598(void);
 typedef struct {
     u8 unk_00;
     u8 unk_01;
@@ -782,6 +782,10 @@ typedef struct {
     s16 unk_10;
     s16 unk_12;
 } func_8002A830_t;
+void func_8002AEC8(void);
+extern u8 D_80028E38;
+extern u8 D_80028E39;
+u8 func_80066550();
 
 INCLUDE_ASM("asm/main/nonmatchings/m2", func_8002A3A4);
 
@@ -1174,7 +1178,95 @@ void func_8002B560(void) {
     }
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/m2", func_8002B598);
+void func_8002B598(void) {
+    u8 sp18[8];
+    u8 sp20[8];
+    u8 sp28[8];
+
+    func_8002AEC8();
+    if ((D_800359BC ^ D_800359C0) < 0) {
+        D_800359C4 = (D_800359C4 + 1) & 3;
+        if (D_800359C4 == 0) {
+            D_80028E39++;
+            D_80028E39 = D_80028E39 % 3;
+        }
+    }
+    if (D_80028E39 != 0 && D_800359DC > 500) {
+        if (D_80028E39 == 1) {
+            D_80028E38 = 1;
+        } else {
+            D_80028E38 = 2;
+        }
+    } else {
+        if (D_800359DC < 50) {
+            D_80028E39 = 2;
+        }
+        D_80028E38 = 0;
+    }
+    if (D_80023808 != 0 && (D_800359D8 & 1)) {
+        sp18[0] = func_80066550();
+        if (sp18[0] & 0x10) {
+            D_800357A0 = 0;
+            D_800359F6 = 0;
+            D_800359D8 = (D_800359D8 | 2) & ~5;
+            return;
+        }
+        D_800359D8 &= ~2;
+        if (D_800357AB == 0) {
+            if (!(sp18[0] & 0x20)) {
+                if (DsSync(-1, &D_800359D0) == 5) {
+                    do {
+                        DsIntToPos(*(s32 *)D_800357AC->pad_00, sp28);
+                    } while ((D_8003579C = DsPacket(0xC8, sp28, 0x1B, 0, -1)) == 0);
+                }
+                return;
+            }
+            D_800357AB = 1;
+        }
+        switch (D_800357AA) {
+        case 1:
+            D_800357A8 -= 0x20;
+            if (D_800357A8 <= 0) {
+                D_800357A8 = 0;
+                D_800357AA = 2;
+            }
+            func_800656C0(D_800357A8, D_800357A8);
+            break;
+        case 2:
+            while (func_800526EC(9, 0, &D_800359D0) == 0) {
+            }
+            while (DsSync(0, &D_800359D0) != 2) {
+            }
+            D_800357AA = 3;
+            break;
+        case 3:
+            func_800656C0(0x7F, 0x7F);
+            D_800357AA = 0;
+            D_800359D8 &= ~5;
+            break;
+        default:
+            if (D_800357A0 == 0) {
+                D_800357A0 = DsCommand(0x10, 0, 0, -1);
+                break;
+            }
+            switch (DsSync(D_800357A0, sp20)) {
+            case 0:
+                break;
+            case 2:
+            case 6:
+                if (DsPosToInt(sp20) > *(s32 *)&D_800357AC->pad_00[4]) {
+                    D_800357AA = 1;
+                }
+                D_800357A0 = 0;
+                break;
+            default:
+                D_800357A0 = 0;
+                break;
+            }
+            break;
+        }
+    }
+}
 
 void func_8002B92C(s32 arg0) {
     D_80028E3C = arg0;
