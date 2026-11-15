@@ -705,6 +705,19 @@ typedef struct {
     s16 unk_06;
     s16 unk_08;
 } T2EE30;
+typedef struct {
+    s32 unk_00;
+    s32 unk_04;
+    s32 unk_08;
+    u8 pad_0C[4];
+    s16 unk_10;
+} func_8002ECA4_arg0_t;
+typedef struct {
+    u8 pad_00[0xC];
+    s16 unk_0C;
+    s16 unk_0E;
+    s16 unk_10;
+} func_8002ECA4_arg1_t;
 
 void func_8002E520(s32 arg0, s16 arg1, s16 arg2) {
     func_80065FD8(D_80024788[arg0], arg1, arg2);
@@ -871,7 +884,22 @@ u8 *func_8002EB7C(func_8002EB7C_t *arg0, s32 *arg1) {
     return (u8 *)arg0 + arg0->unk_01 * 2;
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/m2_2", func_8002ECA4);
+void func_8002ECA4(arg0, arg1)
+    func_8002ECA4_arg0_t *arg0;
+    func_8002ECA4_arg1_t *arg1;
+{
+    s32 temp; s16 y; s16 lo; s32 e;
+    s32 idx;
+    if (arg1->unk_0C == -0x8000 && arg1->unk_10 == 0) {
+        idx = arg0->unk_10;
+        temp = D_8006B080[idx & 0xFFF];
+        y = arg1->unk_0E; lo = temp; temp >>= 16;
+        e = lo;
+        arg1->unk_0C = ((-y * e) >> 12) + (arg0->unk_00 >> 4);
+        arg1->unk_0E = arg0->unk_04 >> 4;
+        arg1->unk_10 = ((-y * temp) >> 12) + (arg0->unk_08 >> 4);
+    }
+}
 
 u8 *func_8002ED48(func_8002ED48_t *arg0, s32 *arg1) {
     func_8002ED48_t *cmd = arg0;

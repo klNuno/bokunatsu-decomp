@@ -426,8 +426,8 @@ extern s32 D_800799A4;
 extern func_80034AF4_t D_80036698;
 void func_80030A64(char *arg0, u8 *arg1);
 s32 strchr();
-char *func_80030B38();
-s32 func_800305F4();
+char *func_80030B38(char *arg0, u8 *arg1);
+s32 func_800305F4(void);
 extern s32 *D_800278E8;
 extern char D_80029EB0[];
 extern u8 *D_80036590;
@@ -546,6 +546,13 @@ extern u8 D_80029454[];
 extern u8 D_80035E49;
 s32 strcmp();
 void func_8001E8DC();
+s32 atoi();
+extern u8 D_800293F8[];
+extern u8 D_80035F44;
+void func_800305D4(void);
+extern s32 D_80036594;
+extern u8 D_800365A0;
+s32 func_8003041C();
 
 s32 func_8003041C(s32 arg0) {
     s32 ret;
@@ -615,7 +622,55 @@ void func_800305D4(void) {
     } while (0);
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/m2_3", func_800305F4);
+s32 func_800305F4(void) {
+    u8 *temp;
+    s32 i;
+    s32 acc;
+    s32 flag;
+    s32 n;
+    s32 ret;
+
+    temp = D_80036590;
+    i = 0;
+    acc = 0;
+    flag = temp[0] == 0;
+    n = temp[3];
+    D_80036590 = temp + 8;
+    if (n != 0) {
+        do {
+            switch (*D_80036590) {
+            case 0:
+            case 1:
+                ret = func_800305F4();
+                break;
+            case 9:
+                ret = func_8003041C(func_8003119C(D_80036590[3] ? D_80036590[1] : -1));
+                break;
+            case 8:
+                ret = func_8003041C(D_80036594);
+                break;
+            case 10:
+                ret = func_8003041C(D_80036598);
+                break;
+            case 11:
+                D_800365A0 = 1;
+                ret = func_8003041C(D_8003659C);
+                break;
+            }
+            if (flag && ret == 0) {
+                for (i++; i < n; i++) {
+                    func_800305D4();
+                }
+                return 0;
+            }
+            D_80036590 += 8;
+            acc |= ret;
+            i++;
+        } while (i < n);
+    }
+    D_80036590 -= 8;
+    return acc;
+}
 
 void func_8003077C(void) {
 }
@@ -649,7 +704,60 @@ INCLUDE_RODATA("asm/main/nonmatchings/m2_3", D_80029EA8);
 INCLUDE_RODATA("asm/main/nonmatchings/m2_3", D_80029EAC);
 INCLUDE_RODATA("asm/main/nonmatchings/m2_3", D_80029EB0);
 
-INCLUDE_ASM("asm/main/nonmatchings/m2_3", func_80030B38);
+char *func_80030B38(char *arg0, u8 *arg1) {
+    char *s;
+    char *p;
+
+    if (arg0[1] == 0x30) {
+        p = arg0 + 2;
+    } else {
+        p = arg0 + 1;
+    }
+    switch (atoi(p)) {
+    case 0:
+    case 2:
+    case 3:
+        func_80030A64(arg0, arg1);
+        strcat(arg0, D_80029EB0);
+        if (arg0[3] == 0x31) {
+            arg0[3] = 0x30;
+        }
+        break;
+    case 6:
+        strcat(arg0, D_80029EB0);
+        arg0[5] = D_80035F44 + 0x30;
+        arg0[6] = 0;
+        break;
+    case 16:
+    case 26:
+    case 27:
+    case 28:
+    case 29:
+        func_80030A64(arg0, arg1);
+        strcat(arg0, D_80029EB0);
+        break;
+    case 18:
+        if (*arg1 < 8) {
+            strcat(arg0, "000");
+        } else {
+            strcat(arg0, "001");
+        }
+        break;
+    case 21:
+        func_80030A64(arg0, arg1);
+        if (arg0[3] == 0x31) {
+            arg0[3] = 0x30;
+        }
+        arg0[4] = D_800293F8[(arg0[3] - 0x30) / 2 + (*arg1 - 1) * 2] + 0x30;
+        arg0[5] = 0x30;
+        arg0[6] = 0;
+        break;
+    default:
+        strcat(arg0, "000");
+        break;
+    }
+    return arg0;
+}
 
 char *func_80030CD0(char *arg0, u8 *arg1) {
     u8 *base;
@@ -660,7 +768,7 @@ char *func_80030CD0(char *arg0, u8 *arg1) {
     u8 *e;
 
     if (arg0[0] == 0x49) {
-        return func_80030B38();
+        return func_80030B38(arg0, arg1);
     }
     func_80030A64(arg0, arg1);
     p = D_800278E8;
@@ -679,7 +787,7 @@ char *func_80030CD0(char *arg0, u8 *arg1) {
                             D_80036598 = arg1[1];
                             D_8003659C = arg1[0];
                             D_80036590 = e + 0x10;
-                            if (func_800305F4(arg0) == 0) {
+                            if (func_800305F4() == 0) {
                                 continue;
                             }
                         }

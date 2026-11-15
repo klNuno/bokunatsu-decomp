@@ -479,7 +479,6 @@ typedef struct {
     u8 unk_00;
     s32 unk_04;
 } Struct_80037F70;
-void func_80037D38();
 void func_80039BBC(func_80039BBC_t *arg0);
 void func_80039D1C(func_80039D1C_t *arg0);
 void func_80039E74(Struct_80039E74 *arg0);
@@ -574,6 +573,17 @@ extern u8 D_8003DABC[];
 extern u8 D_8003E28A;
 extern u8 D_8003E2A5;
 extern D_8003E328_t D_8003E328;
+void func_80037CC8(T8 *arg0, u8 *arg1, s32 arg2);
+void func_80037D2C(u8 *arg0);
+typedef struct {
+    u8 unk_00;
+    u8 unk_01;
+    u8 unk_02;
+    u8 unk_03;
+    u8 unk_04;
+    u8 pad_05[7];
+} Struct_80037D38;
+void func_80037D38(T8 *arg0, Struct_80037D38 *arg1, s32 arg2, s32 arg3);
 
 void func_80036780(void) {
     s16 i;
@@ -1034,7 +1044,82 @@ void func_80037D2C(u8 *arg0) {
     arg0[3] = 2;
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/m3", func_80037D38);
+void func_80037D38(T8 *arg0, Struct_80037D38 *arg1, s32 arg2, s32 arg3) {
+    s32 i;
+    s32 temp_a2;
+    s32 temp_t0;
+    s16 temp_t1;
+    s16 temp_a3;
+    s32 temp_a1;
+    s32 temp_a0;
+    s32 temp_v0;
+    u8 *var_a0;
+    s16 var_a3;
+    s16 var_v1;
+    s16 temp;
+    s32 temp2;
+
+    for (i = 0; i < arg2; i++, arg1++) {
+        temp_a2 = arg1->unk_00;
+        if (temp_a2 == 0x63) {
+            continue;
+        }
+        if (temp_a2 == 0x3C) {
+            arg1->unk_03 = 1;
+            continue;
+        }
+        temp_a3 = D_800278F0[temp_a2].unk_09;
+        temp = D_800278F0[temp_a2].unk_08;
+        temp_a1 = temp_a3 - temp;
+        temp2 = temp_a1 / 4;
+        temp_v0 = temp_a3 - temp_a1 * 6 / 100;
+        temp_a0 = temp_a3 - temp2;
+        temp_t1 = arg1->unk_04;
+        temp_t0 = arg1->unk_01;
+        if (temp_t0 < temp_a0) {
+            if (arg3 == 2 && D_8003DF90[temp_a2].c == 0) {
+                D_8003DF90[temp_a2].c = 1;
+            }
+            continue;
+        }
+        if (temp_t0 >= temp_v0 && temp_t0 >= D_8003DF90[temp_a2].b) {
+            D_8003D27C = 0;
+            var_a0 = *(u8 **)((u8 *)arg0 + temp_a2 * 8 + 4);
+            if (var_a0 == NULL) {
+                var_a3 = 0x78;
+                var_v1 = 0;
+            } else {
+                var_a3 = var_a0[4];
+                var_v1 = var_a0[1];
+            }
+            if (arg0[temp_a2].kind == 0) {
+                func_80037CC8(arg0, (u8 *)arg1, arg3);
+                continue;
+            }
+            if (var_v1 < temp_t0) {
+                func_80037D2C(var_a0);
+                func_80037CC8(arg0, (u8 *)arg1, arg3);
+                continue;
+            }
+            if (var_v1 == temp_t0) {
+                if (arg0[temp_a2].kind < arg3) {
+                    func_80037D2C(var_a0);
+                    func_80037CC8(arg0, (u8 *)arg1, arg3);
+                    continue;
+                }
+                if (temp_t1 < var_a3) {
+                    func_80037D2C(var_a0);
+                    func_80037CC8(arg0, (u8 *)arg1, arg3);
+                    continue;
+                }
+            }
+        }
+        if (arg3 == 2 && D_8003DF90[temp_a2].c < 2) {
+            D_8003DF90[temp_a2].c = arg3;
+        }
+        func_80037D2C((u8 *)arg1);
+    }
+}
 
 void func_80037F70(void) {
     Struct_80037F70 sp10[60];

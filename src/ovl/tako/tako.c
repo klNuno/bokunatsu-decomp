@@ -441,7 +441,7 @@ void func_8007DC0C();
 void func_8007DD68();
 void func_8007DF60(void);
 void func_8007E088(void);
-void func_8007E638();
+void func_8007E638(void);
 void func_8007E968(void);
 extern s32 D_80025938;
 extern s16 D_80079D9C;
@@ -613,7 +613,6 @@ extern s32 D_80079D1C[];
 extern s32 D_80079D3C[];
 extern s32 D_80079D5C[];
 extern s32 D_80079D7C[];
-void func_8008084C();
 typedef struct {
     s16 unk_00;
     u16 unk_02;
@@ -658,6 +657,40 @@ typedef struct {
 } Struct_8007CA90_4;
 extern D_80079E50_t D_80079E50;
 s32 func_8007BB4C();
+typedef struct {
+    char *unk_00[8];
+} D_80079EA8_t;
+extern D_80079EA8_t D_80079EA8;
+extern char D_80079EC8[];
+extern char D_80079ED8[];
+extern char D_80079EE8[];
+extern char D_80079EF8[];
+extern char D_80079F08[];
+extern char D_80079F18[];
+extern char D_80079F28[];
+extern char D_80079F38[];
+extern char D_80079F4C[];
+extern char D_80079F60[];
+extern char D_80079F7C[];
+extern char D_80079F98[];
+extern char D_80079FAC[];
+extern char D_80079FC0[];
+typedef struct {
+    u8 pad_00[0xA];
+    s16 unk_0A;
+    u8 pad_0C[8];
+} func_8008084C_ent_t;
+typedef struct {
+    s16 unk_00;
+    u8 pad_02[0xA];
+    s32 unk_0C;
+    func_8008084C_ent_t unk_10[1];
+} func_8008084C_t;
+typedef struct {
+    s16 unk_00;
+    u8 unk_02;
+} func_8008084C_arg2_t;
+void func_8008084C(func_8008084C_t *arg0, u8 *arg1, func_8008084C_arg2_t *arg2);
 
 void func_8007A100(void) {
     s32 temp;
@@ -2084,6 +2117,41 @@ void func_8007E564(void) {
     func_8007E2AC();
 }
 
+void func_8007E638(void) {
+    D_80079EA8_t sp18;
+    s32 temp;
+    s32 t;
+    s32 temp_lo;
+    s32 temp_lo_2;
+    s32 temp_s0;
+    s32 temp_s1;
+
+    sp18 = D_80079EA8;
+    temp = ((D_800811AC << 7) >> 12) - D_80079C5C[D_8003DD18].unk_00;
+    t = temp / 2;
+    temp_lo = t * D_800811B0;
+    t = (s16)(D_80079C5C[D_8003DD18].unk_00 / 3);
+    temp_lo_2 = t * D_800811B4;
+    temp_s0 = (temp_lo >> 12) + ((temp_lo >> 11) & 1);
+    temp_s1 = (temp_lo_2 >> 12) + ((temp_lo_2 >> 11) & 1);
+    func_800221AC(0x80, 0x80, 0x80);
+    func_80022C38(3, 8, D_80079EC8, D_800811C6);
+    func_80022C38(3, 9, D_80079ED8, D_800811CA);
+    func_80022C38(3, 0xA, D_80079EE8, D_800811B8);
+    func_80022C38(3, 0xB, D_80079EF8, D_800811C4);
+    func_80022C38(3, 0xC, D_80079F08, D_800811CC);
+    func_80022C38(3, 0xD, D_80079F18, D_800811CE);
+    func_80022C38(3, 0xE, D_80079F28, D_800811AC);
+    func_80022C38(3, 0xF, D_80079F38, D_800811B0, D_800811B0);
+    func_80022C38(3, 0x10, D_80079F4C, D_800811B4, D_800811B4);
+    func_80022C38(3, 0x11, D_80079F60, D_800811BC, temp_s0);
+    func_80022C38(3, 0x12, D_80079F7C, D_800811C0, temp_s1);
+    func_80022C38(3, 0x13, D_80079F98, D_80079C5C[D_8003DD18].unk_00);
+    func_80022C38(3, 0x14, D_80079FAC, D_80079C5C[D_8003DD18].unk_02);
+    func_80022C38(3, 0x15, D_80079FC0, D_80079C5C[D_8003DD18].unk_04);
+    func_80022C38(0xF, 0x17, sp18.unk_00[D_800811A0]);
+}
+
 INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079E38);
 INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079E48);
 INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079E50);
@@ -2096,9 +2164,20 @@ INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079E8C);
 INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079E94);
 INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079E9C);
 INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079EA8);
-
-INCLUDE_ASM("asm/ovl/tako/nonmatchings/tako", func_8007E638);
-
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079EC8);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079ED8);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079EE8);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079EF8);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079F08);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079F18);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079F28);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079F38);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079F4C);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079F60);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079F7C);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079F98);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079FAC);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079FC0);
 INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079FD4);
 
 void func_8007E968(void) {
@@ -2502,7 +2581,69 @@ INCLUDE_ASM("asm/ovl/tako/nonmatchings/tako", func_8007F8B4);
 
 INCLUDE_ASM("asm/ovl/tako/nonmatchings/tako", func_8007FAC0);
 
-INCLUDE_ASM("asm/ovl/tako/nonmatchings/tako", func_8008084C);
+void func_8008084C(func_8008084C_t *arg0, u8 *arg1, func_8008084C_arg2_t *arg2) {
+    func_8008084C_ent_t *temp;
+    s8 *temp2;
+    u8 *temp3;
+    s32 i;
+    s32 j;
+    s32 temp4;
+    s32 temp5;
+    s32 temp6;
+    s32 temp7;
+    u8 temp8;
+    u32 temp9;
+    s32 temp10;
+
+    temp = arg0->unk_10;
+    temp8 = arg2->unk_02;
+    temp7 = (u8)(arg2->unk_00 * 4);
+    temp2 = (s8 *)arg0 + arg0->unk_0C;
+    arg1 += 4;
+    for (i = 0; i < arg0->unk_00; i++, temp++) {
+        temp4 = temp->unk_0A;
+        for (j = 0; j < temp4; j++) {
+            temp9 = *(u32 *)temp2 >> 28;
+            temp6 = temp2[7];
+            temp5 = (s8)temp6 >> 5;
+            temp3 = arg1 + temp9 * 8;
+            if (temp5 == 0) {
+                temp2 += 8;
+            }
+            if (temp5 == 1) {
+                temp2 += 0x14;
+            }
+            if (temp5 == 2) {
+                temp2[8] += temp3[0] + temp7;
+                temp2[9] += temp3[2] + temp8;
+                temp2[10] += temp3[0] + temp7;
+                temp2[11] += temp3[2] + temp8;
+                temp2[12] += temp3[0] + temp7;
+                temp2[13] += temp3[2] + temp8;
+                do { do { do { temp10 = temp6 & 1; } while (0); } while (0); } while (0);
+                if (temp10) {
+                    temp2[14] += temp3[0] + temp7;
+                    temp2[15] += temp3[2] + temp8;
+                }
+                temp2 += 0x10;
+            }
+            if (temp5 == 3) {
+                temp2[20] += temp3[0] + temp7;
+                temp2[21] += temp3[2] + temp8;
+                temp2[22] += temp3[0] + temp7;
+                temp2[23] += temp3[2] + temp8;
+                temp2[24] += temp3[0] + temp7;
+                temp2[25] += temp3[2] + temp8;
+                do { do { do { temp10 = temp6 & 1; } while (0); } while (0); } while (0);
+                if (temp10) {
+                    temp2[26] += temp3[0] + temp7;
+                    temp2[27] += temp3[2] + temp8;
+                }
+                temp2 += 0x1C;
+            }
+        }
+    }
+}
 
 void func_80080A6C(func_80080A6C_a0 *arg0, func_80080A6C_a1 *arg1, s32 arg2) {
     func_80080A6C_sp10 r;

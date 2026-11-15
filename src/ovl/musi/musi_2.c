@@ -438,7 +438,7 @@ typedef struct {
 } func_80088F70_t;
 extern D_8007A36C_t D_8007A36C[];
 void func_80087C78(Struct_80087C28 *arg0);
-void func_80087D74();
+void func_80087D74(Struct_80087C28 *arg0);
 void func_80087EE0();
 void func_8008813C(Struct_80087C28 *arg0);
 void func_80088398(Struct_80087C28 *arg0);
@@ -1436,6 +1436,19 @@ typedef struct {
     u8 pad_4C[2];
     s16 unk_4E;
 } func_80080398_t2;
+typedef struct {
+    u8 pad_00[0x10];
+    u8 unk_10;
+    u8 pad_11;
+    u8 unk_12;
+    u8 unk_13;
+    u8 unk_14;
+    u8 unk_15;
+    u8 pad_16[2];
+    s32 unk_18;
+} func_800858C4_t;
+extern u16 D_8007276A;
+extern u16 D_8008F004;
 
 void func_8007FF00(s32 arg0) {
     char *str;
@@ -3355,7 +3368,126 @@ INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007A98C);
 INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007A998);
 INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007A9A4);
 
-INCLUDE_ASM("asm/ovl/musi/nonmatchings/musi_2", func_800858C4);
+void func_800858C4(void) {
+    func_800858C4_t *var_a0;
+    u16 temp_s0;
+
+    temp_s0 = D_8007276A;
+    func_8008563C();
+    if (temp_s0 & 0x1000) {
+        D_8008F004--;
+    }
+    if (temp_s0 & 0x4000) {
+        D_8008F004++;
+    }
+    D_8008F004 = ((s16)D_8008F004 + 12) % 12;
+    if ((s16)D_8008F004 < 6) {
+        func_80022C38(0x10, (s16)D_8008F004 + 0xB, "<<");
+    } else {
+        func_80022C38(0x16, (s16)D_8008F004 + 5, ">>");
+    }
+    if ((s16)D_8008F004 < 6) {
+        var_a0 = (func_800858C4_t *)D_8008F018;
+    } else {
+        var_a0 = (func_800858C4_t *)&D_8008F088;
+    }
+    switch ((s16)D_8008F004) {
+    case 0:
+    case 6:
+        if (temp_s0 & 0x2000) {
+            var_a0->unk_18 += 1;
+        }
+        if (temp_s0 & 0x8000) {
+            var_a0->unk_18 -= 1;
+        }
+        if (temp_s0 & 8) {
+            var_a0->unk_18 += 0xA0;
+        }
+        if (temp_s0 & 2) {
+            var_a0->unk_18 -= 0xA0;
+        }
+        break;
+    case 1:
+    case 7:
+        if (temp_s0 & 0x2000) {
+            var_a0->unk_10 += 1;
+        }
+        if (temp_s0 & 0x8000) {
+            var_a0->unk_10 -= 1;
+        }
+        if (temp_s0 & 8) {
+            var_a0->unk_10 += 10;
+        }
+        if (temp_s0 & 2) {
+            var_a0->unk_10 -= 10;
+        }
+        break;
+    case 2:
+    case 8:
+        if (temp_s0 & 0x2000) {
+            var_a0->unk_12 += 1;
+        }
+        if (temp_s0 & 0x8000) {
+            var_a0->unk_12 -= 1;
+        }
+        if (temp_s0 & 8) {
+            var_a0->unk_12 += 10;
+        }
+        if (temp_s0 & 2) {
+            var_a0->unk_12 -= 10;
+        }
+        break;
+    case 3:
+    case 9:
+        if (temp_s0 & 0x2000) {
+            var_a0->unk_13 += 1;
+        }
+        if (temp_s0 & 0x8000) {
+            var_a0->unk_13 -= 1;
+        }
+        if (temp_s0 & 8) {
+            var_a0->unk_13 += 10;
+        }
+        if (temp_s0 & 2) {
+            var_a0->unk_13 -= 10;
+        }
+        break;
+    case 4:
+    case 10:
+        if (temp_s0 & 0x2000) {
+            var_a0->unk_14 += 1;
+        }
+        if (temp_s0 & 0x8000) {
+            var_a0->unk_14 -= 1;
+        }
+        if (temp_s0 & 8) {
+            var_a0->unk_14 += 10;
+        }
+        if (temp_s0 & 2) {
+            var_a0->unk_14 -= 10;
+        }
+        break;
+    case 5:
+    case 11:
+        if (temp_s0 & 0x2000) {
+            var_a0->unk_15 += 1;
+        }
+        if (temp_s0 & 0x8000) {
+            var_a0->unk_15 -= 1;
+        }
+        if (temp_s0 & 8) {
+            var_a0->unk_15 += 10;
+        }
+        if (temp_s0 & 2) {
+            var_a0->unk_15 -= 10;
+        }
+        break;
+    }
+    func_80022C38(0xC, 6, "RIGHT \xCE\xDE\xC0\xDD ---> UP");
+    func_80022C38(0xC, 7, "LEFT  \xCE\xDE\xC0\xDD ---> DOWN");
+    func_80022C38(0xC, 8, "R1    \xCE\xDE\xC0\xDD ---> 10 UP");
+    func_80022C38(0xC, 9, "R2    \xCE\xDE\xC0\xDD ---> 10 DOWN");
+}
 
 void func_80085D00(s16 arg0, s16 arg1) {
     s16 temp;
@@ -3864,7 +3996,24 @@ void func_80087C78(Struct_80087C28 *arg0) {
     func_80087C28(arg0);
 }
 
-INCLUDE_ASM("asm/ovl/musi/nonmatchings/musi_2", func_80087D74);
+void func_80087D74(Struct_80087C28 *arg0) {
+    u8 sp10[13] = { 0x5A, 0x4B, 0x5F, 0x50, 0x5A, 0x55, 0x55, 0x55, 0x55, 0x46, 0x50, 0x4B, 0x55 };
+    u8 sp20[13] = { 0x5F, 0x5F, 0x64, 0x5A, 0x5F, 0x5A, 0x5A, 0x5F, 0x5F, 0x5F, 0x5F, 0x5F, 0x64 };
+    u8 sp30[13];
+    s16 temp;
+
+    func_80066500(sp30, 0, 13);
+    sp30[3] = 3;
+    temp = func_8004A56C() % 100;
+    if (temp < sp10[((u8 *)arg0)[1]]) {
+        arg0->unk_1E = 2;
+    } else if (temp < sp20[((u8 *)arg0)[1]]) {
+        arg0->unk_1E = sp30[((u8 *)arg0)[1]];
+    } else {
+        arg0->unk_1E = 1;
+    }
+    func_80087C28(arg0);
+}
 
 INCLUDE_ASM("asm/ovl/musi/nonmatchings/musi_2", func_80087EE0);
 
