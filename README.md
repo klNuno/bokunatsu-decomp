@@ -6,11 +6,17 @@ The goal is C that rebuilds the retail executable `SCPS_100.88` and the seven ov
 
 ## Status
 
-Matching stage: the build splits and relinks every file to the retail bytes; 945 of 1,384 non-Sony functions are C (125,752 of 390,392 bytes, 32.2 %), the rest is still assembly.
+Matching stage: the build splits and relinks every file to the retail bytes; 1,075 of 1,384 non-Sony functions are C (187,908 of 390,392 bytes, 48.1 %), the rest is still assembly.
 
 - `SCPS_100.88` (524,288 bytes): four game modules (175,772 bytes of code, 820 functions), then 129,444 bytes of libraries: Sony's PSY-Q 4.6/4.7 and its anti-modchip check (88,884 bytes), plus 40,560 bytes of other code, mostly an HD/SQ sound driver that programs the SPU itself.
 - Seven overlays loaded at 0x80079A08 (174,060 bytes of code, 441 functions): `BUMPER`, `ENDOTI`, `HHON`, `MUSI`, `TAKO`, `TITLE`, `ZUKAN`.
 - C, compiled by GCC 2.8.1 at `-O2 -G0` and assembled by ASPSX 2.56 or later, for the executable and the overlays alike. The sound driver uses the same settings; the pad helpers and the host-file loader keep small data in $gp (`-G8`), the LZ unpacker was built by GCC 2.7.2.
+
+## Progress
+
+[![Progress map: one rectangle per game function, sized by its code bytes](docs/progress/treemap.svg)](docs/progress/treemap.svg)
+
+One rectangle per game function of the executable and the overlays, sized by its code bytes and grouped by source file. Grey is still assembly, mid green is matching C whose body still uses names we did not choose (`unk_` fields, m2c locals, `D_` globals, calls to `func_`), light green is C where every name is ours. The bar under the map places the game code beside Sony's PSY-Q libraries, which are linked as Sony shipped them and never decompiled. Open the map to hover each function; `docs/progress/progress.json` holds the same data. `tools/progress_map.py` regenerates both after a green `make check`.
 
 ## Building
 

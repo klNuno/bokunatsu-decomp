@@ -51,6 +51,8 @@ segments:
     subsegments:
       - [0x0, rodata, musi_head]   # the overlay number word, before the object's .rdata
       - [0x4, .rodata, musi]
+      - [0xE10, .rodata, musi_2]   # 0x8007A818: its jump tables are 0 mod 8 from here
       - [0x141C, c, musi]
+      - [0x64F8, c, musi_2]        # 0x8007FF00: second source file
       - [0x1544C, data, musi]
   - [0x15992]

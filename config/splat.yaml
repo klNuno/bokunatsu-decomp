@@ -24,7 +24,7 @@ options:
   gp_value: 0x8007220C
   ld_gp_expression: main_SDATA_START
   find_file_boundaries: True
-  migrate_rodata_to_functions: False
+  migrate_rodata_to_functions: True
   disassemble_all: True
   use_legacy_include_asm: False
   include_asm_macro_style: maspsx_hack
@@ -62,15 +62,27 @@ segments:
       # (repeat, cont, pcfile, snd, lz), decompiled like the game. Code of each part reads mostly the data block that
       # follows it, and jump tables of part k+1 sit at the end of block k.
       # A data block keeps its place between two text blocks through linker_section_order.
-      - [0x800, rodata, m1]                  # 0x80010000 m1 .rdata: file names, strings
+      - [0x800, .rodata, m1]                 # 0x80010000 m1 .rdata: file names, strings
       - [0x2250, c, m1]                    # 0x80011A50 m1 text (main at 0x80022144)
       - { start: 0x13EBC, type: data, name: m1, linker_section_order: .text }   # 0x800236BC m1 data, m2 rdata (file table)
+      - { start: 0x1A440, type: .rodata, name: m2, linker_section_order: .text }     # 0x80029C40 m2 .rodata
+      - { start: 0x1A634, type: .rodata, name: m2_2, linker_section_order: .text }   # 0x80029E34
+      - { start: 0x1A650, type: .rodata, name: m2_3, linker_section_order: .text }   # 0x80029E50
+      - { start: 0x1A94C, type: .rodata, name: m2_4, linker_section_order: .text }   # 0x8002A14C
       - [0x1ABA4, c, m2]                   # 0x8002A3A4 m2 text
+      - [0x1ED20, c, m2_2]                 # 0x8002E520
+      - [0x20C1C, c, m2_3]                 # 0x8003041C
+      - [0x257A4, c, m2_4]                 # 0x80034FA4
       - { start: 0x25F88, type: data, name: m2, linker_section_order: .text }   # 0x80035788 m2 data, m3 rdata
+      - { start: 0x26F00, type: .rodata, name: m3, linker_section_order: .text }     # 0x80036700 m3 .rodata
       - [0x26F80, c, m3]                   # 0x80036780 m3 text
       - { start: 0x2DA00, type: data, name: m3, linker_section_order: .text }   # 0x8003D200 m3 data, m4 rdata
+      - { start: 0x2ED18, type: .rodata, name: m4, linker_section_order: .text }     # 0x8003E518 m4 .rodata
       - [0x2EDE4, c, m4]                   # 0x8003E5E4 m4 text
       - { start: 0x361B0, type: data, name: m4, linker_section_order: .text }   # 0x800459B0 m4 data, PSY-Q rdata
+      - { start: 0x39690, type: .rodata, name: repeat, linker_section_order: .text } # 0x80048E90 repeat .rodata (one jump table)
+      - { start: 0x396EC, type: .rodata, name: snd, linker_section_order: .text }    # 0x80048EEC snd .rodata
+      - { start: 0x398DC, type: data, name: psyq4, linker_section_order: .text }     # 0x800490DC PSY-Q rdata after snd's
       - [0x3994C, asm, psyq]                 # 0x8004914C __main, __SN_ENTRY_POINT, SCE anti-modchip check, PSY-Q 4.6/4.7
       - [0x4C3BC, c, repeat]   # 0x8005BBBC REPEAT.C pad helpers (rcsid 98/01/29), not PSY-Q
       - [0x4C7DC, c, cont]     # 0x8005BFDC CONT.C pad helpers (same author and date)

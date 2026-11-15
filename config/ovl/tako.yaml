@@ -49,8 +49,7 @@ segments:
     start: 0x0
     vram: 0x80079A08
     subsegments:
-      - [0x0, rodata, tako_head]   # the overlay number word, before the object's .rdata
-      - [0x4, .rodata, tako]
+      - [0x0, .rodata, tako]   # the overlay number word is tako's own: its jump tables are 0 mod 8 from 0x80079A08
       - [0x6F8, c, tako]
       - [0x7194, data, tako]
   - [0x7856]

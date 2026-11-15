@@ -217,7 +217,8 @@ def main():
     with open(path, "w", encoding="utf-8") as f:
         f.write(patched)
     # The function may now own rodata the compiler emits: reorder the unit's INCLUDE_RODATA lines.
-    r = subprocess.run([sys.executable, "-I", os.path.join(ROOT, "tools/rodata.py"), ovl or os.path.basename(path)[:-2]],
+    # The unit is the C file's name: an overlay can hold several (title, title_2).
+    r = subprocess.run([sys.executable, "-I", os.path.join(ROOT, "tools/rodata.py"), os.path.basename(path)[:-2]],
                        cwd=ROOT, capture_output=True, text=True)
     if r.returncode:
         with open(path, "w", encoding="utf-8") as f:

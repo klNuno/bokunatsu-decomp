@@ -105,6 +105,8 @@ def run(unit, check):
                     name = m.group(1)
                     anchor = None
                     ms = os.path.join(mt, name + ".s")
+                    if not os.path.exists(ms):  # integrated since the last split: still in nonmatchings
+                        ms = os.path.join(nm, name + ".s")
                     if os.path.exists(ms):
                         stext = open(ms, encoding="utf-8").read()
                         labs = rodata_labels(ms)

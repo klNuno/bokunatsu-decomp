@@ -51,6 +51,8 @@ segments:
     subsegments:
       - [0x0, rodata, title_head]   # the overlay number word, before the object's .rdata
       - [0x4, .rodata, title]
+      - [0x3D0, .rodata, title_2]  # 0x80079DD8: its jump tables are 0 mod 8 from here
       - [0x4B4, c, title]
+      - [0x53A4, c, title_2]       # 0x8007EDAC: second source file
       - [0x79B4, data, title]
   - [0x86E4]
