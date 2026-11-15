@@ -12,12 +12,12 @@ typedef struct {
     s16 unk_54;
 } func_80044AE0_t;
 extern u8 D_80045B04[];
-typedef struct { s16 x, y, w, h; } RECT;
+typedef struct { s16 unk_00, unk_02, unk_04, unk_06; } RECT;
 void func_80014C98(s32, RECT *);
-typedef struct { u8 a; u8 pad[11]; } T40;
+typedef struct { u8 unk_00; u8 pad_01[11]; } D_80045A10_t;
 void *memset(void *, s32, u32);
-extern T40 D_80045A10[];
-typedef struct { s32 vx, vy, vz; s32 pad; } VECTOR;
+extern D_80045A10_t D_80045A10[];
+typedef struct { s32 unk_00, unk_04, unk_08; s32 pad_0C; } VECTOR;
 void ScaleMatrix(void *, VECTOR *);
 extern s32 D_80026B80;
 extern s32 D_800460D4;
@@ -64,18 +64,18 @@ void func_8003FA20();
 extern s32 D_80047E4C;
 extern s32 D_80047E54;
 typedef struct {
-    s16 unk_0;
-    s16 unk_2;
-    s16 unk_4;
-    s16 unk_6;
+    s16 unk_00;
+    s16 unk_02;
+    s16 unk_04;
+    s16 unk_06;
 } func_800400B0_t;
 void StoreImage();
 extern u32 D_80047A00[];
 typedef struct {
-    s16 unk_0;
-    s16 unk_2;
-    s16 unk_4;
-    s16 unk_6;
+    s16 unk_00;
+    s16 unk_02;
+    s16 unk_04;
+    s16 unk_06;
 } func_80042ABC_t;
 void func_80042A10(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 typedef struct {
@@ -368,13 +368,13 @@ typedef struct {
     s16 unk_00[3][3];
     u8 pad_12[2];
     s32 unk_14[3];
-} T47FC8;
+} D_80047FC8_t;
 typedef struct {
     s32 unk_00[3];
-} T45E60;
-extern T47FC8 *D_80047FC0;
-extern T47FC8 D_80047FC8;
-extern T45E60 D_80045E60;
+} D_80045E60_t;
+extern D_80047FC8_t *D_80047FC0;
+extern D_80047FC8_t D_80047FC8;
+extern D_80045E60_t D_80045E60;
 void RotMatrixZXY();
 void func_80042C78(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_80040F0C(s32 arg0);
@@ -424,7 +424,7 @@ extern s32 D_80047EB0;
 extern u8 D_80047EB4;
 extern u16 D_800461CC[];
 extern s16 D_80045C18[][2];
-extern T40 D_80046F28[];
+extern D_80045A10_t D_80046F28[];
 extern u8 D_80047EC0[];
 extern s32 D_80046154;
 void func_80040690();
@@ -605,7 +605,7 @@ extern s32 D_80025900;
 void func_80040E3C(s32 arg0);
 void func_8003FE24(void);
 extern s32 D_800804E0;
-extern T40 *D_800476FC;
+extern D_80045A10_t *D_800476FC;
 typedef struct {
     u32 unk_00;
     u8 unk_04;
@@ -983,17 +983,17 @@ void func_8003E6B4(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     temp = *(u32 *)(arg0 + 4);
     arg0 += 8;
     if (temp & 8) {
-        r.x = arg3;
-        r.y = arg4;
-        r.w = *(u16 *)(arg0 + 8);
-        r.h = *(u16 *)(arg0 + 0xA);
+        r.unk_00 = arg3;
+        r.unk_02 = arg4;
+        r.unk_04 = *(u16 *)(arg0 + 8);
+        r.unk_06 = *(u16 *)(arg0 + 0xA);
         LoadImage(&r, arg0 + 0xC);
         arg0 += *(u32 *)arg0;
     }
-    r.x = arg1;
-    r.y = arg2;
-    r.w = *(u16 *)(arg0 + 8);
-    r.h = *(u16 *)(arg0 + 0xA);
+    r.unk_00 = arg1;
+    r.unk_02 = arg2;
+    r.unk_04 = *(u16 *)(arg0 + 8);
+    r.unk_06 = *(u16 *)(arg0 + 0xA);
     LoadImage(&r, arg0 + 0xC);
     DrawSync(0);
 }
@@ -1057,11 +1057,11 @@ void func_8003E900(void) {
     D_80046978 = 0;
     if (D_800237E4 == 0xA) {
         if (D_800804E0 != 1) {
-            if (D_80045A10[D_80045A08].a != 0x63) {
+            if (D_80045A10[D_80045A08].unk_00 != 0x63) {
                 D_80046978 = 1;
             }
         }
-    } else if (D_80045A10[D_80045A08].a != 0x63) {
+    } else if (D_80045A10[D_80045A08].unk_00 != 0x63) {
         D_80046978 = 1;
     }
     if (D_80046978 != 0) {
@@ -1135,7 +1135,7 @@ void func_8003EB34(void) {
         ((Struct_800478F0 *)D_800478F0)->unk_18 = D_80046000[2];
     }
     for (i = 0; i < 10; i++) {
-        if (D_80045A10[i].a != 0x63) {
+        if (D_80045A10[i].unk_00 != 0x63) {
             D_80046A80[i].unk_10 = rand() % 640 - 320;
         }
     }
@@ -1198,27 +1198,27 @@ void func_8003EE5C(void) {
 void func_8003EE84(void) {
     s32 i;
     s32 v;
-    T40 *p;
-    T40 *b;
+    D_80045A10_t *p;
+    D_80045A10_t *b;
 
     i = ((s32 (*)(void))func_80040A7C)();
     if (i >= 0) {
         b = D_80045A10;
         p = &b[i];
-        p->a = D_80047C08.unk_00;
-        p->pad[0] = D_80047C08.unk_01;
+        p->unk_00 = D_80047C08.unk_00;
+        p->pad_01[0] = D_80047C08.unk_01;
         v = D_800476C0[D_80047C08.unk_00] + 1;
         if (v > 100) {
             v = 100;
         }
         D_800476C0[D_80047C08.unk_00] = v;
-        p->pad[3] = D_800476C0[D_80047C08.unk_00];
+        p->pad_01[3] = D_800476C0[D_80047C08.unk_00];
         func_80037F70();
-        p->pad[4] = D_80028FA0;
-        p->pad[7] = D_80047C08.unk_08;
-        p->pad[5] = D_80047C08.unk_06;
-        p->pad[6] = D_80047C08.unk_07;
-        p->pad[1] = D_80047C08.unk_02;
+        p->pad_01[4] = D_80028FA0;
+        p->pad_01[7] = D_80047C08.unk_08;
+        p->pad_01[5] = D_80047C08.unk_06;
+        p->pad_01[6] = D_80047C08.unk_07;
+        p->pad_01[1] = D_80047C08.unk_02;
         func_80040690(i, D_80047C08.unk_00);
         D_800478E8 = i;
         D_80045A0C = D_80045A08 = D_800478E8;
@@ -1327,7 +1327,7 @@ void func_8003F394(void) {
     D_80046A80_t *q;
 
     for (i = 0; i < 10; i++) {
-        if (D_80045A10[i].a == 0x63) {
+        if (D_80045A10[i].unk_00 == 0x63) {
             continue;
         }
         if (i == 7 && (D_80045A09 == 6 || D_80045A08 == 6)) {
@@ -1352,7 +1352,7 @@ void func_8003F394(void) {
             continue;
         }
         func_80044F28(i);
-        func_800452DC(D_80045A10[i].pad[0]);
+        func_800452DC(D_80045A10[i].pad_01[0]);
         q = &D_80046A80[i];
         if (func_8003F2F8(q) >= 0) {
             D_800258F0 = func_80015DE4(q, D_800258F0);
@@ -1472,10 +1472,10 @@ void func_8003FA20(s32 *arg0) {
 void func_8003FA58(s32 arg0, RECT *arg1) {
     RECT r;
 
-    r.x = arg1->x;
-    r.y = arg1->y;
-    r.w = arg1->w;
-    r.h = arg1->h;
+    r.unk_00 = arg1->unk_00;
+    r.unk_02 = arg1->unk_02;
+    r.unk_04 = arg1->unk_04;
+    r.unk_06 = arg1->unk_06;
     func_80014C98(arg0, &r);
 }
 
@@ -1604,10 +1604,10 @@ void func_8003FEA4(void) {
 void func_800400B0(void) {
     func_800400B0_t sp10;
 
-    sp10.unk_0 = 0x270;
-    sp10.unk_2 = 0x1EC;
-    sp10.unk_4 = 0x10;
-    sp10.unk_6 = 1;
+    sp10.unk_00 = 0x270;
+    sp10.unk_02 = 0x1EC;
+    sp10.unk_04 = 0x10;
+    sp10.unk_06 = 1;
     StoreImage(&sp10, D_80047A00);
 }
 
@@ -1784,7 +1784,7 @@ void func_8004075C(void) {
     s32 temp2;
 
     for (temp = 0; temp < 10; temp++) {
-        temp2 = D_80045A10[temp].a;
+        temp2 = D_80045A10[temp].unk_00;
         if (temp2 == 0x63) {
             temp2 = 0;
         }
@@ -1866,7 +1866,7 @@ s16 func_80040A7C(void) {
     s16 i;
 
     for (i = 0; i < 10; i++) {
-        if (D_80045A10[i].a == 0x63) {
+        if (D_80045A10[i].unk_00 == 0x63) {
             return i;
         }
     }
@@ -1879,19 +1879,19 @@ void func_80040ADC(s32 arg0, s32 arg1) {
 
     temp = ((s32 (*)(void))func_80040A7C)();
     if (temp >= 0) {
-        D_80045A10[temp].a = arg0;
-        D_80045A10[temp].pad[0] = arg1;
+        D_80045A10[temp].unk_00 = arg0;
+        D_80045A10[temp].pad_01[0] = arg1;
         temp4 = D_800476C0[arg0] + 1;
         if (temp4 > 100) {
             temp4 = 100;
         }
         D_800476C0[arg0] = temp4;
-        D_80045A10[temp].pad[3] = temp4;
+        D_80045A10[temp].pad_01[3] = temp4;
         func_80037F70(&D_800476C0[arg0]);
-        D_80045A10[temp].pad[4] = D_80028FA0;
-        D_80045A10[temp].pad[7] = 0;
-        D_80045A10[temp].pad[5] = 0;
-        D_80045A10[temp].pad[6] = 0;
+        D_80045A10[temp].pad_01[4] = D_80028FA0;
+        D_80045A10[temp].pad_01[7] = 0;
+        D_80045A10[temp].pad_01[5] = 0;
+        D_80045A10[temp].pad_01[6] = 0;
         func_80040690(temp, arg0);
         D_800478E8 = temp;
         D_80045A08 = D_800478E8;
@@ -1899,14 +1899,14 @@ void func_80040ADC(s32 arg0, s32 arg1) {
 }
 
 void func_80040BB0(s32 arg0, u8 *arg1) {
-    D_80045A10[arg0].a = arg1[0];
-    D_80045A10[arg0].pad[0] = arg1[1];
-    D_80045A10[arg0].pad[3] = arg1[4];
-    D_80045A10[arg0].pad[4] = arg1[5];
-    D_80045A10[arg0].pad[7] = arg1[8];
-    D_80045A10[arg0].pad[5] = arg1[6];
-    D_80045A10[arg0].pad[6] = arg1[7];
-    D_80045A10[arg0].pad[1] = arg1[2];
+    D_80045A10[arg0].unk_00 = arg1[0];
+    D_80045A10[arg0].pad_01[0] = arg1[1];
+    D_80045A10[arg0].pad_01[3] = arg1[4];
+    D_80045A10[arg0].pad_01[4] = arg1[5];
+    D_80045A10[arg0].pad_01[7] = arg1[8];
+    D_80045A10[arg0].pad_01[5] = arg1[6];
+    D_80045A10[arg0].pad_01[6] = arg1[7];
+    D_80045A10[arg0].pad_01[1] = arg1[2];
     func_80040690(arg0, arg1[0]);
 }
 
@@ -1919,10 +1919,10 @@ void func_80040C48(void) {
 }
 
 void func_80040C98(s32 arg0) {
-    T40 *p = &D_80045A10[arg0];
+    D_80045A10_t *p = &D_80045A10[arg0];
 
-    memset(p, 0, sizeof(T40));
-    p->a = 99;
+    memset(p, 0, sizeof(D_80045A10_t));
+    p->unk_00 = 99;
 }
 
 void func_80040CE4(void) {
@@ -1934,16 +1934,16 @@ void func_80040CE4(void) {
     func_800129E0(0xA2, p);
     func_8003FA20(p);
     D_80047EB8 = *++p;
-    rect.x = 0x340;
-    rect.y = 0;
-    rect.w = 0x100;
-    rect.h = 0xF2;
-    func_8002A500(D_80047EB8, rect.x, rect.y, rect.w, rect.h);
+    rect.unk_00 = 0x340;
+    rect.unk_02 = 0;
+    rect.unk_04 = 0x100;
+    rect.unk_06 = 0xF2;
+    func_8002A500(D_80047EB8, rect.unk_00, rect.unk_02, rect.unk_04, rect.unk_06);
     p += 2;
-    rect.x = 0x340;
-    rect.y = 0;
-    rect.w = 0x100;
-    rect.h = 0xF2;
+    rect.unk_00 = 0x340;
+    rect.unk_02 = 0;
+    rect.unk_04 = 0x100;
+    rect.unk_06 = 0xF2;
     func_80014C98(*p, &rect);
     p = (s32 *)*p;
     D_80047E4C = (s32)p;
@@ -1989,10 +1989,10 @@ void func_80040E3C(s32 arg0) {
         s.unk_08 = 0x58;
         s.unk_0A = 0;
     }
-    rect.x = 0x3C0;
-    rect.y = 0;
-    rect.w = 0x100;
-    rect.h = 0xF1;
+    rect.unk_00 = 0x3C0;
+    rect.unk_02 = 0;
+    rect.unk_04 = 0x100;
+    rect.unk_06 = 0xF1;
     if (arg0 == 0xD) {
         func_80014C98(*(s32 *)(D_80047E54 + D_80047E38[D_80047E1C] * 8), &rect);
     } else {
@@ -2388,15 +2388,15 @@ void func_80041E74(void) {
     func_8003FA20(p);
     p++;
     D_80047EB8 = *p;
-    r.x = 0x340;
-    r.y = 0;
-    r.w = 0x100;
-    r.h = 0xF2;
-    func_8002A500(D_80047EB8, r.x, r.y, r.w, r.h);
-    r.x = 0x340;
-    r.y = 0;
-    r.w = 0x100;
-    r.h = 0xF2;
+    r.unk_00 = 0x340;
+    r.unk_02 = 0;
+    r.unk_04 = 0x100;
+    r.unk_06 = 0xF2;
+    func_8002A500(D_80047EB8, r.unk_00, r.unk_02, r.unk_04, r.unk_06);
+    r.unk_00 = 0x340;
+    r.unk_02 = 0;
+    r.unk_04 = 0x100;
+    r.unk_06 = 0xF2;
     p += 2;
     func_80014C98(*p, &r);
     DrawSync(0);
@@ -2449,15 +2449,15 @@ void func_80042108(s32 arg0) {
     s.unk_06 = 0x80;
     s.unk_08 = 0x94;
     s.unk_0A = 0;
-    r.x = 0x3C0;
-    r.y = 0;
-    r.w = 0x100;
-    r.h = 0xF1;
+    r.unk_00 = 0x3C0;
+    r.unk_02 = 0;
+    r.unk_04 = 0x100;
+    r.unk_06 = 0xF1;
     func_80014C98(*(s32 *)(D_80047E54 + arg0 * 8), &r);
-    r.x = 0x3C0;
-    r.y = 0;
-    r.w = 0x100;
-    r.h = 0xF1;
+    r.unk_00 = 0x3C0;
+    r.unk_02 = 0;
+    r.unk_04 = 0x100;
+    r.unk_06 = 0xF1;
     p = &D_80047E58[D_80025940];
     ((u8 *)p)[3] = 9;
     p->unk_07 = 0x2C;
@@ -2480,8 +2480,8 @@ void func_80042108(s32 arg0) {
     p->unk_1A = s.unk_02 + s.unk_08;
     p->unk_20 = s.unk_00 + s.unk_06;
     p->unk_22 = s.unk_02 + s.unk_08;
-    p->unk_16 = (1 << 7) | ((r.y & 0x100) >> 4) | ((r.x & 0x3FF) >> 6) | ((r.y & 0x200) << 2);
-    p->unk_0E = ((r.h + s.unk_0A) << 6) | ((r.w >> 4) & 0x3F);
+    p->unk_16 = (1 << 7) | ((r.unk_02 & 0x100) >> 4) | ((r.unk_00 & 0x3FF) >> 6) | ((r.unk_02 & 0x200) << 2);
+    p->unk_0E = ((r.unk_06 + s.unk_0A) << 6) | ((r.unk_04 >> 4) & 0x3F);
     ot = (u32 *)D_8002593C;
     p->unk_00 = (p->unk_00 & 0xFF000000) | (ot[5] & 0xFFFFFF);
     ot[5] = (ot[5] & 0xFF000000) | ((u32)p & 0xFFFFFF);
@@ -2585,10 +2585,10 @@ s32 func_80042654(s32 arg0) {
     temp_s3 = func_80033D54(temp, 1);
     D_800258D8 = func_80033D54(temp, 2);
     arg0 = (s32)func_80033D54(temp, 3);
-    rect.x = 0x340;
-    rect.y = 0;
-    rect.w = 0x100;
-    rect.h = 0xFB;
+    rect.unk_00 = 0x340;
+    rect.unk_02 = 0;
+    rect.unk_04 = 0x100;
+    rect.unk_06 = 0xFB;
     func_80014C98(arg0, &rect);
     temp_s2 = D_800258D8;
     temp_s0 = &temp_s2->unk_DC;
@@ -2597,10 +2597,10 @@ s32 func_80042654(s32 arg0) {
     sp20.unk_00 = 1;
     sp20.unk_04 = 0;
     sp20.unk_08 = 0;
-    rect.x = temp_s2->unk_DC.unk_00 + 0x340;
-    rect.y = temp_s0->unk_02;
-    rect.w = 0;
-    rect.h = 0;
+    rect.unk_00 = temp_s2->unk_DC.unk_00 + 0x340;
+    rect.unk_02 = temp_s0->unk_02;
+    rect.unk_04 = 0;
+    rect.unk_06 = 0;
     func_80014EB4(temp_s3, &sp20, &rect);
     D_80047ED8.unk_38 = *temp_s3;
     D_80047ED8.unk_24 = temp_s3;
@@ -2694,9 +2694,9 @@ void func_80042A4C(s32 arg0, Struct_80042A4C *arg1, s32 arg2, s32 arg3) {
 void func_80042ABC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     func_80042ABC_t sp10;
 
-    sp10.unk_0 = arg2;
-    sp10.unk_2 = arg3;
-    sp10.unk_4 = arg4;
+    sp10.unk_00 = arg2;
+    sp10.unk_02 = arg3;
+    sp10.unk_04 = arg4;
     func_80042A10(arg0, arg1, &sp10, 0);
 }
 
@@ -3177,10 +3177,10 @@ void func_80043AE8(void) {
     memset(D_800476C0, 0, 0x3C);
     memset(D_80047EC0, 0, 8);
     for (i = 0; i < 10; i++) {
-        D_80045A10[i].a = 0x63;
+        D_80045A10[i].unk_00 = 0x63;
     }
     for (i = 0; i < 150; i++) {
-        D_80046F28[i].a = 0x63;
+        D_80046F28[i].unk_00 = 0x63;
     }
     D_80046F18 = 0x63;
     D_80047C08.unk_00 = 0x63;
@@ -3199,16 +3199,16 @@ void func_80043BE8(void) {
     func_8003FA20(p);
     p++;
     D_80047EB8 = *p;
-    rect.x = 0x340;
-    rect.y = 0;
-    rect.w = 0x100;
-    rect.h = 0xF2;
-    func_8002A500(D_80047EB8, rect.x, rect.y, rect.w, rect.h);
+    rect.unk_00 = 0x340;
+    rect.unk_02 = 0;
+    rect.unk_04 = 0x100;
+    rect.unk_06 = 0xF2;
+    func_8002A500(D_80047EB8, rect.unk_00, rect.unk_02, rect.unk_04, rect.unk_06);
     p += 2;
-    rect.x = 0x340;
-    rect.y = 0;
-    rect.w = 0x100;
-    rect.h = 0xF2;
+    rect.unk_00 = 0x340;
+    rect.unk_02 = 0;
+    rect.unk_04 = 0x100;
+    rect.unk_06 = 0xF2;
     func_80014C98(*p, &rect);
     DrawSync(0);
     p = (s32 *)*p;
@@ -3236,15 +3236,15 @@ void func_80043D34(s32 arg0) {
     RECT rect;
     func_80043D34_t *p;
 
-    rect.x = 0x1C0;
-    rect.y = 0x50;
-    rect.w = 0x100;
-    rect.h = 0xF1;
+    rect.unk_00 = 0x1C0;
+    rect.unk_02 = 0x50;
+    rect.unk_04 = 0x100;
+    rect.unk_06 = 0xF1;
     func_80014C98(((s32 *)D_80047E54)[arg0 * 2], &rect);
-    rect.x = 0x1C0;
-    rect.y = 0;
-    rect.w = 0x100;
-    rect.h = 0xF1;
+    rect.unk_00 = 0x1C0;
+    rect.unk_02 = 0;
+    rect.unk_04 = 0x100;
+    rect.unk_06 = 0xF1;
     p = &D_80047F50[D_80025940];
     ((u8 *)p)[3] = 9;
     p->unk_07 = 0x2C;
@@ -3267,8 +3267,8 @@ void func_80043D34(s32 arg0) {
     p->unk_1A = 0x74;
     p->unk_20 = 0x128;
     p->unk_22 = 0x74;
-    p->unk_16 = (1 << 7) | (0 << 5) | ((rect.y & 0x100) >> 4) | ((rect.x & 0x3FF) >> 6) | ((rect.y & 0x200) << 2);
-    p->unk_0E = (rect.h << 6) | ((rect.w >> 4) & 0x3F);
+    p->unk_16 = (1 << 7) | (0 << 5) | ((rect.unk_02 & 0x100) >> 4) | ((rect.unk_00 & 0x3FF) >> 6) | ((rect.unk_02 & 0x200) << 2);
+    p->unk_0E = (rect.unk_06 << 6) | ((rect.unk_04 >> 4) & 0x3F);
     p->unk_00 = (p->unk_00 & 0xFF000000) | (((u32 *)D_8002593C)[5] & 0xFFFFFF);
     ((u32 *)D_8002593C)[5] = (((u32 *)D_8002593C)[5] & 0xFF000000) | ((u32)p & 0xFFFFFF);
 }
@@ -3633,9 +3633,9 @@ void func_80044EF0(void) {
 void func_80044F28(s32 arg0) {
     D_80045E70_t sp10;
     D_80045EC0_t sp18;
-    T47FC8 sp28;
-    T47FC8 sp48;
-    T47FC8 sp68;
+    D_80047FC8_t sp28;
+    D_80047FC8_t sp48;
+    D_80047FC8_t sp68;
 
     func_80045158();
     sp48 = *D_80047FC0;
@@ -3646,13 +3646,13 @@ void func_80044F28(s32 arg0) {
     CompMatrix(&sp48, &sp28, &sp68);
     SetRotMatrix(&sp68);
     SetTransMatrix(&sp68);
-    *(T47FC8 *)&D_80026B80 = sp68;
+    *(D_80047FC8_t *)&D_80026B80 = sp68;
 }
 
 void func_80045050(void) {
-    T47FC8 rot;
-    T47FC8 base;
-    T47FC8 out;
+    D_80047FC8_t rot;
+    D_80047FC8_t base;
+    D_80047FC8_t out;
 
     func_80045158();
     base = *D_80047FC0;
@@ -3663,11 +3663,11 @@ void func_80045050(void) {
     CompMatrix(&base, &rot, &out);
     SetRotMatrix(&out);
     SetTransMatrix(&out);
-    *(T47FC8 *)&D_80026B80 = out;
+    *(D_80047FC8_t *)&D_80026B80 = out;
 }
 
 void func_80045158(void) {
-    T47FC8 m;
+    D_80047FC8_t m;
 
     D_80045E58[0] &= 0xFFF;
     D_80045E58[1] &= 0xFFF;
@@ -3684,9 +3684,9 @@ void func_80045158(void) {
 void func_8004522C(s16 arg0) {
     VECTOR v;
 
-    v.vx = (arg0 << 12) / 40;
-    v.vy = v.vx;
-    v.vz = v.vx;
+    v.unk_00 = (arg0 << 12) / 40;
+    v.unk_04 = v.unk_00;
+    v.unk_08 = v.unk_00;
     ScaleMatrix(&D_80026B80, &v);
 }
 
@@ -3702,9 +3702,9 @@ void func_80045284(s16 arg0) {
 void func_800452DC(s16 arg0) {
     VECTOR v;
 
-    v.vx = (arg0 << 12) / D_800460D4;
-    v.vy = v.vx;
-    v.vz = v.vx;
+    v.unk_00 = (arg0 << 12) / D_800460D4;
+    v.unk_04 = v.unk_00;
+    v.unk_08 = v.unk_00;
     ScaleMatrix(&D_80026B80, &v);
 }
 

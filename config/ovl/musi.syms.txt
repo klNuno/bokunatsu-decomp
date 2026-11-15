@@ -1,2 +1,5 @@
 // Symbols of MUSI.OVL and the executable symbols it reaches (read by splat).
 D_8007AAD8 = 0x8007AAD8; // align:4 // after the initializer arrays of func_80087EE0, word aligned
+D_8008EFCB = 0x8008EFCB; // size:0x1 // own byte, func_8007F5C8 loads it with its own lui
+D_8008F319 = 0x8008F319; // size:0x1 // own byte, func_80085F88 loads it with its own lui
+D_8008F000 = 0x8008F000; // size:0x2 // own s16, func_80083B54 loads it with its own lui

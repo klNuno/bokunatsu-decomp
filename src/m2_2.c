@@ -74,11 +74,11 @@ extern u8 D_800359F6;
 typedef struct {
     s32 unk_00;
     s32 unk_04;
-} T80033D98;
+} func_80033D98_t;
 typedef struct {
-    u8 unk_0;
-    u8 unk_1;
-    u8 pad_2[2];
+    u8 unk_00;
+    u8 unk_01;
+    u8 pad_02[2];
 } D_800287B0_t;
 extern D_800287B0_t D_800287B0[];
 extern u8 D_80028FA0[];
@@ -127,8 +127,8 @@ typedef struct {
 extern D_80036608_t D_80024BB4;
 extern D_80036608_t D_80036608[];
 typedef struct {
-    u8 unk_0;
-    u8 unk_1;
+    u8 unk_00;
+    u8 unk_01;
 } D_80028FC0_t;
 extern D_80028FC0_t D_80028FC0;
 extern u8 D_8002958C[];
@@ -137,14 +137,14 @@ typedef struct {
     s32 unk_04;
     s32 unk_08;
     s32 unk_0C;
-} T8003277C;
-extern T8003277C D_80028830;
+} D_80028830_t;
+extern D_80028830_t D_80028830;
 void func_8001F890();
 extern s32 D_80024B84;
 typedef struct {
     u8 pad_00[0x32];
     s16 unk_32;
-} T80033700;
+} func_80033700_t;
 extern s32 D_80024BA4;
 extern s16 D_80036600;
 extern u8 D_80036602;
@@ -160,7 +160,7 @@ typedef struct {
     s32 unk_00;
     s32 unk_04;
     s32 unk_08;
-} T80031D3C;
+} func_80031D3C_t;
 typedef struct {
     u8 unk_00;
     u8 unk_01;
@@ -169,7 +169,7 @@ typedef struct {
 typedef struct {
     u8 pad_00[0x50];
     s32 unk_50;
-} T8002F8B4;
+} func_8002F8B4_t_2;
 extern u8 D_80036346;
 typedef struct {
     s32 unk_00;
@@ -177,7 +177,7 @@ typedef struct {
     s32 unk_08;
     u8 pad_0C[4];
     s16 unk_10;
-} T80031798;
+} func_80031798_t;
 extern s16 D_800365FC;
 typedef struct {
     s32 unk_00;
@@ -435,7 +435,7 @@ typedef struct {
 typedef struct {
     u8 pad_00[0x69];
     u8 unk_69;
-} T800331C0;
+} func_800331C0_t;
 typedef struct {
     s32 unk_00;
     s32 unk_04;
@@ -450,7 +450,7 @@ typedef struct {
     char unk_02[4];
     s16 unk_06;
     s16 unk_08;
-} T800300FC;
+} func_800300FC_t;
 extern s32 D_80036560[];
 extern char D_80036588[];
 char *strcpy();
@@ -507,7 +507,7 @@ typedef struct {
     u8 pad_0C[4];
     s16 unk_10;
     s16 unk_12;
-} T80031694;
+} func_80031694_t;
 extern s32 D_8006B080[];
 extern char D_80029FA0[];
 extern char D_80029FA4[];
@@ -691,12 +691,12 @@ typedef struct {
     u8 pad_12[2];
     u8 unk_14;
     u8 unk_15;
-} T36380;
+} D_80036380_t_2;
 typedef struct {
     s32 unk_00;
     s32 unk_04;
     s32 unk_08;
-} T27778;
+} D_80027778_t;
 typedef struct {
     u8 unk_00;
     u8 unk_01;
@@ -704,7 +704,7 @@ typedef struct {
     s16 unk_04;
     s16 unk_06;
     s16 unk_08;
-} T2EE30;
+} func_8002EE30_t;
 typedef struct {
     s32 unk_00;
     s32 unk_04;
@@ -923,14 +923,14 @@ u8 *func_8002ED48(func_8002ED48_t *arg0, s32 *arg1) {
     return (u8 *)arg0 + arg0->unk_01 * 2;
 }
 
-s16 *func_8002EE30(T2EE30 *arg0, s32 *arg1) {
-    T2EE30 *a;
-    T27778 *q;
-    T36380 *p;
+s16 *func_8002EE30(func_8002EE30_t *arg0, s32 *arg1) {
+    func_8002EE30_t *a;
+    D_80027778_t *q;
+    D_80036380_t_2 *p;
     s32 x;
     s32 z;
 
-    q = (T27778 *)D_80027778[arg0->unk_08];
+    q = (D_80027778_t *)D_80027778[arg0->unk_08];
     x = q->unk_00 >> 4;
     z = q->unk_08 >> 4;
     if (arg0->unk_02 != x) {
@@ -940,7 +940,7 @@ s16 *func_8002EE30(T2EE30 *arg0, s32 *arg1) {
     a = arg0;
     if (arg0->unk_06 != z) {
 block:
-        p = (T36380 *)&D_80036380[a->unk_08];
+        p = (D_80036380_t_2 *)&D_80036380[a->unk_08];
         p->unk_02 = 7;
         p->unk_0C = a->unk_02;
         p->unk_0E = a->unk_04;
@@ -1169,7 +1169,7 @@ u8 *func_8002F82C(u8 *arg0, s32 *arg1) {
 }
 
 s16 *func_8002F8B4(func_8002F8B4_t *arg0, s32 *arg1) {
-    if (((T8002F8B4 *)D_80027778[arg0->unk_02])->unk_50 != 0) {
+    if (((func_8002F8B4_t_2 *)D_80027778[arg0->unk_02])->unk_50 != 0) {
         *arg1 = 0;
         return (s16 *)arg0 + arg0->unk_01;
     }
@@ -1398,7 +1398,7 @@ u8 *func_8003000C(u8 *arg0, s32 *arg1) {
 }
 
 u16 *func_80030024(Struct_80030024 *arg0, s32 *arg1) {
-    D_800287B0[arg0->unk_03].unk_0 = arg0->unk_02;
+    D_800287B0[arg0->unk_03].unk_00 = arg0->unk_02;
     *arg1 = 0;
     return (u16 *)arg0 + arg0->unk_01;
 }
@@ -1419,7 +1419,7 @@ u8 *func_80030058(u8 *arg0, s32 *arg1) {
     return arg0 + arg0[1] * 2;
 }
 
-T800300FC *func_800300FC(T800300FC *arg0, s32 *arg1) {
+func_800300FC_t *func_800300FC(func_800300FC_t *arg0, s32 *arg1) {
     s32 temp;
 
     func_8002B518();
@@ -1434,7 +1434,7 @@ T800300FC *func_800300FC(T800300FC *arg0, s32 *arg1) {
     }
     D_8003637C |= 8;
     *arg1 = 0;
-    return (T800300FC *)((u8 *)arg0 + arg0->unk_01 * 2);
+    return (func_800300FC_t *)((u8 *)arg0 + arg0->unk_01 * 2);
 }
 
 s16 *func_800301B4(func_800301B4_t *arg0, s32 *arg1) {

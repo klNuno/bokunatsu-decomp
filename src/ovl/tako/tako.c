@@ -7,11 +7,11 @@ extern void (*D_80079A2C[])(void);
 void func_800368C8(s32, void *, s32, s32);
 extern s32 D_8002593C;
 extern s32 D_80079AE8;
-typedef struct { u8 pad_00[0x74]; } T74;
-typedef struct { T74 *p; s32 b; s16 x, y, w, h; s32 idx; } TB9;
+typedef struct { u8 pad_00[0x74]; } D_80080D80_t;
+typedef struct { D_80080D80_t *unk_00; s32 unk_04; s16 unk_08, unk_0A, unk_0C, unk_0E; s32 unk_10; } D_800810B0_t;
 extern s32 D_800258C4;
-extern T74 D_80080D80[];
-extern TB9 D_800810B0;
+extern D_80080D80_t D_80080D80[];
+extern D_800810B0_t D_800810B0;
 void func_8001EA04(s32, s32, s32);
 s32 func_8004A56C(void);
 extern s16 D_80080CD4;
@@ -314,7 +314,7 @@ typedef struct {
     u8 unk_2B;
     u8 unk_2C;
 } func_8007A258_t;
-typedef struct { s16 x, y, w, h; } RECT;
+typedef struct { s16 unk_00, unk_02, unk_04, unk_06; } RECT;
 void func_8007A480(void);
 void func_8007A510(void);
 void func_8007AC60(void);
@@ -773,10 +773,10 @@ void func_8007A258(void) {
     func_8007AA80(((func_8007A258_t *)&D_80080BC0)->unk_2B, ((func_8007A258_t *)&D_80080BC0)->unk_2C);
     func_8007ADBC((s16)a, ((func_8007A258_t *)&D_80080BC0)->unk_06, (s16)b, D_80080BB0);
     temp = D_800258F0;
-    rect.x = 0;
-    rect.y = D_80025940 * 0x110;
-    rect.w = 0x140;
-    rect.h = 0xF0;
+    rect.unk_00 = 0;
+    rect.unk_02 = D_80025940 * 0x110;
+    rect.unk_04 = 0x140;
+    rect.unk_06 = 0xF0;
     D_800258F0 += 0xC;
     func_80054164(temp, &rect);
     func_800560FC(D_8002593C + 0x2EE0, temp);
@@ -784,10 +784,10 @@ void func_8007A258(void) {
     func_8007C384();
     func_8007CA90();
     temp = D_800258F0;
-    rect.x = 0x64;
-    rect.y = D_80025940 * 0x110;
-    rect.w = 0xDC;
-    rect.h = 0xF0;
+    rect.unk_00 = 0x64;
+    rect.unk_02 = D_80025940 * 0x110;
+    rect.unk_04 = 0xDC;
+    rect.unk_06 = 0xF0;
     D_800258F0 += 0xC;
     func_80054164(temp, &rect);
     func_800560FC(D_8002593C + 0x7FFC, temp);
@@ -1246,13 +1246,13 @@ void func_8007B7C4(void) {
 }
 
 void func_8007B934(s16 arg0) {
-    D_800810B0.p = &D_80080D80[arg0];
-    D_800810B0.x = 0x3C0;
-    D_800810B0.y = 0x160;
-    D_800810B0.w = 0x1D0;
-    D_800810B0.h = 0xF6;
-    D_800810B0.idx = arg0;
-    D_800810B0.b = D_800258C4;
+    D_800810B0.unk_00 = &D_80080D80[arg0];
+    D_800810B0.unk_08 = 0x3C0;
+    D_800810B0.unk_0A = 0x160;
+    D_800810B0.unk_0C = 0x1D0;
+    D_800810B0.unk_0E = 0xF6;
+    D_800810B0.unk_10 = arg0;
+    D_800810B0.unk_04 = D_800258C4;
 }
 
 void func_8007B99C(void) {

@@ -1,8 +1,8 @@
 #include "common.h"
 
 typedef struct {
-    u8 unk_0;
-    u8 unk_1;
+    u8 unk_00;
+    u8 unk_01;
 } D_8003E098_t;
 typedef struct {
     u8 unk_00;
@@ -140,11 +140,11 @@ void func_8008E3E4(void) {
         func_8003FDA8(sp18[D_8008F392] + 1, 0xD8, 0x28, 0x80);
         func_80022C6C(0x78, 0x5A, "SIZE = %d", D_8008F38C);
         if (temp_s3 & 0x800) {
-            D_8003E098.unk_0 = sp18[D_8008F392];
+            D_8003E098.unk_00 = sp18[D_8008F392];
             func_80085D00(D_8008F392, 0);
             func_80085E4C(D_8008F38C, 0, 0, 0);
             func_800811DC();
-            func_80081018(D_8003E098.unk_0);
+            func_80081018(D_8003E098.unk_00);
         }
         if (temp_s3 & 0x40) {
             D_8008F388 = 0;
@@ -219,7 +219,7 @@ void func_8008E3E4(void) {
             func_80085D00((&D_8008F38C)[1], 1);
             func_80085E4C(D_8008F390, D_8008EF78.unk_0E, D_8008EF78.unk_0F, 1);
             func_80081238(D_8008EF78.unk_0E, D_8008EF78.unk_0F);
-            func_80081018(D_8003E098.unk_0);
+            func_80081018(D_8003E098.unk_00);
         }
         if (temp_s3 & 0x40) {
             D_8008F388 = 0;

@@ -1,6 +1,6 @@
 #include "common.h"
 
-typedef struct { s16 a, b; s32 c; u8 *p; } E2A;
+typedef struct { s16 unk_00, unk_02; s32 unk_04; u8 *unk_08; } E2A;
 extern s32 D_80035788;
 extern E2A *D_8003578C;
 void func_8002AF98(void);
@@ -93,11 +93,11 @@ extern u8 *D_80036338;
 typedef struct {
     s32 unk_00;
     s32 unk_04;
-} T80033D98;
+} func_80033D98_t;
 typedef struct {
-    u8 unk_0;
-    u8 unk_1;
-    u8 pad_2[2];
+    u8 unk_00;
+    u8 unk_01;
+    u8 pad_02[2];
 } D_800287B0_t;
 extern D_800287B0_t D_800287B0[];
 extern u8 D_80028FA0[];
@@ -157,8 +157,8 @@ typedef struct {
 extern D_80036608_t D_80024BB4;
 extern D_80036608_t D_80036608[];
 typedef struct {
-    u8 unk_0;
-    u8 unk_1;
+    u8 unk_00;
+    u8 unk_01;
 } D_80028FC0_t;
 extern D_80028FC0_t D_80028FC0;
 extern u8 D_8002958C[];
@@ -167,14 +167,14 @@ typedef struct {
     s32 unk_04;
     s32 unk_08;
     s32 unk_0C;
-} T8003277C;
-extern T8003277C D_80028830;
+} D_80028830_t;
+extern D_80028830_t D_80028830;
 void func_8001F890();
 extern s32 D_80024B84;
 typedef struct {
     u8 pad_00[0x32];
     s16 unk_32;
-} T80033700;
+} func_80033700_t;
 extern s32 D_80024BA4;
 extern s16 D_80036600;
 extern u8 D_80036602;
@@ -190,7 +190,7 @@ typedef struct {
     s32 unk_00;
     s32 unk_04;
     s32 unk_08;
-} T80031D3C;
+} func_80031D3C_t;
 typedef struct {
     u8 unk_00;
     u8 unk_01;
@@ -199,7 +199,7 @@ typedef struct {
 typedef struct {
     u8 pad_00[0x50];
     s32 unk_50;
-} T8002F8B4;
+} func_8002F8B4_t_2;
 extern u8 D_80036346;
 typedef struct {
     s32 unk_00;
@@ -207,7 +207,7 @@ typedef struct {
     s32 unk_08;
     u8 pad_0C[4];
     s16 unk_10;
-} T80031798;
+} func_80031798_t;
 extern s16 D_800365FC;
 extern u8 D_800290B4[];
 typedef struct {
@@ -516,7 +516,7 @@ typedef struct {
 typedef struct {
     u8 pad_00[0x69];
     u8 unk_69;
-} T800331C0;
+} func_800331C0_t;
 typedef struct {
     s32 unk_00;
     s32 unk_04;
@@ -542,7 +542,7 @@ typedef struct {
     char unk_02[4];
     s16 unk_06;
     s16 unk_08;
-} T800300FC;
+} func_800300FC_t;
 extern s32 D_80036560[];
 extern char D_80036588[];
 char *strcpy();
@@ -640,7 +640,7 @@ typedef struct {
     u8 pad_0C[4];
     s16 unk_10;
     s16 unk_12;
-} T80031694;
+} func_80031694_t;
 extern s32 D_8006B080[];
 void func_8002C234();
 extern char D_80029FA0[];
@@ -840,13 +840,13 @@ typedef struct {
     s16 unk_0A;
     s16 unk_0C;
     s16 unk_0E;
-} T2C150;
+} func_8002C150_t;
 typedef struct {
     s16 unk_00;
     s16 unk_02;
     s16 unk_04;
     s16 unk_06;
-} T28E3C;
+} func_8002C150_t_2;
 void func_8002DCAC(void);
 void func_8002DD00(void);
 extern u8 D_80036371;
@@ -871,10 +871,10 @@ E2A *func_8002A434(E2A *arg0, u8 *arg1) {
     arg0 += n;
     D_80035788 = n;
     for (i = 0; i < D_80035788; i++) {
-        D_8003578C[i].a = 0;
-        D_8003578C[i].b = 0;
-        D_8003578C[i].c = 0;
-        D_8003578C[i].p = arg1;
+        D_8003578C[i].unk_00 = 0;
+        D_8003578C[i].unk_02 = 0;
+        D_8003578C[i].unk_04 = 0;
+        D_8003578C[i].unk_08 = arg1;
         if (!(arg1[1] & 0x80)) {
             arg1[1] |= 0x10;
         } else {
@@ -1034,7 +1034,7 @@ s32 func_8002ACC0(s32 arg0) {
 
     if (arg0 < D_80035788) {
         temp = &D_8003578C[arg0];
-        return temp->c;
+        return temp->unk_04;
     }
 }
 
@@ -1044,10 +1044,10 @@ void func_8002ACF8(s32 arg0) {
 
     if (arg0 < D_80035788) {
         e = &D_8003578C[arg0];
-        p = e->p;
-        e->b = 0;
-        e->a = 0;
-        e->c = 0;
+        p = e->unk_08;
+        e->unk_02 = 0;
+        e->unk_00 = 0;
+        e->unk_04 = 0;
         p[1] |= 0x10;
     }
 }
@@ -1057,7 +1057,7 @@ void func_8002AD4C(s32 arg0) {
 
     if (arg0 < D_80035788) {
         temp = &D_8003578C[arg0];
-        temp->p[1] &= 0xEF;
+        temp->unk_08[1] &= 0xEF;
     }
 }
 
@@ -1067,7 +1067,7 @@ void func_8002AD98(s32 arg0) {
 
     if (arg0 < D_80035788) {
         temp = &D_8003578C[arg0];
-        temp2 = temp->p;
+        temp2 = temp->unk_08;
         temp2[1] &= 0xBF;
     }
 }
@@ -1077,7 +1077,7 @@ void func_8002ADE4(s32 arg0) {
 
     if (arg0 < D_80035788) {
         temp = &D_8003578C[arg0];
-        temp->p[1] |= 0x40;
+        temp->unk_08[1] |= 0x40;
     }
 }
 
@@ -1086,7 +1086,7 @@ void func_8002AE30(s32 arg0) {
 
     if (arg0 < D_80035788) {
         temp = &D_8003578C[arg0];
-        temp->p[1] |= 8;
+        temp->unk_08[1] |= 8;
     }
 }
 
@@ -1095,7 +1095,7 @@ void func_8002AE7C(s32 arg0) {
 
     if (arg0 < D_80035788) {
         temp = &D_8003578C[arg0];
-        temp->p[1] &= 0xF7;
+        temp->unk_08[1] &= 0xF7;
     }
 }
 
@@ -1611,13 +1611,13 @@ loop:
 INCLUDE_ASM("asm/main/nonmatchings/m2", func_8002BFB0);
 
 void func_8002C150(s32 arg0) {
-    T2C150 *p;
+    func_8002C150_t *p;
     D_800258F0_t *ot;
-    T28E3C *r;
+    func_8002C150_t_2 *r;
 
-    p = (T2C150 *)D_800258F0;
+    p = (func_8002C150_t *)D_800258F0;
     ot = D_8002593C + D_80028E3C;
-    r = &((T28E3C *)&D_80028E34)[arg0 + 1];
+    r = &((func_8002C150_t_2 *)&D_80028E34)[arg0 + 1];
     SetTile(p);
     SetSemiTrans(p, 1);
     p->unk_04 = 0;

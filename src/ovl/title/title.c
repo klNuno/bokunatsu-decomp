@@ -74,11 +74,11 @@ s32 func_8004A71C();
 s32 func_8004BAEC();
 extern u8 D_80081400[];
 extern u8 D_80081C20[][40];
-typedef struct T8007B95C {
+typedef struct func_8007B95C_t {
     s32 unk_00;
     s32 unk_04;
-    struct T8007B95C *unk_08;
-} T8007B95C;
+    struct func_8007B95C_t *unk_08;
+} func_8007B95C_t;
 void func_80014D8C();
 typedef struct {
     u8 pad_00[3];
@@ -116,11 +116,11 @@ typedef struct {
     u16 unk_0A;
 } Struct_8007AADC;
 void func_8007AADC(Struct_8007AADC *arg0);
-typedef struct T8007B8E8 {
+typedef struct func_8007B8E8_t {
     s32 unk_00;
     s32 unk_04;
-    struct T8007B8E8 *unk_08;
-} T8007B8E8;
+    struct func_8007B8E8_t *unk_08;
+} func_8007B8E8_t;
 typedef struct {
     s16 unk_00;
     s16 unk_02;
@@ -445,7 +445,7 @@ typedef struct {
     u8 unk_2D[0x1F];
     u8 unk_4C;
     u8 unk_4D[1];
-} T8007C27C;
+} func_8007C27C_t;
 extern u8 D_80081FE4;
 typedef struct {
     u8 unk_00[0x5C];
@@ -468,12 +468,12 @@ typedef struct {
     u16 unk_0A;
     u16 unk_0C;
 } func_8007E2C8_s;
-s32 func_8007B8E8(s32 arg0, T8007B8E8 *arg1);
+s32 func_8007B8E8(s32 arg0, func_8007B8E8_t *arg1);
 extern Struct_80025908 D_80025920;
 extern u8 D_8003D27D;
 void func_8007AEF4(s32 arg0, s32 arg1, s32 arg2);
 void func_8007B044(func_8007B044_arg0_t *arg0, func_8007B044_arg1_t *arg1);
-s32 func_8007B95C(u8 *arg0, T8007B95C *arg1);
+s32 func_8007B95C(u8 *arg0, func_8007B95C_t *arg1);
 typedef struct {
     u8 pad_00[8];
     s32 unk_08;
@@ -841,7 +841,7 @@ void func_8007A9D4(func_8007A9D4_t *arg0, s32 arg1) {
         temp = p[0];
         p[0] = 0;
         if (p[1] == func_8007B9D0(&D_80081410) && temp == func_8007B014((u8 *)p, p[1])) {
-            func_8007B8E8((s32)p, (T8007B8E8 *)&D_80081410);
+            func_8007B8E8((s32)p, (func_8007B8E8_t *)&D_80081410);
             if (D_8003D27D != 0) {
                 D_80025908.pad_0D[0] = D_80025920.pad_0D[0];
                 D_80025908.pad_0D[1] = D_80025920.pad_0D[1];
@@ -1088,7 +1088,7 @@ s32 func_8007B100(u8 *arg0, func_8007B044_arg1_t *arg1) {
     arg0 += 0x180;
     func_8007B044((func_8007B044_arg0_t *)arg0, arg1);
     arg0 += 0x80;
-    temp4 = func_8007B95C(arg0, (T8007B95C *)&D_80081410);
+    temp4 = func_8007B95C(arg0, (func_8007B95C_t *)&D_80081410);
     *(s32 *)arg0 = 0;
     *(s32 *)(arg0 + 4) = temp4;
     *(s32 *)arg0 = func_8007B014(arg0, temp4);
@@ -1313,7 +1313,7 @@ void func_8007B800(s32 arg0, func_8007B800_t *arg1, s32 arg2) {
     arg1->unk_03 = 0;
 }
 
-s32 func_8007B8E8(s32 arg0, T8007B8E8 *arg1) {
+s32 func_8007B8E8(s32 arg0, func_8007B8E8_t *arg1) {
     s32 temp;
 
     temp = 0;
@@ -1326,7 +1326,7 @@ s32 func_8007B8E8(s32 arg0, T8007B8E8 *arg1) {
     return temp;
 }
 
-s32 func_8007B95C(u8 *arg0, T8007B95C *arg1) {
+s32 func_8007B95C(u8 *arg0, func_8007B95C_t *arg1) {
     s32 temp = 0;
 
     while (arg1->unk_08 != 0) {
@@ -1580,10 +1580,10 @@ void func_8007C27C(void) {
     s16 i;
     u8 *base;
 
-    temp_a = ((T8007C27C *)D_80081FA8)->unk_0F[D_8008206C];
-    temp_b = ((T8007C27C *)D_80081FA8)->unk_1E[D_8008206C];
-    temp_d = ((T8007C27C *)D_80081FA8)->unk_4D[D_8008206C];
-    temp_c = ((T8007C27C *)D_80081FA8)->unk_2D[D_8008206C];
+    temp_a = ((func_8007C27C_t *)D_80081FA8)->unk_0F[D_8008206C];
+    temp_b = ((func_8007C27C_t *)D_80081FA8)->unk_1E[D_8008206C];
+    temp_d = ((func_8007C27C_t *)D_80081FA8)->unk_4D[D_8008206C];
+    temp_c = ((func_8007C27C_t *)D_80081FA8)->unk_2D[D_8008206C];
     if (temp_d == 0) {
         if (temp_a == 0) {
             func_800402D8(0, 0x98, 0x47, 1, 1);
