@@ -58,7 +58,8 @@ segments:
     bss_size: 0x7398
     subsegments:
       # The executable is five parts linked one after the other, each [.rdata][.text][.data]: four game
-      # modules m1..m4, then Sony's PSY-Q libraries. Code of each part reads mostly the data block that
+      # modules m1..m4, then Sony's PSY-Q libraries with four libraries of other origin between them
+      # (repeat, cont, pcfile, snd, lz), decompiled like the game. Code of each part reads mostly the data block that
       # follows it, and jump tables of part k+1 sit at the end of block k.
       # A data block keeps its place between two text blocks through linker_section_order.
       - [0x800, rodata, m1]                  # 0x80010000 m1 .rdata: file names, strings
@@ -70,7 +71,16 @@ segments:
       - { start: 0x2DA00, type: data, name: m3, linker_section_order: .text }   # 0x8003D200 m3 data, m4 rdata
       - [0x2EDE4, c, m4]                   # 0x8003E5E4 m4 text
       - { start: 0x361B0, type: data, name: m4, linker_section_order: .text }   # 0x800459B0 m4 data, PSY-Q rdata
-      - [0x3994C, asm, psyq]                 # 0x8004914C __main, __SN_ENTRY_POINT, then PSY-Q 4.6/4.7 libraries
+      - [0x3994C, asm, psyq]                 # 0x8004914C __main, __SN_ENTRY_POINT, SCE anti-modchip check, PSY-Q 4.6/4.7
+      - [0x4C3BC, c, repeat]   # 0x8005BBBC REPEAT.C pad helpers (rcsid 98/01/29), not PSY-Q
+      - [0x4C7DC, c, cont]     # 0x8005BFDC CONT.C pad helpers (same author and date)
+      - [0x4C944, asm, psyq2]  # 0x8005C144 LIBPAD PadStartCom onward
+      - [0x4D544, c, pcfile]   # 0x8005CD44 PCFILE.C host-file loader (rcsid 98/01/29), not PSY-Q
+      - [0x4E210, asm, psyq3]  # 0x8005DA10 LIBSN PCopen onward
+      - [0x4E434, c, snd]      # 0x8005DC34 HD/SQ ("SShd"/"SSsq") sound driver, not PSY-Q
+      - [0x56CF0, asm, psyq4]  # 0x800664F0 LIBAPI DisableEvent onward
+      - [0x58720, c, lz]       # 0x80067F20 LZ and image unpacker used by the movie code, not PSY-Q
+      - [0x58A80, asm, psyq5]  # 0x80068280 LIBGTE ScaleMatrix onward
       - [0x592F0, data, psyq]                # 0x80068AF0 PSY-Q data
       - [0x62A0C, sdata, main]               # 0x8007220C .sdata (gp), shared by every part
       - { type: bss, vram: 0x80072670, name: main }

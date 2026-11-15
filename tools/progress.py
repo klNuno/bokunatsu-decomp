@@ -19,7 +19,7 @@ def main():
     sizes = {}
     # splat writes matched functions to asm/matchings/ (disassemble_all), the rest to asm/nonmatchings/.
     # Every overlay loads at 0x80079A08, so names repeat across overlays: key on (asm folder, name).
-    paths = glob.glob(f"{ROOT}/asm/main/*matchings/m[1-4]/*.s") + glob.glob(f"{ROOT}/asm/ovl/*/*matchings/*/*.s")
+    paths = glob.glob(f"{ROOT}/asm/main/*matchings/*/*.s") + glob.glob(f"{ROOT}/asm/ovl/*/*matchings/*/*.s")
     for path in paths:
         m = re.search(r"nonmatching\s+(\w+),\s*(0x[0-9A-Fa-f]+)", open(path, encoding="utf-8").read())
         if m:

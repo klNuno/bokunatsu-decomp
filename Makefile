@@ -88,11 +88,25 @@ $(BUILD)/ovl/%.OVL: $(BUILD)/ovl/%.elf Makefile
 	$(OBJCOPY) -O binary $< $@
 	truncate -s $(OVL_SIZE_$*) $@
 
+# Middleware units
+CFLAGS_repeat := -G100
+MASPSXFLAGS_repeat := -G8
+ASFLAGS_repeat := -G8
+CFLAGS_cont := -G100
+MASPSXFLAGS_cont := -G8
+ASFLAGS_cont := -G8
+CFLAGS_pcfile := -G100
+MASPSXFLAGS_pcfile := -G8
+ASFLAGS_pcfile := -G8
+GCC_VER_lz := 2.7.2-psx
+
 # A C unit includes asm/ files (INCLUDE_ASM, INCLUDE_RODATA) that make cannot see: depending on
 # linker/boku.ld rebuilds every unit after make split. sjis.py inlines those files in Shift-JIS.
-$(BUILD)/%.c.o: %.c linker/boku.ld
+# Per-unit settings (CFLAGS_pcfile := -G100, GCC_VER_lz := 2.7.2-psx): GCC_VER_<unit> picks its cc1;
+# CFLAGS_<unit>, MASPSXFLAGS_<unit> and ASFLAGS_<unit> come last and win.
+$(BUILD)/%.c.o: %.c linker/boku.ld Makefile
 	@mkdir -p $(@D)
-	$(CPP) $(CPPFLAGS) $< | $(CC1) $(CFLAGS) | $(MASPSX) $(MASPSXFLAGS) | $(PYTHON) -I tools/sjis.py - | $(AS) $(ASFLAGS) -o $@
+	$(CPP) $(CPPFLAGS) $< | $(if $(GCC_VER_$(*F)),tools/gcc/$(GCC_VER_$(*F))/cc1,$(CC1)) $(CFLAGS) $(CFLAGS_$(*F)) | $(MASPSX) $(MASPSXFLAGS) $(MASPSXFLAGS_$(*F)) | $(PYTHON) -I tools/sjis.py - | $(AS) $(ASFLAGS) $(ASFLAGS_$(*F)) -o $@
 
 # splat writes the game's Shift-JIS strings as UTF-8: encode them back before assembling.
 $(BUILD)/asm/%.s.o: asm/%.s

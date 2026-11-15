@@ -7,6 +7,7 @@
       A compile error prints the compiler output (exit 2).
   tools/fmatch.py m2c FUNC     first-pass C from m2c, with include/ as context
   tools/fmatch.py asm FUNC     path of the original asm
+  FUNC may be written <ovl>/FUNC (musi/func_8007F9EC): needed when two overlays share the name
   tools/fmatch.py decls FUNC   the declarations of FUNC's unit that FUNC needs: those naming a symbol
                                its asm uses, prototypes of unit functions it calls, the types they use
 
@@ -36,10 +37,18 @@ def make_var(name, overrides):
     return r.stdout.strip()
 
 
+# Overlays all load at 0x80079A08, so a few func_ names exist in two overlays: name those `ovl/func`.
+OVL = None
+
+
 def find_asm(func):
-    hits = sorted(glob.glob(f"{ROOT}/asm/**/nonmatchings/**/{func}.s", recursive=True))
+    base = f"{ROOT}/asm/ovl/{OVL}" if OVL else f"{ROOT}/asm"
+    hits = sorted(glob.glob(f"{base}/**/nonmatchings/**/{func}.s", recursive=True)) or \
+        sorted(glob.glob(f"{base}/**/matchings/**/{func}.s", recursive=True))
     if not hits:
         sys.exit(f"no asm for {func} under asm/**/nonmatchings/ (run make split?)")
+    if len(hits) > 1:
+        sys.exit(f"{func} is in several overlays, name it <ovl>/{func}: " + ", ".join(os.path.relpath(h, ROOT) for h in hits))
     return os.path.relpath(hits[0], ROOT)
 
 
@@ -72,8 +81,20 @@ def build_target(func, work, overrides):
     return obj
 
 
-def build_base(cfile, work, overrides):
+def build_base(func, cfile, work, overrides):
     v = {n: make_var(n, overrides) for n in ("CPP", "CPPFLAGS", "CC1", "CFLAGS", "MASPSX", "MASPSXFLAGS", "AS", "ASFLAGS")}
+    # Per-unit flags of the Makefile (CFLAGS_<unit> ...), unit = the asm folder of FUNC; --cflags still comes last.
+    unit = os.path.basename(os.path.dirname(find_asm(func)))
+    for n in ("CFLAGS", "MASPSXFLAGS", "ASFLAGS"):
+        extra = make_var(f"{n}_{unit}", overrides)
+        if extra:
+            v[n] += " " + extra
+    gcc = make_var(f"GCC_VER_{unit}", overrides)
+    if gcc and not any(x.startswith("GCC_VER=") for x in overrides):
+        v["CC1"] = f"tools/gcc/{gcc}/cc1"
+    # --cflags / --maspsx come after the unit's flags so a trial can override them.
+    for n, o in (("CFLAGS", "CFLAGS_EXTRA="), ("MASPSXFLAGS", "MASPSX_EXTRA=")):
+        v[n] += "".join(" " + x[len(o):] for x in overrides if x.startswith(o))
     obj = os.path.join(work, "base.o")
     cfile = os.path.abspath(cfile)
     pipe = (f"{v['CPP']} {v['CPPFLAGS']} {cfile} | {v['CC1']} {v['CFLAGS']} | "
@@ -128,10 +149,10 @@ def cmd_diff(a):
         overrides.append(f"CFLAGS_EXTRA={a.cflags}")
     if a.maspsx:
         overrides.append(f"MASPSX_EXTRA={a.maspsx}")
-    work = os.path.join(ROOT, "build/fmatch", a.func)
+    work = os.path.join(ROOT, "build/fmatch", (OVL + "_" if OVL else "") + a.func)
     os.makedirs(work, exist_ok=True)
     t = build_target(a.func, work, overrides)
-    b = build_base(a.cfile, work, overrides)
+    b = build_base(a.func, a.cfile, work, overrides)
     out = os.path.join(work, "diff.json")
     # data_value lets D_8001176C in the target and .rodata+off in yours pair up; it does not check
     # the bytes (tested), so rodata_diff() below compares the .rodata sections themselves.
@@ -178,7 +199,7 @@ def cmd_diff(a):
 
 def cmd_m2c(a):
     asm = find_asm(a.func)
-    ctx = os.path.join(ROOT, "build/fmatch", a.func, "ctx.c")
+    ctx = os.path.join(ROOT, "build/fmatch", (OVL + "_" if OVL else "") + a.func, "ctx.c")
     os.makedirs(os.path.dirname(ctx), exist_ok=True)
     r = run(["bash", "-o", "pipefail", "-c",
              f"cpp -P -undef -D__GNUC__=2 -DM2CTX -Iinclude include/common.h > {ctx}"])
@@ -270,6 +291,9 @@ def main():
     c = sub.add_parser("decls")
     c.add_argument("func")
     a = p.parse_args()
+    global OVL
+    if "/" in a.func:
+        OVL, a.func = a.func.split("/", 1)
     if a.cmd == "decls":
         sys.exit(cmd_decls(a))
     if a.cmd == "diff":

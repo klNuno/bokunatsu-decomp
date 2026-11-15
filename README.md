@@ -6,11 +6,11 @@ The goal is C that rebuilds the retail executable `SCPS_100.88` and the seven ov
 
 ## Status
 
-Set-up stage: the build splits and relinks every file to the retail bytes, with the code still in assembly.
+Matching stage: the build splits and relinks every file to the retail bytes; 419 of 1,384 non-Sony functions are C (22,532 of 390,392 bytes, 5.8 %), the rest is still assembly.
 
 - `SCPS_100.88` (524,288 bytes): four game modules (175,772 bytes of code, 820 functions), then 129,444 bytes of libraries: Sony's PSY-Q 4.6/4.7 and its anti-modchip check (88,884 bytes), plus 40,560 bytes of other code, mostly an HD/SQ sound driver that programs the SPU itself.
 - Seven overlays loaded at 0x80079A08 (174,060 bytes of code, 441 functions): `BUMPER`, `ENDOTI`, `HHON`, `MUSI`, `TAKO`, `TITLE`, `ZUKAN`.
-- C, compiled by GCC 2.8.1 at `-O2 -G0` and assembled by ASPSX 2.56 or later, for the executable and the overlays alike (28 calibration functions match).
+- C, compiled by GCC 2.8.1 at `-O2 -G0` and assembled by ASPSX 2.56 or later, for the executable and the overlays alike. The sound driver uses the same settings; the pad helpers and the host-file loader keep small data in $gp (`-G8`), the LZ unpacker was built by GCC 2.7.2.
 
 ## Building
 
@@ -33,4 +33,4 @@ Fan project, not affiliated with Sony Interactive Entertainment or Millennium Ki
 
 ## Credits
 
-Built with splat, spimdisasm, maspsx, m2c, decomp-permuter, asm-differ, mipsmatch, objdiff, mkpsxiso, old-gcc and PCSX-Redux; Sony's library functions are identified with lab313ru's psx_psyq_signatures. `include/include_asm.h`, `macro.inc`, `labels.inc` and `gte_macros.inc` are splat's generated files (MIT, Copyright (c) 2021 Ethan Roseman). The disc layout agrees with jeapostrophe's boku-ps1 research notes.
+Built with splat, spimdisasm, maspsx, m2c, decomp-permuter, asm-differ, mipsmatch, objdiff, mkpsxiso, old-gcc and PCSX-Redux; Sony's library functions are identified with lab313ru's psx_psyq_signatures. `include/include_asm.h`, `macro.inc`, `labels.inc` and `gte_macros.inc` are splat's generated files (MIT, Copyright (c) 2021 Ethan Roseman).
