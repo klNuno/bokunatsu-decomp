@@ -6,7 +6,7 @@ The goal is C that rebuilds the retail executable `SCPS_100.88` and the seven ov
 
 ## Status
 
-Matching stage: the build splits and relinks every file to the retail bytes; 1,303 of 1,384 non-Sony functions are C (338,696 of 390,392 bytes, 86.8 %), the rest is still assembly.
+Matching stage: the build splits and relinks every file to the retail bytes; 1,316 of 1,384 non-Sony functions are C (342,948 of 390,392 bytes, 87.8 %), the rest is still assembly.
 
 - `SCPS_100.88` (524,288 bytes): four game modules (175,772 bytes of code, 820 functions), then 129,444 bytes of libraries: Sony's PSY-Q 4.6/4.7 and its anti-modchip check (88,884 bytes), plus 40,560 bytes of other code, mostly an HD/SQ sound driver that programs the SPU itself.
 - Seven overlays loaded at 0x80079A08 (174,060 bytes of code, 441 functions): `BUMPER`, `ENDOTI`, `HHON`, `MUSI`, `TAKO`, `TITLE`, `ZUKAN`.

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "gte.h"
 
 void func_8002B598(void);
 void func_8007A258(void);
@@ -656,7 +657,7 @@ typedef struct {
     u8 pad_24[0x50];
 } Struct_8007CA90_4;
 extern D_80079E50_t D_80079E50;
-s32 func_8007BB4C();
+s32 func_8007BB4C(void);
 typedef struct {
     char *unk_00[8];
 } D_80079EA8_t;
@@ -691,6 +692,17 @@ typedef struct {
     u8 unk_02;
 } func_8008084C_arg2_t;
 void func_8008084C(func_8008084C_t *arg0, u8 *arg1, func_8008084C_arg2_t *arg2);
+typedef struct {
+    u8 pad_00[0x4];
+    s32 unk_04;
+} func_8007BB4C_t1;
+typedef struct {
+    u8 pad_00[0x8];
+    s16 unk_08;
+    s16 unk_0A;
+    s16 unk_0C;
+} func_8007BB4C_t2;
+void func_8001A2EC();
 
 void func_8007A100(void) {
     s32 temp;
@@ -1287,7 +1299,38 @@ void func_8007B99C(void) {
     func_80053340(1);
 }
 
-INCLUDE_ASM("asm/ovl/tako/nonmatchings/tako", func_8007BB4C);
+s32 func_8007BB4C(void) {
+    func_8007BB4C_t1 *temp;
+    func_8007BB4C_t2 *temp2;
+    s32 temp_s0;
+    s32 temp_s1;
+    s32 temp_s2;
+    s32 ret;
+    D_80080D80_t *p;
+
+    p = D_80080D80;
+    temp = *(func_8007BB4C_t1 **) ((u8 *) p + 0x24);
+    temp2 = (func_8007BB4C_t2 *) (temp->unk_04 + (s32) temp);
+    temp_s0 = temp2->unk_08;
+    temp_s1 = temp2->unk_0A;
+    temp_s2 = temp2->unk_0C;
+    func_8001A2EC(p, 0);
+    gte_mtc2(temp_s0, 9);
+    gte_mtc2(temp_s1, 10);
+    gte_mtc2(temp_s2, 11);
+    gte_rtirtr();
+    gte_mfc2(temp_s0, 9);
+    gte_mfc2(temp_s1, 10);
+    gte_mfc2(temp_s2, 11);
+    gte_SetRotMatrix(&D_80026B80);
+    gte_SetTransMatrix(&D_80026B80);
+    temp_s0 = (temp_s1 << 16) | (temp_s0 & 0xFFFF);
+    gte_mtc2(temp_s0, 0);
+    gte_mtc2(temp_s2, 1);
+    gte_rtps();
+    gte_mfc2(ret, 15);
+    return ret;
+}
 
 INCLUDE_ASM("asm/ovl/tako/nonmatchings/tako", func_8007BC40);
 

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "gte.h"
 
 typedef struct {
     s32 unk_00[3];
@@ -637,7 +638,14 @@ extern func_80043D34_t D_80047F50[];
 void func_8003F7BC(s32 arg0);
 void func_80044F28(s32 arg0);
 void func_800452DC(s16 arg0);
-s32 func_8003F2F8();
+typedef struct {
+    s32 unk_00;
+    s32 unk_04;
+    s32 unk_08;
+    u8 pad_0C[0x14];
+    s32 unk_20;
+} func_8003F2F8_s;
+s32 func_8003F2F8(func_8003F2F8_s *arg0);
 typedef struct {
     u8 pad_00[0xA];
     u8 unk_0A;
@@ -1320,7 +1328,21 @@ void func_8003F260(void) {
     D_800459DC = 1;
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/m4", func_8003F2F8);
+s32 func_8003F2F8(func_8003F2F8_s *arg0) {
+    s32 temp;
+    s32 temp_v0;
+
+    gte_SetRotMatrix(&D_80026B80);
+    gte_SetTransMatrix(&D_80026B80);
+    temp_v0 = arg0->unk_04 >> 4;
+    temp = arg0->unk_00 >> 4;
+    temp = (temp_v0 << 16) | (temp & 0xFFFF);
+    gte_ldVXYZ0(temp, arg0->unk_08 >> 4);
+    gte_rtps();
+    gte_swc2(14, 0, &arg0->unk_20);
+    gte_mfc2(temp_v0, 27);
+    return temp_v0;
+}
 
 void func_8003F394(void) {
     s16 i;

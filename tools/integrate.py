@@ -205,6 +205,18 @@ def main():
     # Only top-level lines (column 0, a type before the name): an indented `FUNC(a);` is a call.
     head = re.sub(r"^(?:extern\s+)?[A-Za-z_][\w \t*]*[\s*]" + re.escape(func) + r"\s*\([^;{}]*\)\s*;[ \t]*$",
                   lambda _: proto, head, flags=re.M)
+    # A type the new prototype (or a type moved for it) names must come before its first user in
+    # the unit: move such items up, to just before that line, until nothing changes.
+    moved = True
+    while moved:
+        moved = False
+        for item in list(new):
+            name = type_name(item)
+            hit = name and re.search(r"^.*\b" + re.escape(name) + r"\b", head, re.M)
+            if hit:
+                head = head[:hit.start()] + item + "\n" + head[hit.start():]
+                new.remove(item)
+                moved = True
     block = ("\n".join(new) + "\n\n" if new else "") + body + "\n"
     patched = head + block + unit[m.end():]
     # The function's own strings and constants now come from its C literals, emitted at its

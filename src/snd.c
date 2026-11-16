@@ -963,6 +963,14 @@ typedef struct {
     u16 unk_08;
     u8 pad_0A[2];
 } func_8005E3DC_g_t;
+typedef struct {
+    u8 pad_00[0xC];
+    s32 unk_0C;
+    u8 *unk_10;
+    u8 pad_14[0xFC];
+    s32 unk_110;
+    s32 unk_114;
+} func_80064520_t;
 
 u16 func_8005DC34(s32 arg0) {
     u16 temp;
@@ -3240,7 +3248,68 @@ s16 func_800643FC(s16 arg0) {
     return ret;
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/snd", func_80064520);
+s16 func_80064520(s16 arg0, u8 *arg1) {
+    D_80077E38_t *var_s1;
+    s16 var_s0;
+    s16 var_t1;
+    s16 var_a3;
+    u16 temp_v0;
+    u16 *temp_a1;
+    D_80079940_t *temp_s4;
+
+    var_s1 = D_80077E38;
+    temp_s4 = &D_80079940;
+    if (func_80063ADC() != 0) {
+        return -1;
+    }
+    if ((s32)arg1 & 3) {
+        goto fail;
+    }
+    if (arg0 & 0xFF80) {
+        goto fail;
+    }
+    var_s0 = -1;
+    if (*(s32 *)(arg1 + 0xC) == 0x71735353) {
+        for (var_t1 = 0; var_t1 < 0x18; var_t1++, var_s1++) {
+            if (var_s1->unk_00[0x27] == 0 && !(*(u32 *)&var_s1->unk_00[0x28] & 0xFFFFFF)) {
+                if (*(s32 *)(D_80077740 + arg0 * 12) != 1) {
+                    goto fail;
+                }
+                D_80077E14 = arg1;
+                var_s1->unk_00[0x27] = 1;
+                var_s1->unk_00[0x28] = 0;
+                var_s1->unk_00[0x29] = 0;
+                var_s1->unk_00[0x2A] = 0;
+                var_s1->unk_00[0xE7] = 0;
+                ((func_80064520_t *)var_s1)->unk_110 = 0;
+                ((func_80064520_t *)var_s1)->unk_10 = arg1;
+                ((func_80064520_t *)var_s1)->unk_0C = 0x110;
+                var_s1->unk_00[0] = D_80077E14[((func_80064520_t *)var_s1)->unk_0C];
+                var_s1->unk_00[2] = D_80077E14[((func_80064520_t *)var_s1)->unk_0C + 1];
+                var_s1->unk_00[3] = D_80077E14[((func_80064520_t *)var_s1)->unk_0C + 2];
+                temp_a1 = (u16 *)(arg1 + 2);
+                var_s1->unk_00[1] = var_s1->unk_00[0];
+                var_s0 = arg0;
+                *(s16 *)&var_s1->unk_00[0x20] = var_s0;
+                for (var_a3 = 0; var_a3 < 0x10; var_a3++) {
+                    D_80077E14[var_a3 * 16 + 0x1E] = (D_80077E14[0] * D_80077E14[var_a3 * 16 + 0x13]) >> 8;
+                }
+                *(u16 *)var_s1->unk_10A = temp_a1[0];
+                temp_v0 = temp_a1[1];
+                var_s1->unk_108 = temp_v0;
+                ((func_80064520_t *)var_s1)->unk_114 = ((*(u16 *)var_s1->unk_10A * (u16)var_s1->unk_108) << 12) / (u16)temp_s4->unk_42 / 60;
+                var_s0 = var_t1;
+                break;
+            }
+        }
+    }
+    goto end;
+fail:
+    var_s0 = -1;
+end:
+    func_80063ABC(0);
+    return var_s0;
+}
 
 s16 func_80064788(s16 arg0) {
     D_80077E38_t *p = D_80077E38;

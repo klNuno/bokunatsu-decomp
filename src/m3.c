@@ -1,4 +1,5 @@
 #include "common.h"
+#include "gte.h"
 
 typedef struct { u8 unk_00, unk_01, unk_02; } D_8003DF90_t;
 typedef struct { u8 unk_00; void *unk_04; } func_80037CC8_t;
@@ -584,6 +585,15 @@ typedef struct {
     u8 pad_05[7];
 } Struct_80037D38;
 void func_80037D38(func_80037CC8_t *arg0, Struct_80037D38 *arg1, s32 arg2, s32 arg3);
+typedef struct {
+    s32 unk_00;
+    s32 unk_04;
+    s32 unk_08;
+    u8 pad_0C[4];
+    s16 unk_10;
+    s16 unk_12;
+} func_8003BD5C_t;
+void func_8001A2EC();
 
 void func_80036780(void) {
     s16 i;
@@ -2565,7 +2575,63 @@ void func_8003BC34(void) {
     D_8003E318[2] = p->unk_08 - dz;
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/m3", func_8003BD5C);
+void func_8003BD5C(void) {
+    func_8003BD5C_t *p;
+    func_8003BD5C_t *dst;
+    s32 temp_v0;
+    s32 temp_v1;
+    s32 temp_a0;
+    s32 temp;
+
+    func_80018134(0, 8);
+    p = (func_8003BD5C_t *)D_80027778;
+    D_8003E2C8[0] = (rsin(p->unk_12) * D_8003E2D8) >> 12;
+    D_8003E2C8[1] = (rcos(p->unk_12) * D_8003E2D8) >> 12;
+    if (D_8003E298.pad_04[6] == 2) {
+        if (D_8003E298.unk_0E == 1) {
+            dst = (func_8003BD5C_t *)&D_8003E408;
+        } else {
+            dst = (func_8003BD5C_t *)&D_8003E4A0;
+        }
+    } else if (D_8003E104 == 1 && D_8003E298.pad_04[9] == 1 && D_8003E298.pad_04[7] == 1 && D_8003E2BC > 0) {
+        dst = (func_8003BD5C_t *)D_8003E348;
+    } else {
+        dst = (func_8003BD5C_t *)&D_8003E4A0;
+    }
+    switch (D_8003E2A5) {
+    case 0:
+        func_80018134(0, 8);
+        p = (func_8003BD5C_t *)D_80027778;
+        func_8001A2EC(p, 0x18);
+        temp = 5;
+        temp_v1 = -10;
+        temp_a0 = 30;
+        gte_mtc2(temp, 9);
+        gte_mtc2(temp_v1, 10);
+        gte_mtc2(temp_a0, 11);
+        gte_cmd(rtirtr);
+        gte_mfc2(temp_v0, 9);
+        gte_mfc2(temp_v1, 10);
+        gte_mfc2(temp_a0, 11);
+        temp_v0 <<= 4;
+        dst->unk_00 = temp_v0;
+        temp_v0 = temp_v1 << 4;
+        dst->unk_04 = temp_v0;
+        temp_v0 = temp_a0 << 4;
+        dst->unk_08 = temp_v0;
+        break;
+    case 1:
+        dst->unk_00 = p->unk_00 + D_8003E2B8[0] - D_8003E2C8[0];
+        dst->unk_08 = p->unk_08 + D_8003E2B8[2] - D_8003E2C8[1];
+        if (D_8003E290 == 0) {
+            dst->unk_04 = p->unk_04 + D_8003E2B8[1] + D_8003E2C8[3];
+        } else {
+            dst->unk_04 = p->unk_04 + D_8003E2B8[1] + D_8003E2C8[3] + 800;
+        }
+        break;
+    }
+    dst->unk_10 = p->unk_10;
+}
 
 void func_8003BF8C(void) {
     s32 temp;
