@@ -1,16 +1,21 @@
 # Open questions
 
-Twenty questions about how the game works that the community has not settled and that the code or the emulator can answer. None is answered yet. What the community already believes, with sources: [community-knowledge.md](community-knowledge.md).
+Twenty questions about how the game works that the community has not settled and that the code or the emulator can answer. A checked box is answered in [discoveries.md](discoveries.md). What the community already believes, with sources: [community-knowledge.md](community-knowledge.md).
 
 ## August 32nd
 
-- [ ] 1. Why can the diary cursor reach the lamp cord when the cord is not drawn? Is the cord's spot always in the cursor's move table, with only the drawing tied to the hour? Ayabe's 2010 tweets describe this, but nobody has shown it in code, and it is the root of both the August 32nd bug and daytime bedtime.
-- [ ] 2. Which menus lead into day 32? Ayabe names Summer memories; Dengeki adds Continue, while an earlier project measured that Continue on a cleared file goes back to the title. The answer fixes the exact trigger every guide copies.
+- [x] 1. Why can the diary cursor reach the lamp cord when the cord is not drawn? Is the cord's spot always in the cursor's move table, with only the drawing tied to the hour? Ayabe's 2010 tweets describe this, but nobody has shown it in code, and it is the root of both the August 32nd bug and daytime bedtime.
+  Answered: [the lamp cord](discoveries.md#-the-lamp-cord-one-cursor-move-forgets-to-check-the-hour).
+- [x] 2. Which menus lead into day 32? Ayabe names Summer memories; Dengeki adds Continue, while an earlier project measured that Continue on a cleared file goes back to the title. The answer fixes the exact trigger every guide copies.
+  Answered: [Summer memories](discoveries.md#-summer-memories-sets-the-clock-to-the-32nd), not [Continue](discoveries.md#-continue-on-a-cleared-file-does-not-lead-to-the-32nd).
 - [ ] 3. What does the game read for day 32 and later from data built for 31 days: the diary page table kept in the save, the day masks that pick each map's variant, the per-day event checks? Players see an empty house, then broken people, then garbled diary text; the code should show which out-of-range read causes each one.
+  Partly answered: [what the game reads after the 31st](discoveries.md#-what-the-game-reads-after-the-31st); the empty kitchen and the noise textures are not explained yet.
 - [ ] 4. Why is Boku stuck indoors at the start of day 32, and until when? The wiki says until 8:00, a 2013 video says a visit to the bath may be needed, a 2006 live thread simply went out; nobody explains it.
-- [ ] 5. On which day does the game freeze, and in what code? Reports say the 33rd, 34th, 36th, 37th or 39th, "while saving", "after sleeping" or "at a meal"; the wiki marks it as needing checking, and the 34/36/39 trio first appears in a parody page. A deterministic answer, or the list of what makes it vary, would end ten years of conflicting reports.
+- [x] 5. On which day does the game freeze, and in what code? Reports say the 33rd, 34th, 36th, 37th or 39th, "while saving", "after sleeping" or "at a meal"; the wiki marks it as needing checking, and the 34/36/39 trio first appears in a parody page. A deterministic answer, or the list of what makes it vary, would end ten years of conflicting reports.
+  Answered for the main route: [the freeze](discoveries.md#-the-freeze-is-not-random-an-outfit-that-does-not-exist); a freeze while saving is not explained yet.
 - [ ] 6. Does a save written after day 31 hurt the memory card or the other files on it? RENOTE says no save is lost, a walkthrough warns of card damage.
-- [ ] 7. How far can the day counter go, and does it wrap? A 2023 video shows a diary dated 8月255日 without saying how it got there; if the counter is one byte, the next day is 0. If the freeze can be avoided "with a knack", as Dengeki says, the counter's size and every table indexed by the day set the true last day.
+- [x] 7. How far can the day counter go, and does it wrap? A 2023 video shows a diary dated 8月255日 without saying how it got there; if the counter is one byte, the next day is 0. If the freeze can be avoided "with a knack", as Dengeki says, the counter's size and every table indexed by the day set the true last day.
+  Answered: [one byte, and the diary cannot print 255](discoveries.md#-the-day-is-one-byte-and-the-diary-cannot-print-255); how the 8月255日 video was made is still open.
 
 ## Other bugs and tricks
 
@@ -37,5 +42,6 @@ Twenty questions about how the game works that the community has not settled and
 
 ## Leftovers
 
-- [ ] 19. Does the PS1 executable hide a debug menu, level select or staff pages like the PS2 sequel's? None is known; the sequel's sits behind a cheat code.
+- [x] 19. Does the PS1 executable hide a debug menu, level select or staff pages like the PS2 sequel's? None is known; the sequel's sits behind a cheat code.
+  Answered: [a debug switch and a developer menu, both unreachable](discoveries.md#-a-debug-switch-nothing-turns-on-and-a-developer-menu-nothing-calls).
 - [ ] 20. Are there unused voice lines, events or maps on the disc? The PSP port's new events reuse Boku lines recorded for the PS game, and the prototype had no voices at all.

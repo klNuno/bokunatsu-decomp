@@ -14,7 +14,7 @@ Matching stage: the build splits and relinks every file to the retail bytes; 1,3
 
 ## The game, read from its code
 
-What players, the press, the developer and earlier projects already know, each claim with its status and source: [docs/community-knowledge.md](docs/community-knowledge.md). The questions the code and the emulator should settle, August 32nd first: [docs/mysteries.md](docs/mysteries.md).
+What players, the press, the developer and earlier projects already know, each claim with its status and source: [docs/community-knowledge.md](docs/community-knowledge.md). The questions the code and the emulator should settle, August 32nd first: [docs/mysteries.md](docs/mysteries.md). What the code has settled so far, each finding checked in an emulator or marked as read in the code only: [docs/discoveries.md](docs/discoveries.md); the first batch explains August 32nd, from the lamp cord to the freeze on the morning of day 37.
 
 ## Progress
 
