@@ -1,0 +1,41 @@
+# Open questions
+
+Twenty questions about how the game works that the community has not settled and that the code or the emulator can answer. None is answered yet. What the community already believes, with sources: [community-knowledge.md](community-knowledge.md).
+
+## August 32nd
+
+- [ ] 1. Why can the diary cursor reach the lamp cord when the cord is not drawn? Is the cord's spot always in the cursor's move table, with only the drawing tied to the hour? Ayabe's 2010 tweets describe this, but nobody has shown it in code, and it is the root of both the August 32nd bug and daytime bedtime.
+- [ ] 2. Which menus lead into day 32? Ayabe names Summer memories; Dengeki adds Continue, while an earlier project measured that Continue on a cleared file goes back to the title. The answer fixes the exact trigger every guide copies.
+- [ ] 3. What does the game read for day 32 and later from data built for 31 days: the diary page table kept in the save, the day masks that pick each map's variant, the per-day event checks? Players see an empty house, then broken people, then garbled diary text; the code should show which out-of-range read causes each one.
+- [ ] 4. Why is Boku stuck indoors at the start of day 32, and until when? The wiki says until 8:00, a 2013 video says a visit to the bath may be needed, a 2006 live thread simply went out; nobody explains it.
+- [ ] 5. On which day does the game freeze, and in what code? Reports say the 33rd, 34th, 36th, 37th or 39th, "while saving", "after sleeping" or "at a meal"; the wiki marks it as needing checking, and the 34/36/39 trio first appears in a parody page. A deterministic answer, or the list of what makes it vary, would end ten years of conflicting reports.
+- [ ] 6. Does a save written after day 31 hurt the memory card or the other files on it? RENOTE says no save is lost, a walkthrough warns of card damage.
+- [ ] 7. How far can the day counter go, and does it wrap? A 2023 video shows a diary dated 8月255日 without saying how it got there; if the counter is one byte, the next day is 0. If the freeze can be avoided "with a knack", as Dengeki says, the counter's size and every table indexed by the day set the true last day.
+
+## Other bugs and tricks
+
+- [ ] 8. Is daytime bedtime the same path as a normal night (diary written, clock moved to morning, everything a night resets), or does it skip part of the night's work? Speedrunners use it; the wiki calls it a production mistake.
+- [ ] 9. Why does a bee sting send Boku home without spending time, and which screens never get the 17:00 dinner fetch? Both are speedrun tools known only from play.
+
+## Endings and the second playthrough
+
+- [ ] 10. Which events set the 15 ★, and why is one of the 16 slots never set? An unused slot may be a cut event. A speedrun RAM watch leaves two of the 16 bits unexplained and names no kite or morning glory bit. It also settles whether all eight kites count, which GameFAQs denies.
+- [ ] 11. Which band of ★ plays which ending film? Fan sites number the endings in opposite orders and one calls the 4 to 6 band the "true" ending; the code's mapping is neither ascending nor descending.
+- [ ] 12. What does a cleared file change in a new game besides the rainbow syrup (虹色スペシャル) on the 4th? Players know only the syrup; at least two events check for a clear.
+
+## Insects, sumo, luck and fishing
+
+- [ ] 13. How many insects does the game hold: 60 book entries, 61 ids, or the wiki's 64? An extra id or an empty book slot may be an insect cut from the game.
+- [ ] 14. What does the Jizo fortune change: beetle odds, insect size, rare spawns, kite wind, or nothing? The wiki, the speedrunners and GameFAQs give three different answers, and the good-wind days (11th, 13th, 21st) may be fixed or luck-driven. Does the rokuyō the official guide prints for each day mean anything to the code?
+- [ ] 15. What is the sumo level table, and which wins count toward it? One walkthrough says only strong-tier wins and a 15-a-day cap on the weak tier; the speedrunners say medium wins count once and King wins twice. Both tables stop at what play could show.
+- [ ] 16. On which days is sumo closed: the 15th and 30th, or the 15th, 19th and 30th? The same author gives both.
+- [ ] 17. What decides the big yamame and the wolf: where and when each can appear, and the full list of conditions behind the wolf photo, which a walkthrough calls "a great many"? The speedrunners' list (ghost dog sightings, sugar water, Saori's camera) and the walkthroughs' deadlines for Shirabe, the beehive and the morning glory each differ by a day.
+
+## Time
+
+- [ ] 18. What does each screen cost in minutes, and when is dinner: 17:00 as the wiki and speedrunners say, or 18:00 as the event scripts set? Every route and every "before 10:00" item window depends on it.
+
+## Leftovers
+
+- [ ] 19. Does the PS1 executable hide a debug menu, level select or staff pages like the PS2 sequel's? None is known; the sequel's sits behind a cheat code.
+- [ ] 20. Are there unused voice lines, events or maps on the disc? The PSP port's new events reuse Boku lines recorded for the PS game, and the prototype had no voices at all.

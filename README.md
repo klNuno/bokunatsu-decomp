@@ -12,6 +12,10 @@ Matching stage: the build splits and relinks every file to the retail bytes; 1,3
 - Seven overlays loaded at 0x80079A08 (174,060 bytes of code, 441 functions): `BUMPER`, `ENDOTI`, `HHON`, `MUSI`, `TAKO`, `TITLE`, `ZUKAN`.
 - C, compiled by GCC 2.8.1 at `-O2 -G0` and assembled by ASPSX 2.56 or later, for the executable and the overlays alike. The sound driver uses the same settings; the pad helpers and the host-file loader keep small data in $gp (`-G8`), the LZ unpacker was built by GCC 2.7.2.
 
+## The game, read from its code
+
+What players, the press, the developer and earlier projects already know, each claim with its status and source: [docs/community-knowledge.md](docs/community-knowledge.md). The questions the code and the emulator should settle, August 32nd first: [docs/mysteries.md](docs/mysteries.md).
+
 ## Progress
 
 [![Progress map: one rectangle per game function, sized by its code bytes](docs/progress/treemap.svg)](docs/progress/treemap.svg)
