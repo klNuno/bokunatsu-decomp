@@ -28,7 +28,13 @@ August 32nd
 - ❌ [Continue on a cleared file does not lead to the 32nd](#-continue-on-a-cleared-file-does-not-lead-to-the-32nd): only a day of exactly 31 stops the game, and Continue on a cleared file goes back to the title.
 - 🧩 [What the game reads after the 31st](#-what-the-game-reads-after-the-31st): the diary, the outfits, the weather and the calendar read tables built for 31 or 32 days, then the bytes that follow them.
 - 🔄 [The freeze is not random: an outfit that does not exist](#-the-freeze-is-not-random-an-outfit-that-does-not-exist): on counter day 37 a family member asks for a model the disc does not have, and the game stops for good right after the wake-up movie.
-- 🧩 [The day is one byte, and the diary cannot print 255](#-the-day-is-one-byte-and-the-diary-cannot-print-255): the counter would wrap from 255 to 0, but the diary's dates are 31 fixed pictures.
+- 🧩 [The day is one byte, and the diary cannot print 255](#-the-day-is-one-byte-and-the-diary-cannot-print-255): the counter wraps from 255 to 0, but the diary's dates are 31 fixed pictures; an insect's capture label can print 255.
+
+Glitches and the memory bugs behind them
+- 🆕 [The family's noise skins are the game's own program](#-the-familys-noise-skins-are-the-games-own-program): past the 31st the diary takes a picture header for an address and copies system code and the game's program over the family's skins.
+- 🆕 [The empty house of the 32nd is the first day's layout](#-the-empty-house-of-the-32nd-is-the-first-days-layout): each room's day mask wraps every 32 days, so the 32nd loads August 1st, when nobody is home for breakfast.
+- 🆕 [Day 255: 254 crosses on the calendar, 254 stamps on the radio card](#-day-255-254-crosses-on-the-calendar-254-stamps-on-the-radio-card): past the freeze the mornings stay calm, the pause menu does not, and day 0 stops on a division by zero.
+- 🆕 [The specimen box trusts every byte](#-the-specimen-box-trusts-every-byte): a 255 mm butterfly, a catch on August 0th, a ghost specimen made of a memory address.
 
 Leftovers
 - 🆕 [A debug switch nothing turns on, and a developer menu nothing calls](#-a-debug-switch-nothing-turns-on-and-a-developer-menu-nothing-calls): the event runner can print event numbers and a clock, the title screen code holds a map and day picker, and neither is reachable.
@@ -108,7 +114,7 @@ Status: 🎮 partly checked: the diary pages and dates of counter days 32 to 34 
 <details>
 <summary>Technical details</summary>
 
-- Diary pages `D_80046130`, 31 bytes. Bedtime writes `D_80046130[day - 1]`: counter day 32 writes the padding byte after the list, days 33 to 35 write three bytes the diary uses as the page sprite's colour, day 37 writes an insect index used by the HHON overlay. The diary shows `D_80046130[day - 2]` first.
+- Diary pages `D_80046130`, 31 bytes. Bedtime writes `D_80046130[day - 1]`: counter day 32 writes the padding byte after the list, days 33 to 35 write three bytes the diary uses as the page sprite's colour, days 37 to 40 write over `D_80046154`, the cursor of the specimen box (HHON overlay). The diary shows `D_80046130[day - 2]` first.
 - Page choice `func_80031BAC`: days 1 and 30 keep the event page, day 31 may give page 100; any later day reads the previous day's byte. The page file lists pictures 0 to 100 with gaps; a missing id loads nothing (`func_8007A180` returns 0), so the page area keeps the old buffer.
 - Date pictures: one file of exactly 31 pictures, drawn by page index (`func_8007A53C`). Run r9 (day 5) shows 8月5日, run r6 (day 32) 8月31日.
 - Outfits `D_80024B28[day]`, 32 bytes, read by the model loader `func_80018620`. From counter day 32 it reads the following table: [bytes omitted] for days 32 to 42.
@@ -143,22 +149,119 @@ Status: 🎮 checked in the game, twice: once sleeping day after day from day 32
 - The model list has variants 50 and up for ids 0, 2, 3 and 4; id 1 has none. Days 1 to 31 never set bit 1. Past the list, counter day 37 reads 0x02: model 1 asks for variant 56, which does not exist.
 - Counter days 35, 39 and 40 read a byte with bit 0 set: model 0 then needs a +50 variant that exists only for a few base variants. A scene using another one would hang the same way; this may explain the reports of an earlier freeze "at a meal" (read in the code only).
 - Hunt 1, run r10: album trick to day 32, then each night the cord, "yes", save "no", continue "yes": mornings 33 to 36 loaded, day 37 printed `MDL LOAD ERROR id:1 vr:56` and the CPU sat in the BIOS break handler. Run r11: day 36 written directly, same message, black screen sampled 7 times over 3600 frames.
-- Before us: the freeze-day reports in [ja.wikipedia](https://ja.wikipedia.org/wiki/%E3%81%BC%E3%81%8F%E3%81%AE%E3%81%AA%E3%81%A4%E3%82%84%E3%81%99%E3%81%BF), [RENOTE](https://renote.net/articles/40346), [Superpixel](https://www.superpixel.com/article/595033/glitch-made-family-game-into-urban-horror-legend-here-comes-its-sequel) (the 36th) and a 2011 niconico upload (from the 37th); none says how it counts the days. Corrected: the freeze is deterministic and its day depends on the count, not on luck or hardware. Not explained yet: the reports of a freeze while saving.
+- Before us: the freeze-day reports in [ja.wikipedia](https://ja.wikipedia.org/wiki/%E3%81%BC%E3%81%8F%E3%81%AE%E3%81%AA%E3%81%A4%E3%82%84%E3%81%99%E3%81%BF), [RENOTE](https://renote.net/articles/40346), [Superpixel](https://www.superpixel.com/article/595033/glitch-made-family-game-into-urban-horror-legend-here-comes-its-sequel) (the 36th) and a 2011 niconico upload (from the 37th); none says how it counts the days. Corrected: the freeze is deterministic and its day depends on the count, not on luck or hardware. A lead for the reports of a freeze while saving, read in the code only: [the noise skins](#-the-familys-noise-skins-are-the-games-own-program) finding predicts an address error on a real console one or two nights earlier.
+- Hunt 2, run b9: after the error message, `pollhost` is a `break 1` at 0x8001872C; the processor reports a breakpoint (Cause 0x24) and the BIOS then loops at 0xBFC0D8E0 on an exception nobody handles.
 
 </details>
 
 ### 🧩 The day is one byte, and the diary cannot print 255
 
-The day counter is a single byte: after 255 it would go back to 0. No player can reach it by sleeping, since the game freezes on counter day 37. The diary's dates are 31 fixed pictures with no digits, so a diary page dated 8月255日, as in a 2023 video, cannot come from this disc's diary as it stands; it needs a memory edit or another program. This last point is our reading of the code, not a test.
+The day counter is a single byte: after 255 it goes back to 0, and that very night the game stops on a division by the day (see [day 255](#-day-255-254-crosses-on-the-calendar-254-stamps-on-the-radio-card)). No player can reach it by sleeping, since the game freezes on counter day 37. The diary's dates are 31 fixed pictures with no digits: with the day at 255 the diary shows "8月 日" with no number, so a diary page dated 8月255日, as in a 2023 video, does not come from this disc's diary. The one place where the code can draw 255 after "August" is an insect's capture label, which prints the stored day with as many digits as it needs: an insect caught on counter day 255 would read 8月255日. Whether the video shows such a label is open.
 
-Status: 🎮 partly checked: the garbled dates past the 31st were seen; the wrap and the 255 were read in the code.
+Status: 🎮 partly checked: the blank date of day 255 and the stop on day 0 were seen with memory edits; the capture label is read in the code.
 
 <details>
 <summary>Technical details</summary>
 
 - Every access to the live day is a byte load or store; the new-day routine `func_80019184` does `day++` with no bound. On day 0 the diary writes the byte before its list and `src/m3.c` divides by the day (`rand() % day`).
-- The memory card file name (`func_8007AEF4`) draws the day with two glyphs from a 13-entry list: from day 100 the tens place is a non-digit glyph, from day 130 it reads past the list.
+- The memory card file name (`func_8007AEF4`) draws the day with two glyphs from a 13-entry list: from day 100 the tens place is a non-digit glyph, from day 130 it reads past the list, into screen rectangles taken as string addresses, several outside memory.
+- Capture labels: catching an insect stores the live day byte (`src/ovl/musi/musi.c`, `unk_05` of the caught entry); the label prints it with the generic number routine `func_800400F8` (`src/m4.c`), which draws every significant digit.
+- Hunt 2, runs b6 and b9: the diary on counter days 39 to 255 shows the generic page with a blank date; its date entries point outside memory (0x03400018, 0x0C090111), so nothing is drawn.
 - Before us: the 8月255日 video ([YouTube](https://www.youtube.com/watch?v=qBqmd_0NluE)) and the guess that the day is one byte, in our [community notes](community-knowledge.md). Confirmed: one byte, wrapping. Still open: how that video was made.
+
+</details>
+
+## Glitches and the memory bugs behind them
+
+Every picture in this part comes from a table built for a fixed number of entries, read with a number past its end. The game then takes whatever bytes follow the table as an address, a position, a size or a file number.
+
+### 🆕 The family's noise skins are the game's own program
+
+From the players' 33rd, the family at breakfast wears speckled skins, then stripes over every body. Those stripes are not damaged textures from the disc: they are the console's memory, the system's own code and then the game's program, drawn as if it were a picture. They come from the diary. Each night past the 31st it looks up the day's date picture in a list of 31 entries; past the end it takes the first picture's header as an address, and copies what lives there into video memory, right where the family's skins are kept. The family's models stay loaded from day to day, so the damage stays and grows one step each night: nothing on the 32nd's page, a band of system code on the 33rd's, a block of the game's program on the 34th's.
+
+Status: 🎮 checked in the game: video memory watched as the diary closed, and the copied pixels found again in main memory.
+
+<p>
+<img src="img/game/glitch-family-program-bytes.png" alt="Breakfast on counter day 35: the family's bodies are covered in purple and red stripes made of program bytes" width="49%">
+<img src="img/game/glitch-diary-dates-day33-36.png" alt="The diary's date on counter days 33 to 36: blank, striped, striped, then a plain blue block" width="49%">
+</p>
+
+<details>
+<summary>Technical details</summary>
+
+- Date pictures: file 0x97 loaded at `D_8007CDF0` by the ZUKAN overlay (`func_8007A454`): a count (31), 31 pairs (offset, size), then the 31 TIM pictures. `func_8003FA20` turns only the 31 offsets into pointers. `func_8007A53C(i)` hands entry `i` to the TIM loader `func_80014C98`, image at VRAM (0x360, 0), colour table at (0x100, 0xF7). The diary shows `i = day - 2`, then `i = day - 1` after "yes" (`src/ovl/zukan/zukan.c`).
+- From `i = 31` the pointers are the first picture's header words:
+  - counter day 32, `i = 31`: 0x00000010, the TIM magic. Width and height read as 0, nothing is uploaded, the old date stays (the 8月31日 seen in hunt 1).
+  - counter day 33, `i = 32`: 0x0000020C, the TIM block length, a BIOS table. The image header is then found in system code at 0x80003110 (height 14), and 14 rows of it reach VRAM rows 0 to 13, x 500 to 1023.
+  - counter day 34, `i = 33`: 0x00010100, the colour table position, which mirrors 0x80010100, the executable's movie file names. The colour table's size is read from the text `TR\M` (0x5254 by 0x4D5C) and its pixels are the executable's bytes; VRAM rows 0 to about 24, x 256 to 831, fill with stripes.
+  - counter days 35 to 37: palette colours (0x67396F7B, 0x46314E73, 0x214A294A), outside memory: nothing is uploaded.
+- The family keeps texture page 0x0009 (VRAM 576, 0) and colour tables at VRAM (560, 0 to 16) from day 6 to counter day 35, at the same heap addresses; the model pool never overflows (`D_8002776C` = 0). Their skins are never sent again, so the overwritten area shows on them.
+- On a console, read in the code only: `func_80014C98` reads sizes with `lh` and `lw`. From the "yes" of counter day 34 the header lands on an odd address (0x4A4C51). The R3000A raises an address error there, which the emulator ignores: a console should stop one or two nights earlier than an emulator, while the diary saves. This fits the reports of a freeze "while saving" around the 33rd to 36th.
+- Hunt 2, runs b1 to b3 (diary of counter days 33 to 36, object and VRAM dumps on days 6, 34 and 35) and b5 (VRAM watch: rows 0 to 13 changed at the "yes" of counter day 33; their first pixels found in RAM at 0x8000350C and 0x8000752C). Not settled: why the band starts at x 500 when the picture is placed at x 864.
+- Before us: the 2006 live thread (the sister as a lower body only, the uncle all blue) and Superpixel's "broken family", in our [community notes](community-knowledge.md). New: the cause.
+
+</details>
+
+### 🆕 The empty house of the 32nd is the first day's layout
+
+On the first broken morning (the players' 32nd) the kitchen is empty and nobody sits at breakfast; the next morning the family is back. No data is missing: the house loads the layout of August 1st, the day Boku arrives in the afternoon, when there is no breakfast. Each room picks its layout from a 32-bit mask, one bit per day, and the processor's shift only reads the low 5 bits of the day number: counter day 33 counts as day 1, day 34 as day 2, and so on every 32 days.
+
+Status: 🎮 checked in the game.
+
+<p>
+<img src="img/game/glitch-kitchen-day1-layout.png" alt="The same kitchen on day 2 (family at breakfast), on counter day 33 (empty table, only Boku) and on counter day 34 (family back, some skins broken)" width="100%">
+</p>
+
+<details>
+<summary>Technical details</summary>
+
+- `func_80030CD0` (`src/m2_3.c`), called by `func_80017DB0` with the live day, keeps a map variant when `mask & (1 << (day - 1))` is not zero. MIPS `sllv` uses only the low 5 bits of the count, so day N acts as day ((N - 1) mod 32) + 1.
+- Kitchen `G020` (variant table loaded at `D_800278E8`): the breakfast layout `01` has mask 0xC4441102 (days 2, 9, 13, 19, 23, 27, 31 and bit 31); no unconditional entry has bit 0 (day 1), so the name keeps its default `000`.
+- Hunt 2, run b7, map name read from `D_80026C00` each morning: day 2 `G02001`, counter day 33 `G02000`, counter day 34 `G02001`.
+- Before us: "the house is empty" (Superpixel, the 2006 live thread), in our [community notes](community-knowledge.md). New: the cause.
+
+</details>
+
+### 🆕 Day 255: 254 crosses on the calendar, 254 stamps on the radio card
+
+Clear the missing outfit and the days run on: every morning from counter day 37 to 255 is a calm breakfast, the family in clean clothes, the diary on a page with no number in its date. The pause menu holds up less well. Its calendar crosses out one day per day lived, and the radio exercise card gets one stamp per day, both reading positions from lists of about 31 entries with no limit. On counter day 255 that is 254 red lines flying off the calendar and 254 stamps scattered over the whole screen, text included. The next night the day wraps to 0 and the game stops at "continue?": it divides by the day.
+
+Status: 🎮 checked in the game with memory edits (the day written through the album, the outfit bit cleared each night). A player cannot get there: the freeze of counter day 37 stops them first. On counter days 32 to 36, which players reach, the same code should add one to five stray marks (read in the code only).
+
+<p>
+<img src="img/game/glitch-day255-calendar.png" alt="Pause menu on counter day 255: red lines cross the calendar and run out over the desk" width="49%">
+<img src="img/game/glitch-day255-radio-card.png" alt="Radio exercise card on counter day 255: red stamps all over the screen, on the card, the frame and the text" width="49%">
+</p>
+
+<details>
+<summary>Technical details</summary>
+
+- Calendar `func_80042CBC` (`src/m4.c`): `day - 1` red lines from `D_80045D5C` (31 entries of 4 bytes, the line ends). Radio card `func_80041248`: `day - 1` stamps from `D_80045B8C` (30 entries). Neither count has a bound.
+- Getting past the freeze (runs b6 and b9): when the bedtime movie starts, bit 1 of the next day's outfit byte `D_80024B28[day + 1]` is cleared (counter day 37: 0x80024B4D 02 to 00; day 255: 0x80024C27 0F to 0D). Outfit bytes read past the list: days 32 to 63 `[bytes omitted]`, day 100 0x00, 128 0x3C, 200 0x03, 255 0x0F. Model 0's +50 outfit loads fine in the kitchen on days 40, 64, 200 and 255.
+- The menu was opened with real pad presses on counter day 255 (run b9); writing the menu mode directly froze the game (run b8).
+- Day 0: `func_80019184` (`src/m1.c`) does `day++` on a byte. During the night `func_800398B8` (`src/m3.c`) gives each new entry of three 20-slot lists a random day, `rand() % day + 1`; with the day at 0 the compiler's divide-by-zero check runs `break 7` at 0x80039A08. Run b10: breakpoint exception (Cause 0x24, EPC 0x80039A08) on the "continue?" box. A console takes the same exception.
+
+</details>
+
+### 🆕 The specimen box trusts every byte
+
+The box where Boku pins his insects has 150 slots: species, size, catch date, count. Nothing checks them when they are drawn. A size of 255 is labelled 255 mm; a slot with no date reads "caught on August 0th". A cursor past the 150th slot reads the game's own memory as specimens: slot 205 is a memory address, shown as a butterfly of 88 mm caught on August 13th. A species number past the 60th insect is worse: the box loads the next file on the disc as an insect model, and the game dies on the spot.
+
+Status: 🎮 checked in the game, every case with memory edits. No player action that writes such a slot was found; a damaged save is the only lead, not tested.
+
+<p>
+<img src="img/game/glitch-box-ghost-slot205.png" alt="Specimen box, slot 205 of 150: a butterfly label, 88 mm, caught on August 13th, read from a memory address" width="49%">
+<img src="img/game/glitch-box-255mm.png" alt="Specimen box: the same butterfly labelled 255 mm, caught on August 0th" width="49%">
+</p>
+
+<details>
+<summary>Technical details</summary>
+
+- Slots `D_80046F28`, 150 entries of 12 bytes: byte 0 the species (0x63 empty), byte 1 the size, byte 4 the count. The cursor `D_80046154` wraps to 0 to 149 through the box's own moves but is used with no bound. Cursor 204 reads 0x800478B8, the first of the two work-buffer pointers `D_800478B8` set by `func_80043468` (`src/m4.c`): its bytes read as species 16, 88 mm, day 13, and a count drawn as the capped "100" glyph.
+- Size: `func_8004522C` (`src/m4.c`) scales the model by `size * 4096 / 40`, 6.4 times at 255. The label printed 255mm; the model was not drawn in any zoom capture, normal sizes included, so the giant insect itself was not seen.
+- Species: the HHON overlay loads file `species + 0x36` (`func_800129E0`, `src/ovl/hhon/hhon.c`); files 0x36 to 0x72 are the insect models. Species 61 loads file 0x73, an image list: the model builder follows its header, 823 reads land outside memory and the emulator stops at 0x80059DA0 (hunt 2, run c3). In the zoom view the name lookup `func_800438F0(D_8007ED30, id)` counts end markers with no limit and walks past the name list: 115 writes to 0xFFFEFF00, then a jump to 0x00000D38 (run c5).
+- The diary pages of counter days 37 to 40 are written over `D_80046154`, this cursor (see [what the game reads after the 31st](#-what-the-game-reads-after-the-31st)); the freeze of day 37 comes first.
+- Hunt 2, run c4: slot bytes and cursor written in RAM, box opened as mode 10.
 
 </details>
 
@@ -178,7 +281,7 @@ Status: 📖 read in the code only; the one attempt in the emulator crashed.
 - `func_8002D23C` (`src/m2.c`) is the per-frame event runner, called through `func_80019790` while an event runs. Its print block (clock, "EVENT %d", "FLAG %d", one "[%02d,%02d]" per loaded character) runs only `if (D_800237F0 != 0)`. `D_800237F0` is 0 in the data and its only stores write 0 (`func_80020DA0`). It also gates hit-box drawing in `func_800204E0` and the editor `func_80022D94`.
 - A step mode toggled by START (`func_8002CB50`) is gated by `D_80025938`, also 0 in the data and only ever cleared.
 - TITLE overlay `func_80079EBC`: up and down pick from a list of 12 part names, start enters mode `index + 5`; its sub-screen `func_8007A108` asks for a map number and a day clamped to 1 to 31. No call and no pointer to it exists anywhere in the executable or the overlays.
-- Mode 17, a flag and clock editor (`func_8002367C`, `func_80034110`), is reachable only through a mode number taken from event data (`func_800313C4`); whether any event asks for it is open.
+- Mode 17, a flag and clock editor (`func_8002367C`, `func_80034110`: a cursor over the 256 event variables, the day, hour and minute, all clamped), is reachable only through a mode number taken from event data (`func_800313C4`); whether any event asks for it is open. Hunt 2, run c2: writing mode 17 overwrote the CPU's exception vector at 0x80000080 within one frame with graphics packet words, and the next exception stopped the emulator on a reserved instruction there, the same crash as the debug switch. Which write does it is open.
 - Hunt 1, run r12: 1 written to `D_800237F0` on day 1; the emulator stopped on a reserved instruction at the exception vector, where a development kit would have its handler.
 - Before us: no debug menu was known for the PS1 game; the PS2 sequel's is documented on [TCRF (archive)](https://web.archive.org/web/20221225065817/https://tcrf.net/Boku_no_Natsuyasumi_2:_Umi_no_Bouken_Hen). New.
 

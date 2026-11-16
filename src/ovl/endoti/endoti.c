@@ -51,12 +51,30 @@ void func_80011A98();
 void func_80013D34();
 s32 func_8002AAB0();
 void func_8002B560();
-s32 func_80079C64();
+typedef struct {
+    u8 pad_00[4];
+    u8 unk_04;
+    u8 unk_05;
+    u8 unk_06;
+    u8 pad_07[1];
+    s16 unk_08;
+    s16 unk_0A;
+    u8 unk_0C;
+    u8 unk_0D;
+    u16 unk_0E;
+    s16 unk_10;
+    s16 unk_12;
+} func_80079C64_t;
+s32 func_80079C64(func_80079C64_t *arg0);
 extern u8 D_800237E5;
 extern s32 D_800258F0;
 extern s32 D_80025B54;
 extern s32 D_800359D8;
 extern u16 D_80072766;
+extern u8 *D_8002593C;
+void func_80066530();
+void func_800560FC();
+void func_8005620C();
 
 void func_80079A20(s32 arg0) {
     func_80079A20_t sp10;
@@ -113,7 +131,45 @@ void func_80079AF8(void) {
     func_80053340(1);
 }
 
-INCLUDE_ASM("asm/ovl/endoti/nonmatchings/endoti", func_80079C64);
+s32 func_80079C64(func_80079C64_t *arg0) {
+    u8 *q;
+    func_80079C64_t *p;
+
+    func_80066530(arg0);
+    arg0->unk_04 = 0x80;
+    arg0->unk_05 = 0x80;
+    arg0->unk_06 = 0x80;
+    arg0->unk_08 = 0x17;
+    arg0->unk_0C = 0;
+    arg0->unk_0D = 0;
+    arg0->unk_0A = 0x5E;
+    arg0->unk_10 = 0x100;
+    arg0->unk_12 = 0x21;
+    arg0->unk_0E = 0x3C00;
+    func_800560FC(D_8002593C + 8, arg0);
+    q = (u8 *)arg0 + 0x14;
+    func_8005620C(q, 0, 1, 0x1A);
+    func_800560FC(D_8002593C + 8, q);
+    do {
+        p = (func_80079C64_t *)((u8 *)arg0 + 0x1C);
+        func_80066530(p);
+        p->unk_04 = 0x80;
+        p->unk_05 = 0x80;
+        p->unk_06 = 0x80;
+        p->unk_0C = 0;
+        p->unk_0D = 0;
+        p->unk_08 = 0x117;
+        p->unk_0A = 0x5E;
+        p->unk_10 = 0x14;
+        p->unk_12 = 0x21;
+        p->unk_0E = 0x3C00;
+        func_800560FC(D_8002593C + 8, p);
+    } while (0);
+    q = (u8 *)arg0 + 0x30;
+    func_8005620C(q, 0, 1, 0x1B);
+    func_800560FC(D_8002593C + 8, q);
+    return (s32)arg0 + 0x38;
+}
 
 void func_80079DAC(void) {
     s32 var_a0;

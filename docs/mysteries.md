@@ -8,14 +8,14 @@ Twenty questions about how the game works that the community has not settled and
   Answered: [the lamp cord](discoveries.md#-the-lamp-cord-one-cursor-move-forgets-to-check-the-hour).
 - [x] 2. Which menus lead into day 32? Ayabe names Summer memories; Dengeki adds Continue, while an earlier project measured that Continue on a cleared file goes back to the title. The answer fixes the exact trigger every guide copies.
   Answered: [Summer memories](discoveries.md#-summer-memories-sets-the-clock-to-the-32nd), not [Continue](discoveries.md#-continue-on-a-cleared-file-does-not-lead-to-the-32nd).
-- [ ] 3. What does the game read for day 32 and later from data built for 31 days: the diary page table kept in the save, the day masks that pick each map's variant, the per-day event checks? Players see an empty house, then broken people, then garbled diary text; the code should show which out-of-range read causes each one.
-  Partly answered: [what the game reads after the 31st](discoveries.md#-what-the-game-reads-after-the-31st); the empty kitchen and the noise textures are not explained yet.
+- [x] 3. What does the game read for day 32 and later from data built for 31 days: the diary page table kept in the save, the day masks that pick each map's variant, the per-day event checks? Players see an empty house, then broken people, then garbled diary text; the code should show which out-of-range read causes each one.
+  Answered: [what the game reads after the 31st](discoveries.md#-what-the-game-reads-after-the-31st), [the empty house](discoveries.md#-the-empty-house-of-the-32nd-is-the-first-days-layout) and [the noise skins](discoveries.md#-the-familys-noise-skins-are-the-games-own-program).
 - [ ] 4. Why is Boku stuck indoors at the start of day 32, and until when? The wiki says until 8:00, a 2013 video says a visit to the bath may be needed, a 2006 live thread simply went out; nobody explains it.
 - [x] 5. On which day does the game freeze, and in what code? Reports say the 33rd, 34th, 36th, 37th or 39th, "while saving", "after sleeping" or "at a meal"; the wiki marks it as needing checking, and the 34/36/39 trio first appears in a parody page. A deterministic answer, or the list of what makes it vary, would end ten years of conflicting reports.
-  Answered for the main route: [the freeze](discoveries.md#-the-freeze-is-not-random-an-outfit-that-does-not-exist); a freeze while saving is not explained yet.
+  Answered for the main route: [the freeze](discoveries.md#-the-freeze-is-not-random-an-outfit-that-does-not-exist); a freeze while saving has a lead read in the code only (an address error on a console, in [the noise skins](discoveries.md#-the-familys-noise-skins-are-the-games-own-program)).
 - [ ] 6. Does a save written after day 31 hurt the memory card or the other files on it? RENOTE says no save is lost, a walkthrough warns of card damage.
 - [x] 7. How far can the day counter go, and does it wrap? A 2023 video shows a diary dated 8月255日 without saying how it got there; if the counter is one byte, the next day is 0. If the freeze can be avoided "with a knack", as Dengeki says, the counter's size and every table indexed by the day set the true last day.
-  Answered: [one byte, and the diary cannot print 255](discoveries.md#-the-day-is-one-byte-and-the-diary-cannot-print-255); how the 8月255日 video was made is still open.
+  Answered: [one byte, and the diary cannot print 255](discoveries.md#-the-day-is-one-byte-and-the-diary-cannot-print-255); the wrap to 0 stops on a division by zero; an insect's capture label can print 255; how the 8月255日 video was made is still open.
 
 ## Other bugs and tricks
 

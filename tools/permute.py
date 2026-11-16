@@ -12,6 +12,7 @@ match, to confirm with tools/fmatch.py diff. Exit 0 when a score-0 candidate exi
 import argparse
 import glob
 import os
+import re
 import shlex
 import subprocess
 import sys
@@ -22,6 +23,24 @@ import fmatch  # noqa: E402
 
 PY = os.path.join(ROOT, ".venv", "bin", "python")
 PERMUTER = os.path.join(ROOT, "tools", "src", "decomp-permuter", "permuter.py")
+
+
+def paren_asm_operands(src):
+    """Wrap each asm operand expression in one more pair of parentheses.
+
+    The permuter's parser takes an asm operand as a unary expression, so `"r"(a + b)` from a
+    gte.h macro is a syntax error; `"r"((a + b))` is the same code for GCC and parses."""
+    out, i = [], 0
+    for m in re.finditer(r'"[=+&%]*[a-zA-Z]+"\s*\(', src):
+        if m.start() < i:
+            continue
+        depth, j = 1, m.end()
+        while depth:
+            depth += {"(": 1, ")": -1}.get(src[j], 0)
+            j += 1
+        out.append(src[i:m.end()] + "(" + src[m.end():j - 1] + "))")
+        i = j
+    return "".join(out) + src[i:]
 
 
 def compile_pipe(func):
@@ -36,7 +55,9 @@ def compile_pipe(func):
     if gcc:
         v["CC1"] = f"tools/gcc/{gcc}/cc1"
     return (f"{v['CPP']} {v['CPPFLAGS']} \"$IN\" | {v['CC1']} {v['CFLAGS']} | "
-            f"{v['MASPSX']} {v['MASPSXFLAGS']} | {PY} -I tools/sjis.py - | {v['AS']} {v['ASFLAGS']} -o \"$OUT\"")
+            f"{v['MASPSX']} {v['MASPSXFLAGS']} | {PY} -I tools/sjis.py - | "
+            # include_asm.h drops its macro.inc include under PERMUTER; GTE mnemonics need it
+            f"{{ echo '.include \"include/macro.inc\"'; cat; }} | {v['AS']} {v['ASFLAGS']} -o \"$OUT\"")
 
 
 def main():
@@ -58,7 +79,7 @@ def main():
                        cwd=ROOT, capture_output=True, text=True)
     if r.returncode:
         sys.exit(f"cpp failed: {r.stderr}")
-    open(os.path.join(work, "base.c"), "w").write(r.stdout)
+    open(os.path.join(work, "base.c"), "w").write(paren_asm_operands(r.stdout))
     sh = os.path.join(work, "compile.sh")
     open(sh, "w").write("#!/bin/bash\nset -o pipefail\nIN=$(realpath \"$1\"); OUT=$(realpath -m \"$3\")\n"
                         f"cd {shlex.quote(ROOT)}\n" + compile_pipe(func) + "\n")

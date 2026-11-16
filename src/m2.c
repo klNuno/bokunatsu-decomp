@@ -884,11 +884,61 @@ extern func_8002D23C_t D_80026C58[];
 void func_80017A5C();
 void func_80020BE8();
 void func_8002BFB0();
-void func_8002D8FC();
+void func_8002D8FC(void);
 void func_8002E624();
 void func_8002E964();
 void func_8002EB70();
 s32 abs(s32);
+typedef struct {
+    u8 pad_00[0x5C];
+    u16 unk_5C;
+    u16 unk_5E;
+    u8 pad_60[0x18];
+} func_8002CA0C_t;
+typedef struct {
+    s16 unk_00;
+    s16 unk_02;
+    s16 unk_04;
+    s16 unk_06;
+} func_8002CA0C_rect_t;
+void func_8002C944(u16 *arg0, u16 *arg1);
+void LoadImage();
+u16 *Krom2RawAdd();
+extern u8 D_80025940;
+extern func_8002CA0C_t D_80025950[];
+extern u16 D_800359F8[];
+extern s32 D_80035BF8;
+extern s32 D_80035BFC;
+typedef struct {
+    s16 unk_00;
+    s16 unk_02;
+    u8 unk_04;
+    u8 unk_05;
+    s16 unk_06;
+    s16 unk_08;
+    s16 unk_0A;
+    s16 unk_0C;
+    u16 unk_0E;
+    s16 unk_10;
+    u8 pad_12[2];
+    u8 unk_14;
+    u8 unk_15;
+} Struct_8002D8FC;
+typedef struct {
+    s32 unk_00;
+    s32 unk_04;
+    s32 unk_08;
+    u8 pad_0C[4];
+    s16 unk_10;
+    s16 unk_12;
+    s16 unk_14;
+    u8 pad_16[0x52];
+    u8 unk_68;
+} Struct_8002D8FC_2;
+void func_8001521C();
+void func_8001F588();
+s16 func_8003520C();
+u32 func_800352A4();
 
 INCLUDE_ASM("asm/main/nonmatchings/m2", func_8002A3A4);
 
@@ -1868,7 +1918,35 @@ void func_8002C944(u16 *arg0, u16 *arg1) {
     }
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/m2", func_8002CA0C);
+void func_8002CA0C(s32 arg0, s32 arg1, u8 *arg2) {
+    func_8002CA0C_rect_t sp10;
+    s16 idx;
+    s32 i;
+
+    idx = D_80025940;
+    DrawSync(0);
+    while (*arg2 != 0) {
+        D_80035BF8 = 0;
+        D_80035BF8 = *arg2 << 8;
+        D_80035BF8 |= arg2[1];
+        arg2 += 2;
+        D_80035BFC = (s32)Krom2RawAdd(D_80035BF8);
+        func_8002C944(D_800359F8, (u16 *)D_80035BFC);
+        sp10.unk_00 = D_80025950[idx ^ 1].unk_5C + arg0;
+        sp10.unk_02 = D_80025950[idx ^ 1].unk_5E + arg1;
+        sp10.unk_04 = 0x10;
+        sp10.unk_06 = 0x10;
+        LoadImage(&sp10, D_800359F8);
+        arg0 += 0x10;
+    }
+    DrawSync(0);
+    i = 0x258;
+    do {
+        pollhost();
+        VSync(0);
+        i--;
+    } while (i != 0);
+}
 
 void func_8002CB50(void) {
     func_8002CB50_t *p;
@@ -2245,7 +2323,106 @@ u8 *func_8002D7FC(u8 *arg0) {
     return D_80036340;
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/m2", func_8002D8FC);
+void func_8002D8FC(void) {
+    s32 i;
+    s32 j;
+    s32 bit;
+    s32 temp;
+    s32 temp2;
+    s16 *p;
+    Struct_8002D8FC *e;
+    Struct_8002D8FC_2 *obj;
+
+    for (i = 0; i < 20; i++) {
+        e = (Struct_8002D8FC *)&D_80036380[i];
+        if (e->unk_02 == 0) {
+            continue;
+        }
+        obj = (Struct_8002D8FC_2 *)D_80027778[e->unk_00];
+        if (obj == 0) {
+            continue;
+        }
+        for (j = 0; j < 16; j++) {
+            bit = 1 << j;
+            if (e->unk_02 & bit) {
+                switch (j) {
+                case 0:
+                    if (e->unk_05 == 0) {
+                        if ((s8)e->unk_04 >= 0) {
+                            func_80018134(obj->unk_68, 0);
+                            obj = (Struct_8002D8FC_2 *)D_80027778[e->unk_00];
+                            func_8001521C(obj, 0);
+                        } else {
+                            e->unk_04 = -e->unk_04;
+                        }
+                        switch (e->unk_0E) {
+                        case 0x8000:
+                            e->unk_06 = e->unk_0C;
+                            break;
+                        case 0x7FFF:
+                            e->unk_06 = func_800351D0((s32 *)obj, (s32 *)D_80027778[e->unk_0C]);
+                            break;
+                        default:
+                            e->unk_06 = func_8003520C(obj, &e->unk_0C);
+                            break;
+                        }
+                        e->unk_08 = obj->unk_10;
+                    }
+                    temp = e->unk_08;
+                    obj->unk_12 = obj->unk_10 = (u32)((((((e->unk_06 << 20) - (temp << 20)) >> 20) * e->unk_05 / e->unk_04) << 20) + (temp << 20)) >> 20;
+                    if (e->unk_04 == e->unk_05) {
+                        e->unk_02 &= ~bit;
+                    } else {
+                        e->unk_05++;
+                    }
+                    break;
+                    do {} while (0);
+                case 1:
+                    func_80018134(obj->unk_68, e->unk_15);
+                    obj = (Struct_8002D8FC_2 *)D_80027778[e->unk_00];
+                    func_8001521C(obj, e->unk_14);
+                    e->unk_02 &= ~bit;
+                    bit = j << 2;
+                case 2:
+                    p = &e->unk_0C;
+                    obj->unk_12 = func_8003520C(obj, p);
+                    if (func_800352A4(obj, p) <= (u32)(e->unk_0A * e->unk_0A)) {
+                        obj->unk_00 = e->unk_0C << 4;
+                        obj->unk_08 = e->unk_10 << 4;
+                        e->unk_02 &= ~bit;
+                        obj->unk_14 = 0;
+                        obj->unk_12 = obj->unk_10;
+                        break;
+                    }
+                    obj->unk_14 = e->unk_0A;
+                    func_8001F588(obj);
+                    break;
+                case 3:
+                    temp = (s16)e->unk_0E << 4;
+                    temp2 = temp - obj->unk_04;
+                    if (temp2 < 0) {
+                        temp2 = obj->unk_04 - temp;
+                    }
+                    if (temp2 <= e->unk_0A) {
+                        obj->unk_04 = temp;
+                        e->unk_02 &= ~bit;
+                        obj->unk_14 = 0;
+                        break;
+                    }
+                    if (temp < obj->unk_04) {
+                        obj->unk_04 = obj->unk_04 - e->unk_0A;
+                    } else {
+                        obj->unk_04 = obj->unk_04 + e->unk_0A;
+                    }
+                    obj->unk_14 = 0x70;
+                    func_8001F588(obj);
+                    break;
+                }
+                break;
+            }
+        }
+    }
+}
 
 INCLUDE_RODATA("asm/main/nonmatchings/m2", D_80029D94);
 
