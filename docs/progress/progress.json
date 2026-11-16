@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "commit": "98c22d8",
+ "commit": "f756d15",
  "tracked_tree_dirty": true,
  "metric": "Code bytes of each function (.text of the link maps), executable and overlays. asm: still assembly; c: matching C with names left to find; read: every name ours.",
  "totals": {
@@ -8,12 +8,12 @@
   "game_bytes": 390392,
   "levels": {
    "asm": {
-    "functions": 68,
-    "bytes": 47444
+    "functions": 64,
+    "bytes": 43972
    },
    "c": {
-    "functions": 1316,
-    "bytes": 342948
+    "functions": 1320,
+    "bytes": 346420
    },
    "read": {
     "functions": 0,
@@ -21,10 +21,10 @@
    }
   },
   "unknowns": {
-   "unk_fields": 3952,
-   "m2c_names": 1919,
-   "d_globals": 4712,
-   "func_calls": 2501
+   "unk_fields": 3964,
+   "m2c_names": 1925,
+   "d_globals": 4769,
+   "func_calls": 2521
   },
   "sony_symbols": 488,
   "sony_bytes": 88884
@@ -3228,7 +3228,11 @@
      "name": "func_80022D94",
      "address": "0x80022D94",
      "bytes": 1744,
-     "level": "asm"
+     "unk_fields": 7,
+     "m2c_names": 0,
+     "d_globals": 14,
+     "func_calls": 2,
+     "level": "c"
     },
     {
      "name": "func_80023464",
@@ -3846,19 +3850,31 @@
      "name": "func_8002D23C",
      "address": "0x8002D23C",
      "bytes": 1180,
-     "level": "asm"
+     "unk_fields": 4,
+     "m2c_names": 1,
+     "d_globals": 28,
+     "func_calls": 18,
+     "level": "c"
     },
     {
      "name": "func_8002D6D8",
      "address": "0x8002D6D8",
      "bytes": 292,
-     "level": "asm"
+     "unk_fields": 1,
+     "m2c_names": 3,
+     "d_globals": 11,
+     "func_calls": 0,
+     "level": "c"
     },
     {
      "name": "func_8002D7FC",
      "address": "0x8002D7FC",
      "bytes": 256,
-     "level": "asm"
+     "unk_fields": 0,
+     "m2c_names": 2,
+     "d_globals": 4,
+     "func_calls": 0,
+     "level": "c"
     },
     {
      "name": "func_8002D8FC",
