@@ -43,6 +43,11 @@ The Back button itself is drawn until 21:59. From 22:00 the cord is the only way
 
 Status: 🎮 checked in the game, at noon (cord hidden, cursor on its spot, bedtime movie played) and at 20:00 (cord drawn, cursor on it).
 
+<p>
+<img src="img/game/august32-cord-noon-cursor.png" alt="Diary at noon: no cord drawn, yet the pointing hand sits on its spot at the top left" width="49%">
+<img src="img/game/august32-cord-evening.png" alt="Diary at 20:00: the cord is drawn at the top left and the hand is on it" width="49%">
+</p>
+
 <details>
 <summary>Technical details</summary>
 
@@ -59,6 +64,10 @@ Status: 🎮 checked in the game, at noon (cord hidden, cursor on its spot, bedt
 The album on the title screen (夏休みの思い出) opens the diary of a cleared file. To let you leaf through all 31 pages, it sets the clock to noon on day 32 and shows the 31st's page first. The diary then works as on any other day, cord bug included: go to bed from there and the game runs a normal night on day 32. Answer "no" to saving, "yes" to going on, and the morning of day 33 starts at 7:00.
 
 Status: 🎮 checked in the game, with the album's clock writes made by hand on a new game (no cleared save was used).
+
+<p>
+<img src="img/game/august32-diary-day32-date31.png" alt="After going to bed on day 32: the first day's page, dated August 31st" width="49%">
+</p>
 
 <details>
 <summary>Technical details</summary>
@@ -89,7 +98,12 @@ Status: 📖 read in the code only (no cleared save was at hand to test it).
 
 Ayabe said the game simply keeps running with no data for the 32nd. Here is which data. The diary keeps one page per day in a 31-byte list and one date picture per day in a 31-picture file: on the 32nd and later, the page is written into the bytes after the list and the date shown is a stale or broken picture (the first bugged night shows 8月31日 again, later ones a broken digit or a block of noise). Each morning, the day also picks each family member's outfit from a 32-entry list; past it, the game reads the next list in memory, which ends in [the freeze](#-the-freeze-is-not-random-an-outfit-that-does-not-exist). The weather, the per-day event flags and the calendar's crosses also read past their lists.
 
-Status: 🎮 partly checked: the diary page and the date picture of the first bugged night were seen; the other reads are from the code.
+Status: 🎮 partly checked: the diary pages and dates of counter days 32 to 34 were seen; the other reads are from the code.
+
+<p>
+<img src="img/game/august32-diary-day33.png" alt="Diary on counter day 33: the date's number is a broken glyph" width="49%">
+<img src="img/game/august32-diary-day34.png" alt="Diary on counter day 34: noise around the book, the date's number is a block of noise" width="49%">
+</p>
 
 <details>
 <summary>Technical details</summary>
@@ -111,6 +125,16 @@ Players report the freeze on the 33rd, 34th, 36th, 37th or 39th. On the main rou
 The mornings before it match the reports: on counter day 33 the kitchen is empty, on day 34 the family is back at breakfast with some bodies wrongly textured, on day 36 most of them are covered in noise.
 
 Status: 🎮 checked in the game, twice: once sleeping day after day from day 32, once jumping straight to day 36. Both froze on the morning of counter day 37 with the same error.
+
+<p>
+<img src="img/game/august32-day33-kitchen.png" alt="Counter day 33, morning: the kitchen and the breakfast table are empty, only Boku is there" width="32%">
+<img src="img/game/august32-day34-breakfast.png" alt="Counter day 34, breakfast: the family is back, some bodies wrongly textured" width="32%">
+<img src="img/game/august32-day36-breakfast.png" alt="Counter day 36, breakfast: most of the family is covered in noise" width="32%">
+</p>
+<p>
+<img src="img/game/august32-day37-wakeup-movie.png" alt="The wake-up movie that plays just before counter day 37 loads" width="49%">
+<img src="img/game/august32-day37-frozen.png" alt="Counter day 37: black screen after the model loader's error, for good" width="49%">
+</p>
 
 <details>
 <summary>Technical details</summary>
