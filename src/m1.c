@@ -1,4 +1,5 @@
 #include "common.h"
+#include "gte.h"
 
 typedef struct {
     s32 unk_00 : 10;
@@ -323,7 +324,7 @@ typedef struct {
 } func_80019AE0_t;
 s32 func_80019AE0(func_80019AE0_t *arg0);
 s32 func_80012B10(s32 arg0);
-void func_80012B4C();
+void func_80012B4C(void);
 void func_80017AD4();
 s32 func_8001FAE8(char *arg0);
 extern u8 D_80028FB0[];
@@ -1239,7 +1240,7 @@ void func_8005DDA8();
 void SetGraphDebug();
 void func_800525FC();
 void func_800124EC();
-void func_800123E8();
+void func_800123E8(void);
 void VSyncCallback();
 extern Struct_80010000 D_80010000;
 extern s32 D_80068AF0;
@@ -1819,6 +1820,11 @@ extern s32 D_80024B8C;
 extern u8 D_80024B98[];
 extern u8 D_80024B9C[];
 void func_800153A8();
+extern s16 D_80025884[];
+s32 func_8005D1D4();
+void func_800128AC();
+void func_80012BA0();
+void func_80013308(void);
 
 void func_80011A50(void) {
     if ((D_800258E0 == D_800258F4) || (D_800258E0 == D_800258F8)) {
@@ -2082,7 +2088,10 @@ void func_8001218C(void) {
     func_80014C60();
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/m1", func_800123E8);
+void func_800123E8(void) {
+    gte_ctc2(0x2AB, 29);
+    gte_ctc2(0x200, 30);
+}
 
 void func_80012400(void) {
     func_8005DE3C();
@@ -2266,7 +2275,18 @@ s32 func_80012B10(s32 arg0) {
     return ret;
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/m1", func_80012B4C);
+void func_80012B4C(void) {
+    if (D_80023830 != 0) {
+        if (func_8005D1D4() == -1) {
+            while (1) {
+                pollhost();
+            }
+        }
+    } else {
+        func_800128AC();
+        func_80012BA0();
+    }
+}
 
 void func_80012BA0(void) {
     u8 result[8];
@@ -2609,7 +2629,11 @@ void func_8001369C(void) {
     func_80019478();
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/m1", func_80013770);
+void func_80013770(void) {
+    SetSpadStack(0x1F8003FC);
+    func_80013308();
+    ResetSpadStack();
+}
 
 void func_800137B4(void) {
     func_8007A41C();
@@ -7929,7 +7953,14 @@ void func_80022C98(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/m1", func_80022D64);
+s32 func_80022D64(s32 arg0) {
+    s32 ret;
+
+    gte_ldv0(&D_80025884[arg0 * 4]);
+    gte_rtps();
+    gte_mfc2(ret, 14);
+    return ret;
+}
 
 INCLUDE_RODATA("asm/main/nonmatchings/m1", D_80011A2C);
 
