@@ -58,6 +58,7 @@ def write_loose(folder, sym, stext):
     body = ".section .rodata\n\n" + m.group(0)
     p = os.path.join(folder, sym + ".s")
     if not os.path.exists(p) or open(p, encoding="utf-8").read() != body:
+        os.makedirs(folder, exist_ok=True)  # a unit with no function left in asm has no folder from splat
         open(p, "w", encoding="utf-8").write(body)
 
 

@@ -210,7 +210,7 @@ void func_80015A24();
 s32 func_80015DE4();
 s32 func_80016C98();
 void func_8001EA38();
-void func_8007BC40();
+void func_8007BC40(void);
 void func_8007E328(void);
 void func_8002B4E4();
 extern u8 D_80035E48[];
@@ -703,6 +703,25 @@ typedef struct {
     s16 unk_0C;
 } func_8007BB4C_t2;
 void func_8001A2EC();
+typedef struct {
+    s32 unk_00;
+    s32 unk_04;
+    s32 unk_08;
+    u8 pad_0C[4];
+    s16 unk_10;
+    u8 pad_12[6];
+    s16 unk_18;
+    s16 unk_1A;
+    s16 unk_1C;
+    u8 pad_1E[2];
+    s32 unk_20;
+} func_8007F8B4_t;
+typedef struct {
+    s16 unk_00;
+    s16 unk_02;
+} D_8006B080_t;
+extern D_8006B080_t D_8006B080[];
+u8 *func_8007FAC0();
 
 void func_8007A100(void) {
     s32 temp;
@@ -1332,7 +1351,51 @@ s32 func_8007BB4C(void) {
     return ret;
 }
 
-INCLUDE_ASM("asm/ovl/tako/nonmatchings/tako", func_8007BC40);
+void func_8007BC40(void) {
+    s32 temp;
+    s32 temp2;
+    s32 temp3;
+    s32 temp4;
+    s32 *temp5;
+
+    func_8001A2EC(&D_80080CE0, 0x11);
+    temp3 = 0;
+    temp4 = 40;
+    temp = 10;
+    gte_mtc2(temp, 9);
+    gte_mtc2(temp3, 10);
+    gte_mtc2(temp4, 11);
+    gte_rtirtr();
+    gte_mfc2(temp2, 9);
+    gte_mfc2(temp3, 10);
+    gte_mfc2(temp4, 11);
+    gte_SetRotMatrix(&D_80026B80);
+    gte_SetTransMatrix(&D_80026B80);
+    temp2 = (temp3 << 16) | (temp2 & 0xFFFF);
+    gte_mtc2(temp2, 0);
+    gte_mtc2(temp4, 1);
+    gte_rtps();
+    gte_stSXY2(temp2);
+    temp3 = temp2 >> 16;
+    temp = temp2 << 16;
+    temp5 = (s32 *) &D_80080C00;
+    temp5[0] = temp >> 16;
+    temp5[1] = temp3;
+    func_8001A2EC(&D_80080CE0, 0x16);
+    gte_cfc2(temp2, 5);
+    gte_cfc2(temp3, 6);
+    gte_cfc2(temp4, 7);
+    gte_SetRotMatrix(&D_80026B80);
+    gte_SetTransMatrix(&D_80026B80);
+    temp2 = (temp3 << 16) | (temp2 & 0xFFFF);
+    gte_mtc2(temp2, 0);
+    gte_mtc2(temp4, 1);
+    gte_rtps();
+    gte_stSXY2(temp2);
+    temp3 = temp2 >> 16;
+    temp5[2] = (s16) temp2;
+    temp5[3] = temp3;
+}
 
 void func_8007BDD8(void) {
     u8 *p = (u8 *)&D_80080CE0;
@@ -2620,7 +2683,61 @@ void func_8007F800(func_8007F800_arg0_t *arg0) {
     func_800533D8(0);
 }
 
-INCLUDE_ASM("asm/ovl/tako/nonmatchings/tako", func_8007F8B4);
+u8 *func_8007F8B4(arg0, arg1, arg2, arg3)
+    func_8007F8B4_t *arg0;
+    s32 arg1;
+    s16 arg2;
+    s16 arg3;
+{
+    s32 *temp_t1;
+    s32 temp_v0;
+    s32 temp_v1;
+    s32 temp_t0;
+    D_8006B080_t *temp;
+    s32 temp_vx;
+    s32 temp_vy;
+    s32 temp_vz;
+    s32 temp_c;
+
+    temp_t1 = (s32 *) 0x1F800000;
+    gte_SetRotMatrix(&D_80026B80);
+    gte_SetTransMatrix(&D_80026B80);
+    temp_vx = arg0->unk_00 >> 4;
+    temp_vy = arg0->unk_04 >> 4;
+    temp_vx = (temp_vy << 16) | (temp_vx & 0xFFFF);
+    gte_ldVXYZ0(temp_vx, arg0->unk_08 >> 4);
+    gte_rtps();
+    gte_stsxy(&arg0->unk_20);
+    gte_stIR123(temp_v0, temp_v1, temp_t0);
+    arg0->unk_18 = temp_v0;
+    gte_ctc2(temp_v0, 5);
+    arg0->unk_1A = temp_v1;
+    gte_ctc2(temp_v1, 6);
+    arg0->unk_1C = temp_t0;
+    gte_ctc2(temp_t0, 7);
+    temp = D_8006B080;
+    temp_vz = arg0->unk_10;
+    temp_vz &= 0xFFF;
+    temp_t0 = temp[temp_vz].unk_00;
+    temp_c = temp[temp_vz].unk_02;
+    temp_t1[2] = 0x1000;
+    temp_t1[1] = temp_t0;
+    temp_t0 = -temp_t0;
+    temp_t1[0] = temp_c;
+    temp_t1[3] = temp_t0;
+    temp_t1[4] = temp_c;
+    gte_ldclmv(temp_t1);
+    gte_rtir();
+    gte_stclmv(temp_t1);
+    gte_ldclmv(0x1F800002);
+    gte_rtir();
+    gte_stclmv(0x1F800002);
+    gte_ldclmv(0x1F800004);
+    gte_rtir();
+    gte_stclmv(0x1F800004);
+    gte_SetRotMatrix(temp_t1);
+    return (u8 *)(temp_vy = (s32)func_8007FAC0(arg0, arg1, arg2, arg3));
+}
 
 INCLUDE_ASM("asm/ovl/tako/nonmatchings/tako", func_8007FAC0);
 

@@ -98,15 +98,20 @@ ASFLAGS_cont := -G8
 CFLAGS_pcfile := -G100
 MASPSXFLAGS_pcfile := -G8
 ASFLAGS_pcfile := -G8
+# ASPSX never takes an address through $gp, GNU as -G8 does: write each `la` out as lui/addiu.
+LA_EXPAND_repeat := 1
+LA_EXPAND_cont := 1
+LA_EXPAND_pcfile := 1
 GCC_VER_lz := 2.7.2-psx
 
 # A C unit includes asm/ files (INCLUDE_ASM, INCLUDE_RODATA) that make cannot see: depending on
 # linker/boku.ld rebuilds every unit after make split. sjis.py inlines those files in Shift-JIS.
 # Per-unit settings (CFLAGS_pcfile := -G100, GCC_VER_lz := 2.7.2-psx): GCC_VER_<unit> picks its cc1;
-# CFLAGS_<unit>, MASPSXFLAGS_<unit> and ASFLAGS_<unit> come last and win.
+# CFLAGS_<unit>, MASPSXFLAGS_<unit> and ASFLAGS_<unit> come last and win; LA_EXPAND_<unit> adds
+# tools/la_expand.py after maspsx.
 $(BUILD)/%.c.o: %.c linker/boku.ld Makefile
 	@mkdir -p $(@D)
-	$(CPP) $(CPPFLAGS) $< | $(if $(GCC_VER_$(*F)),tools/gcc/$(GCC_VER_$(*F))/cc1,$(CC1)) $(CFLAGS) $(CFLAGS_$(*F)) | $(MASPSX) $(MASPSXFLAGS) $(MASPSXFLAGS_$(*F)) | $(PYTHON) -I tools/sjis.py - | $(AS) $(ASFLAGS) $(ASFLAGS_$(*F)) -o $@
+	$(CPP) $(CPPFLAGS) $< | $(if $(GCC_VER_$(*F)),tools/gcc/$(GCC_VER_$(*F))/cc1,$(CC1)) $(CFLAGS) $(CFLAGS_$(*F)) | $(MASPSX) $(MASPSXFLAGS) $(MASPSXFLAGS_$(*F)) $(if $(LA_EXPAND_$(*F)),| $(PYTHON) -I tools/la_expand.py) | $(PYTHON) -I tools/sjis.py - | $(AS) $(ASFLAGS) $(ASFLAGS_$(*F)) -o $@
 
 # splat writes the game's Shift-JIS strings as UTF-8: encode them back before assembling.
 $(BUILD)/asm/%.s.o: asm/%.s

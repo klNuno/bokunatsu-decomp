@@ -621,7 +621,7 @@ typedef struct {
 void func_800811DC(void);
 void func_80081238(u8 arg0, u8 arg1);
 void func_800819E0();
-void func_80081AA8();
+void func_80081AA8(void);
 extern u16 D_8007277E;
 void func_80087C28(Struct_80087C28 *arg0);
 void func_80066500();
@@ -2103,7 +2103,39 @@ void func_800819E0(void) {
     D_800258E0 = temp;
 }
 
-INCLUDE_ASM("asm/ovl/musi/nonmatchings/musi_2", func_80081AA8);
+void func_80081AA8(void) {
+    s32 temp;
+    u8 temp2;
+    u8 *temp3;
+    u8 *temp4;
+    M81 *temp5;
+
+    temp = D_8008F088.unk_00;
+    if (temp != 0x63) {
+        temp2 = D_8008F088.unk_01;
+    } else {
+        temp = 0x17;
+        temp2 = 0;
+    }
+    temp3 = (u8 *)D_800258E0;
+    D_8008F26C = temp3;
+    func_800129E0((u8)temp + 0x36, temp3);
+    temp = func_80012D64(0xDF);
+    temp3 += temp;
+    D_8008F274 = temp3;
+    func_800129E0(temp2 + 0xD3, temp3);
+    temp3 += func_80012D64(0xDF);
+    func_80081608(1);
+    temp5 = &D_8008F1D8;
+    temp4 = D_8008F274 + *(s32 *)(D_8008F274 + 4);
+    *(u8 **)&temp5->pad_00[0x40] = temp4;
+    *(u16 *)&temp5->pad_00[0x48] = *(u16 *)temp4;
+    func_8001521C(temp5, 0);
+    temp3 = (u8 *)func_800159F8(temp5, temp3);
+    func_80015DA4();
+    temp5->unk_4E = 5;
+    D_800258E0 = (s32)temp3;
+}
 
 void func_80081BA4(void) {
     D_8008F0E8[0] += 0x32;

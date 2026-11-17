@@ -51,11 +51,12 @@ def compile_pipe(func):
         extra = fmatch.make_var(f"{n}_{unit}", [])
         if extra:
             v[n] += " " + extra
+    la = f"| {PY} -I tools/la_expand.py " if fmatch.make_var(f"LA_EXPAND_{unit}", []) else ""
     gcc = fmatch.make_var(f"GCC_VER_{unit}", [])
     if gcc:
         v["CC1"] = f"tools/gcc/{gcc}/cc1"
     return (f"{v['CPP']} {v['CPPFLAGS']} \"$IN\" | {v['CC1']} {v['CFLAGS']} | "
-            f"{v['MASPSX']} {v['MASPSXFLAGS']} | {PY} -I tools/sjis.py - | "
+            f"{v['MASPSX']} {v['MASPSXFLAGS']} {la}| {PY} -I tools/sjis.py - | "
             # include_asm.h drops its macro.inc include under PERMUTER; GTE mnemonics need it
             f"{{ echo '.include \"include/macro.inc\"'; cat; }} | {v['AS']} {v['ASFLAGS']} -o \"$OUT\"")
 

@@ -8,7 +8,7 @@ void func_80015900(void *);
 s32 func_80015DE4(void *, s32);
 extern s32 D_800258F0;
 extern s32 D_8003E4A0;
-s32 func_8003AF9C(void *, s32, void *);
+s32 func_8003AF9C(void *arg0, s32 arg1, void *arg2);
 extern s32 D_8003E308;
 extern u8 D_8003E338;
 extern s32 D_8003E408;
@@ -594,6 +594,66 @@ typedef struct {
     s16 unk_12;
 } func_8003BD5C_t;
 void func_8001A2EC();
+typedef struct {
+    s32 unk_00;
+    s32 unk_04;
+    s32 unk_08;
+    u8 pad_0C[4];
+    s16 unk_10;
+    u8 pad_12[6];
+    s16 unk_18;
+    s16 unk_1A;
+    s16 unk_1C;
+    u8 pad_1E[2];
+    s32 unk_20;
+} func_8003AF9C_s;
+extern u8 D_80026B80[];
+extern s32 D_8006B080[];
+void ScaleMatrix();
+s32 func_80015FE4();
+extern s16 D_8003DB08;
+typedef struct {
+    u16 unk_00;
+    u16 unk_02;
+    u16 unk_04;
+    u16 unk_06;
+    u16 unk_08;
+    u16 unk_0A;
+    u16 unk_0C;
+    u16 unk_0E;
+    u16 unk_10;
+    u16 unk_12;
+    u16 unk_14;
+    u16 unk_16;
+    s32 unk_18;
+} func_80036DE0_t;
+typedef struct {
+    u8 pad_00[3];
+    u8 unk_03;
+    u8 unk_04;
+    u8 unk_05;
+    u8 unk_06;
+    u8 unk_07;
+    s16 unk_08;
+    s16 unk_0A;
+    u8 unk_0C;
+    u8 unk_0D;
+    u16 unk_0E;
+    s16 unk_10;
+    s16 unk_12;
+    u8 unk_14;
+    u8 unk_15;
+    u16 unk_16;
+    s16 unk_18;
+    s16 unk_1A;
+    u8 unk_1C;
+    u8 unk_1D;
+    u8 pad_1E[2];
+    s16 unk_20;
+    s16 unk_22;
+    u8 unk_24;
+    u8 unk_25;
+} func_80036DE0_prim_t;
 
 void func_80036780(void) {
     s16 i;
@@ -748,7 +808,127 @@ void func_80036BEC(s32 arg0, func_80036BEC_arg1_t *arg1, s32 arg2, s32 arg3) {
     AddPrim(arg0, temp);
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/m3", func_80036DE0);
+void func_80036DE0(arg0, arg1, arg2, arg3)
+    func_80036DE0_t *arg0;
+    s32 arg1;
+    s16 arg2;
+    s16 arg3;
+{
+    func_80036DE0_prim_t *temp_a1;
+    s32 temp_s5;
+    s32 var_fp;
+    s32 temp;
+    u16 temp_s6;
+    u16 temp_s7;
+    u16 temp_s1;
+    u16 temp_s2;
+    u16 sp18;
+    u16 sp20;
+    u16 temp_s3;
+    u16 sp28;
+    u8 temp_s4;
+    u8 temp_s2_2;
+    u16 temp_a2_3;
+
+    temp_s6 = arg0->unk_00;
+    temp_s7 = arg0->unk_02;
+    temp_s1 = arg0->unk_04;
+    temp_s2 = arg0->unk_06;
+    sp18 = arg0->unk_08;
+    sp20 = arg0->unk_0A;
+    temp_s3 = arg0->unk_0C;
+    sp28 = arg0->unk_0E;
+    if (arg2 == 1) {
+        arg0->unk_18 = (u8)arg0->unk_18;
+        if (arg0->unk_18 < 0x80) {
+            var_fp = arg0->unk_18;
+        } else {
+            var_fp = 0xFF - arg0->unk_18;
+        }
+        arg0->unk_18 += 2;
+    } else {
+        if (arg2 == 0) {
+            arg0->unk_18 = (u8)arg0->unk_18;
+            if (arg0->unk_18 < 0x80) {
+                arg0->unk_18 += 2;
+            }
+        } else if (arg2 == 2) {
+            temp = (rsin(D_8003DB08) * 0x60) >> 12;
+            do {
+                var_fp = (temp < 0 ? -temp : temp) + 0x20;
+                D_8003DB08 += 0x20;
+                goto block_1;
+            } while (0);
+        } else {
+            arg0->unk_18 = (u8)arg0->unk_18;
+            if (arg0->unk_18 > 0) {
+                arg0->unk_18 -= 4;
+            } else {
+                arg0->unk_18 = 0;
+            }
+        }
+        var_fp = arg0->unk_18;
+    }
+block_1:
+    temp_s4 = temp_s6 + temp_s1;
+    temp_s2_2 = temp_s7 + temp_s2;
+    temp_a1 = (func_80036DE0_prim_t *)D_800258F0;
+    temp_s5 = D_8002593C + 4;
+    D_800258F0 += 0x28;
+    temp_a1->unk_03 = 9;
+    temp_a1->unk_07 = 0x2E;
+    temp_a1->unk_04 = var_fp;
+    temp_a1->unk_05 = var_fp;
+    temp_a1->unk_06 = var_fp;
+    temp_a1->unk_0C = temp_s6;
+    temp_a1->unk_0D = temp_s7;
+    temp_a1->unk_14 = temp_s4;
+    temp_a1->unk_15 = temp_s7;
+    temp_a1->unk_1C = temp_s6;
+    temp_a1->unk_1D = temp_s2_2;
+    temp_a1->unk_24 = temp_s4;
+    temp_a1->unk_25 = temp_s2_2;
+    temp_a1->unk_08 = sp18;
+    temp_a1->unk_0A = sp20;
+    temp_a1->unk_10 = sp18 + temp_s3;
+    temp_a1->unk_12 = sp20;
+    temp_a1->unk_18 = sp18;
+    temp_a1->unk_1A = sp20 + sp28;
+    temp_a1->unk_20 = sp18 + temp_s3;
+    temp_a1->unk_22 = sp20 + sp28;
+    temp_a1->unk_16 = ((arg3 & 3) << 7) | (u16)(((s16)(arg0->unk_12 & 0x100) >> 4) | 0x20) |
+                ((arg0->unk_10 & 0x3FF) >> 6) | ((arg0->unk_12 & 0x200) << 2);
+    temp_a1->unk_0E = (arg0->unk_16 << 6) | ((arg0->unk_14 >> 4) & 0x3F);
+    AddPrim(temp_s5, temp_a1);
+    temp_a1 = (func_80036DE0_prim_t *)D_800258F0;
+    D_800258F0 += 0x28;
+    temp_a1->unk_03 = 9;
+    temp_a1->unk_07 = 0x2E;
+    temp_a1->unk_04 = var_fp;
+    temp_a1->unk_05 = var_fp;
+    temp_a1->unk_06 = var_fp;
+    temp_a1->unk_0C = temp_s6;
+    temp_a1->unk_0D = temp_s7;
+    temp_a1->unk_14 = temp_s4;
+    temp_a1->unk_15 = temp_s7;
+    temp_a1->unk_1C = temp_s6;
+    temp_a1->unk_1D = temp_s2_2;
+    temp_a1->unk_24 = temp_s4;
+    temp_a1->unk_25 = temp_s2_2;
+    temp_a1->unk_08 = sp18;
+    temp_a1->unk_0A = sp20;
+    temp_a1->unk_10 = sp18 + temp_s3;
+    temp_a1->unk_12 = sp20;
+    temp_a1->unk_18 = sp18;
+    temp_a1->unk_1A = sp20 + sp28;
+    temp_a1->unk_20 = sp18 + temp_s3;
+    temp_a1->unk_22 = sp20 + sp28;
+    temp_a2_3 = arg0->unk_12;
+    temp_a1->unk_16 = ((arg3 & 3) << 7) | (u16)(((s16)(temp_a2_3 & 0x100) >> 4) | 0x40) |
+                ((arg0->unk_10 & 0x3FF) >> 6) | ((temp_a2_3 & 0x200) << 2);
+    temp_a1->unk_0E = 0x43D0;
+    AddPrim(temp_s5, temp_a1);
+}
 
 void func_80037114(s16 arg0, s16 arg1) {
     D_8003E108.unk_00 = 0;
@@ -2314,7 +2494,54 @@ void func_8003AF54(void) {
     func_80015900(D_8003E348);
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/m3", func_8003AF9C);
+s32 func_8003AF9C(void *arg0, s32 arg1, void *arg2) {
+    func_8003AF9C_s *p;
+    s32 temp_v0;
+    s32 temp_v1;
+    s32 temp_a2;
+    s32 temp2;
+    s32 temp3;
+    s16 *temp;
+    s32 *spad;
+    s32 *tbl;
+
+    p = arg0;
+    spad = (s32 *)0x1F800000;
+    gte_SetRotMatrix(D_80026B80);
+    gte_SetTransMatrix(D_80026B80);
+    temp3 = p->unk_04 >> 4;
+    temp_a2 = p->unk_00 >> 4;
+    temp_a2 = (temp3 << 16) | (temp_a2 & 0xFFFF);
+    gte_ldVXYZ0(temp_a2, p->unk_08 >> 4);
+    gte_rtps();
+    gte_swc2(14, 0, &p->unk_20);
+    gte_mfc2(temp_v0, 9);
+    gte_mfc2(temp_v1, 10);
+    gte_mfc2(temp_a2, 11);
+    p->unk_18 = temp_v0;
+    gte_ctc2(temp_v0, 5);
+    p->unk_1A = temp_v1;
+    gte_ctc2(temp_v1, 6);
+    p->unk_1C = temp_a2;
+    gte_ctc2(temp_a2, 7);
+    tbl = D_8006B080;
+    temp2 = p->unk_10;
+    temp = (s16 *)&tbl[temp2 & 0xFFF];
+    temp_a2 = temp[0];
+    temp_v1 = temp[1];
+    spad[2] = 0x1000;
+    spad[1] = temp_a2;
+    temp_a2 = -temp_a2;
+    spad[0] = temp_v1;
+    spad[3] = temp_a2;
+    spad[4] = temp_v1;
+    gte_ldclmv(spad); gte_rtir(); gte_stclmv(spad);
+    gte_ldclmv(0x1F800002); gte_rtir(); gte_stclmv(0x1F800002);
+    gte_ldclmv(0x1F800004); gte_rtir(); gte_stclmv(0x1F800004);
+    ScaleMatrix(spad, arg2);
+    gte_SetRotMatrix(spad);
+    return temp3 = func_80015FE4(p, arg1);
+}
 
 void func_8003B1C8(void) {
     if (D_8003E338 < 2) {

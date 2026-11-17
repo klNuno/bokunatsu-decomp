@@ -25,7 +25,7 @@ void func_8007B73C(void);
 void func_8007BAC0(void);
 void func_8007BC0C();
 void func_8007A5F4(void);
-void func_8007A7E8();
+void func_8007A7E8(void);
 void func_8007AA00(void);
 void func_8007AA9C(void);
 void func_80037F70();
@@ -531,7 +531,40 @@ void func_8007A5F4(void) {
     }
 }
 
-INCLUDE_ASM("asm/ovl/zukan/nonmatchings/zukan", func_8007A7E8);
+void func_8007A7E8(void) {
+    D_8007CD98_t *p;
+    u8 *ot;
+
+    if (D_80046130[D_8007CD24] != 0) {
+        ot = D_8002593C;
+        p = &D_8007CD98[D_80025940];
+        ((u8 *)p)[3] = 9;
+        p->unk_07 = 0x2C;
+        p->unk_04 = 0x80;
+        p->unk_05 = 0x80;
+        p->unk_06 = 0x80;
+        p->unk_0C = 0;
+        p->unk_0D = 0;
+        p->unk_14 = 0xF0;
+        p->unk_15 = 0;
+        p->unk_1C = 0;
+        p->unk_1D = 0xC0;
+        p->unk_24 = 0xF0;
+        p->unk_25 = 0xC0;
+        p->unk_08 = 0x35;
+        p->unk_0A = 0x10;
+        p->unk_10 = 0x35 + 0xF0;
+        p->unk_12 = 0x10;
+        p->unk_18 = 0x35;
+        p->unk_1A = 0x10 + 0xC0;
+        p->unk_20 = 0x35 + 0xF0;
+        p->unk_22 = 0x10 + 0xC0;
+        p->unk_16 = 0x8E;
+        p->unk_0E = 0x4390;
+        p->unk_00 = (p->unk_00 & 0xFF000000) | (*(u32 *)(ot + 0x2C) & 0xFFFFFF);
+        *(u32 *)(ot + 0x2C) = (*(u32 *)(ot + 0x2C) & 0xFF000000) | ((u32)p & 0xFFFFFF);
+    }
+}
 
 void func_8007A8F8(void) {
     D_8007CD98_t *temp;

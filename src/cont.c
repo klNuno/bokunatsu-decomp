@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern u8 D_80072708[2][34];
-extern u8 D_80072678[2][34];
+extern u8 D_80072678;
 typedef struct {
     u8 unk_00;
     u8 unk_01;
@@ -19,7 +19,7 @@ extern s16 D_80072750;
 extern s16 D_80072754;
 extern s16 D_80072756;
 extern s16 D_80072758;
-extern u8 D_8007269A[34];
+extern u8 D_8007269A;
 extern u8 D_8007272A[34];
 extern u8 D_800726BC;
 extern u8 D_800726DE;
@@ -35,7 +35,7 @@ void func_8005BFDC(void) {
     D_80072754 = 0;
     D_80072758 = 0x80;
     func_8005C114();
-    PadInitDirect(D_80072678[0], D_8007269A);
+    PadInitDirect(&D_80072678, &D_8007269A);
     PadSetAct(0, D_80072708[0], 2);
     PadSetAct(0x10, D_8007272A, 2);
     PadStartCom();
@@ -45,14 +45,22 @@ void func_8005BFDC(void) {
 }
 
 u8 *func_8005C074(s32 i) {
-    return D_80072678[i];
+    return &D_80072678 + i * 34;
 }
 
 u8 *func_8005C090(s32 i) {
     return D_80072708[i];
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/cont", func_8005C0AC);
+s32 func_8005C0AC(void) {
+    s32 temp;
+
+    temp = D_80072678 == 0;
+    if (D_8007269A == 0) {
+        temp |= 2;
+    }
+    return temp;
+}
 
 void func_8005C0CC(void) {
     u32 i;

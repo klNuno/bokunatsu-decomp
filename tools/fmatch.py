@@ -89,6 +89,7 @@ def build_base(func, cfile, work, overrides):
         extra = make_var(f"{n}_{unit}", overrides)
         if extra:
             v[n] += " " + extra
+    la = f"| {PY} -I tools/la_expand.py " if make_var(f"LA_EXPAND_{unit}", overrides) else ""
     gcc = make_var(f"GCC_VER_{unit}", overrides)
     if gcc and not any(x.startswith("GCC_VER=") for x in overrides):
         v["CC1"] = f"tools/gcc/{gcc}/cc1"
@@ -98,7 +99,7 @@ def build_base(func, cfile, work, overrides):
     obj = os.path.join(work, "base.o")
     cfile = os.path.abspath(cfile)
     pipe = (f"{v['CPP']} {v['CPPFLAGS']} {cfile} | {v['CC1']} {v['CFLAGS']} | "
-            f"{v['MASPSX']} {v['MASPSXFLAGS']} | {PY} -I tools/sjis.py - | {v['AS']} {v['ASFLAGS']} -o {obj}")
+            f"{v['MASPSX']} {v['MASPSXFLAGS']} {la}| {PY} -I tools/sjis.py - | {v['AS']} {v['ASFLAGS']} -o {obj}")
     r = run(["bash", "-o", "pipefail", "-c", pipe])
     if r.returncode:
         print(f"COMPILE ERROR\n{r.stderr.strip()}")

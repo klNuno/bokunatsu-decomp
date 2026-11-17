@@ -1,4 +1,5 @@
 #include "common.h"
+#include "gte.h"
 
 s32 func_800526EC(s32, s32, void *);
 extern s32 D_800359D8;
@@ -718,6 +719,8 @@ typedef struct {
     s16 unk_0E;
     s16 unk_10;
 } func_8002ECA4_arg1_t;
+extern s16 D_80029114[];
+void func_80015A24();
 
 void func_8002E520(s32 arg0, s16 arg1, s16 arg2) {
     func_80065FD8(D_80024788[arg0], arg1, arg2);
@@ -741,7 +744,63 @@ void func_8002E5BC(void) {
     D_80035C40 = 0;
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/m2_2", func_8002E624);
+void func_8002E624(void) {
+    Struct_80026B80 *temp;
+    s32 temp_s0;
+    s32 temp_s3;
+    s32 temp_s4;
+    s32 temp_s5;
+    s32 temp_v1;
+    s32 temp_a0;
+    s32 temp_a1;
+    s32 temp_s7;
+    s32 temp_fp;
+    s16 *p;
+
+    if (D_80036373 != 0) {
+        temp_s7 = D_80029114[0];
+        temp_fp = D_80029114[2];
+        D_80035C40 += 5;
+        if (D_80035C40 >= 0x1000 && D_80029114[3] == 0) {
+            D_80035C40 = 0;
+            D_80036373 = 0;
+        }
+        temp = &D_80026B80;
+        D_80035C40 &= 0xFFF;
+        p = (s16 *)&D_80035C20;
+        temp_s0 = (p[1] - D_80035C40 + 0x1000) & 0xFFF;
+        temp->unk_20 = D_80035C30;
+        *(s16 *)&temp->unk_30.unk_00[2] = p[1];
+        func_80015A24();
+        gte_SetRotMatrix(temp);
+        gte_SetTransMatrix(temp);
+        temp_v1 = temp_s7 & 0xFFFF;
+        gte_mtc2(temp_v1, 0);
+        gte_mtc2(temp_fp, 1);
+        gte_cmd(rtv0);
+        gte_mfc2(temp_s3, 25);
+        gte_mfc2(temp_s4, 26);
+        gte_mfc2(temp_s5, 27);
+        *(s16 *)&temp->unk_30.unk_00[2] = temp_s0;
+        func_80015A24();
+        gte_SetRotMatrix(temp);
+        gte_SetTransMatrix(temp);
+        temp_v1 = (u16)temp_s7;
+        gte_mtc2(temp_v1, 0);
+        gte_mtc2(temp_fp, 1);
+        gte_cmd(rtv0);
+        gte_mfc2(temp_v1, 25);
+        gte_mfc2(temp_a0, 26);
+        gte_mfc2(temp_a1, 27);
+        temp_v1 -= temp_s3;
+        temp_a0 -= temp_s4;
+        temp_a1 -= temp_s5;
+        temp->unk_20.unk_00 = D_80035C30.unk_00 + temp_v1;
+        temp->unk_20.unk_04 = D_80035C30.unk_04 + temp_a0;
+        temp->unk_20.unk_08 = D_80035C30.unk_08 + temp_a1;
+        func_80015A24();
+    }
+}
 
 void func_8002E848(void) {
     s32 count;
