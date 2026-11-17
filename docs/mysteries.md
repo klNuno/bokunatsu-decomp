@@ -24,9 +24,12 @@ Twenty questions about how the game works that the community has not settled and
 
 ## Endings and the second playthrough
 
-- [ ] 10. Which events set the 15 ★, and why is one of the 16 slots never set? An unused slot may be a cut event. A speedrun RAM watch leaves two of the 16 bits unexplained and names no kite or morning glory bit. It also settles whether all eight kites count, which GameFAQs denies.
-- [ ] 11. Which band of ★ plays which ending film? Fan sites number the endings in opposite orders and one calls the 4 to 6 band the "true" ending; the code's mapping is neither ascending nor descending.
-- [ ] 12. What does a cleared file change in a new game besides the rainbow syrup (虹色スペシャル) on the 4th? Players know only the syrup; at least two events check for a clear.
+- [x] 10. Which events set the 15 ★, and why is one of the 16 slots never set? An unused slot may be a cut event. A speedrun RAM watch leaves two of the 16 bits unexplained and names no kite or morning glory bit. It also settles whether all eight kites count, which GameFAQs denies.
+  Answered: [where each ★ comes from](discoveries.md#-where-each--comes-from-all-eight-kites-count-and-the-morning-glory-wants-9-nights) and [the unused slot](discoveries.md#-only-the-number-of--picks-the-ending-and-a-16th--was-cut); still open: which of slots 4 and 12 is the summit and which the snake skin.
+- [x] 11. Which band of ★ plays which ending film? Fan sites number the endings in opposite orders and one calls the 4 to 6 band the "true" ending; the code's mapping is neither ascending nor descending.
+  Answered: [only the number of ★ picks the ending](discoveries.md#-only-the-number-of--picks-the-ending-and-a-16th--was-cut).
+- [x] 12. What does a cleared file change in a new game besides the rainbow syrup (虹色スペシャル) on the 4th? Players know only the syrup; at least two events check for a clear.
+  Answered: [the rainbow syrup needs a cleared save on the card](discoveries.md#-the-rainbow-syrup-needs-a-cleared-save-on-the-card-not-a-cleared-game): exactly two events, the syrup and a dinner line on the 15th.
 
 ## Insects, sumo, luck and fishing
 

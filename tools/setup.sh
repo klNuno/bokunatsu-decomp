@@ -36,6 +36,16 @@ if ! command -v mipsel-linux-gnu-as >/dev/null || [ -x "$T/bin/mipsel-linux-gnu-
     (cd "$tmp" && ar x "$OLDPWD/$deb" && mkdir root && tar -xf data.tar.* -C root)
     rm -rf "$T/binutils"; mv "$tmp/root" "$T/binutils"; rm -rf "$tmp"
   fi
+  # The cross binutils link the host's libsframe.so.1, which a system without binutils lacks:
+  # unpack the libsframe1 of the same binutils release next to them.
+  if [ ! -e "$T/binutils/usr/lib/x86_64-linux-gnu/libsframe.so.1" ]; then
+    ver=$(basename "$BINUTILS_DEB" | sed -E 's/^binutils-mipsel-linux-gnu_([0-9.]+-[0-9]+)cross.*/\1/')
+    sf="$PWD/$T/dl/libsframe1_${ver}_amd64.deb"
+    if [ ! -f "$sf" ]; then curl -fsSL --retry 3 -o "$sf.part" "https://deb.debian.org/debian/pool/main/b/binutils/libsframe1_${ver}_amd64.deb"; mv "$sf.part" "$sf"; fi
+    tmp=$(mktemp -d)
+    (cd "$tmp" && ar x "$sf" && mkdir root && tar -xf data.tar.* -C root)
+    cp -a "$tmp"/root/usr/lib/x86_64-linux-gnu/libsframe.so.1* "$T/binutils/usr/lib/x86_64-linux-gnu/"; rm -rf "$tmp"
+  fi
   for b in as ld objcopy objdump nm readelf; do
     printf '#!/bin/sh\nd=$(dirname "$(readlink -f "$0")")/../binutils/usr\nLD_LIBRARY_PATH="$d/lib/x86_64-linux-gnu${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" exec "$d/bin/mipsel-linux-gnu-%s" "$@"\n' "$b" > "$T/bin/mipsel-linux-gnu-$b"
     chmod 755 "$T/bin/mipsel-linux-gnu-$b"

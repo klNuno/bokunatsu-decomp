@@ -36,7 +36,13 @@ Glitches and the memory bugs behind them
 - 🆕 [Day 255: 254 crosses on the calendar, 254 stamps on the radio card](#-day-255-254-crosses-on-the-calendar-254-stamps-on-the-radio-card): past the freeze the mornings stay calm, the pause menu does not, and day 0 stops on a division by zero.
 - 🆕 [The specimen box trusts every byte](#-the-specimen-box-trusts-every-byte): a 255 mm butterfly, a catch on August 0th, a ghost specimen made of a memory address.
 
+Stars, endings and the second playthrough
+- 🔄 [Only the number of ★ picks the ending, and a 16th ★ was cut](#-only-the-number-of--picks-the-ending-and-a-16th--was-cut): nothing else counts, the films sit on the disc as 7-9, 10-12, 4-6, 13-15, 0-3, and one of the 16 slots is set by nothing yet would count.
+- 🧩 [Where each ★ comes from: all eight kites count, and the morning glory wants 9 nights](#-where-each--comes-from-all-eight-kites-count-and-the-morning-glory-wants-9-nights): the 16 slots and their events; one dry day in bloom loses the morning glory ★.
+- 🧩 [The rainbow syrup needs a cleared save on the card, not a cleared game](#-the-rainbow-syrup-needs-a-cleared-save-on-the-card-not-a-cleared-game): checked at New Game, kept in memory only; it also changes a line at dinner on the 15th.
+
 Leftovers
+- 🆕 [A switch that skips every movie](#-a-switch-that-skips-every-movie): on in the data, never touched; off, the game skips the opening, bedtime films and staff roll.
 - 🆕 [A debug switch nothing turns on, and a developer menu nothing calls](#-a-debug-switch-nothing-turns-on-and-a-developer-menu-nothing-calls): the event runner can print event numbers and a clock, the title screen code holds a map and day picker, and neither is reachable.
 
 ## August 32nd
@@ -265,7 +271,116 @@ Status: 🎮 checked in the game, every case with memory edits. No player action
 
 </details>
 
+## Stars, endings and the second playthrough
+
+### 🔄 Only the number of ★ picks the ending, and a 16th ★ was cut
+
+When the staff roll ends, the game counts the ★ of the summer and nothing else: no day, no item, no earlier clear. The five films are stored on the disc in an order that is neither ascending nor descending: 7 to 9 ★ first, then 10 to 12, 4 to 6, 13 to 15 and 0 to 3. Nothing in the code calls any of them the "true" ending.
+
+The ★ are kept as 16 bits, but only 15 events exist. The first bit is set by nothing in the game, yet the count reads all 16: forcing that bit on made it count like any other ★. An event worth a 16th ★ was planned and then cut, or never written.
+
+Status: 🎮 checked in the game for the five films, each at the low edge of its band (0, 4, 7, 10 and 13 ★); the unused bit counted in the 4 ★ run.
+
+<p>
+<img src="img/game/stars-five-endings.png" alt="The five ending films, one frame each: 0 to 3 ★ the village under the dam, 4 to 6 ★ the programmer's office, 7 to 9 ★ the sunflower, 10 to 12 ★ the potter's wheel, 13 to 15 ★ the New York flat" width="100%">
+</p>
+
+| ★ | Ending index | Film on the disc | What it shows |
+|---|---|---|---|
+| 0 to 3 | 4 | OTI04 | the village under a dam |
+| 4 to 6 | 2 | OTI02 | the programmer's office |
+| 7 to 9 | 0 | OTI00 | ordinary life, the sunflower |
+| 10 to 12 | 1 | OTI01 | the potter |
+| 13 to 15 | 3 | OTI03 | the writer's flat in New York |
+
+<details>
+<summary>Technical details</summary>
+
+- The ★ are event variables `D_80035E48[0xED]` (slots 0 to 7) and `[0xEE]` (slots 8 to 15). `func_800336B8(n)` (`src/m2_3.c`) sets one bit; scripts reach it through script function 57.
+- When movie 0x18 (the staff roll) has played, `func_8002E8EC` (`src/m2_2.c`) adds the two late ★ (slot 1 if variable 0x4B is 9, slot 7 if 0x75 is set), then `func_8002E848` counts the 16 bits and stores the ending index in `D_80035F42`: 13 or more gives 3, 10 gives 1, 7 gives 0, 4 gives 2, else 4. The ENDOTI overlay loads file 0x9A plus that index and music stream 0x29 plus that index.
+- Slot 0: no call to script function 57 with 0 in any event of the map scripts or EV.BIN (byte scan), and the C sets only slots 1 and 7.
+- Hunt 3, runs on a new game: at field frame 200 the ★ bytes were written, the movie set to 0x18, the mode to 14 (staff roll) and the movie switch `D_8002988C` to 0 to skip the long staff roll. Masks 0x0000, 0x001D (slots 0, 2, 3, 4), 0x01FC, 0x0FFC and 0x7FFC gave the indices 4, 2, 0, 1 and 3, and each film played. The upper edges (3, 6, 9, 12 ★) were not run.
+- Before us: the five bands were known (ja.wikipedia, xneo, an earlier project's save notes); fan sites number the films in opposite orders and one calls the 4 to 6 film the true ending; TV Tropes says the bad ending needs Boku never to leave the garden, which the code contradicts. See the [community notes](community-knowledge.md). New: the disc order, the unused slot and its effect.
+
+</details>
+
+### 🧩 Where each ★ comes from: all eight kites count, and the morning glory wants 9 nights
+
+13 of the 15 ★ are given by the event itself. Two are added only when the ending is prepared: the morning glory and the big yamame. The kites ★ is real, given by the 8th kite's own scene, and the 8th kite is offered only once the first seven have flown. The beehive is not a ★ by itself: it opens the way to Moe's pressed flowers, which is one.
+
+The morning glory ★ asks for more than players say. The plant must be watered 8 times by the 12th to bloom, and from then on every single day: watered, it grows one step a night, left dry it grows two. It stays in bloom while it has grown 16 steps or fewer, and the ★ needs exactly 9 nights in bloom. One dry day in bloom skips a step and leaves 8 nights: no ★.
+
+Status: 📖 read in the code only; the events were not played.
+
+<details>
+<summary>Technical details</summary>
+
+| Slot | ★ | Given by | Where and when |
+|---|---|---|---|
+| 0 | none | nothing | never set |
+| 1 | morning glory | C, at the ending | variable 0x4B (bloom nights) == 9 |
+| 2 | corn harvest | script | A09, the 3rd, before 16:00, 13 ears or more |
+| 3 | Moe's pressed flowers | script | B03, the 7th only, after the beehive chain |
+| 4 | summit or snake skin | script | G02 dinner after the 10th, flag from G15/G16 on the 23rd to 27th |
+| 5 | first date with Shirabe | script | A03, the 4th |
+| 6 | second date with Shirabe | script | C18, the 14th |
+| 7 | big yamame | C, at the ending | variable 0x75, set when the special yamame is landed (`src/m3.c`, 62.5 cm) |
+| 8 | secret route from Guts | script | right after a sumo bout won against Guts' insect, after the 6th, before 18:00 |
+| 9 | wolf photo | script | G17 or I34, before the 28th |
+| 10 | all eight kites | script | the 8th kite's scene only |
+| 11 | fireflies | script | H21, night of the 5th |
+| 12 | summit or snake skin | script | D16, diary page 63 |
+| 13 | あなあなぼぼん for Moe | script | A10, after the 21st |
+| 14 | finding Shirabe | script | C02, the 30th only, from 14:00 |
+| 15 | sun shower | script | A05, the 26th or 27th |
+
+- Which of slots 4 and 12 is the summit and which the snake skin is open.
+- Morning glory, nightly routine `func_8002DD4C` (`src/m2.c`), run after the day advances: before bloom (growth under 8) a watered night adds 1; still under 8 on the night into the 13th, the plant is over. In bloom, watered adds 1 and dry adds 2; each night with growth under 17 counts a bloom night. The night into the 15th always counts one in bloom, which no watering pattern can turn into a 9th.
+- Kites: a first flight at altitude 120 or more sets the kite's bit in `D_8003E094` (`src/ovl/tako/tako.c`); the kite menu (`src/ovl/zukan/zukan.c`) offers kite k only when enough bits are set, so the 8th needs kites 1 to 7.
+- Before us: an earlier project's save notes said the morning glory and kites ★ are added at the ending (half wrong: it is the morning glory and the yamame); GameFAQs says all kites give no reward (wrong); guides disagree on the morning glory and on whether finding Shirabe is the 30th or the 31st (the code says the 30th). See the [community notes](community-knowledge.md).
+
+</details>
+
+### 🧩 The rainbow syrup needs a cleared save on the card, not a cleared game
+
+The rainbow syrup (虹色スペシャル) on the 4th is the known reward for finishing the game. The game decides it on the New Game screen: it looks at every save on the memory card, and if one is dated the 31st or later, the bonus is on. It keeps the answer in memory only, never reads it back from a save, so it should be gone after the console is switched off and the game continued. The same check changes one more scene: at dinner on the 15th, Boku asks whether a bonus sticker comes with the gift, in place of his aunt's line about the rice crackers. Nothing else reads it.
+
+Status: 🎮 partly checked: the menu, the rainbow ice and the dinner line were seen with the flag forced on and off, and the game was seen clearing the flag on the New Game screen; the card scan itself is read in the code only (the emulator's card holds no save of this game).
+
+<p>
+<img src="img/game/stars-cleared-card-syrup.png" alt="The syrup choice on the 4th: four syrups normally, five with the cleared flag, then the rainbow shaved ice" width="100%">
+</p>
+<p>
+<img src="img/game/stars-cleared-card-dinner15.png" alt="Dinner on the 15th: the aunt's line about the rice crackers normally, Boku's line about a bonus sticker with the cleared flag" width="100%">
+</p>
+
+<details>
+<summary>Technical details</summary>
+
+- The flag is `D_80025914`. The New Game card screen of the TITLE overlay first clears it, then reads the 12-byte header of each file: a day byte of 0x1F or more sets it to 1 (`src/ovl/title/title.c`). A file saved on the 32nd counts too. A normal night save is written before the day advances, so the night of the 30th saves day 30.
+- Every save copies the flag into header byte 9 (`src/ovl/title/title.c`); nothing reads that byte back.
+- The only reader is `func_800317DC` (`src/m2_3.c`), script function 14, which copies it into variable 0xFF. Two events call it (byte scan of every script): EV.BIN event 404 (the 4th from 19:00), whose syrup choice gets a 5th entry, and G02 event 1503 (dinner of the 15th). The syrup choice goes to variable 0xFC, from which `func_80030B38` builds the shaved-ice map name: I06004 is the rainbow ice.
+- Hunt 3: the flag forced to 1 from power-on was set back to 0 by the game at the New Game card screen. Day 4, 19:00, G02: 5 entries with the flag, 4 without; entry 5 set variable 0xFC to 4 and a forced warp to I06 loaded I06004 (the walk to it was not played). Day 15, 18:00: both dinner lines seen.
+- Not tested: a game continued after a power cycle (predicted to lose the bonus), and the scan with a real day-31 save.
+- Before us: the syrup after a clear (ja.wikipedia); an earlier project counted at least two events that check for a clear (there are exactly two). See the [community notes](community-knowledge.md).
+
+</details>
+
 ## Leftovers
+
+### 🆕 A switch that skips every movie
+
+The program keeps a switch, on in the data, that lets every movie play: the opening, the bedtime films, the staff roll. Turned off, the game goes on as if each movie had just ended. Nothing in the game ever touches it; it reads like a tool the developers used to get through the game faster. Forcing it off in the emulator skipped the staff roll and went straight to the ending film, which is how the ending pictures above were taken.
+
+Status: 🎮 checked in the game.
+
+<details>
+<summary>Technical details</summary>
+
+- `D_8002988C` is 1 in the data and no code writes it; `func_80035004` (`src/m2_4.c`) plays no movie when it is 0.
+- Hunt 3, ending runs: 0 written to `D_8002988C` before the staff roll; the ending film started at once.
+
+</details>
 
 ### 🆕 A debug switch nothing turns on, and a developer menu nothing calls
 
