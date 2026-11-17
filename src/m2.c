@@ -939,8 +939,32 @@ void func_8001521C();
 void func_8001F588();
 s16 func_8003520C();
 u32 func_800352A4();
+typedef struct {
+    s16 unk_00;
+    s16 unk_02;
+    s16 unk_04;
+    s16 unk_06;
+} func_8002A3A4_t;
+s32 func_80014C98();
+s32 func_8002A830(func_8002A830_t *arg0, s32 arg1);
 
-INCLUDE_ASM("asm/main/nonmatchings/m2", func_8002A3A4);
+s32 func_8002A3A4(s32 arg0, s32 arg1, u32 *arg2, D_80035790_t *arg3) {
+    func_8002A3A4_t temp;
+
+    if (arg1 != 0) {
+        temp.unk_00 = 0x280;
+        temp.unk_02 = 0x100;
+        temp.unk_04 = 0;
+        temp.unk_06 = 0xF0;
+        func_80014C98(arg1, &temp);
+    }
+    arg1 = *arg2++;
+    D_80028E14 = (D_80028E14_t *)arg2;
+    D_80035790 = arg3;
+    D_80028E1C = 0;
+    D_80028E10 = arg1;
+    return arg0;
+}
 
 E2A *func_8002A434(E2A *arg0, u8 *arg1) {
     s32 i;
@@ -1107,7 +1131,47 @@ s32 func_8002AAB0(s32 arg0, s32 arg1) {
     return arg0;
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/m2", func_8002AB7C);
+s32 func_8002AB7C(s32 arg0, s32 arg1, s32 arg2) {
+    s32 i;
+    E2A *e;
+    u8 *p;
+    u8 flags;
+    s32 max;
+    s32 v;
+    u32 d;
+
+    for (i = 0; i < D_80035788; i++) {
+        e = &D_8003578C[i];
+        p = e->unk_08;
+        flags = p[1];
+        max = p[0];
+        d = p[3];
+        max |= (flags & 1) << 8;
+        if (flags & 8) {
+            if ((flags & 0x10) && arg2 == 0) {
+                v = e->unk_02++ / d;
+                if (flags & 0x40) {
+                    if (v >= max) {
+                        v = max - 1;
+                        e->unk_02--;
+                        e->unk_04++;
+                    }
+                } else {
+                    if (v >= max) {
+                        v = 0;
+                        e->unk_02 = 0;
+                        e->unk_04++;
+                    }
+                }
+            } else {
+                v = e->unk_00;
+            }
+            e->unk_00 = v;
+            arg0 = func_8002A830((func_8002A830_t *)arg0, p[v + 4]);
+        }
+    }
+    return arg0;
+}
 
 s32 func_8002ACC0(s32 arg0) {
     E2A *temp;

@@ -62,6 +62,20 @@ def write_loose(folder, sym, stext):
         open(p, "w", encoding="utf-8").write(body)
 
 
+KR_PARAMS = re.compile(r"\(\s*\w+(?:\s*,\s*\w+)*\s*\)\s*$")
+KR_DECL = re.compile(r"^\s*[A-Za-z_][\w \t*,\[\]]*;\s*$")
+
+
+def body_follows(lines, i, head):
+    """The function body opens on a later line: right after the head, or, for a K&R head
+    `s32 f(a, b)`, after its parameter declaration lines."""
+    j = i + 1
+    if KR_PARAMS.search(head):
+        while j < len(lines) and KR_DECL.match(lines[j]):
+            j += 1
+    return j < len(lines) and lines[j].startswith("{")
+
+
 def run(unit, check):
     cpath, apath = unit_paths(unit)
     nm = os.path.join(ROOT, apath, "nonmatchings", unit)
@@ -104,7 +118,7 @@ def run(unit, check):
                 funcs.append((i, m.group(2), owned.get(m.group(2))))
             else:
                 m = FUNC_DEF.match(l)
-                if m and (l.rstrip().endswith("{") or (i + 1 < len(lines) and lines[i + 1].startswith("{"))):
+                if m and (l.rstrip().endswith("{") or body_follows(lines, i, l)):
                     name = m.group(1)
                     anchor = None
                     ms = os.path.join(mt, name + ".s")

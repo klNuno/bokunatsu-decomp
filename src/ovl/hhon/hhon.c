@@ -1,4 +1,5 @@
 #include "common.h"
+#include "gte.h"
 
 typedef struct { u8 unk_00; u8 pad_01[11]; } D_80046F28_t;
 extern D_80046F28_t D_80046F28[];
@@ -349,7 +350,20 @@ extern u16 D_8007ED24;
 extern u16 D_8007ED28;
 void func_80015A24();
 void func_80045284();
-s32 func_8007D9F0();
+typedef struct {
+    s32 unk_00;
+    s32 unk_04;
+    s32 unk_08;
+    u8 pad_0C[4];
+    s16 unk_10;
+    u8 pad_12[6];
+    s16 unk_18;
+    s16 unk_1A;
+    s16 unk_1C;
+    u8 pad_1E[2];
+    s32 unk_20;
+} func_8007D9F0_s;
+s32 func_8007D9F0(func_8007D9F0_s *arg0, s32 arg1);
 s32 func_8007C19C(u16 *arg0);
 void func_8007C1C4(u16 *arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_8007C30C(u32 arg0);
@@ -376,6 +390,7 @@ extern u16 D_80047E52;
 extern s16 D_8007EAF0[][2];
 extern s16 D_8007EB74[][4];
 extern u8 D_8007EBCC[];
+s32 func_8007DBF0();
 
 void func_80079A38(void) {
     if ((D_80072766 & 0x40) && D_80080600 < 11) {
@@ -1912,7 +1927,52 @@ void func_8007D998(s16 arg0) {
     }
 }
 
-INCLUDE_ASM("asm/ovl/hhon/nonmatchings/hhon", func_8007D9F0);
+s32 func_8007D9F0(func_8007D9F0_s *arg0, s32 arg1) {
+    s32 temp_v0;
+    s32 temp_v1;
+    s32 temp_a2;
+    s32 temp2;
+    s32 temp3;
+    s16 *temp;
+    s32 *spad;
+    s32 *spad2;
+
+    spad = (s32 *)0x1F800000;
+    gte_SetRotMatrix(D_80026B80);
+    gte_SetTransMatrix(D_80026B80);
+    temp_a2 = arg0->unk_00 >> 4;
+    temp_a2 = ((arg0->unk_04 >> 4) << 16) | (temp_a2 & 0xFFFF);
+    temp3 = arg0->unk_08 >> 4;
+    gte_mtc2(temp_a2, 0);
+    gte_mtc2(temp3, 1);
+    gte_rtps();
+    gte_swc2(14, 0, &arg0->unk_20);
+    gte_mfc2(temp_v0, 9);
+    gte_mfc2(temp_v1, 10);
+    gte_mfc2(temp_a2, 11);
+    arg0->unk_18 = temp_v0;
+    gte_ctc2(temp_v0, 5);
+    arg0->unk_1A = temp_v1;
+    gte_ctc2(temp_v1, 6);
+    arg0->unk_1C = temp_a2;
+    gte_ctc2(temp_a2, 7);
+    spad2 = D_8006B080;
+    temp2 = arg0->unk_10;
+    temp = (s16 *)(spad2 + (temp2 & 0xFFF));
+    temp_a2 = temp[0];
+    temp_v1 = temp[1];
+    spad[2] = 0x1000;
+    spad[1] = temp_a2;
+    temp_a2 = -temp_a2;
+    spad[0] = temp_v1;
+    spad[3] = temp_a2;
+    spad[4] = temp_v1;
+    gte_ldclmv(spad); gte_rtir(); gte_stclmv(spad);
+    gte_ldclmv(0x1F800002); gte_rtir(); gte_stclmv(0x1F800002);
+    gte_ldclmv(0x1F800004); gte_rtir(); gte_stclmv(0x1F800004);
+    gte_SetRotMatrix(spad);
+    return func_8007DBF0(arg0, arg1);
+}
 
 INCLUDE_ASM("asm/ovl/hhon/nonmatchings/hhon", func_8007DBF0);
 

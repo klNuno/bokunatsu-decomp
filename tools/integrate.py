@@ -46,6 +46,9 @@ def split_candidate(func, text):
     """(declarations, definition) of FILE.c, without the common.h include."""
     text = re.sub(r'^\s*#include\s+"common\.h"\s*\n', "", text, flags=re.M)
     m = re.search(r"^[^\n;{}]*\b" + re.escape(func) + r"\s*\([^;{]*\)\s*\{", text, re.M)
+    if not m:  # K&R: `s32 f(a, b)`, then one declaration line per parameter, then the body
+        m = re.search(r"^[^\n;{}]*\b" + re.escape(func) + r"\s*\(\s*\w+(?:\s*,\s*\w+)*\s*\)\s*\n"
+                      r"(?:[ \t]*[A-Za-z_][\w \t*,\[\]]*;[ \t]*\n)+[ \t]*\{", text, re.M)
     if not m:
         sys.exit(f"{func}: no definition found in the candidate")
     return text[:m.start()].strip(), text[m.start():].strip()

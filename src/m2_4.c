@@ -48,11 +48,30 @@ extern D_80029604_t D_80029604[];
 extern s16 D_8002988C;
 void func_800353F8(s32 arg0, s32 arg1, s32 arg2);
 void func_80035448(s32 arg0, s32 arg1, s32 arg2);
-void func_800354C4();
+void func_800354C4(s32 arg0);
 extern u8 D_80025917;
 extern u8 D_800298F8;
 extern u8 D_80029904[][2];
 void func_800344D8(s16 arg0);
+typedef struct {
+    u32 unk_00 : 24;
+    u32 unk_03 : 8;
+} D_800258F0_t;
+extern s32 D_80028E3C;
+extern s32 D_800258F0;
+extern D_800258F0_t *D_8002593C;
+typedef struct {
+    s16 unk_00;
+    s16 unk_02;
+    s16 unk_04;
+    s16 unk_06;
+} Struct_800298FC;
+extern Struct_800298FC D_800298FC;
+extern u8 D_80025940;
+extern u8 D_800366F8;
+extern u8 D_800366F9;
+void SetDrawArea();
+void AddPrim();
 
 INCLUDE_RODATA("asm/main/nonmatchings/m2_4", D_8002A14C);
 INCLUDE_RODATA("asm/main/nonmatchings/m2_4", D_8002A160);
@@ -207,7 +226,53 @@ void func_80035448(s32 arg0, s32 arg1, s32 arg2) {
     }
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/m2_4", func_800354C4);
+void func_800354C4(s32 arg0) {
+    Struct_800298FC sp10;
+    s32 temp_s0;
+    D_800258F0_t *temp_s1;
+    s32 w;
+    s32 h;
+    s32 ws;
+    s32 hs;
+    s32 x;
+    s32 y;
+
+
+    temp_s0 = D_800258F0;
+    temp_s1 = D_8002593C + D_80028E3C;
+    if (arg0 != 0) {
+        w = D_800298FC.unk_04 / 2;
+        h = D_800298FC.unk_06 / 2;
+        y = D_800298FC.unk_02 + h;
+        ws = w * D_800366F9 / 15;
+        hs = h * D_800366F9 / 15;
+        x = D_800298FC.unk_00;
+        x += w;
+        x -= ws;
+        sp10.unk_00 = x;
+        sp10.unk_02 = y - hs + D_80025940 * 0x110;
+        sp10.unk_04 = ws * 2;
+        sp10.unk_06 = hs * 2;
+        if (D_800366F8 == 0) {
+            if (D_800366F9 < 15) {
+                D_800366F9++;
+            }
+        } else if (D_800366F9 != 0) {
+            D_800366F9--;
+        } else {
+            D_800366F8 = 2;
+        }
+    } else {
+        sp10.unk_04 = 0x140;
+        sp10.unk_00 = 0;
+        sp10.unk_06 = 0xF0;
+        sp10.unk_02 = D_80025940 * 0x110;
+    }
+    SetDrawArea(temp_s0, &sp10);
+    AddPrim(temp_s1, temp_s0);
+    temp_s0 += 0xC;
+    D_800258F0 = temp_s0;
+}
 
 void func_80035674(void) {
     s32 i;

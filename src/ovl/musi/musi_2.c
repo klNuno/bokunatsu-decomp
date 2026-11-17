@@ -853,6 +853,48 @@ extern u8 D_8008EF87;
 extern u8 D_8003DE14;
 extern D_8003DB38_t D_8003DF80;
 void func_8008E290(void);
+typedef struct {
+    u8 pad_00[8];
+    s32 unk_08;
+    u8 pad_0C[4];
+    u8 unk_10;
+    u8 unk_11;
+    u8 unk_12;
+    u8 pad_13[5];
+    s32 unk_18;
+    u8 unk_1C;
+    u8 unk_1D;
+    u8 unk_1E;
+    u8 unk_1F;
+    u8 pad_20;
+    u8 unk_21;
+    u8 pad_22;
+    u8 unk_23;
+    u8 unk_24;
+    u8 unk_25;
+    u8 unk_26;
+    u8 unk_27;
+    u8 pad_28[4];
+    s32 unk_2C;
+    s32 unk_30;
+    s32 unk_34;
+    s32 unk_38;
+    s32 unk_3C;
+    s32 unk_40;
+    s16 *unk_44;
+    s16 *unk_48;
+    u8 unk_4C;
+    u8 unk_4D;
+    u8 unk_4E;
+    u8 unk_4F;
+    u8 unk_50;
+    u8 unk_51;
+    u8 unk_52;
+    u8 unk_53;
+    u8 unk_54;
+    u8 pad_55[3];
+    s32 unk_58;
+} func_80080F28_arg0_t;
 void func_80080F28();
 extern u8 D_8003DD19;
 extern s32 D_8008F078[];
@@ -1467,7 +1509,7 @@ extern D_8008EFA4_t D_8008EFA4;
 extern u8 D_8008EFA8;
 extern u8 D_8008F319;
 void func_80031CB0();
-void func_80081D50();
+void func_80081D50(s32 arg0);
 void func_80081ECC();
 void func_800820DC();
 s32 func_80086D48(void);
@@ -1480,6 +1522,8 @@ void func_80083798(s16 arg0);
 void func_800837F4(Struct_800837F4 *arg0, Struct_800837F4 *arg1);
 void func_80083A94(func_80083A94_t *arg0, func_80083A94_t *arg1);
 extern s16 D_8008F000;
+extern s16 D_8008EFF8;
+extern s32 D_8008F07C;
 
 void func_8007FF00(s32 arg0) {
     char *str;
@@ -1822,7 +1866,47 @@ void func_80080ED4(void) {
     }
 }
 
-INCLUDE_ASM("asm/ovl/musi/nonmatchings/musi_2", func_80080F28);
+void func_80080F28(arg0, arg1)
+    func_80080F28_arg0_t *arg0;
+    s16 arg1;
+{
+    s16 temp[2];
+
+    temp[0] = -0x400;
+    temp[1] = 0x400;
+    arg0->unk_1F = 0;
+    arg0->unk_1D = 0;
+    arg0->unk_1E = 0;
+    arg0->unk_21 = 0;
+    arg0->unk_24 = 0;
+    arg0->unk_25 = 0;
+    arg0->unk_26 = 0;
+    arg0->unk_2C = -0x1E;
+    arg0->unk_27 = 0;
+    arg0->unk_23 = 0;
+    arg0->unk_10 = arg0->unk_11;
+    arg0->unk_18 = arg0->unk_08;
+    arg0->unk_1C = ((arg0->unk_10 + arg0->unk_12) >> 1) + (arg0->unk_12 >> 2);
+    arg0->unk_30 = temp[arg1];
+    arg0->unk_38 = 0x900;
+    arg0->unk_3C = 0x15;
+    arg0->unk_44 = D_8008F0F8[arg1];
+    arg0->unk_34 = 0;
+    arg0->unk_40 = 0;
+    arg0->unk_48 = D_8008F118[arg1];
+    arg0->unk_4C = arg1;
+    arg0->unk_4D = 0;
+    arg0->unk_4E = 0;
+    arg0->unk_4F = 0;
+    arg0->unk_50 = 0;
+    do {
+        arg0->unk_51 = 0;
+        arg0->unk_52 = 0;
+        arg0->unk_53 = 0;
+        arg0->unk_54 = 0;
+    } while (0);
+    arg0->unk_58 = 0;
+}
 
 void func_80081018() {
     s16 temp;
@@ -2186,7 +2270,51 @@ void func_80081CC0(s16 arg0, s16 arg1) {
     func_80015900(&D_8008F138);
 }
 
-INCLUDE_ASM("asm/ovl/musi/nonmatchings/musi_2", func_80081D50);
+void func_80081D50(s32 arg0) {
+    u8 *temp;
+    u8 *temp2;
+    s32 temp3;
+    s32 temp4;
+    u8 *temp5;
+    u8 *temp7;
+
+    temp5 = D_8008F018;
+    temp3 = *(s32 *)(temp5 + 0x38) / 8 + D_8008F078[0];
+    if (temp5[0x4C] == 0) {
+        temp4 = *(s32 *)(temp5 + 0x30);
+    } else {
+        temp4 = -*(s32 *)(temp5 + 0x30);
+    }
+    temp2 = (u8 *)&D_80026B80;
+    *(s16 *)(temp2 + 0x32) = temp4;
+    *(s16 *)(temp2 + 0x3A) = arg0 + 0x1CC;
+    *(s16 *)(temp2 + 0x3C) = 0x78;
+    *(s16 *)(temp2 + 0x38) = 0x400;
+    *(s32 *)(temp2 + 0x20) = temp3;
+    temp = D_8008F018;
+    *(s32 *)(temp2 + 0x24) = D_8008F07C + 0x80 + *(s32 *)(temp + 0x3C);
+    *(s32 *)(temp2 + 0x28) = *(s32 *)(temp + 0x40) - 0x1F40;
+    *(s16 *)(temp2 + 0x30) = *(u16 *)(temp + 0x2C) + 0x340;
+    *(s16 *)(temp2 + 0x34) = *(u16 *)(temp + 0x34);
+    func_80015A24();
+    func_80081BC8(*(s16 *)(temp + 2));
+    D_800258F0 = func_80015DE4(&D_8008F138, D_800258F0);
+    if (D_80025940 == 0) {
+        if (temp[0x26] == 1) {
+            if (D_8008EFF8 < 5) {
+                D_8008EFF8++;
+                return;
+            }
+        }
+        temp7 = D_8008F018;
+        if (temp7[0x50] == 0) {
+            func_80015900(&D_8008F138);
+        }
+        if (temp7[0x26] == 0) {
+            D_8008EFF8 = 0;
+        }
+    }
+}
 
 void func_80081ECC(s32 arg0) {
     u8 *temp;

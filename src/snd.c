@@ -971,6 +971,15 @@ typedef struct {
     s32 unk_110;
     s32 unk_114;
 } func_80064520_t;
+typedef struct {
+    s32 unk_00;
+    u8 *unk_04;
+    u32 unk_08;
+} func_800642E8_t;
+typedef struct {
+    u8 pad_00[0xC];
+    s32 unk_0C;
+} func_800642E8_t2;
 
 u16 func_8005DC34(s32 arg0) {
     u16 temp;
@@ -3208,7 +3217,36 @@ fail:
     return var_s0;
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/snd", func_800642E8);
+s16 func_800642E8(func_800642E8_t2 *arg0, u32 arg1) {
+    func_800642E8_t *p;
+    s16 ret;
+    s16 i;
+    s32 magic;
+    
+    if (func_80063ADC() != 0) {
+        return -1;
+    }
+    if (!((s32)arg0 & 3) && arg1 <= 0x80000 && !(arg1 & 0xF)) {
+        ret = -1;
+        magic = 0x64685353;
+        do {} while (0);
+        if (arg0->unk_0C == magic)
+        for (i = 0; i < 0x7F; i++) {
+            p = &((func_800642E8_t *)D_80077740)[i];
+            if (p->unk_00 == 0) {
+                ret = i;
+                p->unk_00 = 1;
+                p->unk_04 = (u8 *)arg0;
+                p->unk_08 = arg1 >> 3;
+                break;
+            }
+        }
+    } else {
+        ret = -1;
+    }
+    func_80063ABC(0);
+    return ret;
+}
 
 s16 func_800643D8(void) {
     return func_800640E8();

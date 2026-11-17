@@ -437,8 +437,8 @@ void func_8007E410(void);
 void func_80022C38();
 void func_8007CF48();
 void func_8007D368(void);
-void func_8007D7A0();
-void func_8007DC0C();
+void func_8007D7A0(void);
+void func_8007DC0C(void);
 void func_8007DD68();
 void func_8007DF60(void);
 void func_8007E088(void);
@@ -722,6 +722,25 @@ typedef struct {
 } D_8006B080_t;
 extern D_8006B080_t D_8006B080[];
 u8 *func_8007FAC0();
+typedef struct {
+    u8 pad_00[0xA];
+    s16 unk_0A;
+    u8 pad_0C[0xA];
+    u8 unk_16;
+    u8 unk_17;
+    u8 unk_18;
+} func_8007DC0C_t;
+/* src/ovl/tako/tako.c: 14 of 298 declarations, in unit order (types first) */
+typedef struct {
+    u8 pad_00[6];
+    s16 unk_06;
+    u8 pad_08[2];
+    s16 unk_0A;
+    s16 unk_0C;
+    u8 pad_0E[2];
+    s16 unk_10;
+    s16 unk_12;
+} func_8007D7A0_t;
 
 void func_8007A100(void) {
     s32 temp;
@@ -1954,7 +1973,36 @@ void func_8007D640(void) {
     }
 }
 
-INCLUDE_ASM("asm/ovl/tako/nonmatchings/tako", func_8007D7A0);
+void func_8007D7A0(void) {
+    s16 temp;
+    s32 temp2;
+    s16 temp3;
+    s32 temp4;
+
+    if (D_8008120C <= D_80079C5C[D_8003DD18].unk_04 && D_8003DD1D != 3 && D_80081212 > 90) {
+        if (D_80081210 < D_8008120E) {
+            temp = D_8008120E / 15;
+            temp = 75 / temp;
+            D_80081210++;
+            temp2 = D_80081210 / 15;
+            temp3 = temp * (s16)temp2;
+            ((func_8007D7A0_t *)&D_80080BC0)->unk_0A = ((func_8007D7A0_t *)&D_80080BC0)->unk_0C - ((func_8007D7A0_t *)&D_80080BC0)->unk_0C * (75 - temp3) / 100;
+            return;
+        }
+        D_80081210 = 0;
+        D_80081212 = 0;
+        D_8008120C = func_8004A56C() % 100;
+        D_8008120E = func_8004A56C() % 120 + 90;
+        return;
+    }
+    if (D_80081212 < 95) {
+        D_80081212++;
+    }
+    D_8008120C = func_8004A56C() % 100;
+    D_8008120E = func_8004A56C() % 120 + 90;
+    temp4 = abs(((func_8007D7A0_t *)&D_80080BC0)->unk_10 - ((func_8007D7A0_t *)&D_80080BC0)->unk_12);
+    ((func_8007D7A0_t *)&D_80080BC0)->unk_0C = ((func_8007D7A0_t *)&D_80080BC0)->unk_0A = (((func_8007D7A0_t *)&D_80080BC0)->unk_06 * func_8005289C((s16)temp4) >> 12) * D_800811AC >> 12;
+}
 
 void func_8007DAA0(void) {
     u8 *p;
@@ -1997,7 +2045,26 @@ void func_8007DAA0(void) {
     }
 }
 
-INCLUDE_ASM("asm/ovl/tako/nonmatchings/tako", func_8007DC0C);
+void func_8007DC0C(void) {
+    if (((func_8007DC0C_t *)&D_80080BC0)->unk_16 == 1) {
+        if (((func_8007DC0C_t *)&D_80080BC0)->unk_17 < 30) {
+            ((func_8007DC0C_t *)&D_80080BC0)->unk_17++;
+            ((func_8007DC0C_t *)&D_80080BC0)->unk_0A += D_800811CC - D_800811CC * (u8)(((func_8007DC0C_t *)&D_80080BC0)->unk_17 - 1) / 30;
+        } else if (((func_8007DC0C_t *)&D_80080BC0)->unk_18 != 1) {
+            func_800153A8(&D_80080CE0, 0, 0x10);
+            ((func_8007DC0C_t *)&D_80080BC0)->unk_16 = 0;
+        }
+    }
+    if (((func_8007DC0C_t *)&D_80080BC0)->unk_16 == 2) {
+        if (((func_8007DC0C_t *)&D_80080BC0)->unk_17 < 60) {
+            ((func_8007DC0C_t *)&D_80080BC0)->unk_17++;
+            ((func_8007DC0C_t *)&D_80080BC0)->unk_0A += D_800811CE - D_800811CE * (u8)(((func_8007DC0C_t *)&D_80080BC0)->unk_17 - 1) / 60;
+        } else if (((func_8007DC0C_t *)&D_80080BC0)->unk_18 != 1) {
+            func_800153A8(&D_80080CE0, 0, 0x10);
+            ((func_8007DC0C_t *)&D_80080BC0)->unk_16 = 0;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/ovl/tako/nonmatchings/tako", func_8007DD68);
 

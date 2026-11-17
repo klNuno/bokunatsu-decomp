@@ -484,7 +484,7 @@ void func_8007C5B4(void);
 void func_8007C69C(s16 arg0);
 void func_8007C838(s32 arg0);
 void func_8007C884(s16 arg0);
-void func_8007BB60();
+void func_8007BB60(s16 arg0, s16 arg1, s16 arg2);
 typedef struct {
     u8 pad_00[0x3D];
     u8 unk_3D[1];
@@ -1399,7 +1399,28 @@ void func_8007BA04(void) {
     D_80082074 = D_80025AF1;
 }
 
-INCLUDE_ASM("asm/ovl/title/nonmatchings/title", func_8007BB60);
+void func_8007BB60(s16 arg0, s16 arg1, s16 arg2) {
+    s16 temp;
+    s16 temp3;
+    s16 temp4;
+    s16 temp2;
+
+    temp = arg2 / 10;
+    temp3 = arg2 - temp * 10;
+    ((void (*)())func_8002BA2C)(0x3C, arg0, arg1);
+    ((void (*)())func_8002BA2C)(0x1B8, (s16)(arg0 + 0xC), arg1);
+    temp2 = arg0 + 0x1A;
+    if (temp != 0) {
+        ((void (*)())func_8002BA2C)(temp + 0x34, temp2, arg1);
+        ((void (*)())func_8002BA2C)(temp3 + 0x34, (s16)(arg0 + 0x24), arg1);
+        temp4 = arg0 + 0x30;
+    } else {
+        ((void (*)())func_8002BA2C)(temp3 + 0x34, (s16)(arg0 + 0x24), arg1);
+        temp4 = arg0 + 0x30;
+    }
+    ((void (*)())func_8002BA2C)(0x157, temp4, arg1 - 1);
+    func_8002B95C();
+}
 
 void func_8007BC80(void) {
     if (D_80035E49 == 1 || D_80035E49 == 2) {
