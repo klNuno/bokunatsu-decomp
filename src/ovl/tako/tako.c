@@ -439,7 +439,7 @@ void func_8007CF48();
 void func_8007D368(void);
 void func_8007D7A0(void);
 void func_8007DC0C(void);
-void func_8007DD68();
+void func_8007DD68(void);
 void func_8007DF60(void);
 void func_8007E088(void);
 void func_8007E638(void);
@@ -2066,7 +2066,22 @@ void func_8007DC0C(void) {
     }
 }
 
-INCLUDE_ASM("asm/ovl/tako/nonmatchings/tako", func_8007DD68);
+void func_8007DD68(void) {
+    D_80080BC0_t *p = &D_80080BC0;
+    s32 diff;
+    s32 cur = *(s16 *)((u8 *)p + 0xA);
+    s32 tgt = D_80079C5C[D_8003DD18].unk_00;
+
+    if (tgt < cur) {
+        diff = (cur - tgt) / 2;
+        *(s16 *)((u8 *)p + 0x28) = ((diff * D_800811B0) >> 12) + (((diff * D_800811B0) >> 11) & 1);
+        *((u8 *)p + 0x2A) = 0;
+    } else {
+        diff = (tgt - cur) / 3;
+        *(s16 *)((u8 *)p + 0x28) = ((diff * D_800811B4) >> 12) + (((diff * D_800811B4) >> 11) & 1);
+        *((u8 *)p + 0x2A) = 1;
+    }
+}
 
 void func_8007DE14(void) {
     D_80080BC0_t *p;

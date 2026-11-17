@@ -836,7 +836,7 @@ typedef struct {
     u8 pad_2A[0x18];
     u16 unk_42;
 } func_800613B0_u;
-s32 func_80061270(u16, u16, u16);
+s32 func_80061270(u16 arg0, u16 arg1, u16 arg2);
 s16 func_800604C8(u16 arg0, u16 arg1, u16 arg2);
 u16 func_80060B0C(u16 arg0);
 void func_80060E6C(s32 arg0, u16 arg1);
@@ -980,6 +980,12 @@ typedef struct {
     u8 pad_00[0xC];
     s32 unk_0C;
 } func_800642E8_t2;
+extern u16 *D_80077E2C;
+typedef struct {
+    s32 unk_00;
+    u8 *unk_04;
+    s32 unk_08;
+} func_80061270_t;
 
 u16 func_8005DC34(s32 arg0) {
     u16 temp;
@@ -2109,7 +2115,43 @@ u16 func_800611C8(u16 arg0, u16 arg1) {
     return arg0;
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/snd", func_80061270);
+s32 func_80061270(u16 arg0, u16 arg1, u16 arg2) {
+    func_80061270_t *temp;
+    u8 *temp2;
+    u16 *temp3;
+    D_80079940_t *p;
+    s32 temp4;
+    s32 temp5;
+    u16 temp6;
+    func_80061270_t *temp7;
+
+    p = &D_80079940;
+    temp7 = (func_80061270_t *)D_80077740;
+    temp = &temp7[arg0];
+    temp2 = temp->unk_04;
+    if (!((s32)temp2 & 3) && arg0 < 0x80 && arg1 < 0x80 && arg2 < 0x80) {
+        *(u8 **)(p->unk_00 + 8) = temp2;
+        D_80077E30 = (s32 *)temp2;
+        D_80077E2C = temp3 = (u16 *)(temp2 + *(s32 *)(temp2 + 0x1C));
+        if (p->unk_00[3] != 0) {
+            temp5 = temp->unk_00;
+            if (temp5 == 1 && *(s32 *)(temp2 + 0xC) == 0x64685353) {
+                temp4 = *(s32 *)(temp2 + 0x20);
+                if (temp4 != -1 && temp3[0] >= arg1) {
+                    temp6 = temp3[arg1 + 1];
+                    if (temp6 != 0xFFFF && temp3[temp3[arg1 + 1] / 2] >= arg2) {
+                        D_80077E18 = temp2 + temp4;
+                        D_80077E20 = temp2 + *(s32 *)(temp2 + 0x14);
+                        temp5 = (s32)(temp2 + *(s32 *)(temp2 + 0x1C));
+                        return temp5 + temp3[arg2 + (temp3[arg1 + 1] / 2) + 1];
+                    }
+                }
+            }
+        }
+        return 0;
+    }
+    return 0;
+}
 
 s16 func_800613B0(u16 arg0, u16 arg1, u16 arg2) {
     func_800613B0_t *temp2;
