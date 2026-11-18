@@ -28,9 +28,10 @@ OVL_SIZE_zukan := 13968
 # PS-X EXE header t_size 0x7F800 plus the 0x800 header: the file keeps the zeroed bss and overlay area.
 EXE_SIZE := 524288
 
-# Game code, exe parts and overlays alike: GCC 2.8.1 (2.8.0 gives the same bytes) at -O2 -G0, and an
-# ASPSX of 2.56 or later (no function found yet tells 2.56 from 2.86 apart).
-GCC_VER   ?= 2.8.1-psx
+# Game code, exe parts and overlays alike: GCC 2.8.0 at -O2 -G0 (2.8.1 differs only on a second unaligned
+# block copy: musi func_8007EFC4, func_8008B980, func_8008C6A0, tako func_8007AA80 match under 2.8.0 alone),
+# and an ASPSX of 2.56 or later (no function found yet tells 2.56 from 2.86 apart).
+GCC_VER   ?= 2.8.0-psx
 ASPSX_VER ?= 2.56
 CPP       := tools/gcc/$(GCC_VER)/cpp
 CC1       := tools/gcc/$(GCC_VER)/cc1

@@ -1584,6 +1584,69 @@ extern s16 D_8008F2B4;
 extern s16 D_8008F2B6;
 extern u16 D_8008F2B8;
 extern s16 D_8008F2BA;
+typedef struct {
+    u8 pad_00[0x2];
+    s16 unk_02;
+    u8 pad_04[0x14];
+    s32 unk_18;
+    u8 pad_1C[2];
+    u8 unk_1E;
+    u8 unk_1F;
+    u8 unk_20;
+    u8 pad_21;
+    u8 unk_22;
+    u8 pad_23[3];
+    u8 unk_26;
+    u8 pad_27[0x11];
+    s32 unk_38;
+    s32 unk_3C;
+    u8 pad_40[0xC];
+    u8 unk_4C;
+    u8 unk_4D;
+    u8 pad_4E[6];
+    u8 unk_54;
+    u8 pad_55[3];
+    s32 unk_58;
+} Struct_8008B980;
+typedef struct {
+    u8 pad_00[0x4E];
+    s16 unk_4E;
+} Struct_8008B980_0;
+typedef struct {
+    s16 unk_00[25];
+} Struct_8008B980_T;
+extern Struct_8008B980_T D_8007AC78;
+extern Struct_8008B980_T D_8007ACAC;
+extern s16 D_8007A41C[];
+typedef struct {
+    s16 unk_00[20];
+} D_8007ACE0_t;
+typedef struct {
+    u8 pad_00[0x4C];
+    s16 unk_4C;
+    s16 unk_4E;
+} func_8008C6A0_a0;
+typedef struct {
+    u8 pad_00[0x18];
+    s32 unk_18;
+    u8 pad_1C[2];
+    u8 unk_1E;
+    u8 pad_1F[3];
+    u8 unk_22;
+    u8 pad_23[3];
+    u8 unk_26;
+    u8 pad_27[5];
+    s32 unk_2C;
+    u8 pad_30[8];
+    s32 unk_38;
+    s32 unk_3C;
+    u8 pad_40[0xC];
+    u8 unk_4C;
+    u8 pad_4D[7];
+    u8 unk_54;
+} func_8008C6A0_a2;
+extern D_8007ACE0_t D_8007ACE0;
+extern D_8007ACE0_t D_8007AD08;
 
 void func_8007FF00(s32 arg0) {
     char *str;
@@ -5737,7 +5800,80 @@ void func_8008B898(s32 arg0, s32 arg1, func_8008B898_t *arg2, s32 arg3) {
     func_8008DF80(arg2, arg3);
 }
 
-INCLUDE_ASM("asm/ovl/musi/nonmatchings/musi_2", func_8008B980);
+void func_8008B980(Struct_8008B980_0 *arg0, s32 arg1, Struct_8008B980 *arg2, Struct_8008B980 *arg3) {
+    s16 sp10[25];
+    s16 sp48[25];
+    s16 temp;
+
+    *(Struct_8008B980_T *)sp10 = D_8007AC78;
+    *(Struct_8008B980_T *)sp48 = D_8007ACAC;
+    if (arg2->unk_58 == 0) {
+        func_8008B044((Struct_8008B044 *)arg2, (Struct_8008B044 *)arg3, 0x9F6);
+    }
+    func_8008B010((func_8008B010_s *)arg3);
+    arg2->unk_54 = 0;
+    if (D_8007A41C[arg2->unk_4C] < arg0->unk_4E) {
+        arg3->unk_1E = 10;
+        if (D_8008F37E < 2000) {
+            if (arg2->unk_4D == 0) {
+                arg3->unk_38 += func_800527CC(D_8008F37E) >> 5;
+            } else {
+                arg3->unk_38 -= func_800527CC(D_8008F37E) >> 5;
+            }
+        }
+        D_8008F37E += 0x88;
+        D_8008F37C -= 0x10;
+        if (arg3->unk_3C > 20) {
+            arg3->unk_3C += D_8008F37C;
+            if (arg3->unk_3C < 0) {
+                arg3->unk_3C = 0;
+                arg3->unk_1E = 10;
+            }
+        } else {
+            func_80020D80(D_8007A3D4);
+            arg2->unk_22 = 2;
+            arg2->unk_1F = 0;
+            arg2->unk_20 = 0;
+            arg2->unk_26 = 0;
+            arg2->unk_1E = 0;
+            arg3->unk_1F = 0;
+            arg3->unk_20 = 0;
+            arg3->unk_3C = 21;
+            arg3->unk_38 = D_8008F378;
+            arg2->unk_18 -= 50;
+            D_8008F340 = 0;
+            arg3->unk_18 -= 300;
+            func_8001D024(2, 1, 0, 0x1000);
+        }
+    } else {
+        D_8008F37C = 120;
+        D_8008F37E = 0;
+        if (arg0->unk_4E >= 27 && arg0->unk_4E <= 33) {
+            temp = (arg3->unk_02 - 40) / 2 + 40;
+            if (arg2->unk_4D == 0) {
+                arg3->unk_38 -= temp * 100 / 40;
+            } else {
+                arg3->unk_38 += temp * 100 / 40;
+            }
+        }
+        if (arg0->unk_4E >= 25) {
+            if (arg0->unk_4E == 25) {
+                arg3->unk_1E = 7;
+                arg3->unk_22 = 1;
+            }
+            if (arg2->unk_4C == 0) {
+                arg3->unk_3C += sp48[arg0->unk_4E - 25];
+            } else {
+                arg3->unk_3C += sp10[arg0->unk_4E - 25];
+            }
+        } else {
+            arg3->unk_3C = 21;
+            D_8008F340 = 0;
+            D_8008F378 = arg3->unk_38;
+        }
+    }
+    func_8008DF80((func_8008DF80_t *)arg2, (func_8008DF80_t *)arg3);
+}
 
 void func_8008BE08(func_8008BE08_t0 *arg0, s32 arg1, func_8008BE08_t *arg2, func_8008BE08_t *arg3) {
     s16 v;
@@ -6000,7 +6136,75 @@ void func_8008C558(func_8008C558_t_2 *arg0, s32 arg1, func_8008C558_t *arg2, fun
     func_8008DF80(arg2, arg3);
 }
 
-INCLUDE_ASM("asm/ovl/musi/nonmatchings/musi_2", func_8008C6A0);
+void func_8008C6A0(func_8008C6A0_a0 *arg0, s32 arg1, func_8008C6A0_a2 *arg2, func_8008C6A0_a2 *arg3) {
+    D_8007ACE0_t sp10 = D_8007ACE0;
+    D_8007ACE0_t sp38 = D_8007AD08;
+    s32 temp;
+
+    func_8008B010((func_8008B010_s *)arg3);
+    arg2->unk_54 = 0;
+    if (arg0->unk_4C - 1 == arg0->unk_4E) {
+        if (D_8008F34E < 0x1EDC) {
+            arg3->unk_22 = 1;
+            arg3->unk_1E = 0;
+            if (arg3->unk_4C == 1) {
+                arg3->unk_2C -= 400;
+            } else {
+                arg3->unk_2C += 400;
+            }
+            if (arg3->unk_4C == 1) {
+                arg3->unk_3C += 10;
+            } else {
+                arg3->unk_3C -= 10;
+            }
+            D_8008F34E += 400;
+        } else {
+            arg2->unk_26 = 0;
+            arg2->unk_1E = 0;
+            arg2->unk_22 = 2;
+            arg2->unk_18 = arg2->unk_18 - 50;
+            arg3->unk_1E = 10;
+            arg3->unk_2C = -30;
+            arg3->unk_3C = 21;
+            arg3->unk_18 -= 300;
+            arg3->unk_38 = D_8008F378;
+            D_8008EF78.unk_22 = 0;
+            D_8008EF78.unk_24 = 0;
+            func_80020D80(D_8007A3D4);
+        }
+    } else if (arg0->unk_4E >= 2) {
+        if (arg0->unk_4E == 0x12) {
+            arg3->unk_1E = 11;
+            arg3->unk_22 = 0;
+        }
+        if (arg0->unk_4E == 0x16) {
+            D_8008F378 = arg3->unk_38;
+            func_8008B044((Struct_8008B044 *)arg2, (Struct_8008B044 *)arg3, 0x92E);
+        } else if (arg0->unk_4E >= 0x19) {
+            if (arg3->unk_4C == 1) {
+                temp = sp10.unk_00[arg0->unk_4E - 0x19];
+            } else {
+                temp = sp38.unk_00[arg0->unk_4E - 0x19];
+            }
+            arg3->unk_3C += temp;
+            if (arg0->unk_4E >= 0x28) {
+                arg3->unk_22 = 1;
+                arg3->unk_1E = 0;
+                arg3->unk_38 = D_8008F378;
+                if (arg3->unk_4C == 1) {
+                    arg3->unk_2C -= 400;
+                } else {
+                    arg3->unk_2C += 400;
+                }
+                D_8008F34E += 400;
+            }
+        } else {
+            arg3->unk_3C = 21;
+            D_8008F34E = 0;
+        }
+    }
+    func_8008DF80(arg2, arg3);
+}
 
 void func_8008CA78(func_8008CA78_a_t *arg0, s32 arg1, func_8008CA78_b_t *arg2, func_8008CA78_b_t *arg3) {
     s16 temp;

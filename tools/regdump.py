@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Show how GCC 2.8.1's global allocator ranks the pseudo registers of a C file.
+"""Show how GCC 2.8.0's global allocator ranks the pseudo registers of a C file.
 
     tools/regdump.py FILE.c [OUTDIR]
 
@@ -17,7 +17,7 @@ import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-GCC = ROOT / "tools" / "gcc" / "2.8.1-psx"
+GCC = ROOT / "tools" / "gcc" / "2.8.0-psx"
 NAMES = ("zero at v0 v1 a0 a1 a2 a3 t0 t1 t2 t3 t4 t5 t6 t7 s0 s1 s2 s3 s4 s5 s6 s7 t8 t9 k0 k1 gp sp fp ra").split()
 DEFS = ["-Dmips", "-D__mips__", "-D__mips", "-D__GNUC__=2", "-D__OPTIMIZE__", "-Dpsx", "-D__psx__", "-D__psx",
         "-D_PSYQ", "-D__EXTENSIONS__", "-D_MIPSEL", "-D_LANGUAGE_C", "-DLANGUAGE_C"]

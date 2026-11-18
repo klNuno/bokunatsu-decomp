@@ -324,7 +324,7 @@ void func_8007BDD8(void);
 void func_80054164();
 void func_8007A5A0(s16 arg0);
 void func_8007A814(s16 arg0);
-void func_8007AA80();
+void func_8007AA80(s16 arg0, s16 arg1);
 void func_8007ADBC();
 void func_8007C384();
 void func_8007C75C(void);
@@ -771,6 +771,17 @@ extern s16 D_80081124;
 extern s32 D_8008124C;
 extern s32 D_80081250;
 extern s32 D_80081254;
+typedef struct {
+    u8 pad_00[6];
+    u8 unk_06;
+    u8 unk_07;
+} D_80079AD0_t;
+typedef struct {
+    s16 unk_00[5][4];
+} func_8007AA80_a;
+extern D_80079AD0_t D_80079AD0;
+extern func_8007AA80_a D_80079DC8;
+extern func_8007AA80_a D_80079DF0;
 
 void func_8007A100(void) {
     s32 temp;
@@ -1016,7 +1027,18 @@ void func_8007A814(s16 arg0) {
     func_800560FC(temp_s6, temp_a1);
 }
 
-INCLUDE_ASM("asm/ovl/tako/nonmatchings/tako", func_8007AA80);
+void func_8007AA80(s16 arg0, s16 arg1) {
+    func_8007AA80_a sp10;
+    func_8007AA80_a sp38;
+    s32 temp;
+
+    sp10 = D_80079DC8;
+    sp38 = D_80079DF0;
+    temp = D_8002593C + 0xC;
+    D_80079AD0.unk_06 = sp10.unk_00[arg0][arg1];
+    D_80079AD0.unk_07 = sp38.unk_00[arg0][arg1];
+    func_800368C8(temp, &D_80079AD0, 0, 0);
+}
 
 void func_8007AC60(void) {
     func_800368C8(D_8002593C + 0xAF0, &D_80079AE8, 0, 0);

@@ -856,6 +856,23 @@ extern s16 D_800237DC;
 extern u8 D_8003E09B;
 void func_80037544();
 void func_80084528();
+/* src/ovl/musi/musi.c: 8 of 423 declarations, in unit order (types first) */
+void func_8007E05C(void);
+void func_8007E670(void);
+typedef struct {
+    s16 unk_00[11];
+} func_8007EFC4_t;
+typedef struct {
+    func_8007EFC4_t unk_00[3];
+} func_8007EFC4_t2;
+typedef struct {
+    u8 pad_00[0x1E];
+    s16 unk_1E;
+    s16 unk_20;
+} func_8007EFC4_t3;
+extern func_8007EFC4_t2 D_8007A72C;
+extern func_8007EFC4_t2 D_8007A770;
+extern func_8007EFC4_t D_8007A7B4;
 
 void func_8007AE24(void) {
     s16 i;
@@ -2114,7 +2131,32 @@ void func_8007EEE8(void) {
     }
 }
 
-INCLUDE_ASM("asm/ovl/musi/nonmatchings/musi", func_8007EFC4);
+void func_8007EFC4(void) {
+    func_8007EFC4_t2 sp10;
+    func_8007EFC4_t2 sp58;
+    func_8007EFC4_t spA0;
+    u8 *p;
+    s16 i;
+
+    sp10 = D_8007A72C;
+    sp58 = D_8007A770;
+    spA0 = D_8007A7B4;
+    p = D_8002593C + 0x7FF4;
+    func_8007E670();
+    if (D_8003E098.unk_00 != 0x63 && D_8008EF78.unk_0C == 0) {
+        if (((func_8007EFC4_t3 *)&D_8008EF78)->unk_20 <= ((func_8007EFC4_t3 *)&D_8008EF78)->unk_1E) {
+            func_800368C8(p, &spA0, 0, 0);
+        }
+        for (i = 0; i < 3; i++) {
+            func_800368C8(p, &sp58.unk_00[i], 0, 0);
+        }
+    } else {
+        for (i = 0; i < 3; i++) {
+            func_800368C8(p, &sp10.unk_00[i], 0, 0);
+        }
+    }
+    func_8007E05C();
+}
 
 INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi", D_8007A72C);
 INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi", D_8007A770);
