@@ -197,7 +197,7 @@ extern char D_80011820[];
 void func_80030CD0();
 s32 strcmp();
 extern s32 D_80026C08[];
-void func_8001956C();
+void func_8001956C(s32 arg0, s32 arg1);
 extern char D_800116FC[];
 extern char D_80026C00[];
 extern u8 D_80028FC0[];
@@ -2069,6 +2069,17 @@ s32 func_8002A3A4();
 void func_8002A434();
 extern s32 D_80024710;
 extern s32 D_8002470C;
+typedef struct {
+    u32 unk_00;
+    u8 unk_04;
+    u8 unk_05;
+    u8 unk_06;
+    u8 unk_07;
+    s16 unk_08;
+    s16 unk_0A;
+    s16 unk_0C;
+    s16 unk_0E;
+} func_8001956C_t;
 
 void func_80011A50(void) {
     if ((D_800258E0 == D_800258F4) || (D_800258E0 == D_800258F8)) {
@@ -5285,7 +5296,63 @@ void func_80019524(void) {
     }
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/m1", func_8001956C);
+void func_8001956C(s32 arg0, s32 arg1) {
+    func_8001956C_t *temp9;
+    u8 *temp10;
+    s16 *temp11;
+    func_8001F890_k *temp12;
+    s32 i;
+    s32 temp;
+    s32 temp2;
+    s32 temp3;
+    s32 temp4;
+    s32 temp5;
+    s32 temp6;
+    s32 temp7;
+    s32 temp8;
+    s32 temp13;
+
+    arg1 -= arg1 / 60 * 60;
+    temp6 = arg1 << 12;
+    temp7 = 0x74;
+    temp8 = 0x3F;
+    temp9 = (func_8001956C_t *)D_800258F0;
+    temp10 = D_8002593C;
+    arg0 -= arg0 / 12 * 12;
+    temp5 = arg0 << 12;
+    for (i = 0; i < 2; i++, temp9++) {
+        SetLineF2(temp9);
+        SetSemiTrans(temp9, 1);
+        if (i != 0) {
+            temp = 4;
+            temp2 = temp5 / 12;
+            temp2 += temp6 / 720;
+            temp9->unk_04 = 0x40;
+            temp9->unk_05 = 0x40;
+            temp9->unk_06 = 0x40;
+        } else {
+            temp = 7;
+            temp2 = temp6 / 60;
+            temp3 = temp5 / 12;
+            temp9->unk_04 = 0x38;
+            temp9->unk_05 = 0x38;
+            temp9->unk_06 = 0x38;
+        }
+        temp9->unk_08 = temp7;
+        temp9->unk_0A = temp8;
+        temp12 = D_8006B080;
+        temp11 = (s16 *)&temp12[-temp2 & 0xFFF];
+        temp3 = (temp11[0] * temp) >> 12;
+        temp4 = (temp11[1] * temp) >> 12;
+        temp9->unk_0C = temp7 - temp3;
+        temp9->unk_0E = temp8 - temp4;
+        AddPrim(temp10, temp9);
+    }
+    SetDrawTPage(temp9, 0, 1, 0x40);
+    AddPrim(temp10, temp9);
+    temp13 = (s32)((u8 *)temp9 + 8);
+    D_800258F0 = temp13;
+}
 
 void func_80019790(void) {
     func_8002D23C();

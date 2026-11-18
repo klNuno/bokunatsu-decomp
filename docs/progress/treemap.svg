@@ -5,13 +5,13 @@
 <rect width="1200" height="820" rx="16" fill="#1a1a19"/>
 <g font-family="system-ui, -apple-system, Segoe UI, sans-serif">
 <text x="28" y="44" font-size="25" font-weight="700" fill="#f0efec">Boku no Natsuyasumi · decompilation</text>
-<text x="28" y="72" font-size="14" fill="#c3c2b7">SCPS_100.88 and 7 overlays rebuilt byte for byte · 5cb9131 + edits · 1,384 game functions, 390,392 code bytes</text>
-<text x="1172" y="44" text-anchor="end" font-size="30" font-weight="700" fill="#f0efec">96.2% in C · 0.0% read</text>
-<text x="1172" y="72" text-anchor="end" font-size="14" fill="#c3c2b7">1,372 of 1,384 functions are C</text>
+<text x="28" y="72" font-size="14" fill="#c3c2b7">SCPS_100.88 and 7 overlays rebuilt byte for byte · 8ef1405 + edits · 1,384 game functions, 390,392 code bytes</text>
+<text x="1172" y="44" text-anchor="end" font-size="30" font-weight="700" fill="#f0efec">96.5% in C · 0.0% read</text>
+<text x="1172" y="72" text-anchor="end" font-size="14" fill="#c3c2b7">1,375 of 1,384 functions are C</text>
 <rect x="28" y="92" width="12" height="12" rx="2" fill="#4a4f57"/>
-<text x="47" y="103" font-size="14" fill="#f0efec">Assembly 3.8%</text>
+<text x="47" y="103" font-size="14" fill="#f0efec">Assembly 3.5%</text>
 <rect x="171.8" y="92" width="12" height="12" rx="2" fill="#3fa35a"/>
-<text x="190.8" y="103" font-size="14" fill="#f0efec">C, names left to find 96.2%</text>
+<text x="190.8" y="103" font-size="14" fill="#f0efec">C, names left to find 96.5%</text>
 <rect x="422.0" y="92" width="12" height="12" rx="2" fill="#8fe0a0"/>
 <text x="441.0" y="103" font-size="14" fill="#f0efec">Read: every name ours 0.0%</text>
 <rect x="28.00" y="124.00" width="56.84" height="95.23" fill="#4a4f57" stroke="#1a1a19" stroke-width="0.6"><title>func_80015FE4 · 0x80015FE4 · 3252 bytes · m1.c · Assembly</title></rect>
@@ -47,7 +47,7 @@
 <rect x="122.14" y="378.16" width="30.78" height="30.28" fill="#3fa35a" stroke="#1a1a19" stroke-width="0.6"><title>func_80017E8C · 0x80017E8C · 560 bytes · m1.c · C, names left to find · unknown fields 1, m2c names 0, D_ globals 9, func_ calls 13</title></rect>
 <rect x="122.14" y="408.44" width="30.78" height="30.28" fill="#3fa35a" stroke="#1a1a19" stroke-width="0.6"><title>func_8001A8D0 · 0x8001A8D0 · 560 bytes · m1.c · C, names left to find · unknown fields 5, m2c names 12, D_ globals 1, func_ calls 1</title></rect>
 <rect x="152.92" y="157.98" width="31.23" height="29.64" fill="#3fa35a" stroke="#1a1a19" stroke-width="0.6"><title>func_8001B530 · 0x8001B530 · 556 bytes · m1.c · C, names left to find · unknown fields 3, m2c names 1, D_ globals 2, func_ calls 1</title></rect>
-<rect x="184.15" y="157.98" width="30.78" height="29.64" fill="#4a4f57" stroke="#1a1a19" stroke-width="0.6"><title>func_8001956C · 0x8001956C · 548 bytes · m1.c · Assembly</title></rect>
+<rect x="184.15" y="157.98" width="30.78" height="29.64" fill="#3fa35a" stroke="#1a1a19" stroke-width="0.6"><title>func_8001956C · 0x8001956C · 548 bytes · m1.c · C, names left to find · unknown fields 7, m2c names 2, D_ globals 3, func_ calls 0</title></rect>
 <rect x="214.93" y="157.98" width="30.55" height="29.64" fill="#3fa35a" stroke="#1a1a19" stroke-width="0.6"><title>func_80014EB4 · 0x80014EB4 · 544 bytes · m1.c · C, names left to find · unknown fields 7, m2c names 11, D_ globals 0, func_ calls 0</title></rect>
 <rect x="245.48" y="157.98" width="30.10" height="29.64" fill="#3fa35a" stroke="#1a1a19" stroke-width="0.6"><title>func_80023464 · 0x80023464 · 536 bytes · m1.c · C, names left to find · unknown fields 1, m2c names 5, D_ globals 2, func_ calls 0</title></rect>
 <rect x="275.58" y="157.98" width="29.21" height="29.64" fill="#3fa35a" stroke="#1a1a19" stroke-width="0.6"><title>func_80011E80 · 0x80011E80 · 520 bytes · m1.c · C, names left to find · unknown fields 3, m2c names 1, D_ globals 16, func_ calls 15</title></rect>
@@ -490,7 +490,7 @@
 <rect x="475.33" y="205.30" width="32.71" height="38.27" fill="#3fa35a" stroke="#1a1a19" stroke-width="0.6"><title>func_80065864 · 0x80065864 · 752 bytes · snd.c · C, names left to find · unknown fields 23, m2c names 2, D_ globals 7, func_ calls 4</title></rect>
 <rect x="475.33" y="243.57" width="32.71" height="35.21" fill="#3fa35a" stroke="#1a1a19" stroke-width="0.6"><title>func_80063B14 · 0x80063B14 · 692 bytes · snd.c · C, names left to find · unknown fields 13, m2c names 1, D_ globals 12, func_ calls 5</title></rect>
 <rect x="475.33" y="278.78" width="32.71" height="31.35" fill="#3fa35a" stroke="#1a1a19" stroke-width="0.6"><title>func_80064520 · 0x80064520 · 616 bytes · snd.c · C, names left to find · unknown fields 8, m2c names 9, D_ globals 6, func_ calls 2</title></rect>
-<rect x="475.33" y="310.13" width="32.71" height="30.13" fill="#4a4f57" stroke="#1a1a19" stroke-width="0.6"><title>func_8005FE04 · 0x8005FE04 · 592 bytes · snd.c · Assembly</title></rect>
+<rect x="475.33" y="310.13" width="32.71" height="30.13" fill="#3fa35a" stroke="#1a1a19" stroke-width="0.6"><title>func_8005FE04 · 0x8005FE04 · 592 bytes · snd.c · C, names left to find · unknown fields 3, m2c names 11, D_ globals 11, func_ calls 0</title></rect>
 <rect x="508.04" y="165.20" width="30.80" height="31.56" fill="#3fa35a" stroke="#1a1a19" stroke-width="0.6"><title>func_80063264 · 0x80063264 · 584 bytes · snd.c · C, names left to find · unknown fields 1, m2c names 3, D_ globals 4, func_ calls 4</title></rect>
 <rect x="538.84" y="165.20" width="29.96" height="31.56" fill="#3fa35a" stroke="#1a1a19" stroke-width="0.6"><title>func_80064DD8 · 0x80064DD8 · 568 bytes · snd.c · C, names left to find · unknown fields 9, m2c names 2, D_ globals 5, func_ calls 3</title></rect>
 <rect x="568.79" y="165.20" width="29.74" height="31.56" fill="#3fa35a" stroke="#1a1a19" stroke-width="0.6"><title>func_80062DB0 · 0x80062DB0 · 564 bytes · snd.c · C, names left to find · unknown fields 2, m2c names 9, D_ globals 8, func_ calls 0</title></rect>
@@ -1380,7 +1380,7 @@
 <rect x="1129.60" y="514.35" width="25.87" height="27.79" fill="#3fa35a" stroke="#1a1a19" stroke-width="0.6"><title>func_800354C4 · 0x800354C4 · 432 bytes · m2_4.c · C, names left to find · unknown fields 4, m2c names 4, D_ globals 8, func_ calls 0</title></rect>
 <rect x="1155.47" y="514.35" width="16.53" height="27.79" fill="#3fa35a" stroke="#1a1a19" stroke-width="0.6"><title>func_80035674 · 0x80035674 · 276 bytes · m2_4.c · C, names left to find · unknown fields 0, m2c names 0, D_ globals 3, func_ calls 6</title></rect>
 <rect x="1129.60" y="542.14" width="24.40" height="16.64" fill="#3fa35a" stroke="#1a1a19" stroke-width="0.6"><title>func_80035004 · 0x80035004 · 244 bytes · m2_4.c · C, names left to find · unknown fields 0, m2c names 3, D_ globals 2, func_ calls 3</title></rect>
-<rect x="1154.00" y="542.14" width="18.00" height="16.64" fill="#4a4f57" stroke="#1a1a19" stroke-width="0.6"><title>func_800350F8 · 0x800350F8 · 180 bytes · m2_4.c · Assembly</title></rect>
+<rect x="1154.00" y="542.14" width="18.00" height="16.64" fill="#3fa35a" stroke="#1a1a19" stroke-width="0.6"><title>func_800350F8 · 0x800350F8 · 180 bytes · m2_4.c · C, names left to find · unknown fields 0, m2c names 1, D_ globals 3, func_ calls 1</title></rect>
 <rect x="1129.60" y="558.79" width="13.18" height="19.20" fill="#3fa35a" stroke="#1a1a19" stroke-width="0.6"><title>func_80035360 · 0x80035360 · 152 bytes · m2_4.c · C, names left to find · unknown fields 0, m2c names 3, D_ globals 0, func_ calls 1</title></rect>
 <rect x="1129.60" y="577.98" width="13.18" height="15.66" fill="#3fa35a" stroke="#1a1a19" stroke-width="0.6"><title>func_80035448 · 0x80035448 · 124 bytes · m2_4.c · C, names left to find · unknown fields 0, m2c names 3, D_ globals 1, func_ calls 2</title></rect>
 <rect x="1142.78" y="558.79" width="15.94" height="10.02" fill="#3fa35a" stroke="#1a1a19" stroke-width="0.6"><title>func_80034FA4 · 0x80034FA4 · 96 bytes · m2_4.c · C, names left to find · unknown fields 0, m2c names 1, D_ globals 0, func_ calls 1</title></rect>
@@ -1453,13 +1453,13 @@
 <rect x="1138.42" y="644.20" width="29" height="21" rx="4" fill="#1a1a19" fill-opacity="0.82"/>
 <text x="1145.42" y="659.20" font-size="12.5" fill="#f0efec">lz</text>
 <text x="28" y="717" font-size="13" fill="#c3c2b7">All the code, executable and overlays</text>
-<rect x="28.00" y="726" width="894.17" height="30" fill="#3fa35a"/>
-<rect x="922.17" y="726" width="35.67" height="30" fill="#4a4f57"/>
+<rect x="28.00" y="726" width="897.31" height="30" fill="#3fa35a"/>
+<rect x="925.31" y="726" width="32.53" height="30" fill="#4a4f57"/>
 <rect x="34" y="731" width="214" height="20" rx="3" fill="#1a1a19" fill-opacity="0.82"/>
 <text x="41" y="746" font-size="13" fill="#f0efec">Game code 81%: mapped above</text>
 <rect x="961.84" y="726" width="210.16" height="30" rx="4" fill="url(#hatch)"><title>Sony PSY-Q libraries linked as is</title></rect>
 <rect x="967.84" y="731" width="118" height="20" rx="3" fill="#1a1a19" fill-opacity="0.82"/>
 <text x="974.84" y="746" font-size="13" fill="#f0efec">Sony PSY-Q 19%</text>
-<text x="28" y="786" font-size="13" fill="#c3c2b7">Left to name in the C: 4,323 unk_ fields, 2,160 m2c locals, 5,082 D_ globals, 2,636 func_ calls (per function)</text>
+<text x="28" y="786" font-size="13" fill="#c3c2b7">Left to name in the C: 4,333 unk_ fields, 2,174 m2c locals, 5,099 D_ globals, 2,637 func_ calls (per function)</text>
 <text x="28" y="805" font-size="12" fill="#8f8d84">Area = code bytes · open the file and hover each function · the overlays all load at 0x80079A08 · Sony's libraries stay as Sony shipped them</text>
 </g></svg>

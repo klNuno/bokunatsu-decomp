@@ -72,6 +72,10 @@ extern u8 D_800366F8;
 extern u8 D_800366F9;
 void SetDrawArea();
 void AddPrim();
+extern u8 D_800366F0;
+extern u16 D_800366F2;
+extern s32 D_800366F4;
+void func_800656C0();
 
 INCLUDE_RODATA("asm/main/nonmatchings/m2_4", D_8002A14C);
 INCLUDE_RODATA("asm/main/nonmatchings/m2_4", D_8002A160);
@@ -148,7 +152,29 @@ s32 func_80035004(s32 arg0, s32 arg1, s32 *arg2) {
     return 0;
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/m2_4", func_800350F8);
+void func_800350F8(s32 arg0) {
+    s32 temp;
+    u16 *p;
+
+    if (D_800366F0 == 0xFF || (p = &D_800366F2, D_800366F4 < arg0)) {
+        if (arg0 < D_800366F4) {
+            return;
+        }
+        arg0 -= D_800366F4;
+        if (arg0 > 3) {
+            arg0 = 3;
+        }
+        arg0 = 3 - arg0;
+        arg0 = arg0 * D_800366F2 / 3;
+    } else {
+        do {
+            temp = *p;
+            D_800366F0--;
+        } while (0);
+        arg0 = D_800366F0 * temp / 3;
+    }
+    func_800656C0(arg0, arg0);
+}
 
 s32 func_800351AC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return ratan2(arg0 - arg2, arg1 - arg3) & 0xFFF;
