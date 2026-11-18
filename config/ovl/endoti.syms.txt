@@ -1,0 +1,23 @@
+// Symbols of ENDOTI.OVL.
+// Names with evidence (tools/rename.py).
+SetSprt = 0x80066530; // type:func // PSY-Q library function - the executable already uses this name from the signature match in config/symbol_addrs.psyq.txt, the overlay calls it by address
+SetDrawTPage = 0x8005620C; // type:func // PSY-Q library function - the executable already uses this name from the signature match in config/symbol_addrs.psyq.txt, the overlay calls it by address
+AddPrim = 0x800560FC; // type:func // PSY-Q library function - the executable already uses this name from the signature match in config/symbol_addrs.psyq.txt, the overlay calls it by address
+ClearImage = 0x8005355C; // type:func // PSY-Q library function - the executable already uses this name from the signature match in config/symbol_addrs.psyq.txt, the overlay calls it by address
+DrawSync = 0x800533D8; // type:func // PSY-Q library function - the executable already uses this name from the signature match in config/symbol_addrs.psyq.txt, the overlay calls it by address
+SetDispMask = 0x80053340; // type:func // PSY-Q library function - the executable already uses this name from the signature match in config/symbol_addrs.psyq.txt, the overlay calls it by address
+ResetGraph = 0x8005305C; // type:func // PSY-Q library function - the executable already uses this name from the signature match in config/symbol_addrs.psyq.txt, the overlay calls it by address
+VSync = 0x8004BCEC; // type:func // PSY-Q library function - the executable already uses this name from the signature match in config/symbol_addrs.psyq.txt, the overlay calls it by address
+g_endingRow = 0x8007A12C; // // &g_endingMarks[ending index], set by Ending_Init, the four marks of this ending
+g_endingSkipped = 0x8007A128; // // set when START skips a replay, Ending_Update then only waits for the fade out and the stream stop
+g_endingFrame = 0x8007A124; // // cleared by Ending_Init, incremented by every Ending_Update, compared with the frame marks
+g_endingStreamOn = 0x8007A121; // // set to 1 by Ending_Init and never cleared, Ending_Update services the stream (func_8002B598) while it is set
+g_endingStep = 0x8007A120; // // Ending_Update switches on it (0 to 4, 3 never set), below 3 the scene is drawn, from 3 the card
+g_endingWork = 0x8007A11C; // // first byte after the loaded OTI file (buffer + file size), the work buffer passed to func_8002A3A4
+g_endingFile = 0x8007A118; // // the mode buffer the OTI file is loaded into, the archive Ending_LoadPicture reads
+g_endingNo = 0x8007A114; // // copy of the ending index D_80035F42 made by Ending_Init, added to file 0x9A and stream 0x29, indexes g_endingMarks
+g_endingMarks = 0x8007A0C4; // // five rows of four s32 frame counts, the row picked by the ending index, Ending_Update changes step when the frame counter reaches each
+Ending_Update = 0x80079DAC; // type:func // update of game mode 16 - func_80013E54 calls it every frame, steps through scene 0, scene 1 and the card by the frame marks, then mode 15 or 2
+Ending_DrawCopyrightCard = 0x80079C64; // type:func // adds two SPRT of the entry-2 TIM at OT entry 2, that TIM is the 276x33 production and copyright card in all five OTI files (decoded offline)
+Ending_Init = 0x80079AF8; // type:func // init of game mode 16 - func_80013E74 loads ENDOTI.OVL (file 0x1C) then calls it, loads OTI file 0x9A + ending index and starts music stream 0x29 + index
+Ending_LoadPicture = 0x80079A20; // type:func // loads entry i of the OTI file - for i < 2 scene i (layout, piece placements, TIM of entry 6, animations), else entry i as a TIM to (0x280, 0x100), callers pass 0, 1 and 2

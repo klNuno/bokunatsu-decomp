@@ -41,9 +41,28 @@ Stars, endings and the second playthrough
 - 🧩 [Where each ★ comes from: all eight kites count, and the morning glory wants 9 nights](#-where-each--comes-from-all-eight-kites-count-and-the-morning-glory-wants-9-nights): the 16 slots and their events; one dry day in bloom loses the morning glory ★.
 - 🧩 [The rainbow syrup needs a cleared save on the card, not a cleared game](#-the-rainbow-syrup-needs-a-cleared-save-on-the-card-not-a-cleared-game): checked at New Game, kept in memory only; it also changes a line at dinner on the 15th.
 
+Insects, sumo, luck and fishing
+- 🧩 [There are 60 insects; the 61st model is a sumo wrestler](#-there-are-60-insects-the-61st-model-is-a-sumo-wrestler): every list holds 60 species; the extra model file is the 255-win beetle, loaded only by the sumo.
+- 🔄 [Jizo luck brings more insects, bites and tree drops, never bigger insects](#-jizo-luck-brings-more-insects-bites-and-tree-drops-never-bigger-insects): luck 0 to 3 scales field insect odds from x0.75 to x1.5, moves fishing bites by -10 to +20 points, and steadies the kite wind at 3.
+- ❌ [No day has a built-in good wind, and no day fortune is in the code](#-no-day-has-a-built-in-good-wind-and-no-day-fortune-is-in-the-code): the kite reads only whether the day is odd or even; a per-day table is copied every morning and read by nothing.
+- ✅ [Sumo levels: 10, 25, 45, 65 and 85 wins, one level a morning](#-sumo-levels-10-25-45-65-and-85-wins-one-level-a-morning): middle-tier wins count 1, a King bout 2, weak-tier wins nothing.
+- 🔄 [Sumo is closed on the 15th, 30th and 31st, and on four mornings](#-sumo-is-closed-on-the-15th-30th-and-31st-and-on-four-mornings): the 19th, 21st, 23rd and 25th are closed only before 10:00, until a morning scene has played.
+- 🧩 [The 255-win wrestler needs a second talk, and beating it is the ★ from Guts](#-the-255-win-wrestler-needs-a-second-talk-and-beating-it-is-the--from-guts): two talks on two days after the King rhino, earliest on the 18th.
+- 🧩 [The wolf photo is a chain of nine steps from the 13th to the 27th](#-the-wolf-photo-is-a-chain-of-nine-steps-from-the-13th-to-the-27th): the B13 sighting must fall on the 17th or 18th, the sugar water by the 25th; the earliest photo is the morning of the 23rd.
+- 🧩 [The big yamame waits in the A01 pool from the 9th, but takes only the fly](#-the-big-yamame-waits-in-the-a01-pool-from-the-9th-but-takes-only-the-fly): 62.5 cm, first fish of the pool on the first visit from the 9th, then 15 % of visits; earliest catch the 12th.
+
+Time, the house and the memory card
+- 🧩 [Every screen change costs minutes set by the letter of the screen you enter](#-every-screen-change-costs-minutes-set-by-the-letter-of-the-screen-you-enter): A 9, B 12, C 7, D 7, E 2, G 4, H 4, I and J 0, plus 4 at the end of an event that does not set the time.
+- 🧩 [The 17:00 fetch waits for one of 17 screens; dinner is at 18:00](#-the-1700-fetch-waits-for-one-of-17-screens-dinner-is-at-1800): every other outdoor screen holds the clock at 17:00 for good.
+- 🔄 [Stuck indoors on the 32nd: every house door opens at 8:00, no bath needed](#-stuck-indoors-on-the-32nd-every-house-door-opens-at-800-no-bath-needed): the exits are shut while the hour is 7, and on the 32nd no breakfast moves the clock to 8:00.
+- ✅ [A save on the players' 32nd is an ordinary one-block save](#-a-save-on-the-players-32nd-is-an-ordinary-one-block-save): 4480 bytes, titled "August 33", other files untouched.
+- 🆕 [Past day 129 the file title reads junk, and on day 140 the save never ends](#-past-day-129-the-file-title-reads-junk-and-on-day-140-the-save-never-ends): "writing, do not remove the card" for good, an empty one-block file left behind, the other saves intact.
+
 Leftovers
 - 🆕 [A switch that skips every movie](#-a-switch-that-skips-every-movie): on in the data, never touched; off, the game skips the opening, bedtime films and staff roll.
 - 🆕 [A debug switch nothing turns on, and a developer menu nothing calls](#-a-debug-switch-nothing-turns-on-and-a-developer-menu-nothing-calls): the event runner can print event numbers and a clock, the title screen code holds a map and day picker, and neither is reachable.
+- 🆕 [64 files on the disc that nothing loads](#-64-files-on-the-disc-that-nothing-loads): dummies, loose copies of packed pictures, book-opening frames, an alternative insect-book page and a few unique test pictures.
+- 🆕 [Four map areas no door and no event reaches](#-four-map-areas-no-door-and-no-event-reaches): I11, I17, I30 and J00, each made of files found nowhere else.
 
 ## August 32nd
 
@@ -124,7 +143,7 @@ Status: 🎮 partly checked: the diary pages and dates of counter days 32 to 34 
 - Page choice `func_80031BAC`: days 1 and 30 keep the event page, day 31 may give page 100; any later day reads the previous day's byte. The page file lists pictures 0 to 100 with gaps; a missing id loads nothing (`func_8007A180` returns 0), so the page area keeps the old buffer.
 - Date pictures: one file of exactly 31 pictures, drawn by page index (`func_8007A53C`). Run r9 (day 5) shows 8月5日, run r6 (day 32) 8月31日.
 - Outfits `D_80024B28[day]`, 32 bytes, read by the model loader `func_80018620`. From counter day 32 it reads the following table: [bytes omitted] for days 32 to 42.
-- Event flags `D_800290B4[day - 1]` (32 bytes, `func_8002DD00` each new day), evening and morning tables `D_8002954C` and `D_8002956C`, weather `D_8002958C[(day - 1) * 2 + evening]` (64 bytes for days 1 to 32; from day 34 it reads the variables of an editor, see the last finding), calendar crosses (`src/m4.c`): all indexed by the day with no bound.
+- Day table `D_800290B4[day - 1]` (31 bytes, copied each morning into event variable 0xF3, which nothing reads: see [No day has a built-in good wind](#-no-day-has-a-built-in-good-wind-and-no-day-fortune-is-in-the-code) and question 22), evening and morning tables `D_8002954C` and `D_8002956C`, weather `D_8002958C[(day - 1) * 2 + evening]` (64 bytes for days 1 to 32; from day 34 it reads the variables of an editor, see the last finding), calendar crosses (`src/m4.c`): all indexed by the day with no bound.
 - Hunt 1, run r6: after bedtime on day 32 the byte after the list held the page id, the page shown was day 1's and the date read 8月31日. Runs r10: day 33 showed a broken digit, day 34 a noise block.
 - Before us: the symptom lists of [ja.wikipedia](https://ja.wikipedia.org/wiki/%E3%81%BC%E3%81%8F%E3%81%AE%E3%81%AA%E3%81%A4%E3%82%84%E3%81%99%E3%81%BF), [RENOTE](https://renote.net/articles/40346) and [Superpixel](https://www.superpixel.com/article/595033/glitch-made-family-game-into-urban-horror-legend-here-comes-its-sequel) (garbled diary, empty house, broken people); Ayabe's "no data for day 32" ([posfie](https://posfie.com/@ayabekaz/p/UQLhpiE)). New here: the exact reads.
 
@@ -325,7 +344,7 @@ Status: 📖 read in the code only; the events were not played.
 | 5 | first date with Shirabe | script | A03, the 4th |
 | 6 | second date with Shirabe | script | C18, the 14th |
 | 7 | big yamame | C, at the ending | variable 0x75, set when the special yamame is landed (`src/m3.c`, 62.5 cm) |
-| 8 | secret route from Guts | script | right after a sumo bout won against Guts' insect, after the 6th, before 18:00 |
+| 8 | secret route from Guts | script | on leaving the sumo after beating Guts' 255-win giant (event 1754); the giant needs the King rhino beaten and two talks, see [the 255-win wrestler](#-the-255-win-wrestler-needs-a-second-talk-and-beating-it-is-the--from-guts) |
 | 9 | wolf photo | script | G17 or I34, before the 28th |
 | 10 | all eight kites | script | the 8th kite's scene only |
 | 11 | fireflies | script | H21, night of the 5th |
@@ -366,6 +385,299 @@ Status: 🎮 partly checked: the menu, the rainbow ice and the dinner line were 
 
 </details>
 
+## Insects, sumo, luck and fishing
+
+### 🧩 There are 60 insects; the 61st model is a sumo wrestler
+
+The game holds exactly 60 insects, and the insect book has 60 pages. Every list in the code agrees: names, book order, poses, catch records and the insect data file all stop at 60, and every one of the 60 can be found in the field or on a tree. The wiki's 64 is wrong for this disc. There is a 61st insect model on the disc, which looked like a cut insect, but it is not: it is the giant beetle with 255 wins that Guts brings to the [sumo](#-the-255-win-wrestler-needs-a-second-talk-and-beating-it-is-the--from-guts), and only the sumo loads it. It never spawns, so it cannot be caught.
+
+Status: 📖 read in the code only; the 61st model was not shown in the emulator.
+
+<details>
+<summary>Technical details</summary>
+
+- Name list `D_8007ED30` (HHON overlay): 61 entries. Species 0 to 59 are names; entry 60 is the placeholder text shown for an empty slot (0x63) or a species not caught yet (`func_8007B410`, `func_8007B540` in `src/ovl/hhon/hhon.c`).
+- Book order `D_8007EBF4`: 60 entries, a permutation of 0 to 59 (0 to 31, then the females 56 to 59, then 32 to 55). Pose table `D_8003D2A4`: 60 bytes. Caught records `D_8003DF90`: 60. MUSIDATA.BIN: 600 bytes, 60 rows of 10.
+- Models MI00 to MI60: 61 files. MI60.BIN is 56484 bytes where the others are 5 to 15 KB. It is loaded only by the MUSI overlay, `func_80081898` with file 0x72, when `func_80086D48` builds the 255-win fighter (species 0x3C = 60, 80 mm, rank 8, wins 0xFF) in Guts' slot.
+- Every species 0 to 59 has a source: the field spawn tables in the map headers (1682 entries) or the tree files KABU_0X.KBD (species 23 to 30 and 56 to 59). Species 60 is in neither.
+- No id is in one list and missing from another, apart from 60 (model and placeholder name only).
+- Before us: an earlier project counted 60 book entries plus an empty slot and 61 insect ids ([boku-ps1 secondary-sources notes](https://github.com/jeapostrophe/boku-ps1/blob/master/research/secondary-sources.md)); players count 60 species ([香華園 (archive)](https://web.archive.org/web/20220807015922/http://ryvo2.web.fc2.com/boku/natu_1ps.html), [GameFAQs](https://gamefaqs.gamespot.com/ps/577817-boku-no-natsuyasumi-summer-holiday-20th-century/faqs/9669)); [ja.wikipedia](https://ja.wikipedia.org/wiki/%E3%81%BC%E3%81%8F%E3%81%AE%E3%81%AA%E3%81%A4%E3%82%84%E3%81%99%E3%81%BF) says 64. New here: what the 61st id is.
+
+</details>
+
+### 🔄 Jizo luck brings more insects, bites and tree drops, never bigger insects
+
+The number of Jizo statues leaning right after a try, 0 to 3, is your luck for the rest of the day; every morning it goes back to 1. It does four things. Field insects appear more often: every species' chance is multiplied by 0.75, 1, 1.25 or 1.5. Fish bite more: the bite chance moves by -10, 0, +10 or +20 points. A tree that has just dropped an insect drops again more easily: 5 %, 25 %, 43 % or 56 % of its chance is kept. And at luck 3 only, the kite wind holds its strength much longer and never drops into a lull. Luck never touches an insect's size.
+
+Repeating the try is a real reroll, as the speedrunners do, but not always a road to 3: the statues keep their position between tries within a day, and from some positions one try cannot reach 3. From fresh statues a random try gives luck 0 one time in five, 1 one time in five, 2 two times in five and 3 one time in five.
+
+Status: 🎮 partly checked: the reset to 1 each morning was seen in the emulator; what luck changes is read in the code.
+
+<details>
+<summary>Technical details</summary>
+
+- Luck `D_8003DD1D`. `func_8003A7A4` sets it to the number of statues `D_8003E052[0..2]` in state 2. The day change `func_80038424` (`src/m1.c`) sets luck to 1 and the statues to 0.
+- A try (`func_8003AC34`, script function 0, and `func_8003A90C`): K flips, K = rand() % 5 + 2 in mode 0, 3 in mode 1, 5 in mode 2. Flip k touches statue 2, 1, 0, 0, 1, 2 (k % 6) and toggles it between 1 and 2 (0 becomes 1). From (1, 2, 1), for example, one try cannot give 3.
+- Event 4017 at A11 (variable 0x13 above 0, or day above 4) is the random try. Event 443, Shirabe's date, calls function 0 in modes 1 and 2: fixed flips, luck 1 both times.
+- Readers of `D_8003DD1D`, the only ones in the C:
+  - field insect spawns (`src/m1.c`, `func_8001AD5C`): each species' chance times (3 + luck) / 4;
+  - fishing bite chance (`src/m1.c`): plus (luck - 1) x 10 points;
+  - tree kick (`src/m2_3.c`): after a drop the tree's chance is multiplied by `D_80029524[luck]` = 0xDC, 0x406, 0x6D6, 0x8FC out of 4096;
+  - kite (`src/ovl/tako/tako.c`): at luck 3 each wind strength holds 15 units instead of 3 (even days) or 6 (odd days), and lulls are off.
+- The size roll `func_8001C5CC` does not read luck.
+- Hunt 3, run s1: luck written to 3 on day 1, read back as 1 on the morning of day 16.
+- Before us: "What luck does" has three answers, all in our [community notes](community-knowledge.md): more beetles and easier kites ([ja.wikipedia](https://ja.wikipedia.org/wiki/%E3%81%BC%E3%81%8F%E3%81%AE%E3%81%AA%E3%81%A4%E3%82%84%E3%81%99%E3%81%BF), the closest), bigger insects and more beetles ([psyouloveme General Info](https://docs.google.com/document/d/1itzS23DHQDtvetq18_tYkilJSkUAXt4BOjfoxj_pY8I), wrong on size), nothing special ([GameFAQs](https://gamefaqs.gamespot.com/ps/577817-boku-no-natsuyasumi-summer-holiday-20th-century/faqs/9669), wrong). New here: the figures, fishing, and the limit on rerolls.
+
+</details>
+
+### ❌ No day has a built-in good wind, and no day fortune is in the code
+
+A walkthrough says kites rise very well on the 11th, 13th and 21st. Nothing in the kite code knows the date beyond whether it is odd or even: on odd days the wind shifts less often than on even days, and at [luck 3](#-jizo-luck-brings-more-insects-bites-and-tree-drops-never-bigger-insects) it holds even longer. Those three dates have nothing of their own. The official guide gives each day a rokuyō (a traditional day fortune); the code has none. It does keep one table with a number for each day of the month, copied every morning into an event variable, but nothing ever reads that variable, and its values do not follow the six-day rokuyō cycle.
+
+Status: 🎮 partly checked: the morning copy was seen in the emulator; that nothing reads it is read in the code.
+
+<details>
+<summary>Technical details</summary>
+
+- The kite code (`src/ovl/tako/tako.c`) takes only the day's parity from the date.
+- `D_800290B4`, 31 bytes: [bytes omitted]. Each morning the entry of the day is copied to event variable 0xF3 (0 on the 14th when variable 0x37 is set). No reader of variable 0xF3 was found in the C, in the event start conditions, in the script jumps or in the map variant rules.
+- Hunt 3, run s1: variable 0xF3 held 08 on the 16th and 09 on the 17th and 18th, entries 16 to 18 of the table.
+- Before us: "Wind days" ([香華園 (archive)](https://web.archive.org/web/20220807015922/http://ryvo2.web.fc2.com/boku/natu_1ps.html)) and "Day fortunes (六曜)" ([Best Ending notes](https://docs.google.com/document/d/1UUlpeCRXoHOXNV924acnWdVkErXJel1BhUgz5Gxbvqo)). What the table was meant for is open.
+
+</details>
+
+### ✅ Sumo levels: 10, 25, 45, 65 and 85 wins, one level a morning
+
+The walkthrough's level table is exact. Boku starts at level 3 and needs 10, 25, 45, 65 and 85 wins for levels 4 to 8; 8 is the top. The level is checked each morning and rises by one step at most, so 125 wins on a level 3 file still give level 4 the next morning. Which wins count: a win in the middle tier counts 1, a win in the King tier counts 2 and closes the King tier for the day, a win in the weak tier counts nothing. The 15-wins-a-day cap on the weak tier that a walkthrough gives is not in the code: a tier closes only after three draws that find no opponent.
+
+At level 6, from the 16th, Guts brings the King rhinoceros beetle: 55 mm, 100 wins.
+
+Status: 🎮 partly checked: the morning level-up, its one-step limit, the cap at 8 and the King rhino's arrival were seen with memory edits; which wins count is read in the code.
+
+<details>
+<summary>Technical details</summary>
+
+- `func_80038220` (`src/m3.c`, from the day change): `if (level != 8 && D_8003DA88[level] <= wins) level++`. `D_8003DA88` = 0, 0, 0, 10, 25, 45, 65, 85, 125; the level starts at 3; entry 8 (125) is never used. Level `D_8003D278`, wins `D_8003D279`.
+- `func_800872A0` (`src/ovl/musi/musi_2.c`), on a win: tier 1 (middle) wins + 1 unless level 8; tier 2 (King) wins + 2, `D_8003DD1B` = 1 (King tier closed for the day), tier back to 1; tier 0 (weak) nothing. The player's insect gains 5 to a hidden value per win (cap 255) and 1 per loss.
+- Tier menu (`src/ovl/musi/musi.c`): 3 tiers, 2 once `D_8003DD1B` is set. The weak tier draws an opponent of rank below the level, the middle tier of rank at or above it. No daily counter for the weak tier was found.
+- King rhino (same function): day 16 or later, level 6 or more and King state 0 (or state 1 with Guts' biggest insect under 55 mm) puts species 0x1E, 55 mm, rank 8, 100 wins in Guts' slot 19 and sets state 1.
+- Hunt 3, run s1: wins 125 and luck 3 written on day 1, day hops to the 15th to 18th, level 6 and wins 65 written on the 16th, level 8 and wins 200 on the 17th. Deciding lines: day 16 `level=4 wins=125`; day 17 `level=7 wins=65 king=1 slot19=[1e 37 08 01 0f 01 64 ...]`; day 18 `level=8 wins=200`.
+- Before us: the level table and "one level each morning at most" ([アダム道場 sumo levels (archive)](https://web.archive.org/web/20250923195256/http://adam.world.coocan.jp/game/boku/boku_insect_sumou3.html)), "a medium win counts 1 and a King win counts 2" ([psyouloveme General Info](https://docs.google.com/document/d/1itzS23DHQDtvetq18_tYkilJSkUAXt4BOjfoxj_pY8I)), the King rhino at level 6 from the 16th ([アダム道場 secret weapon (archive)](https://web.archive.org/web/20250923183107/http://adam.world.coocan.jp/game/boku/boku_insect_sumou4.html)): all confirmed. The walkthrough's "only strong-tier wins count" fits if its strong tier is the middle one.
+
+</details>
+
+### 🔄 Sumo is closed on the 15th, 30th and 31st, and on four mornings
+
+The same author gives two lists of days without sumo: the 15th and 30th, or the 15th, 19th and 30th. Both are partly right. Sumo is closed all day on the 15th, the 30th and the 31st. On the 19th, 21st, 23rd and 25th it is closed only in the morning: before 10:00 the sumo spot shows a morning scene instead, and once that scene has played the sumo opens even before 10:00. These are the same four mornings a guide gives for finding the firecrackers; whether that scene is the firecrackers was not checked.
+
+Status: 📖 read in the code only.
+
+<details>
+<summary>Technical details</summary>
+
+- Sumo is mode 7 (`func_80013824` loads MUSI.OVL), entered by event 4025 in map A18 variant 02 when (hour below 18, variable 0x1E above 0, variable 0x19 == 2, day not 15, day below 28) or variable 0xA8 is set. 0xA8 is set by the intro event 650 and never cleared.
+- Map variant rules: A18 variant 02 exists on days 1 to 14 and 16 to 29, when variable 0x19 is 1 or more and (hour 10 or later, or the day is not 19, 21, 23 or 25, or variable 0x6A is set). Event 1907 (A18 variant 000, on those mornings before 10:00) sets 0x6A.
+- Before us: "Days without sumo" ([psyouloveme All Bugs notes](https://docs.google.com/document/d/1IC13t4iZXx5564MSqBuogbukcvz0MdkhgBcAk8HCtYo), [General Info](https://docs.google.com/document/d/1itzS23DHQDtvetq18_tYkilJSkUAXt4BOjfoxj_pY8I)); the firecracker mornings ([xneo](https://xneo.jp/bokunatsu/)).
+
+</details>
+
+### 🧩 The 255-win wrestler needs a second talk, and beating it is the ★ from Guts
+
+After you beat the King rhino, Guts has a second secret: a giant beetle with 255 wins. It does not come at once. The morning after the King rhino falls, a talk becomes possible; the morning after that talk, a second one; only then does Guts field the giant in the King tier. From the 28th the code also lets the giant appear without the second talk. The fastest case is the King rhino beaten on the 16th, the first talk on the 17th, the second on the 18th and the giant the same day, which is why players say "from the 18th". Its stamina is kept from bout to bout in one day and is full again the next day. Beating it is what gives the ★ players call the secret route from Guts.
+
+Status: 📖 read in the code only.
+
+<details>
+<summary>Technical details</summary>
+
+- A win against the King rhino (state 1, `func_8008083C` returns 1) sets variable 0x40 to 1 and the King state to 2. The next morning turns 0x40 from 1 to 2.
+- Event 1650 (day above 6, 0x40 == 2, 0x41 == 0, hour below 18, day below 29) sets 0x41 to 1; the next morning it becomes 2. Event 1750 (day above 6, 0x41 == 2, 0x44 == 0, hour below 18) sets 0x44 to 1. In `src/ovl/musi/musi.c`, King state 2 with 0x44 == 1 sets 0x44 to 2 and forces the opponent to Guts.
+- From day 28 the morning also copies 0x40 into 0x41 when 0x40 == 2 and 0xC6 == 1 (`src/m2.c`).
+- `func_80086D48` builds the giant when the King state is 2, (0x44 set, or day 28 or later with 0x41 == 2), no King bout yet today, `D_8003DE14` == 0, 0x45 == 0, King tier, opponent Guts. It loads MI60: species 60, 80 mm, 255 wins. Its stamina is kept across bouts and reset daily (`src/ovl/musi/musi_2.c`).
+- A win against it with 0x44 set and 0x45 == 0 sets 0x45 to 1 and the King state to 3. On leaving the sumo, state 3 with 0x45 gives state 4 and event 1754, the ★ (slot 8 in [where each ★ comes from](#-where-each--comes-from-all-eight-kites-count-and-the-morning-glory-wants-9-nights)).
+- Before us: the 255-win fighter "from the 18th" with stamina not restored in a day ([アダム道場 secret weapon (archive)](https://web.archive.org/web/20250923183107/http://adam.world.coocan.jp/game/boku/boku_insect_sumou4.html)), and a "sumo shortcut" ★ bit in a speedrun RAM watch ([psyouloveme Technical/Emulator notes](https://docs.google.com/document/d/13ZZOnbLZNKF0AKbwMFBIEQbnJYXmqJn1UPqdrDgd8Us)). New: the two talks, the day-28 shortcut and the link between the giant and the ★.
+
+</details>
+
+### 🧩 The wolf photo is a chain of nine steps from the 13th to the 27th
+
+A walkthrough calls the conditions behind the wolf photo "a great many". There are nine. Meet the glowing animal on the road at C05 (the 13th to the 18th), see it again at B13 on the 17th or 18th, then follow Saori's camera story through her talks before the 21st and a prank photo from the 20th, and set sugar water before her camera at B13 by the 25th. The photo comes two mornings after the sugar water, at 8:00, as long as it is before the 28th. The earliest photo is the morning of the 23rd.
+
+Status: 📖 read in the code only.
+
+<details>
+<summary>Technical details</summary>
+
+Event scripts decoded from the event data; "0x38" and the like are event variables.
+
+| Step | Event | Map | Start condition | Effect |
+|---|---|---|---|---|
+| 1 | 670 | G01, G03, I07 | 0x1E above 0; the 15th or 30th, or outside 14:00 to 18:00 | sugar water (0x20) |
+| 2 | 1306 or 1905 | C05 | days 13 to 18 and 0x38 == 0, or 0x58 == 0 | 0x38 or 0x58 set (needed by step 7) |
+| 3 | 1761 | B13 variant 01 (days 17 to 27) | day above 16, 0x43 == 0 | 0x43 = 1, 0x9E = 1 |
+| 4 | 1861 | B13 | 0x43 == 2, 0x4C below 2, day below 21; first answer | 0x4C = 1, 0x60 = 1 |
+| 5 | 1960 | D07 or EV | 0x4C == 2, 0x64 == 0, day below 21, 0x5E below 2; first answer | 0x5E = 1; event 1961 (0x5E set or day 21 or later) then closes it |
+| 6 | 6005 | D07 | 0x5E 2 or more, 0xF8 == 1 (another Saori talk that day), 0x9E == 2; not the 22nd or 26th (6105 plays there) | first pass 0x52 = 1, 0x9E = 0; later passes 0xAC + 1, and 0x5A = 1 if 0x59 is 2 or more. Event 1970 (B13, day above 18, 0x52 set) re-arms 0x9E |
+| 7 | 2005 | A12 | (0x38 or 0x58), day 20 or later, 0xF7 == 1, 0x20 set | 0x59 = 1 (the prank photo) |
+| 8 | 2161 | B13 | 0x5A, 0x20 set, 0x5B == 0 | 0x5B = 1, 0x20 = 0 (sugar water placed); 0x5B + 1 each morning |
+| 9 | 2302, then 2306 | 8:00, then G17 or I34 | 0x5B above 2, day below 28 | 0xCD = 1; then 0x5D = 1 and the ★ |
+
+- Timing: step 4 needs the morning turn of 0x43 from 1 to 2 and step 5 must play before the 21st, so the B13 sighting must fall on the 17th or 18th. Step 8 must play by the 25th.
+- Before us: Saori brings the photo between the 23rd and 27th ([アダム道場 hints (archive)](https://web.archive.org/web/20250923230238/http://adam.world.coocan.jp/game/boku/boku_ending3.html)): exact. The speedrunners' list ([Best Ending notes](https://docs.google.com/document/d/1UUlpeCRXoHOXNV924acnWdVkErXJel1BhUgz5Gxbvqo)): the C05 window is the 13th to 18th, the B13 sighting is from the 17th, not the 19th, and the photo comes two days after the sugar water. The sighting "on the 13th" ([香華園 (archive)](https://web.archive.org/web/20220807015922/http://ryvo2.web.fc2.com/boku/natu_1ps.html)) is the first day of event 1306.
+
+</details>
+
+### 🧩 The big yamame waits in the A01 pool from the 9th, but takes only the fly
+
+The big yamame (ぬし) lives in one pool only, at A01. From the 9th, on your first visit there, it is the first fish of the pool; after that first meeting it is there on 15 % of your visits, until it is caught. It goes only for the special fly the uncle ties, and the chain of events that gives you the fly ends on the 12th at the earliest, so the 12th is the earliest catch, as players say. It measures 62.5 cm.
+
+Status: 🎮 partly checked: the big fish placed first in the pool on the 9th was seen in memory; the bite and the hook are read in the code.
+
+<p>
+<img src="img/game/fish-a01-pool-day9.png" alt="The A01 pool on the 9th at 10:00, the visit on which the game placed three fish there, the big yamame first" width="49%">
+</p>
+
+<details>
+<summary>Technical details</summary>
+
+- Fish spawn (`src/m1.c`): spots H24 (up to 5 fish), A01 (8), B15 (4), D03 (6). At A01 only: with variable 0x2C == 0 and day 9 or later, 1 to 4 fish and the first is the big one (byte +0x6A = 1); with 0x2C set and 0x75 == 0, 15 % per map entry that the first fish is the big one.
+- It approaches only lure `D_8003E104` == 3, 70 % per check. Hooking (`src/m3.c`) needs 0x75 == 0, 0x35 == 1 and lure 3; it sets 0x75 = 1, size 625 and diary page 7. 0x75 is the yamame ★ (slot 7 in [where each ★ comes from](#-where-each--comes-from-all-eight-kites-count-and-the-morning-glory-wants-9-nights)).
+- The fly: event 906 (A01, day above 8, 0x2C == 0) sets 0x2C to 1; event 904 (19:00) 0x2C = 2 and 0x2D = 1; event 1006 (H06 or EV, 0x2D set, not the 30th) 0x31 = 1; event 1010 (hour below 16, 0x31 == 1, day above 5) 0x32 = 1, then + 1 each morning; event 1214 (H26, day above 2, hour below 16, 0x32 above 2) 0x35 = 1, the fly.
+- Hunt 3, run y9: day 9 and 10:00 written to the clock copies, A01 loaded through a movie-mode warp. Deciding line: `fish f=4860 n=3 spot=1 day=9 v2C=0 v75=0 big=10000000` (3 fish, the first one big); after a reload `n=4 ... big=10000000`, then event 906 played (`v2C=1`).
+- Before us: about 62 cm, the special fly, earliest on the 12th ([香華園 (archive)](https://web.archive.org/web/20220807015922/http://ryvo2.web.fc2.com/boku/natu_1ps.html), [アダム道場 hints (archive)](https://web.archive.org/web/20250923230238/http://adam.world.coocan.jp/game/boku/boku_ending3.html)): exact. New: the pool, the first visit from the 9th and the 15 %.
+
+</details>
+
+## Time, the house and the memory card
+
+### 🧩 Every screen change costs minutes set by the letter of the screen you enter
+
+The clock moves only when the screen changes and when an event ends. The cost of a screen change depends only on the first letter of the screen you enter, not on the distance walked. Players had four of the figures (house 4, forest 12, waterfall 7, well 2); here is the whole table. When an event ends the clock gains 4 more minutes, unless the event's script sets the time itself, as many do.
+
+| You enter | Minutes |
+|---|---|
+| an A screen | 9 |
+| a B screen | 12 |
+| a C screen | 7 |
+| a D screen | 7 |
+| an E screen | 2 |
+| a G screen (inside the house) | 4 |
+| an H screen | 4 |
+| H19 or H26 | 0 |
+| an I or J screen | 0 |
+| A19 from H27, the first time only | 21 more, once |
+| the end of an event that does not set the time | 4 more |
+| a fishing event at A01, B10, B15, D03 or H24 | 0:20 or 1:30, set by the event |
+
+Status: 🎮 checked in the game: the clock was read before and after screen changes into each letter.
+
+<details>
+<summary>Technical details</summary>
+
+- Three clock copies: A 0x80028FA0 (live), B 0x80028FB0 (the time after the next screen change), C 0x80028FC0 (the time the screen was entered). Phase byte `D_80024724`: 0 day, 1 evening.
+- `func_80017E8C` (`src/m1.c`, every frame) handles doors. The nearest door (`func_800208A4`, then `func_80017970`) sets B = A + cost. The cost comes from `func_80018F8C` (`src/m1.c`): byte table `D_80024718` indexed by the first letter of the destination map, skipped for H19 and H26. When Boku steps into the door's area (`func_80017954`) the map loads, then A = B.
+- A19 from H27: + 21 once, under variable 0xD2 (`src/m1.c`). End of an event: `func_8002CE8C` (`src/m2.c`) adds 4 unless the script set the time. Script op 29 adds a time: 636 event scripts use it with 0:00 to cancel the 4 minutes, 128 with 0:04.
+- `func_80019054` runs every frame: in the day phase it holds the clock at 17:00 once the hour is 17 or more; in the evening phase it holds it at 22:00.
+- An in-script cap (script function 59, `func_800337EC`, HHMM in `D_80036370`) clamps only when the hour is at or past the cap's hour and the minute at or past its minute, so a 16:40 cap does not clamp 17:05. Events 171 (H02, day 1) and 114 (G07) use it.
+- Hunt 3, runs t1 and t2: forced door changes between maps of each letter, clocks A and B logged before and after each change.
+- Before us: "house 4 min, forest 12, waterfall 7, well 2" ([psyouloveme General Info](https://docs.google.com/document/d/1itzS23DHQDtvetq18_tYkilJSkUAXt4BOjfoxj_pY8I), [GameFAQs](https://gamefaqs.gamespot.com/ps/577817-boku-no-natsuyasumi-summer-holiday-20th-century/faqs/9669)): confirmed. The three clock copies ([psyouloveme Technical/Emulator notes](https://docs.google.com/document/d/13ZZOnbLZNKF0AKbwMFBIEQbnJYXmqJn1UPqdrDgd8Us)): confirmed. New: the rule by letter and the rest of the table.
+
+</details>
+
+### 🧩 The 17:00 fetch waits for one of 17 screens; dinner is at 18:00
+
+From 17:00 the day clock stops at 17:00 and waits. You are fetched ("play time is over") only when you head for one of 17 outdoor screens: the game decides it while it prepares the next screen. Heading into a house room other than the kitchen at that hour starts another event instead. On every other outdoor screen the clock stays at 17:00 for as long as you like, which is the speedrunners' "safe flip". After the fetch the evening begins, dinner starts at 18:00 and the family talk at 19:00. So both answers players give were right: the fetch comes at 17:00 or later, and dinner is at 18:00.
+
+The 17 screens: A02, A04, A10, A13, B01, B14, B16, C01, C04, C11, D02, D04, E01, E03, H08, H17 and H21.
+
+Status: 🎮 checked in the game: on the 5th, two unlisted screens held the clock at 17:00, the walk into H08 at 17:04 brought the fetch, then dinner at 18:00 and the family at 19:00.
+
+<p>
+<img src="img/game/time-fetch-h08-1704.png" alt="Day 5, entering H08 at 17:04: the 'play time is over' message, the house in view" width="32%">
+<img src="img/game/time-dinner-1800.png" alt="Day 5, 18:00: the family at dinner in the kitchen" width="32%">
+<img src="img/game/time-family-1900.png" alt="Day 5, 19:00: the family talk after dinner" width="32%">
+</p>
+
+<details>
+<summary>Technical details</summary>
+
+- The fetch: `func_8001933C` (`src/m1.c`) runs on clock B while the next screen is preloaded (`func_80017AD4`, then `func_80019DEC`). It is skipped while `D_80024728` == 1 (set by a script warp, `func_80017A04`, or by a change with no preload).
+  - Day phase: hour 17 or more and the map name in list `D_8002472C` returns event 8, "play time is over". Any G map except G02 (the kitchen) returns event 0xFD7 instead.
+  - Evening phase: hour 22 or more on an H or G map (G14 excluded) returns event 0x11, bedtime.
+- The fetch event switches to the evening phase; the dinner scene G02110 starts at 18:00, the family scene G02200 at 19:00.
+- Hunt 3, run t7 (exec breakpoint on 0x8001933C): day 5, 16:58 and a warp to H04 written in memory, then real door walks H03, H04, H08. H03 and H04 kept the clock at 17:00. Deciding lines: the H08 preload `fetchcheck f=5725 ... clk=5/17:04 name=H08100 ... flag=80`; dinner `clk=5/18:00 name=G02110` at frame 6455; the family `clk=5/19:00 name=G02200` at frame 7156.
+- Before us: "Dinner time: 17:00 per ja.wikipedia and the speedrunners; the event scripts set 18:00" ([boku-ps1 secondary-sources notes](https://github.com/jeapostrophe/boku-ps1/blob/master/research/secondary-sources.md)) and "Frozen 17:00, safe flip areas" ([psyouloveme General Info](https://docs.google.com/document/d/1itzS23DHQDtvetq18_tYkilJSkUAXt4BOjfoxj_pY8I)): both confirmed. New: the list of screens that fetch.
+
+</details>
+
+### 🔄 Stuck indoors on the 32nd: every house door opens at 8:00, no bath needed
+
+Every door out of the house stays shut while the hour is 7, and again while it is 18. On a normal morning that never shows: breakfast sets the clock to 8:00 as it ends. On the players' 32nd the house loads the [first day's layout](#-the-empty-house-of-the-32nd-is-the-first-days-layout), which has no breakfast, so the clock stays at 7:00 and moves only by the 4 minutes of each room change. Walk between two rooms 15 times and it is 8:00: the doors open. The wiki's "until 8:00" is right; the bath a 2013 video suggests plays no part.
+
+Status: 🎮 checked in the game, on a normal day 5 and on counter day 33.
+
+<p>
+<img src="img/game/house-g08-0730-door-shut.png" alt="Day 5, 07:30, in the room next to the entrance: the way out does nothing" width="49%">
+<img src="img/game/house-g09-genkan-0804.png" alt="Day 5, the same way out at 08:00 leads to the entrance, 08:04" width="49%">
+</p>
+<p>
+<img src="img/game/house-day33-kitchen-0700.png" alt="Counter day 33, 07:00: empty kitchen, no breakfast, the back door shut" width="49%">
+<img src="img/game/house-day33-outside-0808.png" alt="Counter day 33, 08:08: Boku outside the kitchen's back door after 15 room changes" width="49%">
+</p>
+
+<details>
+<summary>Technical details</summary>
+
+- The house exits are events on interaction spots, for example 4012 (G08 to the entrance G09) and 4008 (the kitchen's back door to H07). Their start condition is "hour != 7 and hour != 18".
+- On counter day 33 the kitchen loads G02000, with no breakfast; on other mornings the breakfast event sets 8:00.
+- Hunt 3, run q2a: day 5, G08 at 07:30, interaction with 4012: no event. The same at 08:00: the event runs and Boku is in G09 at 08:04.
+- Hunt 3, run q2b: warp to G02 on counter day 33 at 07:00; G02000 loads. The back door (4008) does nothing; 15 forced G02 and G01 changes take the clock from 07:00 to 08:00 in 4-minute steps (`after G01 ... map=G01000 A=33/08:00`); at 08:04 the same interaction opens the door and Boku is at H07 at 08:08 (`map=H07000 A=33/08:08`). Forced: clock and warp written in memory, Boku's position and facing, the door changes, circle pressed through the pad.
+- Before us: "until 8:00" ([ja.wikipedia](https://ja.wikipedia.org/wiki/%E3%81%BC%E3%81%8F%E3%81%AE%E3%81%AA%E3%81%A4%E3%82%84%E3%81%99%E3%81%BF)) and "a visit to the bath may be needed first" (a 2013 video), in our [community notes](community-knowledge.md). Corrected: only the hour matters.
+
+</details>
+
+### ✅ A save on the players' 32nd is an ordinary one-block save
+
+RENOTE says the bug loses no save; a walkthrough warns that it may damage the memory card. On every day a player can reach, RENOTE is right. A save on the 32nd and the days after is the same as any other: one block, the same size, a new file or the one you chose, titled "August 33" in the console's card manager (the game's own count, one above the players'). The save never formats a card unless the card is unformatted and you say yes, and it never writes any file but the chosen one.
+
+Status: 🎮 checked in the game, on a scratch memory card file, never a real card.
+
+<p>
+<img src="img/game/card-day33-save-done.png" alt="Counter day 33: 'save finished', two files in the list, the text still fading in" width="49%">
+</p>
+
+<details>
+<summary>Technical details</summary>
+
+- Save code in the TITLE overlay: state machine `func_8007AADC` (`src/ovl/title/title.c`), state struct at 0x80025AF0. A new file is named BISCPS-10088-<n>; MemCardCreateFile asks for 1 block, then MemCardWriteFile writes a fixed 4480 bytes whatever the day. An overwrite writes only the chosen file; formatting happens only on an unformatted card, after a yes.
+- Hunt 3, run q3a: saves on day 5 and counter day 33 to new files, the diary opened by memory writes (mode 11) and the bed and save menus answered with pad presses. The card then held file 1 titled "August 5" and file 2 titled "August 33", each 4480 bytes in one block.
+- Before us: "Save safety" ([RENOTE](https://renote.net/articles/40346), [香華園 (archive)](https://web.archive.org/web/20220807015922/http://ryvo2.web.fc2.com/boku/natu_1ps.html)): RENOTE confirmed for counter days 33 to 36; the only harm is on days no player reaches by sleeping, next finding.
+
+</details>
+
+### 🆕 Past day 129 the file title reads junk, and on day 140 the save never ends
+
+The save's file title is "Boku's memories", the month and the day, drawn from a list of 13 pictures: the ten digits, then three words. The tens digit of the day picks from that list directly, so days 100 to 129 get a word where the digit should be, and from day 130 the game reads past the end of the list. On day 130 the file is still written, listed in the game as 8月D0日. On day 140 the title points outside memory and the save stays on "writing, do not remove the card" for good. By then the game has already made the new file on the card: one block, empty. Every other file on the card is untouched. No player gets there by sleeping, since the game [freezes on counter day 37](#-the-freeze-is-not-random-an-outfit-that-does-not-exist).
+
+Status: 🎮 checked in the game, on a scratch memory card file, never a real card.
+
+<p>
+<img src="img/game/card-day130-file-in-list.png" alt="The day 130 file in the game's list as 8月D0日, and the day 140 save asking whether to use a new file" width="49%">
+<img src="img/game/card-day140-writing-forever.png" alt="Day 140: still 'writing, do not remove the memory card' about 1900 frames later" width="49%">
+</p>
+
+<details>
+<summary>Technical details</summary>
+
+- `func_8007AEF4` (`src/ovl/title/title.c`) builds the title from glyph table `D_8008141C`, 13 entries: digits 0 to 9, the title, "August" and "day". The tens digit indexes it directly. Past the end, entry 13 is 0x00540000 and entry 14 is 0xA4000048, read as string pointers.
+- Day 140 reads 0xA4000048, which is not memory. The string copy never ends: the emulator logged reads running from 0xA400xxxx up to 0xA412xxxx in that one copy. A console should take a bus error there. MemCardCreateFile has already run, so the card keeps a directory entry for a one-block file with no data.
+- Hunt 3, run q3b, on a copy of the run q3a card: day 130 wrote file 3, titled "August 0" in the card header. Day 140 created directory entry 4 (BISCPS-10088-4, one block) and stayed on "writing" from frame 11022 to the last capture at frame 12912. Byte compare of the card before and after: only directory frames 3 and 4 and block 3 changed; blocks 1 and 2, the earlier saves, are identical; block 4 is empty.
+- Day 130 shows an empty string for entry 13 in the emulator; on a console 0x00540000 mirrors main RAM, so the title may read differently there (not tested).
+- See also [the day is one byte](#-the-day-is-one-byte-and-the-diary-cannot-print-255), which first read this list.
+- Before us: nothing; the walkthrough's warning ([香華園 (archive)](https://web.archive.org/web/20220807015922/http://ryvo2.web.fc2.com/boku/natu_1ps.html)) names no day.
+
+</details>
+
 ## Leftovers
 
 ### 🆕 A switch that skips every movie
@@ -399,5 +711,48 @@ Status: 📖 read in the code only; the one attempt in the emulator crashed.
 - Mode 17, a flag and clock editor (`func_8002367C`, `func_80034110`: a cursor over the 256 event variables, the day, hour and minute, all clamped), is reachable only through a mode number taken from event data (`func_800313C4`); whether any event asks for it is open. Hunt 2, run c2: writing mode 17 overwrote the CPU's exception vector at 0x80000080 within one frame with graphics packet words, and the next exception stopped the emulator on a reserved instruction there, the same crash as the debug switch. Which write does it is open.
 - Hunt 1, run r12: 1 written to `D_800237F0` on day 1; the emulator stopped on a reserved instruction at the exception vector, where a development kit would have its handler.
 - Before us: no debug menu was known for the PS1 game; the PS2 sequel's is documented on [TCRF (archive)](https://web.archive.org/web/20221225065817/https://tcrf.net/Boku_no_Natsuyasumi_2:_Umi_no_Bouken_Hen). New.
+
+</details>
+
+### 🆕 64 files on the disc that nothing loads
+
+The disc has 305 files in the game's own list, and the code never loads 64 of them. Most are harmless: three identical dummy files, loose copies of item and photo pictures that the game reads from packed files instead, sound banks later merged into one, and the opening frames of the diary and the insect book, most identical to the ones used. A few exist nowhere else: an alternative insect-book page, a small picture named KAGO2, one named TBOKU, and a file named TEST.BIN that partly matches an insect model. The movies and the music stream are not on the list: the game opens them by name.
+
+Status: 📖 read in the code only; none was shown in the emulator.
+
+<details>
+<summary>Technical details</summary>
+
+- The executable's file table has 305 entries (`D_80024698` = 0x131, names at `D_800246A8`). Files are loaded only by index, through `func_800129E0`, `func_80012AB0` and `func_80012D64` (size). Every constant index passed to them in `src/` was collected, plus the computed ranges: the books (Z_A/Z_N 0x10A to 0x115, MOPA/MOPN 0x74 to 0x7F, TOPA/TOPN 0xF7 to 0x102, 0x88 and 0x103), fishing (0x23 to 0x25 by species, 0x27, 0x28) and the containers used as virtual files (EV.BIN 0x1D, H_FILES 0x2B, M_FILES 0x8F, NIKKI.BIN 0x95). The two functions still in assembly load nothing. Four lookup functions are never called: `func_80012C84`, `func_80012E84`, `func_80012F84`, `func_80012FF8`.
+- The 64 files with no loader:
+  - DAMMY2, DAMMY3, MZ.BIN: three identical 576-byte dummies;
+  - BO00 (its data is also in H_FILES), BO01 (identical to FS00);
+  - DOPA1 to 6 and DOPN1 to 6: diary book-opening frames, mostly identical to Z_A and Z_N; DOPA6 differs from Z_A06, DOPN2 is the notebook cover at 272 pixels wide instead of 320;
+  - FISH01 (contained in FISH00), MZ01 (contained in MZ00);
+  - MZ_A01, MZ_A08, MZ_N01, MZ_N08: insect-book opening frames (MZ_A01 = MZ_N01 = MZ_N08);
+  - KAGO2: a small picture found nowhere else;
+  - M_S02000: an alternative insect-book page to M_S01100, which the book always loads (0x93);
+  - SBP01 to 13 and SBP14_01 to 19: loose copies of the pictures packed in PK_ITM and PK_PHO;
+  - S_A_AREA.SE, S_B_AREA.SE, S_C_AREA.SE, S_D_AREA.SE, S_H_AREA.SE: per-area sound banks whose parts are in ONMEM.BIN;
+  - TBOKU (unique), TEST.BIN (partly matches MI23).
+- Also never loaded by index, but used: the 25 IKI movies and the XA stream (opened by name through DsSearchFile), SYSTEM.CNF, the executable, __STR, the _DATA folder entry and the three containers loaded through their own slots. With the 64, that makes 97 indexes with no loader call.
+- Before us: no player source names these files; no debug menu is known for the PS1 game ([TCRF, BN2 (archive)](https://web.archive.org/web/20221225065817/https://tcrf.net/Boku_no_Natsuyasumi_2:_Umi_no_Bouken_Hen)), and none of these files is one. New.
+
+</details>
+
+### 🆕 Four map areas no door and no event reaches
+
+The disc holds 165 map areas in 555 map files. Four of them, I11, I17, I30 and J00, can be reached by no door and no event. Each is made of files found nowhere else; J00 alone has six variants. Only I30 holds an event, the day 28 event 2805, and that event also exists in another room, so only this copy can never start. An attempt to force the game into J00 sent it back to the field without loading it.
+
+Status: 📖 read in the code only; the forced visits failed.
+
+<details>
+<summary>Technical details</summary>
+
+- A map is entered in only two ways: a door (`func_80017954` with a door entry, the target name at +0x28), or script op 10 (`func_8002F0C0`, `src/m2_2.c`), a 3-letter name passed to `func_80017A04`, which has no other caller. No map name is built with a format string: neither the executable nor the overlays hold a "%c%02d"-like pattern.
+- The door lists of all 555 map files in M_FILES target 121 areas; op 10 (the bytes 0A 04, a name, 00, scanned in EV.BIN and every map file) adds G05 and 39 I areas.
+- Areas in neither set: I11 (I11000), I17 (I17000, I17100), I30 (I30000), J00 (J00000 to J00005). They have no doors; only I30000 has an event (2805, which also exists in G14204). Each file's sha1 differs from every other map file. The executable names I11.BIN, I17.BIN and I30.BIN only as separate disc files; J00 appears nowhere outside M_FILES.
+- Hunt 3: a movie-mode warp to J00 (day 5, 07:00 and 14:00) went back to the field after 28 frames without loading it; a second warp right after it, to I17 and then I30, stayed in the loading mode for good.
+- Before us: no source covers unused maps. New.
 
 </details>

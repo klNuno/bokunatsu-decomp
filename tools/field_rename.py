@@ -4,7 +4,8 @@
     tools/field_rename.py FIELDS.tsv [--dry-run]
 
 FIELDS.tsv: one rename per line, tab separated: FILE, STRUCT, OLD, NEW, evidence. FILE is the
-src/ or include/ file that defines STRUCT (its typedef name or its tag); OLD is a field of it.
+src/ or include/ file that defines STRUCT (its typedef name or its tag), from the repository root
+(src/ovl/musi/musi.c, include/common.h) or under src/ (ovl/musi/musi.c); OLD is a field of it.
 Blank lines and lines starting with # are skipped.
 
 Per line: the field is renamed in the definition, then every C unit that sees the definition
@@ -200,6 +201,8 @@ def main():
             if not all(IDENT.match(x) for x in (struct, old, new)):
                 raise SystemExit(f"{where}: {struct!r}, {old!r} or {new!r} is not a C identifier")
             defpath = ROOT / f
+            if not defpath.is_file() and not f.startswith(("src/", "include/")):
+                defpath = ROOT / "src" / f
             if not defpath.is_file():
                 raise SystemExit(f"{where}: no file {f}")
             units, count = rename_one(files, defpath, struct, old, new, where)

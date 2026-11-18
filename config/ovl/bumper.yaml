@@ -14,7 +14,7 @@ options:
   src_path: src/ovl/bumper
   build_path: build
   ld_script_path: linker/ovl/bumper/bumper.ld
-  symbol_addrs_path: []
+  symbol_addrs_path: [config/ovl/bumper.syms.txt]
   undefined_funcs_auto_path: linker/ovl/bumper/undefined_funcs_auto.txt
   undefined_syms_auto_path: linker/ovl/bumper/undefined_syms_auto.txt
 

@@ -2,9 +2,14 @@
 """Progress map: one rectangle per game function of the executable and the overlays, sized by its bytes.
 
   tools/progress_map.py [--output docs/progress]
+  tools/progress_map.py --source FILE.c [FILE.c]
 
 Writes treemap.svg and progress.json. Run it after a green `make check`: it reads build/boku.map,
 build/ovl/*.map and the ELF files beside them, and refuses a build whose sha1 is not the original.
+
+--source is the read check, with no build: per function of each C unit, in source order, it
+prints `read`, `asm` (an INCLUDE_ASM line) or `c` with the names that keep it there, by the same
+rule as the map (body_level). It writes nothing and exits 1 when a function is not `read`.
 
 Each game function is at one of three levels:
 - asm: still assembly (an INCLUDE_ASM line in its C unit, or an asm-only unit);
@@ -39,6 +44,14 @@ UNKNOWN = {
     "func_calls": re.compile(r"\bfunc_[0-9A-F]{8}\b"),
 }
 INCLUDE_ASM = re.compile(r"INCLUDE_ASM\(\s*\"[^\"]+\",\s*(\w+)\)")
+
+
+def body_level(name, body):
+    """("c" or "read", {UNKNOWN key: the distinct matches in BODY}) for the C function NAME.
+
+    A function is read when its own name is ours and its body matches none of UNKNOWN."""
+    left = {key: sorted(set(rx.findall(body)) - {name}) for key, rx in UNKNOWN.items()}
+    return ("c" if name.startswith("func_") or any(left.values()) else "read"), left
 
 
 def nm_tool():
@@ -183,19 +196,46 @@ def link_units(mapfile, elf, part):
             else:
                 if name not in bodies:
                     raise SystemExit(f"{obj}: no C definition found for {name}")
-                for key, rx in UNKNOWN.items():
-                    f[key] = len(set(rx.findall(bodies[name])) - {name})
-                unknowns = sum(f[key] for key in UNKNOWN)
-                f["level"] = "c" if name.startswith("func_") or unknowns else "read"
+                level, left = body_level(name, bodies[name])
+                for key in UNKNOWN:
+                    f[key] = len(left[key])
+                f["level"] = level
             funcs.append(f)
         units.append({"unit": obj, "part": part, "game": not sony, "bytes": size, "functions": funcs})
     return units
 
 
+def source_check(paths):
+    """The --source read check; returns the number of functions that are not read."""
+    bad = 0
+    for arg in paths:
+        src = pathlib.Path(arg)
+        text = src.read_text(encoding="utf-8", errors="surrogateescape")
+        pending = set(INCLUDE_ASM.findall(text))
+        counts = {"read": 0, "c": 0, "asm": 0}
+        for name, body in c_functions(src).items():
+            level, left = body_level(name, body)
+            names = [f"{k}: " + ", ".join(dict.fromkeys(re.sub(r"^(?:->|\.)\s*", "", x) for x in v))
+                     for k, v in left.items() if v]
+            if name.startswith("func_"):
+                names.insert(0, "own name")
+            print(f"{arg} {name}: {level}" + (f" ({'; '.join(names)})" if names else ""))
+            counts[level] += 1
+        for name in sorted(pending):
+            print(f"{arg} {name}: asm")
+            counts["asm"] += 1
+        print(f"{arg}: {counts['read']} read, {counts['c']} c, {counts['asm']} asm")
+        bad += counts["c"] + counts["asm"]
+    return bad
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--output", default="docs/progress")
+    ap.add_argument("--source", nargs="+", metavar="FILE.c", help="read check of C units, no build needed")
     args = ap.parse_args()
+    if args.source:
+        raise SystemExit(1 if source_check(args.source) else 0)
 
     check_build()
     commit = sh("git", "rev-parse", "--short", "HEAD").strip()

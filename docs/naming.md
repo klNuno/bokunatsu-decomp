@@ -30,7 +30,9 @@ Not evidence alone: a name from a wiki or another project, the address, a look-a
 
 - `tools/rename.py NAMES.tsv` (OLD, NEW, LEVEL, evidence): renames a function or global in src/, include/ and docs/, writes its line in `config/symbol_addrs.txt` or `config/ovl/<ovl>.syms.txt` and its row in `config/name_levels.tsv`. Then `make split && make -j3 check`.
 - `tools/field_rename.py FIELDS.tsv` (FILE, STRUCT, OLD, NEW, evidence): renames a struct field in its definition, then compiles every unit that sees it and rewrites each access the compiler reports, one at a time where a line reaches several structs.
-- `tools/local_rename.py LOCALS.tsv` (FILE, FUNCTION, OLD, NEW, evidence): parameters and locals of one function.
+- `tools/local_rename.py LOCALS.tsv` (FILE, FUNCTION, OLD, NEW, evidence): parameters and locals of one function, in the definition and the file's prototypes; each row is kept in `config/local_names.tsv`.
+- A rename.py row whose NEW is already the executable's name of that address (a PSY-Q name or one of ours) binds it in every overlay that still calls the default name, with no `config/name_levels.tsv` row.
+- `tools/progress_map.py --source FILE.c`: the read check without a build; per function `read`, `asm`, or `c` with the names that keep it there.
 - `tools/unit_check.py FILE.c`: compiles one unit and compares it with its reference object (`tools/unit_check.py save` after a green build), so a rename batch is checked file by file before the full `make check`.
 - Renaming never changes statements, their order, types or casts: those change the emitted code.
 
@@ -38,3 +40,16 @@ Not evidence alone: a name from a wiki or another project, the address, a look-a
 
 | Term | Meaning | Source |
 | --- | --- | --- |
+| `Archive_` | Counted (offset, size) archives inside data files | `src/m2_3.c` |
+| `Bg_` | A scene's 2D picture, drawn as sprite pieces from VRAM (0x280, 0x100) with their own OT depths | `src/m2.c` |
+| `Bumper_` | The BUMPER overlay, game mode 1: the three boot logos (Sony Computer Entertainment presents, contrail, Millennium Kitchen), cut by sprite tables from the one picture of `T_BUMPER.BIN`; then it loads the game's resident data and enters the title (mode 2). | `src/ovl/bumper/bumper.c` |
+| `Ending_` | The ENDOTI overlay, game mode 16: the epilogue after the staff roll. A car scene common to all endings, the ending's own picture from `OTI00.BIN` to `OTI04.BIN` (file 0x9A plus the ending index), then the production and copyright card, over the ending's music stream; then the TITLE overlay's screen 3 (mode 15), or back to the title (mode 2) when the TITLE overlay started it; only then can START skip it. | `src/ovl/endoti/endoti.c` |
+| `Fade_` | The full-screen fade tile, to and from black or white | `src/m1.c` |
+| `File_` | Numbered data files: load and size, from the CD or the PC host | `src/m1.c` |
+| `Game_` | Game modes: the mode table `D_800236BC` (update, init, VSync wait, buffer), mode changes, the resident data | `src/m1.c` |
+| `Gfx_` | Screen setup: resolution table, draw and display environments | `src/m1.c` |
+| `Map_` | Field map data blocks | `src/m1.c` |
+| `Sprite_` | Drawing of the 0x16-byte sprite descriptors | `src/m3.c` |
+| `Tim_` | TIM picture upload to VRAM | `src/m1.c` |
+| `Title_` | The executable's side of the TITLE overlay | `src/m1.c` |
+| `Xa_` | XA audio streams: seek, play (CdlSetfilter, CdlReadS), fade out, per-frame service | `src/m2.c` |

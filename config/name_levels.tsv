@@ -1,0 +1,31 @@
+NAME	KIND	FILE	LEVEL	EVIDENCE
+Bumper_AddBlackTile	func	ovl/bumper/bumper.c	code	adds an opaque black 640x480 TILE and a DR_TPAGE at OT entry 0; called once by Bumper_Init
+Bumper_Init	func	ovl/bumper/bumper.c	code	init of game mode 1: func_80013130 loads BUMPER.OVL (file 8) then calls it; loads T_BUMPER.BIN (file 0x105), clears the state, 640x480 screen
+Bumper_LoadLogoPicture	func	ovl/bumper/bumper.c	code	uploads the TIM of archive entry 0 of the loaded T_BUMPER.BIN to VRAM (640, 0), CLUT (640, 240), then DrawSync; the sprites of the three logos read it there
+Bumper_ShowContrailLogo	func	ovl/bumper/bumper.c	code	logo screen 1 of g_bumperScreens: same fade and hold, then screen 2; its sprites cut the contrail logo out of T_BUMPER.BIN (decoded offline)
+Bumper_ShowKitchenLogo	func	ovl/bumper/bumper.c	code	logo screen 2 of g_bumperScreens, the last: same fade and hold, then sets g_bumperDone; its sprites cut the Millennium Kitchen logo out of T_BUMPER.BIN (decoded offline)
+Bumper_ShowSceLogo	func	ovl/bumper/bumper.c	code	logo screen 0 of g_bumperScreens: fades its two sprites in, holds 120 frames, fades out, then screen 1; its sprites cut the Sony Computer Entertainment Presents logo out of T_BUMPER.BIN (decoded offline)
+Bumper_Update	func	ovl/bumper/bumper.c	code	update of game mode 1: func_80013110 calls it every frame; runs the current logo screen, then loads the resident data (func_8001218C) and enters mode 2
+Ending_DrawCopyrightCard	func	ovl/endoti/endoti.c	code	adds two SPRT of the entry-2 TIM at OT entry 2; that TIM is the 276x33 production and copyright card in all five OTI files (decoded offline)
+Ending_Init	func	ovl/endoti/endoti.c	code	init of game mode 16: func_80013E74 loads ENDOTI.OVL (file 0x1C) then calls it; loads OTI file 0x9A + ending index and starts music stream 0x29 + index
+Ending_LoadPicture	func	ovl/endoti/endoti.c	code	loads entry i of the OTI file: for i < 2 scene i (layout, piece placements, TIM of entry 6, animations), else entry i as a TIM to (0x280, 0x100); callers pass 0, 1 and 2
+Ending_Update	func	ovl/endoti/endoti.c	code	update of game mode 16: func_80013E54 calls it every frame; steps through scene 0, scene 1 and the card by the frame marks, then mode 15 or 2
+g_bumperDarkness	data	bumper/-	code	passed as r, g, b to func_80036A3C, which draws colour 0x80 - value: 0x80 black, 0 full colour; starts at 0x80, steps by 4 (0x10 when skipping)
+g_bumperDone	data	bumper/-	code	set by the last logo or by a skip; Bumper_Update then leaves once the screen is dark
+g_bumperExitStep	data	bumper/-	code	0: the first dark frame after done starts a fade-out tile and turns the display off; 1: the next one leaves for mode 2
+g_bumperHold	data	bumper/-	code	frame counter of the 120-frame hold between fade in and fade out
+g_bumperPhase	data	bumper/-	code	each logo screen switches on it: 0 fade in and hold, 1 fade out
+g_bumperScreens	data	bumper/-	code	three function pointers, the logo screens, called by Bumper_Update with index D_8003DE10
+g_bumperSkip	data	bumper/-	code	set with phase 1 by START or circle when D_80025938 is 1; fades step by 0x10 and the current logo ends the sequence
+g_contrailLogoSprites	data	bumper/-	code	two sprite descriptors drawn by Bumper_ShowContrailLogo through func_80036A3C
+g_endingFile	data	endoti/-	code	the mode buffer the OTI file is loaded into; the archive Ending_LoadPicture reads
+g_endingFrame	data	endoti/-	code	cleared by Ending_Init, incremented by every Ending_Update, compared with the frame marks
+g_endingMarks	data	endoti/-	code	five rows of four s32 frame counts, the row picked by the ending index; Ending_Update changes step when the frame counter reaches each
+g_endingNo	data	endoti/-	code	copy of the ending index D_80035F42 made by Ending_Init; added to file 0x9A and stream 0x29, indexes g_endingMarks
+g_endingRow	data	endoti/-	code	&g_endingMarks[ending index], set by Ending_Init; the four marks of this ending
+g_endingSkipped	data	endoti/-	code	set when START skips a replay; Ending_Update then only waits for the fade out and the stream stop
+g_endingStep	data	endoti/-	code	Ending_Update switches on it (0 to 4, 3 never set); below 3 the scene is drawn, from 3 the card
+g_endingStreamOn	data	endoti/-	code	set to 1 by Ending_Init and never cleared; Ending_Update services the stream (func_8002B598) while it is set
+g_endingWork	data	endoti/-	code	first byte after the loaded OTI file (buffer + file size), the work buffer passed to func_8002A3A4
+g_kitchenLogoSprites	data	bumper/-	code	two sprite descriptors drawn by Bumper_ShowKitchenLogo through func_80036A3C
+g_sceLogoSprites	data	bumper/-	code	two sprite descriptors drawn by Bumper_ShowSceLogo through func_80036A3C

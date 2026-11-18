@@ -1,0 +1,27 @@
+// Symbols of BUMPER.OVL.
+// Names with evidence (tools/rename.py).
+rand = 0x8004A56C; // type:func // PSY-Q library function - the executable already uses this name from the signature match in config/symbol_addrs.psyq.txt, the overlay calls it by address
+ClearImage = 0x8005355C; // type:func // PSY-Q library function - the executable already uses this name from the signature match in config/symbol_addrs.psyq.txt, the overlay calls it by address
+SetDispMask = 0x80053340; // type:func // PSY-Q library function - the executable already uses this name from the signature match in config/symbol_addrs.psyq.txt, the overlay calls it by address
+SetDrawTPage = 0x8005620C; // type:func // PSY-Q library function - the executable already uses this name from the signature match in config/symbol_addrs.psyq.txt, the overlay calls it by address
+SetTile = 0x800561CC; // type:func // PSY-Q library function - the executable already uses this name from the signature match in config/symbol_addrs.psyq.txt, the overlay calls it by address
+SetSemiTrans = 0x8005617C; // type:func // PSY-Q library function - the executable already uses this name from the signature match in config/symbol_addrs.psyq.txt, the overlay calls it by address
+AddPrim = 0x800560FC; // type:func // PSY-Q library function - the executable already uses this name from the signature match in config/symbol_addrs.psyq.txt, the overlay calls it by address
+DrawSync = 0x800533D8; // type:func // PSY-Q library function - the executable already uses this name from the signature match in config/symbol_addrs.psyq.txt, the overlay calls it by address
+g_bumperExitStep = 0x8007A1D6; // // 0 - the first dark frame after done starts a fade-out tile and turns the display off, 1 - the next one leaves for mode 2
+g_bumperSkip = 0x8007A1D4; // // set with phase 1 by START or circle when D_80025938 is 1, fades step by 0x10 and the current logo ends the sequence
+g_bumperDarkness = 0x8007A1D2; // // passed as r, g, b to func_80036A3C, which draws colour 0x80 - value - 0x80 black, 0 full colour, starts at 0x80, steps by 4 (0x10 when skipping)
+g_bumperPhase = 0x8007A1D0; // // each logo screen switches on it - 0 fade in and hold, 1 fade out
+g_bumperHold = 0x8007A1CE; // // frame counter of the 120-frame hold between fade in and fade out
+g_bumperDone = 0x8007A1CC; // // set by the last logo or by a skip, Bumper_Update then leaves once the screen is dark
+g_kitchenLogoSprites = 0x8007A1A0; // // two sprite descriptors drawn by Bumper_ShowKitchenLogo through func_80036A3C
+g_contrailLogoSprites = 0x8007A174; // // two sprite descriptors drawn by Bumper_ShowContrailLogo through func_80036A3C
+g_sceLogoSprites = 0x8007A148; // // two sprite descriptors drawn by Bumper_ShowSceLogo through func_80036A3C
+g_bumperScreens = 0x8007A13C; // // three function pointers, the logo screens, called by Bumper_Update with index D_8003DE10
+Bumper_Update = 0x8007A044; // type:func // update of game mode 1 - func_80013110 calls it every frame, runs the current logo screen, then loads the resident data (func_8001218C) and enters mode 2
+Bumper_Init = 0x80079F78; // type:func // init of game mode 1 - func_80013130 loads BUMPER.OVL (file 8) then calls it, loads T_BUMPER.BIN (file 0x105), clears the state, 640x480 screen
+Bumper_AddBlackTile = 0x80079ED0; // type:func // adds an opaque black 640x480 TILE and a DR_TPAGE at OT entry 0, called once by Bumper_Init
+Bumper_LoadLogoPicture = 0x80079E88; // type:func // uploads the TIM of archive entry 0 of the loaded T_BUMPER.BIN to VRAM (640, 0), CLUT (640, 240), then DrawSync, the sprites of the three logos read it there
+Bumper_ShowKitchenLogo = 0x80079D20; // type:func // logo screen 2 of g_bumperScreens, the last - same fade and hold, then sets g_bumperDone, its sprites cut the Millennium Kitchen logo out of T_BUMPER.BIN (decoded offline)
+Bumper_ShowContrailLogo = 0x80079B94; // type:func // logo screen 1 of g_bumperScreens - same fade and hold, then screen 2, its sprites cut the contrail logo out of T_BUMPER.BIN (decoded offline)
+Bumper_ShowSceLogo = 0x80079A0C; // type:func // logo screen 0 of g_bumperScreens - fades its two sprites in, holds 120 frames, fades out, then screen 1, its sprites cut the Sony Computer Entertainment Presents logo out of T_BUMPER.BIN (decoded offline)

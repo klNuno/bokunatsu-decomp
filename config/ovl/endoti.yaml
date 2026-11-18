@@ -14,7 +14,7 @@ options:
   src_path: src/ovl/endoti
   build_path: build
   ld_script_path: linker/ovl/endoti/endoti.ld
-  symbol_addrs_path: []
+  symbol_addrs_path: [config/ovl/endoti.syms.txt]
   undefined_funcs_auto_path: linker/ovl/endoti/undefined_funcs_auto.txt
   undefined_syms_auto_path: linker/ovl/endoti/undefined_syms_auto.txt
 

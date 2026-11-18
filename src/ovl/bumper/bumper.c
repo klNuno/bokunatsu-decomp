@@ -1,277 +1,277 @@
 #include "common.h"
 
 typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-} Struct_80079E88;
+    s16 imageX;
+    s16 imageY;
+    s16 clutX;
+    s16 clutY;
+} TimPlace;
 void func_80014C98();
-void func_800533D8();
+void DrawSync();
 typedef struct {
     u8 pad_00[4];
-    u8 unk_04;
-    u8 unk_05;
-    u8 unk_06;
-    u8 unk_07;
-    s16 unk_08;
-    s16 unk_0A;
-    s16 unk_0C;
-    s16 unk_0E;
-} func_80079ED0_t;
+    u8 r;
+    u8 g;
+    u8 b;
+    u8 code;
+    s16 x;
+    s16 y;
+    s16 w;
+    s16 h;
+} TilePrim;
 extern u8 *D_800258F0;
 extern s32 D_8002593C;
-void func_800560FC();
-void func_8005617C();
-void func_800561CC();
-void func_8005620C();
+void AddPrim();
+void SetSemiTrans();
+void SetTile();
+void SetDrawTPage();
 void func_80011A98();
 void func_8001218C();
 void func_800124EC();
 void func_80013EA4();
-void func_8004A56C();
-void func_80053340();
+void rand();
+void SetDispMask();
 extern s32 D_80025938;
 extern s32 D_8003DE10;
 extern u16 D_80072766;
-extern void (*D_8007A13C[])();
-extern s16 D_8007A1CC;
-extern s16 D_8007A1D0;
-extern s16 D_8007A1D2;
-extern s16 D_8007A1D4;
-extern s16 D_8007A1D6;
+extern void (*g_bumperScreens[])();
+extern s16 g_bumperDone;
+extern s16 g_bumperPhase;
+extern s16 g_bumperDarkness;
+extern s16 g_bumperSkip;
+extern s16 g_bumperExitStep;
 typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-} Struct_80079F78;
-void func_80079E88(s32 *arg0);
-void func_80079ED0(void);
+    s16 x;
+    s16 y;
+    s16 w;
+    s16 h;
+} Rect;
+void Bumper_LoadLogoPicture(s32 *file);
+void Bumper_AddBlackTile(void);
 void func_800129E0();
-void func_8005355C();
+void ClearImage();
 extern s32 *D_800258E0;
 extern s32 D_800237EC;
-extern s16 D_8007A1CE;
+extern s16 g_bumperHold;
 typedef struct {
-    u8 unk_00[0x16];
-} Struct_8007A148;
-extern Struct_8007A148 D_8007A148[];
+    u8 desc[0x16];
+} SceLogoSprite;
+extern SceLogoSprite g_sceLogoSprites[];
 void func_80036A3C();
 typedef struct {
     u8 pad_00[0x16];
-} D_8007A174_t;
-extern D_8007A174_t D_8007A174[];
+} ContrailLogoSprite;
+extern ContrailLogoSprite g_contrailLogoSprites[];
 typedef struct {
     u8 pad_00[0x16];
-} D_8007A1A0_t;
-extern D_8007A1A0_t D_8007A1A0[];
+} KitchenLogoSprite;
+extern KitchenLogoSprite g_kitchenLogoSprites[];
 
-void func_80079A0C(void) {
-    s32 temp_s2;
+void Bumper_ShowSceLogo(void) {
+    s32 ot;
     s16 i;
-    s32 temp;
+    s32 phase;
 
-    temp_s2 = D_8002593C + 0x7FFC;
-    if (D_8007A1CC == 0) {
-        temp = D_8007A1D0;
-        switch (temp) {
+    ot = D_8002593C + 0x7FFC;
+    if (g_bumperDone == 0) {
+        phase = g_bumperPhase;
+        switch (phase) {
         case 0:
-            if (D_8007A1D2 <= 0) {
-                if (D_8007A1CE < 0x78) {
-                    D_8007A1CE++;
+            if (g_bumperDarkness <= 0) {
+                if (g_bumperHold < 0x78) {
+                    g_bumperHold++;
                 } else {
-                    D_8007A1CE = 0;
-                    D_8007A1D0 = 1;
+                    g_bumperHold = 0;
+                    g_bumperPhase = 1;
                 }
-            } else if (D_8007A1D4 == 1) {
-                D_8007A1D2 -= 0x10;
+            } else if (g_bumperSkip == 1) {
+                g_bumperDarkness -= 0x10;
             } else {
-                D_8007A1D2 -= 4;
+                g_bumperDarkness -= 4;
             }
             break;
         case 1:
-            if (D_8007A1D2 >= 0x80) {
-                if (D_8007A1D4 == temp) {
-                    D_8007A1CC = temp;
+            if (g_bumperDarkness >= 0x80) {
+                if (g_bumperSkip == phase) {
+                    g_bumperDone = phase;
                 } else {
-                    D_8003DE10 = temp;
-                    D_8007A1D0 = 0;
+                    D_8003DE10 = phase;
+                    g_bumperPhase = 0;
                 }
-            } else if (D_8007A1D4 == temp) {
-                D_8007A1D2 += 0x10;
+            } else if (g_bumperSkip == phase) {
+                g_bumperDarkness += 0x10;
             } else {
-                D_8007A1D2 += 4;
+                g_bumperDarkness += 4;
             }
             break;
         }
     }
     for (i = 0; i < 2; i++) {
-        func_80036A3C(temp_s2, &D_8007A148[i], 0, 0, D_8007A1D2, D_8007A1D2, D_8007A1D2, 0);
+        func_80036A3C(ot, &g_sceLogoSprites[i], 0, 0, g_bumperDarkness, g_bumperDarkness, g_bumperDarkness, 0);
     }
 }
 
-void func_80079B94(void) {
-    s32 temp;
-    s16 var_s0;
+void Bumper_ShowContrailLogo(void) {
+    s32 ot;
+    s16 i;
 
-    temp = D_8002593C + 0x7FFC;
-    if (D_8007A1CC == 0) {
-        switch (D_8007A1D0) {
+    ot = D_8002593C + 0x7FFC;
+    if (g_bumperDone == 0) {
+        switch (g_bumperPhase) {
         case 0:
-            if (D_8007A1D2 <= 0) {
-                if (D_8007A1CE < 0x78) {
-                    D_8007A1CE++;
+            if (g_bumperDarkness <= 0) {
+                if (g_bumperHold < 0x78) {
+                    g_bumperHold++;
                 } else {
-                    D_8007A1CE = 0;
-                    D_8007A1D0 = 1;
+                    g_bumperHold = 0;
+                    g_bumperPhase = 1;
                 }
-            } else if (D_8007A1D4 == 1) {
-                D_8007A1D2 -= 0x10;
+            } else if (g_bumperSkip == 1) {
+                g_bumperDarkness -= 0x10;
             } else {
-                D_8007A1D2 -= 4;
+                g_bumperDarkness -= 4;
             }
             break;
         case 1:
-            if (D_8007A1D2 >= 0x80) {
-                if (D_8007A1D4 == 1) {
-                    D_8007A1CC = 1;
+            if (g_bumperDarkness >= 0x80) {
+                if (g_bumperSkip == 1) {
+                    g_bumperDone = 1;
                 } else {
                     D_8003DE10 = 2;
-                    D_8007A1D0 = 0;
+                    g_bumperPhase = 0;
                 }
             } else {
-                if (D_8007A1D4 == 1) {
-                    D_8007A1D2 += 0x10;
+                if (g_bumperSkip == 1) {
+                    g_bumperDarkness += 0x10;
                 } else {
-                    D_8007A1D2 += 4;
+                    g_bumperDarkness += 4;
                 }
             }
             break;
         }
     }
-    for (var_s0 = 0; var_s0 < 2; var_s0++) {
-        func_80036A3C(temp, &D_8007A174[var_s0], 0, 0, D_8007A1D2, D_8007A1D2, D_8007A1D2, 0);
+    for (i = 0; i < 2; i++) {
+        func_80036A3C(ot, &g_contrailLogoSprites[i], 0, 0, g_bumperDarkness, g_bumperDarkness, g_bumperDarkness, 0);
     }
 }
 
-void func_80079D20(void) {
-    s32 base;
+void Bumper_ShowKitchenLogo(void) {
+    s32 ot;
     s16 i;
     
 
-    base = D_8002593C + 0x7FFC;
-    if (D_8007A1CC == 0) {
-        switch (D_8007A1D0) {
+    ot = D_8002593C + 0x7FFC;
+    if (g_bumperDone == 0) {
+        switch (g_bumperPhase) {
         case 0:
-            if (D_8007A1D2 <= 0) {
-                if (D_8007A1CE < 0x78) {
-                    D_8007A1CE++;
+            if (g_bumperDarkness <= 0) {
+                if (g_bumperHold < 0x78) {
+                    g_bumperHold++;
                 } else {
-                    D_8007A1D0 = 1;
+                    g_bumperPhase = 1;
                 }
             } else {
-                if (D_8007A1D4 == 1) {
-                    D_8007A1D2 -= 0x10;
+                if (g_bumperSkip == 1) {
+                    g_bumperDarkness -= 0x10;
                 } else {
-                    D_8007A1D2 -= 4;
+                    g_bumperDarkness -= 4;
                 }
             }
             break;
         case 1:
-            if (D_8007A1D2 >= 0x80) {
-                D_8007A1CC = 1;
+            if (g_bumperDarkness >= 0x80) {
+                g_bumperDone = 1;
             } else {
-                if (D_8007A1D4 == 1) {
-                    D_8007A1D2 += 0x10;
+                if (g_bumperSkip == 1) {
+                    g_bumperDarkness += 0x10;
                 } else {
-                    D_8007A1D2 += 4;
+                    g_bumperDarkness += 4;
                 }
             }
             break;
         }
     }
     for (i = 0; i < 2; i++) {
-        func_80036A3C(base, &D_8007A1A0[i], 0, 0, D_8007A1D2, D_8007A1D2, D_8007A1D2, 0);
+        func_80036A3C(ot, &g_kitchenLogoSprites[i], 0, 0, g_bumperDarkness, g_bumperDarkness, g_bumperDarkness, 0);
     }
 }
 
-void func_80079E88(s32 *arg0) {
-    Struct_80079E88 sp10;
-    s32 temp;
+void Bumper_LoadLogoPicture(s32 *file) {
+    TimPlace place;
+    s32 offset;
 
-    temp = arg0[1];
-    sp10.unk_00 = 0x280;
-    sp10.unk_04 = 0x280;
-    sp10.unk_02 = 0;
-    sp10.unk_06 = 0xF0;
-    func_80014C98((u8 *)arg0 + temp, &sp10);
-    func_800533D8(0);
+    offset = file[1];
+    place.imageX = 0x280;
+    place.clutX = 0x280;
+    place.imageY = 0;
+    place.clutY = 0xF0;
+    func_80014C98((u8 *)file + offset, &place);
+    DrawSync(0);
 }
 
-void func_80079ED0(void) {
-    u8 *p;
+void Bumper_AddBlackTile(void) {
+    u8 *prim;
 
-    p = D_800258F0;
-    func_800561CC(p);
-    func_8005617C(p, 0);
-    ((func_80079ED0_t *)p)->unk_04 = 0;
-    ((func_80079ED0_t *)p)->unk_05 = 0;
-    ((func_80079ED0_t *)p)->unk_06 = 0;
-    ((func_80079ED0_t *)p)->unk_08 = 0;
-    ((func_80079ED0_t *)p)->unk_0A = 0;
-    ((func_80079ED0_t *)p)->unk_0C = 0x280;
-    ((func_80079ED0_t *)p)->unk_0E = 0x1E0;
-    func_800560FC(D_8002593C, p);
-    p += 0x10;
-    func_8005620C(p, 0, 1, 0);
-    func_800560FC(D_8002593C, p);
-    p += 8;
-    D_800258F0 = p;
+    prim = D_800258F0;
+    SetTile(prim);
+    SetSemiTrans(prim, 0);
+    ((TilePrim *)prim)->r = 0;
+    ((TilePrim *)prim)->g = 0;
+    ((TilePrim *)prim)->b = 0;
+    ((TilePrim *)prim)->x = 0;
+    ((TilePrim *)prim)->y = 0;
+    ((TilePrim *)prim)->w = 0x280;
+    ((TilePrim *)prim)->h = 0x1E0;
+    AddPrim(D_8002593C, prim);
+    prim += 0x10;
+    SetDrawTPage(prim, 0, 1, 0);
+    AddPrim(D_8002593C, prim);
+    prim += 8;
+    D_800258F0 = prim;
 }
 
-void func_80079F78(void) {
-    Struct_80079F78 sp10;
-    s32 *temp;
+void Bumper_Init(void) {
+    Rect rect;
+    s32 *buf;
 
-    temp = D_800258E0;
-    func_800129E0(0x105, temp);
-    func_80079E88(temp);
+    buf = D_800258E0;
+    func_800129E0(0x105, buf);
+    Bumper_LoadLogoPicture(buf);
     D_8003DE10 = 0;
     D_800237EC = 0;
-    D_8007A1CC = 0;
-    D_8007A1CE = 0;
-    D_8007A1D0 = 0;
-    D_8007A1D6 = 0;
-    D_8007A1D4 = 0;
-    D_8007A1D2 = 0x80;
+    g_bumperDone = 0;
+    g_bumperHold = 0;
+    g_bumperPhase = 0;
+    g_bumperExitStep = 0;
+    g_bumperSkip = 0;
+    g_bumperDarkness = 0x80;
     func_800124EC(7, 0x400);
-    func_80079ED0();
-    sp10.unk_04 = 0x280;
-    sp10.unk_00 = 0;
-    sp10.unk_02 = 0;
-    sp10.unk_06 = 0x1E0;
-    func_8005355C(&sp10, 0, 0, 0);
-    func_800533D8(0);
-    func_80053340(1);
+    Bumper_AddBlackTile();
+    rect.w = 0x280;
+    rect.x = 0;
+    rect.y = 0;
+    rect.h = 0x1E0;
+    ClearImage(&rect, 0, 0, 0);
+    DrawSync(0);
+    SetDispMask(1);
 }
 
-void func_8007A044(void) {
-    u16 temp;
+void Bumper_Update(void) {
+    u16 pressed;
 
-    func_8004A56C();
-    temp = D_80072766;
-    D_8007A13C[D_8003DE10]();
-    if (D_8007A1CC == 0) {
-        if (D_80025938 == 1 && (temp & 0x820)) {
-            D_8007A1D4 = 1;
-            D_8007A1D0 = 1;
+    rand();
+    pressed = D_80072766;
+    g_bumperScreens[D_8003DE10]();
+    if (g_bumperDone == 0) {
+        if (D_80025938 == 1 && (pressed & 0x820)) {
+            g_bumperSkip = 1;
+            g_bumperPhase = 1;
         }
-    } else if (D_8007A1D2 >= 0x80) {
-        if (D_8007A1D6 == 0) {
+    } else if (g_bumperDarkness >= 0x80) {
+        if (g_bumperExitStep == 0) {
             func_80013EA4(2, 0xFF);
-            func_80053340(0);
-            D_8007A1D6 = 1;
+            SetDispMask(0);
+            g_bumperExitStep = 1;
         } else {
             func_800124EC(1, 0x400);
             func_8001218C();

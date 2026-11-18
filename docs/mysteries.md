@@ -1,6 +1,6 @@
 # Open questions
 
-Twenty questions about how the game works that the community has not settled and that the code or the emulator can answer. A checked box is answered in [discoveries.md](discoveries.md). What the community already believes, with sources: [community-knowledge.md](community-knowledge.md).
+Twenty-two questions about how the game works that the community has not settled and that the code or the emulator can answer. A checked box is answered in [discoveries.md](discoveries.md). What the community already believes, with sources: [community-knowledge.md](community-knowledge.md).
 
 ## August 32nd
 
@@ -10,10 +10,12 @@ Twenty questions about how the game works that the community has not settled and
   Answered: [Summer memories](discoveries.md#-summer-memories-sets-the-clock-to-the-32nd), not [Continue](discoveries.md#-continue-on-a-cleared-file-does-not-lead-to-the-32nd).
 - [x] 3. What does the game read for day 32 and later from data built for 31 days: the diary page table kept in the save, the day masks that pick each map's variant, the per-day event checks? Players see an empty house, then broken people, then garbled diary text; the code should show which out-of-range read causes each one.
   Answered: [what the game reads after the 31st](discoveries.md#-what-the-game-reads-after-the-31st), [the empty house](discoveries.md#-the-empty-house-of-the-32nd-is-the-first-days-layout) and [the noise skins](discoveries.md#-the-familys-noise-skins-are-the-games-own-program).
-- [ ] 4. Why is Boku stuck indoors at the start of day 32, and until when? The wiki says until 8:00, a 2013 video says a visit to the bath may be needed, a 2006 live thread simply went out; nobody explains it.
+- [x] 4. Why is Boku stuck indoors at the start of day 32, and until when? The wiki says until 8:00, a 2013 video says a visit to the bath may be needed, a 2006 live thread simply went out; nobody explains it.
+  Answered: [every house door opens at 8:00, no bath needed](discoveries.md#-stuck-indoors-on-the-32nd-every-house-door-opens-at-800-no-bath-needed); the exits are shut while the hour is 7 and no breakfast moves the clock.
 - [x] 5. On which day does the game freeze, and in what code? Reports say the 33rd, 34th, 36th, 37th or 39th, "while saving", "after sleeping" or "at a meal"; the wiki marks it as needing checking, and the 34/36/39 trio first appears in a parody page. A deterministic answer, or the list of what makes it vary, would end ten years of conflicting reports.
   Answered for the main route: [the freeze](discoveries.md#-the-freeze-is-not-random-an-outfit-that-does-not-exist); a freeze while saving has a lead read in the code only (an address error on a console, in [the noise skins](discoveries.md#-the-familys-noise-skins-are-the-games-own-program)).
-- [ ] 6. Does a save written after day 31 hurt the memory card or the other files on it? RENOTE says no save is lost, a walkthrough warns of card damage.
+- [x] 6. Does a save written after day 31 hurt the memory card or the other files on it? RENOTE says no save is lost, a walkthrough warns of card damage.
+  Answered: no on every day a player reaches, [an ordinary one-block save](discoveries.md#-a-save-on-the-players-32nd-is-an-ordinary-one-block-save); on day 140, unreachable by sleeping, [the save never ends](discoveries.md#-past-day-129-the-file-title-reads-junk-and-on-day-140-the-save-never-ends) and leaves one empty file, the others intact.
 - [x] 7. How far can the day counter go, and does it wrap? A 2023 video shows a diary dated 8月255日 without saying how it got there; if the counter is one byte, the next day is 0. If the freeze can be avoided "with a knack", as Dengeki says, the counter's size and every table indexed by the day set the true last day.
   Answered: [one byte, and the diary cannot print 255](discoveries.md#-the-day-is-one-byte-and-the-diary-cannot-print-255); the wrap to 0 stops on a division by zero; an insect's capture label can print 255; how the 8月255日 video was made is still open.
 
@@ -33,18 +35,27 @@ Twenty questions about how the game works that the community has not settled and
 
 ## Insects, sumo, luck and fishing
 
-- [ ] 13. How many insects does the game hold: 60 book entries, 61 ids, or the wiki's 64? An extra id or an empty book slot may be an insect cut from the game.
-- [ ] 14. What does the Jizo fortune change: beetle odds, insect size, rare spawns, kite wind, or nothing? The wiki, the speedrunners and GameFAQs give three different answers, and the good-wind days (11th, 13th, 21st) may be fixed or luck-driven. Does the rokuyō the official guide prints for each day mean anything to the code?
+- [x] 13. How many insects does the game hold: 60 book entries, 61 ids, or the wiki's 64? An extra id or an empty book slot may be an insect cut from the game.
+  Answered: [60 insects, and the 61st model is the sumo's 255-win beetle](discoveries.md#-there-are-60-insects-the-61st-model-is-a-sumo-wrestler), not a cut insect.
+- [x] 14. What does the Jizo fortune change: beetle odds, insect size, rare spawns, kite wind, or nothing? The wiki, the speedrunners and GameFAQs give three different answers, and the good-wind days (11th, 13th, 21st) may be fixed or luck-driven. Does the rokuyō the official guide prints for each day mean anything to the code?
+  Answered: [luck scales insect odds, fishing bites, tree drops and, at 3, the kite wind, never size](discoveries.md#-jizo-luck-brings-more-insects-bites-and-tree-drops-never-bigger-insects); [no day has a built-in good wind and the code has no rokuyō](discoveries.md#-no-day-has-a-built-in-good-wind-and-no-day-fortune-is-in-the-code).
 - [ ] 15. What is the sumo level table, and which wins count toward it? One walkthrough says only strong-tier wins and a 15-a-day cap on the weak tier; the speedrunners say medium wins count once and King wins twice. Both tables stop at what play could show.
-- [ ] 16. On which days is sumo closed: the 15th and 30th, or the 15th, 19th and 30th? The same author gives both.
-- [ ] 17. What decides the big yamame and the wolf: where and when each can appear, and the full list of conditions behind the wolf photo, which a walkthrough calls "a great many"? The speedrunners' list (ghost dog sightings, sugar water, Saori's camera) and the walkthroughs' deadlines for Shirabe, the beehive and the morning glory each differ by a day.
+  Partly answered: [the level table, one level a morning, middle wins 1, King wins 2, weak wins 0](discoveries.md#-sumo-levels-10-25-45-65-and-85-wins-one-level-a-morning). Still open: the weak tier's 15-a-day cap is not in the code (a tier closes only after three draws with no opponent), and it was not checked in the game.
+- [x] 16. On which days is sumo closed: the 15th and 30th, or the 15th, 19th and 30th? The same author gives both.
+  Answered: [the 15th, 30th and 31st all day, the 19th, 21st, 23rd and 25th before 10:00](discoveries.md#-sumo-is-closed-on-the-15th-30th-and-31st-and-on-four-mornings).
+- [x] 17. What decides the big yamame and the wolf: where and when each can appear, and the full list of conditions behind the wolf photo, which a walkthrough calls "a great many"? The speedrunners' list (ghost dog sightings, sugar water, Saori's camera) and the walkthroughs' deadlines for Shirabe, the beehive and the morning glory each differ by a day.
+  Answered: [the big yamame](discoveries.md#-the-big-yamame-waits-in-the-a01-pool-from-the-9th-but-takes-only-the-fly) and [the nine steps of the wolf photo](discoveries.md#-the-wolf-photo-is-a-chain-of-nine-steps-from-the-13th-to-the-27th); the Shirabe and beehive deadlines were not traced.
 
 ## Time
 
-- [ ] 18. What does each screen cost in minutes, and when is dinner: 17:00 as the wiki and speedrunners say, or 18:00 as the event scripts set? Every route and every "before 10:00" item window depends on it.
+- [x] 18. What does each screen cost in minutes, and when is dinner: 17:00 as the wiki and speedrunners say, or 18:00 as the event scripts set? Every route and every "before 10:00" item window depends on it.
+  Answered: [the cost by the letter of the screen entered](discoveries.md#-every-screen-change-costs-minutes-set-by-the-letter-of-the-screen-you-enter), and [the fetch from 17:00 on 17 screens, dinner at 18:00](discoveries.md#-the-1700-fetch-waits-for-one-of-17-screens-dinner-is-at-1800).
 
 ## Leftovers
 
 - [x] 19. Does the PS1 executable hide a debug menu, level select or staff pages like the PS2 sequel's? None is known; the sequel's sits behind a cheat code.
   Answered: [a debug switch and a developer menu, both unreachable](discoveries.md#-a-debug-switch-nothing-turns-on-and-a-developer-menu-nothing-calls).
 - [ ] 20. Are there unused voice lines, events or maps on the disc? The PSP port's new events reuse Boku lines recorded for the PS game, and the prototype had no voices at all.
+  Partly answered: [64 files nothing loads](discoveries.md#-64-files-on-the-disc-that-nothing-loads) and [four map areas nothing reaches](discoveries.md#-four-map-areas-no-door-and-no-event-reaches), with the one event in them that can never start. Still open: the other events no trigger starts, texts never shown, voice lines never called, and whether the unused files and maps can be shown in the game.
+- [ ] 21. What does the 61st insect model look like? The code loads it only for [the 255-win beetle](discoveries.md#-the-255-win-wrestler-needs-a-second-talk-and-beating-it-is-the--from-guts); its file is several times larger than the other insect models' and nobody has shown it in the emulator yet.
+- [ ] 22. What was the per-day table for? Each morning the game copies one number per day of the month from a 31-entry table into an event variable, and nothing reads that variable ([no day fortune in the code](discoveries.md#-no-day-has-a-built-in-good-wind-and-no-day-fortune-is-in-the-code)). A cut feature, or a reader in data not yet decoded?

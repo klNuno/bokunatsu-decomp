@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "commit": "5825655",
+ "commit": "edbbd56",
  "tracked_tree_dirty": true,
  "metric": "Code bytes of each function (.text of the link maps), executable and overlays. asm: still assembly; c: matching C with names left to find; read: every name ours.",
  "totals": {
@@ -8,12 +8,12 @@
   "game_bytes": 390392,
   "levels": {
    "asm": {
-    "functions": 2,
-    "bytes": 6420
+    "functions": 0,
+    "bytes": 0
    },
    "c": {
-    "functions": 1382,
-    "bytes": 383972
+    "functions": 1384,
+    "bytes": 390392
    },
    "read": {
     "functions": 0,
@@ -21,10 +21,10 @@
    }
   },
   "unknowns": {
-   "unk_fields": 4388,
-   "m2c_names": 2205,
-   "d_globals": 5125,
-   "func_calls": 2640
+   "unk_fields": 4381,
+   "m2c_names": 2194,
+   "d_globals": 5083,
+   "func_calls": 2616
   },
   "sony_symbols": 488,
   "sony_bytes": 88884
@@ -1190,7 +1190,11 @@
      "name": "func_80015FE4",
      "address": "0x80015FE4",
      "bytes": 3252,
-     "level": "asm"
+     "unk_fields": 13,
+     "m2c_names": 2,
+     "d_globals": 2,
+     "func_calls": 0,
+     "level": "c"
     },
     {
      "name": "func_80016C98",
@@ -12527,73 +12531,73 @@
    "bytes": 1840,
    "functions": [
     {
-     "name": "func_80079A0C",
+     "name": "Bumper_ShowSceLogo",
      "address": "0x80079A0C",
      "bytes": 392,
      "unk_fields": 0,
-     "m2c_names": 1,
-     "d_globals": 8,
+     "m2c_names": 0,
+     "d_globals": 2,
      "func_calls": 1,
      "level": "c"
     },
     {
-     "name": "func_80079B94",
+     "name": "Bumper_ShowContrailLogo",
      "address": "0x80079B94",
      "bytes": 396,
      "unk_fields": 0,
-     "m2c_names": 1,
-     "d_globals": 8,
+     "m2c_names": 0,
+     "d_globals": 2,
      "func_calls": 1,
      "level": "c"
     },
     {
-     "name": "func_80079D20",
+     "name": "Bumper_ShowKitchenLogo",
      "address": "0x80079D20",
      "bytes": 360,
      "unk_fields": 0,
      "m2c_names": 0,
-     "d_globals": 7,
+     "d_globals": 1,
      "func_calls": 1,
      "level": "c"
     },
     {
-     "name": "func_80079E88",
+     "name": "Bumper_LoadLogoPicture",
      "address": "0x80079E88",
      "bytes": 72,
-     "unk_fields": 4,
-     "m2c_names": 2,
+     "unk_fields": 0,
+     "m2c_names": 0,
      "d_globals": 0,
+     "func_calls": 1,
+     "level": "c"
+    },
+    {
+     "name": "Bumper_AddBlackTile",
+     "address": "0x80079ED0",
+     "bytes": 168,
+     "unk_fields": 0,
+     "m2c_names": 0,
+     "d_globals": 2,
+     "func_calls": 0,
+     "level": "c"
+    },
+    {
+     "name": "Bumper_Init",
+     "address": "0x80079F78",
+     "bytes": 204,
+     "unk_fields": 0,
+     "m2c_names": 0,
+     "d_globals": 3,
      "func_calls": 2,
      "level": "c"
     },
     {
-     "name": "func_80079ED0",
-     "address": "0x80079ED0",
-     "bytes": 168,
-     "unk_fields": 7,
-     "m2c_names": 0,
-     "d_globals": 2,
-     "func_calls": 4,
-     "level": "c"
-    },
-    {
-     "name": "func_80079F78",
-     "address": "0x80079F78",
-     "bytes": 204,
-     "unk_fields": 4,
-     "m2c_names": 1,
-     "d_globals": 9,
-     "func_calls": 7,
-     "level": "c"
-    },
-    {
-     "name": "func_8007A044",
+     "name": "Bumper_Update",
      "address": "0x8007A044",
      "bytes": 248,
      "unk_fields": 0,
      "m2c_names": 0,
-     "d_globals": 9,
-     "func_calls": 6,
+     "d_globals": 3,
+     "func_calls": 4,
      "level": "c"
     }
    ]
@@ -12605,43 +12609,43 @@
    "bytes": 1700,
    "functions": [
     {
-     "name": "func_80079A20",
+     "name": "Ending_LoadPicture",
      "address": "0x80079A20",
      "bytes": 216,
-     "unk_fields": 4,
-     "m2c_names": 5,
-     "d_globals": 3,
+     "unk_fields": 0,
+     "m2c_names": 0,
+     "d_globals": 1,
      "func_calls": 5,
      "level": "c"
     },
     {
-     "name": "func_80079AF8",
+     "name": "Ending_Init",
      "address": "0x80079AF8",
      "bytes": 364,
-     "unk_fields": 4,
+     "unk_fields": 0,
      "m2c_names": 0,
-     "d_globals": 11,
-     "func_calls": 14,
+     "d_globals": 2,
+     "func_calls": 8,
      "level": "c"
     },
     {
-     "name": "func_80079C64",
+     "name": "Ending_DrawCopyrightCard",
      "address": "0x80079C64",
      "bytes": 328,
-     "unk_fields": 10,
-     "m2c_names": 1,
+     "unk_fields": 0,
+     "m2c_names": 0,
      "d_globals": 1,
-     "func_calls": 3,
+     "func_calls": 0,
      "level": "c"
     },
     {
-     "name": "func_80079DAC",
+     "name": "Ending_Update",
      "address": "0x80079DAC",
      "bytes": 792,
      "unk_fields": 0,
-     "m2c_names": 4,
-     "d_globals": 10,
-     "func_calls": 9,
+     "m2c_names": 0,
+     "d_globals": 5,
+     "func_calls": 6,
      "level": "c"
     }
    ]
@@ -13426,7 +13430,11 @@
      "name": "func_8007DBF0",
      "address": "0x8007DBF0",
      "bytes": 3168,
-     "level": "asm"
+     "unk_fields": 13,
+     "m2c_names": 2,
+     "d_globals": 2,
+     "func_calls": 0,
+     "level": "c"
     }
    ]
   },
