@@ -98,6 +98,30 @@
 #define gte_stSZ3(r0) __asm__ volatile("mfc2 %0, $19\n\tnop" : "=r"(r0))
 #define gte_stMAC0(r0) __asm__ volatile("mfc2 %0, $24\n\tnop" : "=r"(r0))
 #define gte_stH(r0) __asm__ volatile("cfc2 %0, $26\n\tnop" : "=r"(r0))
+/* Any GTE register read with its load-delay nop. */
+#define gte_cfc2_nop(dst, reg) __asm__ volatile("cfc2 %0, $" #reg "\n\tnop" : "=r"(dst))
+#define gte_mfc2_nop(dst, reg) __asm__ volatile("mfc2 %0, $" #reg "\n\tnop" : "=r"(dst))
+/* A GTE control register cleared from $zero. */
+#define gte_ctc2_zero(reg) __asm__ volatile("ctc2 $0, $" #reg)
+/* RGB0-RGB2 into a primitive at three offsets. */
+#define gte_strgb3_prim_(r0, o0, o1, o2) \
+    __asm__ volatile("swc2 $20, " #o0 "(%0)\n\tswc2 $21, " #o1 "(%0)\n\tswc2 $22, " #o2 "(%0)" : : "r"(r0) : "memory")
+#define gte_strgb3_g3(r0) gte_strgb3_prim_(r0, 4, 12, 20)
+#define gte_strgb3_gt3(r0) gte_strgb3_prim_(r0, 4, 16, 28)
+#define gte_strgb3_g4(r0) gte_strgb3_prim_(r0, 12, 20, 28)
+#define gte_strgb3_gt4(r0) gte_strgb3_prim_(r0, 16, 28, 40)
+/* RGB0-RGB2 from three consecutive words. */
+#define gte_ldrgb3c_(r0, o) \
+    __asm__ volatile("lwc2 $20, " #o "(%0)\n\tlwc2 $21, " #o "+4(%0)\n\tlwc2 $22, " #o "+8(%0)" : : "r"(r0))
+/* SXY0-SXY2 and SZ1-SZ3 from three consecutive words. */
+#define gte_ldsxy3c(r0) __asm__ volatile("lwc2 $12, 0(%0)\n\tlwc2 $13, 4(%0)\n\tlwc2 $14, 8(%0)" : : "r"(r0))
+#define gte_ldsz3c(r0) __asm__ volatile("lwc2 $17, 0(%0)\n\tlwc2 $18, 4(%0)\n\tlwc2 $19, 8(%0)" : : "r"(r0))
+
+/* Commands without the two leading nops (gtemac.h / DMPSX form), next to gte_nclip_b. */
+#define gte_cmd_b(op) __asm__ volatile(#op)
+#define gte_dpcs_b() gte_cmd_b(dpcs)
+#define gte_dpct_b() gte_cmd_b(dpct)
+#define gte_avsz3_b() gte_cmd_b(avsz3)
 
 /* CPU instructions with no C form. */
 #define asm_nop() __asm__ volatile("nop")

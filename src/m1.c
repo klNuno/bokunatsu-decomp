@@ -84,7 +84,7 @@ extern s32 D_800246E8;
 extern s32 D_80028850;
 extern s32 D_80024714;
 extern s32 D_80026BD0;
-void func_8001C1B8();
+void func_8001C1B8(s32 arg0);
 void func_8001C2A0(s32 arg0);
 void func_80014894(s32 arg0);
 void func_80014A3C(s32 arg0);
@@ -2120,6 +2120,12 @@ typedef struct {
     u8 pad_12[2];
     s32 unk_14[3];
 } func_8001A2EC_m;
+typedef struct {
+    u8 pad_00[8];
+    s16 unk_08;
+    u8 pad_0A[8];
+    s16 unk_12;
+} func_8001C1B8_t;
 
 void func_80011A50(void) {
     if ((D_800258E0 == D_800258F4) || (D_800258E0 == D_800258F8)) {
@@ -6299,7 +6305,7 @@ void func_8001B530(s32 arg0) {
 }
 
 void func_8001B75C(s32 arg0) {
-    func_8001C1B8();
+    func_8001C1B8(arg0);
     func_8001C2A0(arg0);
 }
 
@@ -6475,7 +6481,60 @@ void func_8001C00C(s32 arg0) {
     temp_s0->unk_1C = (temp3 % 20 + 10) * 4;
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/m1", func_8001C1B8);
+void func_8001C1B8(s32 arg0) {
+    func_8001C1B8_t *temp3;
+    s32 temp6;
+    s16 temp11;
+    s32 temp12;
+    s32 temp13;
+    s16 temp14;
+    s16 temp4;
+    s16 temp5;
+    s32 temp7;
+    s32 temp8;
+    s32 temp9;
+    s32 temp10;
+    s32 temp15;
+
+    temp3 = *(func_8001C1B8_t **)&D_80028070[arg0];
+    temp6 = temp3->unk_08;
+    temp11 = temp3->unk_08;
+    temp4 = temp3->unk_12;
+    temp13 = temp4;
+    temp14 = temp13;
+    if (temp13 < temp6) {
+        temp14 = temp11;
+        temp4 = temp11;
+    }
+    do {
+        temp12 = temp3->unk_12;
+        temp9 = temp14;
+        temp5 = temp12;
+        if (temp6 < temp12) {
+            temp5 = temp11;
+        }
+        temp10 = temp5;
+
+        temp8 = D_800279A0[arg0].unk_04 >> 4;
+        temp7 = temp9;
+        if (temp9 < temp8) {
+            temp7 = temp8;
+        }
+        if (temp7 != temp9) {
+            D_800279A0[arg0].unk_04 = temp9 << 4;
+            D_80028070[arg0].unk_20 = -D_80028070[arg0].unk_20;
+        } else {
+            temp15 = temp10;
+            if (temp8 < temp10) {
+                temp15 = temp8;
+            }
+            if (temp15 != temp10) {
+                D_800279A0[arg0].unk_04 = temp10 << 4;
+                D_80028070[arg0].unk_20 = -D_80028070[arg0].unk_20;
+            }
+        }
+    } while (0);
+}
 
 void func_8001C2A0(s32 arg0) {
     s32 angle;
