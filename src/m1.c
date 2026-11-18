@@ -828,7 +828,7 @@ void func_8001B018(void);
 void func_8001DB70(void);
 void func_8001E240(void);
 void func_8001F634(void);
-void func_80015A24();
+void func_80015A24(void);
 void func_800177F8(void);
 void func_800183E4();
 void func_800188B8();
@@ -1899,7 +1899,28 @@ s32 func_8005D1D4();
 void func_800128AC(void);
 void func_80012BA0();
 void func_80013308(void);
-void func_8001A2EC();
+typedef struct {
+    s32 unk_00;
+    s32 unk_04;
+    u8 pad_08[0xC];
+} func_8001A2EC_e;
+typedef struct {
+    s16 unk_00;
+    u8 pad_02[0xE];
+    func_8001A2EC_e unk_10[1];
+} func_8001A2EC_h;
+typedef struct {
+    s32 unk_00;
+    s32 unk_04;
+    s32 unk_08;
+    u8 pad_0C[4];
+    s16 unk_10;
+    u8 pad_12[0x12];
+    func_8001A2EC_h *unk_24;
+    u8 pad_28[0x14];
+    s32 *unk_3C;
+} func_8001A2EC_t;
+void func_8001A2EC(func_8001A2EC_t *arg0, s32 arg1);
 void func_80011C94(s16 arg0);
 void func_80011E80(void);
 void func_800126C4(u8 arg0, u16 arg1);
@@ -2080,6 +2101,25 @@ typedef struct {
     s16 unk_0C;
     s16 unk_0E;
 } func_8001956C_t;
+typedef struct {
+    s32 unk_00;
+    s32 unk_04;
+    s32 unk_08;
+    s32 unk_0C;
+    s32 unk_10;
+    s32 unk_14;
+    s32 unk_18;
+    s32 unk_1C;
+} func_80015A24_t;
+typedef struct {
+    s16 unk_00;
+    s16 unk_02;
+} func_80015A24_t2;
+typedef struct {
+    s16 unk_00[3][3];
+    u8 pad_12[2];
+    s32 unk_14[3];
+} func_8001A2EC_m;
 
 void func_80011A50(void) {
     if ((D_800258E0 == D_800258F4) || (D_800258E0 == D_800258F8)) {
@@ -3979,7 +4019,83 @@ void func_80015A14(func_80015A14_s *arg0, u16 *arg1) {
     arg0->unk_48 = *arg1;
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/m1", func_80015A24);
+void func_80015A24(void) {
+    func_80015A24_t temp;
+    func_80015A24_t *temp_m;
+    s32 temp_i;
+    s32 temp_j;
+    func_80015A24_t2 *temp_a;
+    func_80015A24_t2 *temp_b;
+    s32 temp_sa;
+    s32 temp_ca;
+    s32 temp_sb;
+    s32 temp_cb;
+    s32 temp_s;
+    s32 temp_c;
+    s32 temp_p;
+    s32 temp_k;
+    s32 temp_n;
+
+    temp_m = &temp;
+    temp_m->unk_00 = 0x1000;
+    temp_m->unk_04 = 0;
+    temp_m->unk_08 = 0xED2;
+    temp_m->unk_0C = 0;
+    temp_m->unk_10 = 0x1000;
+    gte_SetRotMatrix(temp_m);
+    temp_sa = D_80026B80.unk_30 & 0xFFF;
+    temp_sb = D_80026B80.unk_34 & 0xFFF;
+    temp_a = (func_80015A24_t2 *) &D_8006B080[temp_sa];
+    temp_b = (func_80015A24_t2 *) &D_8006B080[temp_sb];
+    temp_sa = temp_a->unk_00;
+    temp_sb = temp_b->unk_00;
+    temp_ca = temp_a->unk_02;
+    temp_cb = temp_b->unk_02;
+    temp_i = (temp_sa * temp_sb) >> 12;
+    temp_m->unk_04 = ((temp_ca * temp_sb) >> 12) << 16;
+    temp_j = ((temp_ca * temp_cb) >> 12) & 0xFFFF;
+    temp_m->unk_08 = (-temp_sa << 16) | temp_j;
+    temp_p = temp_sa * temp_cb;
+    temp_m->unk_0C = ((temp_p >> 12) << 16) | (temp_i & 0xFFFF);
+    temp_n = -temp_sb;
+    temp_k = temp_cb & 0xFFFF;
+    temp_m->unk_00 = (temp_n << 16) | temp_k;
+    temp_m->unk_10 = temp_ca;
+    gte_ldclmv(temp_m);
+    gte_rtir();
+    gte_stclmv(temp_m);
+    gte_ldclmv((u8 *) temp_m + 2);
+    gte_rtir();
+    gte_stclmv((u8 *) temp_m + 2);
+    gte_ldclmv((u8 *) temp_m + 4);
+    gte_rtir();
+    gte_stclmv((u8 *) temp_m + 4);
+    gte_SetRotMatrix(temp_m);
+    temp_s = D_80026B80.unk_32 & 0xFFF;
+    temp_c = (s32) &D_8006B080[temp_s];
+    temp_s = ((func_80015A24_t2 *) temp_c)->unk_00;
+    temp_c = ((func_80015A24_t2 *) temp_c)->unk_02;
+    temp_m->unk_08 = 0x1000;
+    temp_m->unk_04 = temp_s;
+    temp_m->unk_00 = temp_c;
+    temp_m->unk_0C = -temp_s;
+    temp_m->unk_10 = temp_c;
+    gte_ldclmv(temp_m);
+    gte_rtir();
+    gte_stclmv(temp_m);
+    gte_ldclmv((u8 *) temp_m + 2);
+    gte_rtir();
+    gte_stclmv((u8 *) temp_m + 2);
+    gte_ldclmv((u8 *) temp_m + 4);
+    gte_rtir();
+    gte_stclmv((u8 *) temp_m + 4);
+    temp_m->unk_14 = -D_80026B80.unk_20;
+    temp_m->unk_18 = -D_80026B80.unk_24;
+    temp_m->unk_1C = -D_80026B80.unk_28;
+    *(func_80015A24_t *) &D_80026B80 = *temp_m;
+    gte_SetGeomOffset((u16) D_80026B80.unk_3A, (u16) D_80026B80.unk_3C);
+    gte_SetGeomScreen((u16) D_80026B80.unk_38);
+}
 
 void func_80015DA4(void) {
     D_80026B80.unk_20 = 0;
@@ -5671,7 +5787,137 @@ void func_8001A1C0(func_8001A1C0_t *arg0, func_8001A1C0_t *arg1, func_8001A1C0_t
     arg2->unk_08 = temp13 + temp12;
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/m1", func_8001A2EC);
+void func_8001A2EC(func_8001A2EC_t *arg0, s32 arg1) {
+    func_8001A2EC_m *temp3;
+    func_8001A2EC_e *temp4;
+    s32 *temp5;
+    s32 *temp6;
+    s32 temp7;
+    func_8001A2EC_e *temp8;
+    s32 i;
+    s32 temp9;
+    s32 temp10;
+    s32 temp11;
+    s32 temp12;
+    s32 temp13;
+    s32 temp14;
+    s32 temp15;
+    s32 temp16;
+    s32 temp17;
+    s32 temp18;
+    s32 temp19;
+    s32 temp20;
+    s32 temp21;
+    s32 temp;
+    s32 temp2;
+    s32 temp26;
+    s32 temp27;
+    s32 temp28;
+    func_8001F890_k *temp22;
+    func_8001F890_k *temp23;
+    func_8001F890_k *temp24;
+    func_8001F890_k *temp25;
+
+    temp3 = (func_8001A2EC_m *)0x1F800000;
+    temp10 = arg0->unk_10;
+    temp25 = &D_8006B080[temp10 & 0xFFF];
+    temp14 = (s16)temp25->unk_00;
+    temp19 = *(s16 *)temp25->pad_02;
+    temp5 = (s32 *)temp3;
+    temp5[0] = temp19;
+    temp5[1] = temp14;
+    temp5[2] = 0x1000;
+    temp5[3] = -temp14;
+    temp5[4] = temp19;
+    gte_SetRotMatrix(temp3);
+    temp9 = arg0->unk_00;
+    temp9 = temp9 >> 4;
+    temp10 = arg0->unk_04 >> 4;
+    temp28 = arg0->unk_08 >> 4;
+    gte_ldtr(temp9, temp10, temp28);
+
+    temp6 = arg0->unk_3C;
+    temp7 = arg0->unk_24->unk_00;
+    temp8 = arg0->unk_24->unk_10;
+    for (i = 0; i < temp7; i++) {
+        temp4 = &temp8[i];
+        temp9 = temp4->unk_04;
+        temp10 = temp9 >> 24;
+        if (temp10 != 0) {
+            temp5 = (s32 *)(temp3 + temp10);
+            gte_SetRotMatrix(temp5);
+            gte_SetTransMatrix(temp5);
+        }
+        temp10 = (temp9 >> 16) & 0xFF;
+        if (temp10 != 0) {
+            temp5 = (s32 *)(temp3 + temp10);
+            temp5[0] = ((s32 *)temp3)[0];
+            temp5[1] = ((s32 *)temp3)[1];
+            temp5[2] = ((s32 *)temp3)[2];
+            temp5[3] = ((s32 *)temp3)[3];
+            temp5[4] = ((s32 *)temp3)[4];
+            temp5[5] = ((s32 *)temp3)[5];
+            temp5[6] = ((s32 *)temp3)[6];
+            temp5[7] = ((s32 *)temp3)[7];
+        }
+        temp11 = *temp6;
+        temp27 = temp11 >> 22;
+        if (temp11 & 1) {
+            temp28 = (temp11 << 10) >> 22;
+            gte_ldIR123(temp27, temp28, (temp11 << 20) >> 22);
+            gte_rtirtr();
+            temp6++;
+            temp11 = *temp6;
+        } else {
+            gte_lwc2(0, 0, temp4);
+            gte_mtc2(temp9, 1);
+            gte_rtv0tr();
+        }
+        gte_stlvnl(temp3->unk_14);
+        gte_SetTransMatrix(temp3);
+
+        do {
+            temp13 = temp11 >> 10;
+        } while (0);
+        temp23 = &D_8006B080[temp13 & 0xFFF];
+        temp22 = &D_8006B080[temp11 & 0xFFF];
+        temp15 = *(s16 *)temp23->pad_02;
+        temp13 = *(s16 *)temp22->pad_02;
+        temp12 = (s16)temp22->unk_00;
+        temp14 = (s16)temp23->unk_00;
+        temp24 = &D_8006B080[(u32)temp11 >> 20];
+        temp17 = *(s16 *)temp24->pad_02;
+        temp16 = (s16)temp24->unk_00;
+        temp18 = (temp15 * temp13) >> 12;
+        temp19 = (temp15 * temp12) >> 12;
+        temp6++;
+        temp3->unk_00[1][2] = -temp16;
+        temp3->unk_00[0][2] = (temp17 * temp14) >> 12;
+        temp3->unk_00[1][0] = (temp17 * temp12) >> 12;
+        temp3->unk_00[1][1] = (temp17 * temp13) >> 12;
+        temp11 = (temp14 * temp13) >> 12;
+        temp21 = (temp14 * temp12) >> 12;
+        temp3->unk_00[2][2] = (temp17 * temp15) >> 12;
+        temp3->unk_00[0][0] = temp18 + ((temp16 * temp21) >> 12);
+        temp3->unk_00[0][1] = ((temp16 * temp11) >> 12) - temp19;
+        temp3->unk_00[2][0] = ((temp16 * temp19) >> 12) - temp11;
+        temp3->unk_00[2][1] = temp21 + ((temp16 * temp18) >> 12);
+
+        gte_ldclmv(&temp3->unk_00[0][0]);
+        gte_rtir();
+        gte_stclmv(&temp3->unk_00[0][0]);
+        gte_ldclmv(&temp3->unk_00[0][1]);
+        gte_rtir();
+        gte_stclmv(&temp3->unk_00[0][1]);
+        gte_ldclmv(&temp3->unk_00[0][2]);
+        gte_rtir();
+        gte_stclmv(&temp3->unk_00[0][2]);
+        gte_SetRotMatrix(temp3);
+        if (i == arg1) {
+            break;
+        }
+    }
+}
 
 void func_8001A780(s32 arg0, s32 *arg1) {
     s32 temp_v0;
@@ -8124,7 +8370,42 @@ void func_800208A4(func_800208A4_arg0_t *arg0, s32 *arg1) {
     func_80017970((s32)temp9);
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/m1", func_800209A8);
+s32 func_800209A8(s32 arg0, s32 arg1, s16 *arg2) {
+    s16 *p;
+    s32 temp0;
+    s32 temp1;
+    s32 temp2;
+    s32 temp3;
+    s32 temp5;
+    s32 temp6;
+    s32 temp7;
+    s32 temp;
+    s32 temp8;
+    s32 temp9;
+
+    p = arg2 + ((u16)arg1 >> 16);
+    do {
+        arg0 >>= 4;
+        arg1 >>= 4;
+    } while (0);
+    temp9 = p[0];
+    temp0 = temp9 - arg0 + ((u16)temp9 >> 16);
+    temp3 = p[6] - arg1;
+    temp1 = p[2] - arg1;
+    temp2 = arg2[4] - arg0;
+    temp6 = temp0 * temp3;
+    temp5 = arg2[10] - arg1;
+    temp = (temp6 - temp1 * temp2) >> 31;
+    if (temp != (temp2 * temp5 - temp3 * (arg2[8] - arg0)) >> 31) {
+        return 0;
+    }
+    temp8 = arg2[12] - arg0;
+    temp7 = arg2[14] - arg1;
+    if (temp != ((arg2[8] - arg0) * temp7 - temp5 * temp8) >> 31) {
+        return 0;
+    }
+    return (temp ^ ((temp8 * temp1 - temp7 * temp0) >> 31)) + 1;
+}
 
 s32 func_80020A94(func_80020A94_s *arg0, func_80020A94_s *arg1, s32 arg2) {
     s32 temp_s0;

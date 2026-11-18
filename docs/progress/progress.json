@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "commit": "8ef1405",
+ "commit": "e851991",
  "tracked_tree_dirty": true,
  "metric": "Code bytes of each function (.text of the link maps), executable and overlays. asm: still assembly; c: matching C with names left to find; read: every name ours.",
  "totals": {
@@ -8,12 +8,12 @@
   "game_bytes": 390392,
   "levels": {
    "asm": {
-    "functions": 9,
-    "bytes": 13656
+    "functions": 4,
+    "bytes": 10120
    },
    "c": {
-    "functions": 1375,
-    "bytes": 376736
+    "functions": 1380,
+    "bytes": 380272
    },
    "read": {
     "functions": 0,
@@ -21,10 +21,10 @@
    }
   },
   "unknowns": {
-   "unk_fields": 4333,
-   "m2c_names": 2174,
-   "d_globals": 5099,
-   "func_calls": 2637
+   "unk_fields": 4368,
+   "m2c_names": 2201,
+   "d_globals": 5119,
+   "func_calls": 2640
   },
   "sony_symbols": 488,
   "sony_bytes": 88884
@@ -1160,7 +1160,11 @@
      "name": "func_80015A24",
      "address": "0x80015A24",
      "bytes": 896,
-     "level": "asm"
+     "unk_fields": 18,
+     "m2c_names": 14,
+     "d_globals": 2,
+     "func_calls": 0,
+     "level": "c"
     },
     {
      "name": "func_80015DA4",
@@ -1902,7 +1906,11 @@
      "name": "func_8001A2EC",
      "address": "0x8001A2EC",
      "bytes": 1172,
-     "level": "asm"
+     "unk_fields": 7,
+     "m2c_names": 2,
+     "d_globals": 1,
+     "func_calls": 0,
+     "level": "c"
     },
     {
      "name": "func_8001A780",
@@ -2954,7 +2962,11 @@
      "name": "func_800209A8",
      "address": "0x800209A8",
      "bytes": 236,
-     "level": "asm"
+     "unk_fields": 0,
+     "m2c_names": 3,
+     "d_globals": 0,
+     "func_calls": 0,
+     "level": "c"
     },
     {
      "name": "func_80020A94",
@@ -12076,7 +12088,11 @@
      "name": "func_80065E54",
      "address": "0x80065E54",
      "bytes": 196,
-     "level": "asm"
+     "unk_fields": 1,
+     "m2c_names": 4,
+     "d_globals": 4,
+     "func_calls": 2,
+     "level": "c"
     },
     {
      "name": "func_80065F18",
@@ -14298,7 +14314,11 @@
      "name": "func_8008408C",
      "address": "0x8008408C",
      "bytes": 1036,
-     "level": "asm"
+     "unk_fields": 9,
+     "m2c_names": 4,
+     "d_globals": 13,
+     "func_calls": 1,
+     "level": "c"
     },
     {
      "name": "func_80084498",

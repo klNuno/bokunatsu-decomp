@@ -4087,7 +4087,37 @@ s16 func_80065E28(s16 i) {
     return p->unk_108;
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/snd", func_80065E54);
+s16 func_80065E54(s16 arg0) {
+    D_80077E38_t *temp;
+    D_80079940_t *temp2;
+    s16 var_v1;
+    s32 temp_a0;
+    s32 var_v1_2;
+    s16 ret;
+
+    temp = D_80077E38;
+    temp += arg0;
+    temp2 = &D_80079940;
+    if (func_80063ADC() != 0) {
+        return -1;
+    }
+    var_v1_2 = temp->unk_00[0x28];
+    temp_a0 = var_v1_2 | (temp->unk_00[0xE8] << 1);
+    var_v1 = temp_a0;
+    if (temp->unk_00[0x3C] != 0) {
+        if (temp->unk_00[0x3A] == 0) {
+            var_v1_2 = temp_a0 | 4;
+        } else {
+            var_v1_2 = temp_a0;
+        }
+        do {
+            var_v1 = var_v1_2 | (temp->unk_00[0x3A] << 3);
+        } while (0);
+    }
+    ret = var_v1 | (temp2->unk_00[0x2A] << 4) | (temp2->unk_00[0x2B] << 5);
+    func_80063ABC(0);
+    return ret;
+}
 
 s16 func_80065F18(s16 arg0, s16 arg1, s16 arg2) {
     D_80077E38_t *temp2;
