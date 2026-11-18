@@ -112,7 +112,7 @@ void DsSearchFile();
 extern u8 D_80025A50[];
 void func_8001CEB4(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5);
 s32 func_80012C54(s16 arg0);
-void func_8001EC70();
+void func_8001EC70(s32 *arg0, u8 *arg1, s32 arg2);
 extern s32 D_800287A8;
 extern u8 D_80024B6C[];
 extern u8 D_8002380C[];
@@ -7245,7 +7245,37 @@ void func_8001EA38(u32 arg0) {
     }
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/m1", func_8001EC70);
+void func_8001EC70(s32 *arg0, u8 *arg1, s32 arg2) {
+    Struct_80014C98 sp10;
+    s32 i;
+    s32 temp3;
+    s32 temp4;
+    s32 temp2;
+    s32 temp;
+    s32 temp6;
+
+    i = 0;
+    do { temp2 = arg0[0]; } while (0);
+    temp = arg2;
+    if (temp2 <= 0) return;
+    do {
+        s32 temp5 = arg0[i * 2 + 1] + (s32)arg0;
+        temp3 = arg1[0];
+        temp4 = arg1[1];
+        if (temp == -1 || temp3 == temp) {
+            sp10.unk_00 = 0x240;
+            sp10.unk_02 = 0;
+            sp10.unk_00 += D_80024940[temp3].unk_00[temp4][0] >> 2;
+            sp10.unk_02 += D_80024940[temp3].unk_00[temp4][1];
+            sp10.unk_04 = 0x230;
+            sp10.unk_06 = temp3 * 4 + temp4;
+            func_80014C98((u8 *)temp5, &sp10);
+        }
+        i++;
+        arg1 += 2;
+        do { temp6 = i < temp2; } while (0);
+    } while (temp6);
+}
 
 void func_8001ED6C(s32 arg0) {
     func_8001EC70(D_800287A8, D_80024B6C, arg0);

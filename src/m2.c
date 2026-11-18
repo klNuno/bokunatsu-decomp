@@ -883,7 +883,7 @@ extern s32 D_80025938;
 extern func_8002D23C_t D_80026C58[];
 void func_80017A5C();
 void func_80020BE8();
-void func_8002BFB0();
+void func_8002BFB0(void);
 void func_8002D8FC(void);
 void func_8002E624();
 void func_8002E964();
@@ -947,6 +947,36 @@ typedef struct {
 } func_8002A3A4_t;
 s32 func_80014C98();
 s32 func_8002A830(func_8002A830_t *arg0, s32 arg1);
+typedef struct {
+    u8 unk_00;
+    u8 pad_01;
+    u8 unk_02;
+    u8 pad_03;
+    u16 unk_04;
+    u16 unk_06;
+    u16 unk_08;
+    u16 unk_0A;
+} func_8002BFB0_sub_t;
+typedef struct {
+    u8 pad_00[0x28];
+    func_8002BFB0_sub_t unk_28[2];
+} D_80025900_t;
+typedef struct {
+    u32 unk_00;
+    u8 unk_04;
+    u8 unk_05;
+    u8 unk_06;
+    u8 unk_07;
+    s16 unk_08;
+    s16 unk_0A;
+    u8 unk_0C;
+    u8 unk_0D;
+    u16 unk_0E;
+    u16 unk_10;
+    u16 unk_12;
+} func_8002BFB0_t;
+extern D_80025900_t *D_80025900;
+extern s16 D_80028E40;
 
 s32 func_8002A3A4(s32 arg0, s32 arg1, u32 *arg2, D_80035790_t *arg3) {
     func_8002A3A4_t temp;
@@ -1752,7 +1782,53 @@ loop:
     func_8002B95C();
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/m2", func_8002BFB0);
+void func_8002BFB0(void) {
+    D_80025900_t *temp_s4;
+    func_8002BFB0_t *p;
+    func_8002BFB0_sub_t *temp_s6;
+    D_800258F0_t *ot;
+    s32 temp_s1;
+    s32 sin;
+
+    temp_s4 = D_80025900;
+    p = (func_8002BFB0_t *)D_800258F0;
+    temp_s6 = &temp_s4->unk_28[0];
+    sin = D_8006B080[D_80028E40] >> 16;
+    sin = sin + sin * 2;
+    temp_s1 = sin >> 12;
+    D_80028E40 = (D_80028E40 + 0x80) & 0xFFF;
+    ot = D_8002593C + D_80028E3C;
+    SetSprt(p);
+    p->unk_04 = 0x80;
+    p->unk_05 = 0x80;
+    p->unk_06 = 0x80;
+    p->unk_10 = temp_s6->unk_04;
+    p->unk_12 = temp_s6->unk_06;
+    p->unk_0C = temp_s6->unk_00;
+    p->unk_0D = temp_s6->unk_02;
+    p->unk_0E = temp_s6->unk_0A;
+    p->unk_08 = temp_s1 + 0x10A;
+    p->unk_0A = 0xDC;
+    AddPrim(ot, p);
+    p++;
+    temp_s6 = &temp_s4->unk_28[1];
+    SetSprt(p);
+    p->unk_04 = 0x80;
+    p->unk_05 = 0x80;
+    p->unk_06 = 0x80;
+    p->unk_10 = temp_s6->unk_04;
+    p->unk_12 = temp_s6->unk_06;
+    p->unk_0C = temp_s6->unk_00;
+    p->unk_0D = temp_s6->unk_02;
+    p->unk_0E = temp_s6->unk_0A;
+    p->unk_08 = temp_s1 + 0x10A;
+    p->unk_0A = 0xDF;
+    AddPrim(ot, p);
+    p++;
+    SetDrawTPage(p, 0, 1, temp_s6->unk_08);
+    AddPrim(ot, p);
+    D_800258F0 = (s32)((u8 *)p + 8);
+}
 
 void func_8002C150(s32 arg0) {
     func_8002C150_t *p;
