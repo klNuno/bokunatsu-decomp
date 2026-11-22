@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Inventory of the functions still in asm: size, calls, gp, rodata and jump-table use.
 
   tools/fn_index.py [--json build/fn_index.json] [--leaf] [--max-size 0x40] [--no-gp] [--no-rodata]

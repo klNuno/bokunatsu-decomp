@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Find addresses the build still holds as fixed numbers (words that would not follow a relink).
 
     tools/rawscan.py [--max N] [--list]

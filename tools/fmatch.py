@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Match one function in isolation, built exactly like the game (flags come from the Makefile).
 
   tools/fmatch.py diff FUNC FILE.c [--gcc 2.7.2-psx] [--aspsx 2.56] [--cflags "-G8"] [--maspsx "-G8"] [--all]

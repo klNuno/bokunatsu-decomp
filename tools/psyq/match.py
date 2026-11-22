@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Find PSY-Q library OBJs linked into the game executable.
 
 Scans extract/SCPS_100.88 for every OBJ signature of every SDK version in

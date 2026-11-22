@@ -2,15 +2,13 @@
 
 What reading the game's code taught us about Boku no Natsuyasumi. Each finding below says in plain words what happens when you play, then keeps the proof (functions, addresses, tables, how it was checked) folded under "Technical details". Open questions live in [mysteries.md](mysteries.md); what players already knew, with sources, is in [community-knowledge.md](community-knowledge.md).
 
-## How to read this page
-
-The Status line of each finding:
+Status of each finding:
 
 - 🎮 Checked in the game: we ran the game in an emulator, changed or watched its memory, and saw the predicted result on screen or in memory.
 - 🎮 Partly checked: part of it was seen in the emulator, the rest is read in the code.
 - 📖 Read in the code only: the code says so, nobody has seen it happen yet.
 
-The mark before each title:
+What the mark before each title means:
 
 - 🆕 New: nobody had written it down before us, not the wikis, not the press, not the earlier technical projects.
 - 🧩 Known in part: players had seen it or knew some of it; we add how it works, its exact conditions or its numbers.
@@ -24,8 +22,7 @@ Counting the days: the game keeps the day as a counter. It holds 32 during the n
 
 ## The findings at a glance
 
-[August 32nd](#august-32nd):
-
+August 32nd
 - 🧩 [The lamp cord: one cursor move forgets to check the hour](#-the-lamp-cord-one-cursor-move-forgets-to-check-the-hour): "up" from Back always lands on the cord, drawn or not. The cord shows from 18:00, Back hides from 22:00.
 - ✅ [Summer memories sets the clock to the 32nd](#-summer-memories-sets-the-clock-to-the-32nd): the album opens the diary at noon on day 32 so all 31 pages can be read; going to bed from there starts day 33.
 - ✅ [Continue on a cleared file opens Summer memories, the door to the 32nd](#-continue-on-a-cleared-file-opens-summer-memories-the-door-to-the-32nd): a day of exactly 31 sends the game back to the title, and the title then opens straight on the album, whose diary sets day 32.
@@ -33,21 +30,18 @@ Counting the days: the game keeps the day as a counter. It holds 32 during the n
 - 🔄 [The freeze is not random: an outfit that does not exist](#-the-freeze-is-not-random-an-outfit-that-does-not-exist): on counter day 37 a family member asks for a model the disc does not have, and the game stops for good right after the wake-up movie.
 - 🧩 [The day is one byte, and the diary cannot print 255](#-the-day-is-one-byte-and-the-diary-cannot-print-255): the counter wraps from 255 to 0, but the diary's dates are 31 fixed pictures; an insect's capture label draws 255 with its last digit over 日.
 
-[Glitches and the memory bugs behind them](#glitches-and-the-memory-bugs-behind-them):
-
+Glitches and the memory bugs behind them
 - 🆕 [The family's noise skins are the game's own program](#-the-familys-noise-skins-are-the-games-own-program): past the 31st the diary takes a picture header for an address and copies system code and the game's program over the family's skins.
 - 🆕 [The empty house of the 32nd is the first day's layout](#-the-empty-house-of-the-32nd-is-the-first-days-layout): each room's day mask wraps every 32 days, so the 32nd loads August 1st, when nobody is home for breakfast.
 - 🆕 [Day 255: 254 crosses on the calendar, 254 stamps on the radio card](#-day-255-254-crosses-on-the-calendar-254-stamps-on-the-radio-card): past the freeze the mornings stay calm, the pause menu does not, and day 0 stops on a division by zero.
 - 🆕 [The specimen box trusts every byte](#-the-specimen-box-trusts-every-byte): a 255 mm butterfly, a catch on August 0th, a ghost specimen made of a memory address.
 
-[Stars, endings and the second playthrough](#stars-endings-and-the-second-playthrough):
-
+Stars, endings and the second playthrough
 - 🔄 [Only the number of ★ picks the ending, and a 16th ★ was cut](#-only-the-number-of--picks-the-ending-and-a-16th--was-cut): nothing else counts, the films sit on the disc as 7-9, 10-12, 4-6, 13-15, 0-3, and one of the 16 slots is set by nothing yet would count.
 - 🧩 [Where each ★ comes from: all eight kites count, and the morning glory wants 9 nights](#-where-each--comes-from-all-eight-kites-count-and-the-morning-glory-wants-9-nights): the 16 slots and their events; one dry day in bloom loses the morning glory ★.
 - 🧩 [The rainbow syrup needs a cleared save on the card, not a cleared game](#-the-rainbow-syrup-needs-a-cleared-save-on-the-card-not-a-cleared-game): checked at New Game, then saved with the game, so it survives a power cycle; it also changes a line at dinner on the 15th.
 
-[Insects, sumo, luck and fishing](#insects-sumo-luck-and-fishing):
-
+Insects, sumo, luck and fishing
 - 🧩 [There are 60 insects; the 61st model is a sumo wrestler](#-there-are-60-insects-the-61st-model-is-a-sumo-wrestler): every list holds 60 species; the extra model file is the 255-win praying mantis, loaded only by the sumo.
 - 🔄 [Jizo luck brings more insects, bites and tree drops, never bigger insects](#-jizo-luck-brings-more-insects-bites-and-tree-drops-never-bigger-insects): luck 0 to 3 scales field insect odds from x0.75 to x1.5, moves fishing bites by -10 to +20 points, and steadies the kite wind at 3.
 - ❌ [No day has a built-in good wind, and no day fortune is in the code](#-no-day-has-a-built-in-good-wind-and-no-day-fortune-is-in-the-code): the kite reads only whether the day is odd or even; a per-day table is copied every morning and read by nothing.
@@ -57,16 +51,14 @@ Counting the days: the game keeps the day as a counter. It holds 32 during the n
 - 🧩 [The wolf photo is a chain of nine steps from the 13th to the 27th](#-the-wolf-photo-is-a-chain-of-nine-steps-from-the-13th-to-the-27th): the B13 sighting must fall on the 17th or 18th, the sugar water by the 25th; the earliest photo is the morning of the 23rd.
 - 🧩 [The big yamame waits in the A01 pool from the 9th, but takes only the fly](#-the-big-yamame-waits-in-the-a01-pool-from-the-9th-but-takes-only-the-fly): 62.5 cm, first fish of the pool on the first visit from the 9th, then about one visit in eight; earliest catch the 12th.
 
-[Time, the house and the memory card](#time-the-house-and-the-memory-card):
-
+Time, the house and the memory card
 - 🧩 [Every screen change costs minutes set by the letter of the screen you enter](#-every-screen-change-costs-minutes-set-by-the-letter-of-the-screen-you-enter): A 9, B 12, C 7, D 7, E 2, G 4, H 4, I and J 0, plus 4 at the end of an event that does not set the time.
 - 🧩 [The 17:00 fetch waits for one of 17 screens; dinner is at 18:00](#-the-1700-fetch-waits-for-one-of-17-screens-dinner-is-at-1800): every other outdoor screen holds the clock at 17:00 for good.
 - 🔄 [Stuck indoors on the 32nd: every house door opens at 8:00, no bath needed](#-stuck-indoors-on-the-32nd-every-house-door-opens-at-800-no-bath-needed): the exits are shut while the hour is 7, and on the 32nd no breakfast moves the clock to 8:00.
 - ✅ [A save on the players' 32nd is an ordinary one-block save](#-a-save-on-the-players-32nd-is-an-ordinary-one-block-save): 4480 bytes, titled "August 33", other files untouched.
 - 🆕 [Past day 129 the file title reads junk, and on day 140 the save never ends](#-past-day-129-the-file-title-reads-junk-and-on-day-140-the-save-never-ends): "writing, do not remove the card" for good, an empty one-block file left behind, the other saves intact.
 
-[Leftovers](#leftovers):
-
+Leftovers
 - 🆕 [A switch that skips every movie](#-a-switch-that-skips-every-movie): on in the data, never touched; off, the game skips the opening, bedtime films and staff roll.
 - 🆕 [A debug switch nothing turns on, and a developer menu nothing calls](#-a-debug-switch-nothing-turns-on-and-a-developer-menu-nothing-calls): the event runner can print event numbers and a clock, the title screen code holds a map and day picker, and neither is reachable.
 - 🆕 [64 files on the disc that nothing loads](#-64-files-on-the-disc-that-nothing-loads): dummies, loose copies of packed pictures, book-opening frames, an alternative insect-book page and a few unique test pictures.
@@ -88,8 +80,7 @@ Status: 🎮 checked in the game, at noon (cord hidden, cursor on its spot, bedt
 </p>
 <p><sub>(left) Diary at noon: no cord drawn, yet the pointing hand sits on its spot at the top left<br>(right) Diary at 20:00: the cord is drawn at the top left and the hand is on it</sub></p>
 
-<details>
-<summary>Technical details</summary>
+<details><summary>Technical details</summary>
 
 - The diary is mode 11, in the ZUKAN overlay: update `Zukan_OvlDiaryUpdate`, init `Zukan_OvlDiaryInit`. On opening, `g_diaryCordShown = (hour >= 18)` decides that the cord is drawn and allowed, `g_diaryBackShown = (hour < 22)` that Back is drawn and allowed; `Zukan_DiaryDrawButtons` draws each item only when its flag is set.
 - Cursor states: 5 the cord, 6 the next-page arrow, 7 the previous-page arrow, 0x63 Back. From 6, up or left go to 5 only `if (g_diaryCordShown == 1)`; from 7, up goes to 5 only under the same test; from 0x63, up goes to 5 with no test.
@@ -110,8 +101,7 @@ Status: 🎮 checked in the game, with the album's clock writes made by hand on 
 </p>
 <p><sub>After going to bed on day 32: the first day's page, dated August 31st</sub></p>
 
-<details>
-<summary>Technical details</summary>
+<details><summary>Technical details</summary>
 
 - TITLE overlay, `Title_MemoriesFrame`, album item 2 (the diary): `g_clock[0] = 0x20` (day 32), `g_clock[1] = 0xC` (12:00), the scene clock's hour to 12, then mode 11. The diary's init shows page `day - 2` first and its page-turn test stops at index 30, so day 32 is how the album reaches all 31 pages.
 - After bed, the movie mode sees the previous mode 11 and goes to the title overlay (save prompt, then "continue as is?"). `Card_Leave` and the save-screen cases call the next-day routine `Game_StartMorning` only `if (g_clock[0] != 0x1F)`: with day 32 the test passes.
@@ -131,8 +121,7 @@ Status: 🎮 checked in the game, first on a scratch memory card file whose day 
 </p>
 <p><sub>Continue on a day-31 file: the game opens on the Summer memories album, not on the title menu</sub></p>
 
-<details>
-<summary>Technical details</summary>
+<details><summary>Technical details</summary>
 
 - The same test as above, `if (g_clock[0] != 0x1F)` before `Game_StartMorning`, guards every path out of the title overlay's save and continue screens. Day 31 fails it and the game goes to mode 2 (title).
 - The TITLE overlay (`src/ovl/title/title_2.c`) starts on screen 3, the album, when the previous mode is 10, 11, 14, 15 or 16 and the day is 31 or more; with an earlier day it starts on screen 1.
@@ -160,19 +149,18 @@ Status: 🎮 partly checked: the diary pages and dates of counter days 32 to 34 
 </p>
 <p><sub>(left) The desk calendar on the 31st: days 1 to 30 crossed<br>(right) The desk calendar on counter day 36: all 31 days crossed and a stray red line at the top left of the screen</sub></p>
 
-<details>
-<summary>Technical details</summary>
+<details><summary>Technical details</summary>
 
 - Diary pages `g_diaryPages`, 31 bytes. Bedtime writes `g_diaryPages[day - 1]`: counter day 32 writes the padding byte after the list, days 33 to 35 write three bytes the diary uses as the page sprite's colour, days 37 to 40 write over `g_specimenSlot`, the cursor of the specimen box (HHON overlay). The diary shows `g_diaryPages[day - 2]` first.
 - Page choice `Diary_CheckPage`: days 1 and 30 keep the event page, day 31 may give page 100; any later day reads the previous day's byte. The page file lists pictures 0 to 100 with gaps; a missing id loads nothing (`Zukan_DiarySetPageFile` returns 0), so the page area keeps the old buffer.
 - Date pictures: one file of exactly 31 pictures, drawn by page index (`Zukan_DiaryLoadDate`). Run r9 (day 5) shows 8月5日, run r6 (day 32) 8月31日.
-- Outfits `g_dayOutfits[day]`, 32 bytes, read by the model loader `Actor_SelectModelFile`. From counter day 32 it reads the following table: [bytes omitted] for days 32 to 42.
-- Day table `g_dayVarF3Table[day - 1]` (31 bytes, copied each morning into event variable 0xF3, which nothing reads: see [No day has a built-in good wind](#-no-day-has-a-built-in-good-wind-and-no-day-fortune-is-in-the-code) and question 22), evening and morning tables `g_eventVarF2Days` and `g_eventVar04Days`, weather `g_dailyAnimPicks[(day - 1) * 2 + evening]` (64 bytes for days 1 to 32; from day 34 it reads the variables of an editor, see the last finding), calendar crosses (`src/m4.c`): all indexed by the day with no bound.
+- Outfits `g_dayOutfits[day]`, 32 bytes, read by the model loader `Actor_SelectModelFile`. From counter day 32 it reads the bytes that follow the list, small values from 0 to 3 for days 32 to 42.
+- Day table `g_dayVarF3Table[day - 1]` (31 bytes, copied each morning into event variable 0xF3, which nothing reads: see [No day has a built-in good wind](#-no-day-has-a-built-in-good-wind-and-no-day-fortune-is-in-the-code) and question 22), evening and morning tables `g_eventVarF2Days` and `g_eventVar04Days`, weather `g_dailyAnimPicks[(day - 1) * 2 + evening]` (64 bytes for days 1 to 32; from day 34 it reads the variables of an editor, see [A debug switch nothing turns on](#-a-debug-switch-nothing-turns-on-and-a-developer-menu-nothing-calls)), calendar crosses (`src/m4.c`): all indexed by the day with no bound.
 - Hunt 4, run after31i (read breakpoints in the interpreter, new game, then nights to counter days 33 and 34): `Actor_SelectModelFile` read `g_dayOutfits` at 0x80024B49 and 0x80024B4A, past the 32-entry list, and loaded the families with outfit byte 00 on both days; the morning copy read `g_dayVarF3Table` past its end and set variable 0xF3 to 01 on day 33 and 29 on day 34, the bytes that follow the table. The weather and the evening and morning tables were not read past their ends in those mornings (their readers run only in some maps and events).
 - Hunt 5, run after31 (read breakpoints in the interpreter, from a save state of the 31st reached by the game's own nights, then movie-mode warps with the day written): on counter day 33 `Event_GetDailyAnimPick` (pc 0x8003386C, from G06 event 4052) read 0x800295CC at 10:00 and 0x800295CD at 20:00, the two bytes after the 64-byte weather list. On counter day 36 the desk calendar of the field menu (`Menu_DrawCalendarCrosses`, pc 0x80042D6C) read the four 4-byte entries after the 31 cross lines; the screen shows days 1 to 31 crossed and one extra red line at the top left of the screen, which the 31st does not have (same menu from the same state on the 31st: 30 crosses, no extra line). A warp to G07 at 20:00 on counter day 32 landed at 17:00, so `Event_FuncSetVarF2ByDay` took its before-19:00 branch; at H11 at 10:00 on counter day 32 no read of the byte past `g_eventVar04Days` came either.
 - Why the G07 warp landed at 17:00: on outdoor screens the clock is held at 17:00 while `g_dayPhase` (0x80024724) is 0, until the 17:00 fetch sets it to 1. An evening warp needs that byte written as 1.
 - Hunt 6, run after33 (interpreter, same save state of the 31st, movie-mode warps with the day written as 33, Boku walked by pad input to each event's trigger box): at H11 at 10:00, event 4006's `Event_FuncSetVar04ByDay` (pc 0x800330D8) read 0x8002958C, one past `g_eventVar04Days` + 31, which is `g_dailyAnimPicks[0]` (06), and set variable 0x04 from 0 to 6. At G07 at 19:30 with `g_dayPhase` written as 1, event 4015's `Event_FuncSetVarF2ByDay` (pc 0x800330A0) read 0x8002956C, the first byte of `g_eventVar04Days` (00); variable 0xF2 stayed 0. Both readers index the day with no bound, as the code says.
-- Hunt 1, run r6: after bedtime on day 32 the byte after the list held the page id, the page shown was day 1's and the date read 8月31日. Runs r10: day 33 showed a broken digit, day 34 a noise block.
+- Hunt 1, run r6: after bedtime on day 32 the byte after the list held the page id, the page shown was day 1's and the date read 8月31日. Run r10: day 33 showed a broken digit, day 34 a noise block.
 - Before us: the symptom lists of [ja.wikipedia](https://ja.wikipedia.org/wiki/%E3%81%BC%E3%81%8F%E3%81%AE%E3%81%AA%E3%81%A4%E3%82%84%E3%81%99%E3%81%BF), [RENOTE](https://renote.net/articles/40346) and [Superpixel](https://www.superpixel.com/article/595033/glitch-made-family-game-into-urban-horror-legend-here-comes-its-sequel) (garbled diary, empty house, broken people); Ayabe's "no data for day 32" ([posfie](https://posfie.com/@ayabekaz/p/UQLhpiE)). New here: the exact reads.
 
 </details>
@@ -197,15 +185,14 @@ Status: 🎮 checked in the game, twice: once sleeping day after day from day 32
 </p>
 <p><sub>(left) The wake-up movie that plays just before counter day 37 loads<br>(right) Counter day 37: black screen after the model loader's error, for good</sub></p>
 
-<details>
-<summary>Technical details</summary>
+<details><summary>Technical details</summary>
 
 - `Actor_SelectModelFile` (`src/m1.c`) loads character model `H_id_vr`. For ids 0 to 4 it adds 50 to the variant when bit `id` of the day's outfit byte is set. It looks the pair up in the model list; when absent it prints "MDL LOAD ERROR id:%d vr:%d" and runs `while (1) pollhost();`, a `break` that only a development kit answers.
 - The model list has variants 50 and up for ids 0, 2, 3 and 4; id 1 has none. Days 1 to 31 never set bit 1. Past the list, counter day 37 reads 0x02: model 1 asks for variant 56, which does not exist.
 - Counter days 35, 39 and 40 read a byte with bit 0 set: model 0 then needs a +50 variant that exists only for a few base variants. A scene using another one would hang the same way; this may explain the reports of an earlier freeze "at a meal" (read in the code only).
 - Hunt 1, run r10: album trick to day 32, then each night the cord, "yes", save "no", continue "yes": mornings 33 to 36 loaded, day 37 printed `MDL LOAD ERROR id:1 vr:56` and the CPU sat in the BIOS break handler. Run r11: day 36 written directly, same message, black screen sampled 7 times over 3600 frames.
-- Before us: the freeze-day reports in [ja.wikipedia](https://ja.wikipedia.org/wiki/%E3%81%BC%E3%81%8F%E3%81%AE%E3%81%AA%E3%81%A4%E3%82%84%E3%81%99%E3%81%BF), [RENOTE](https://renote.net/articles/40346), [Superpixel](https://www.superpixel.com/article/595033/glitch-made-family-game-into-urban-horror-legend-here-comes-its-sequel) (the 36th) and a 2011 niconico upload (from the 37th); none says how it counts the days. Corrected: the freeze is deterministic and its day depends on the count, not on luck or hardware. A lead for the reports of a freeze while saving, read in the code only: [the noise skins](#-the-familys-noise-skins-are-the-games-own-program) finding predicts an address error on a real console one or two nights earlier.
 - Hunt 2, run b9: after the error message, `pollhost` is a `break 1` at 0x8001872C; the processor reports a breakpoint (Cause 0x24) and the BIOS then loops at 0xBFC0D8E0 on an exception nobody handles.
+- Before us: the freeze-day reports in [ja.wikipedia](https://ja.wikipedia.org/wiki/%E3%81%BC%E3%81%8F%E3%81%AE%E3%81%AA%E3%81%A4%E3%82%84%E3%81%99%E3%81%BF), [RENOTE](https://renote.net/articles/40346), [Superpixel](https://www.superpixel.com/article/595033/glitch-made-family-game-into-urban-horror-legend-here-comes-its-sequel) (the 36th) and a 2011 niconico upload (from the 37th); none says how it counts the days. Corrected: the freeze is deterministic and its day depends on the count, not on luck or hardware. A lead for the reports of a freeze while saving, read in the code only: [the noise skins](#-the-familys-noise-skins-are-the-games-own-program) finding predicts an address error on a real console one or two nights earlier.
 
 </details>
 
@@ -221,8 +208,7 @@ Status: 🎮 checked in the game with memory edits: the blank diary date of day 
 </p>
 <p><sub>(left) Capture label of a specimen stored with day 255: 8月25日, the last 5 drawn over 日<br>(right) Capture label of a specimen stored with day 100: 8月10日, the 0 drawn over 日</sub></p>
 
-<details>
-<summary>Technical details</summary>
+<details><summary>Technical details</summary>
 
 - Every access to the live day is a byte load or store; the new-day routine `Clock_NextDay` does `day++` with no bound. On day 0 the diary writes the byte before its list and `src/m3.c` divides by the day (`rand() % day`).
 - The memory card file name (`Card_MakeSaveTitle`) draws the day with two glyphs from a 13-entry list: from day 100 the tens place is a non-digit glyph, from day 130 it reads past the list, into screen rectangles taken as string addresses, several outside memory.
@@ -249,8 +235,7 @@ Status: 🎮 checked in the game: video memory watched as the diary closed, and 
 </p>
 <p><sub>(left) Breakfast on counter day 35: the family's bodies are covered in purple and red stripes made of program bytes<br>(right) The diary's date on counter days 33 to 36: blank, striped, striped, then a plain blue block</sub></p>
 
-<details>
-<summary>Technical details</summary>
+<details><summary>Technical details</summary>
 
 - Date pictures: file 0x97 loaded at `g_diaryDateTims` by the ZUKAN overlay (`Zukan_DiaryLoadSprites`): a count (31), 31 pairs (offset, size), then the 31 TIM pictures. `Archive_MakeAbsolute` turns only the 31 offsets into pointers. `Zukan_DiaryLoadDate(i)` hands entry `i` to the TIM loader `Tim_LoadAt`, image at VRAM (0x360, 0), colour table at (0x100, 0xF7). The diary shows `i = day - 2`, then `i = day - 1` after "yes" (`src/ovl/zukan/zukan.c`).
 - From `i = 31` the pointers are the first picture's header words:
@@ -276,8 +261,7 @@ Status: 🎮 checked in the game.
 </p>
 <p><sub>The same kitchen on day 2 (family at breakfast), on counter day 33 (empty table, only Boku) and on counter day 34 (family back, some skins broken)</sub></p>
 
-<details>
-<summary>Technical details</summary>
+<details><summary>Technical details</summary>
 
 - `Map_PickVariant` (`src/m2_3.c`), called by `Map_Enter` with the live day, keeps a map variant when `mask & (1 << (day - 1))` is not zero. MIPS `sllv` uses only the low 5 bits of the count, so day N acts as day ((N - 1) mod 32) + 1.
 - Kitchen `G020` (variant table loaded at `g_evVerData`): the breakfast layout `01` has mask 0xC4441102 (days 2, 9, 13, 19, 23, 27, 31 and bit 31); no unconditional entry has bit 0 (day 1), so the name keeps its default `000`.
@@ -298,11 +282,10 @@ Status: 🎮 checked in the game with memory edits (the day written through the 
 </p>
 <p><sub>(left) Pause menu on counter day 255: red lines cross the calendar and run out over the desk<br>(right) Radio exercise card on counter day 255: red stamps all over the screen, on the card, the frame and the text</sub></p>
 
-<details>
-<summary>Technical details</summary>
+<details><summary>Technical details</summary>
 
 - Calendar `Menu_DrawCalendarCrosses` (`src/m4.c`): `day - 1` red lines from `g_calendarCrossLines` (31 entries of 4 bytes, the line ends). Radio card `Menu_BelongingsDrawSprites`: `day - 1` stamps from `g_radioStampPos` (30 entries). Neither count has a bound.
-- Getting past the freeze (runs b6 and b9): when the bedtime movie starts, bit 1 of the next day's outfit byte `g_dayOutfits[day + 1]` is cleared (counter day 37: 0x80024B4D 02 to 00; day 255: 0x80024C27 0F to 0D). Outfit bytes read past the list: days 32 to 63 `[bytes omitted]`, day 100 0x00, 128 0x3C, 200 0x03, 255 0x0F. Model 0's +50 outfit loads fine in the kitchen on days 40, 64, 200 and 255.
+- Getting past the freeze (runs b6 and b9): when the bedtime movie starts, bit 1 of the next day's outfit byte `g_dayOutfits[day + 1]` is cleared (counter day 37: 0x80024B4D 02 to 00; day 255: 0x80024C27 0F to 0D). Outfit bytes read past the list: small values from 0x00 to 0x0D on days 32 to 63, day 100 0x00, 128 0x3C, 200 0x03, 255 0x0F. Model 0's +50 outfit loads fine in the kitchen on days 40, 64, 200 and 255.
 - The menu was opened with real pad presses on counter day 255 (run b9); writing the menu mode directly froze the game (run b8).
 - Day 0: `Clock_NextDay` (`src/m1.c`) does `day++` on a byte. During the night `Sumo_RollOpponent` (`src/m3.c`) gives each new entry of three 20-slot lists a random day, `rand() % day + 1`; with the day at 0 the compiler's divide-by-zero check runs `break 7` at 0x80039A08. Run b10: breakpoint exception (Cause 0x24, EPC 0x80039A08) on the "continue?" box. A console takes the same exception.
 
@@ -320,8 +303,7 @@ Status: 🎮 checked in the game, every case with memory edits. No player action
 </p>
 <p><sub>(left) Specimen box, slot 205 of 150: a butterfly label, 88 mm, caught on August 13th, read from a memory address<br>(right) Specimen box: the same butterfly labelled 255 mm, caught on August 0th</sub></p>
 
-<details>
-<summary>Technical details</summary>
+<details><summary>Technical details</summary>
 
 - Slots `g_specimens`, 150 entries of 12 bytes: byte 0 the species (0x63 empty), byte 1 the size, byte 4 the count. The cursor `g_specimenSlot` wraps to 0 to 149 through the box's own moves but is used with no bound. Cursor 204 reads 0x800478B8, the first of the two work-buffer pointers `g_kagoUnusedBuffers` set by `Game_LoadKagoData` (`src/m4.c`): its bytes read as species 16, 88 mm, day 13, and a count drawn as the capped "100" glyph.
 - Size: `Insect_ScaleBySize` (`src/m4.c`) scales the model by `size * 4096 / 40`, 6.4 times at 255. The label printed 255mm; the model was not drawn in any zoom capture, normal sizes included, so the giant insect itself was not seen.
@@ -354,8 +336,7 @@ Status: 🎮 checked in the game for the five films, each at the low edge of its
 | 10 to 12 | 1 | OTI01 | the potter |
 | 13 to 15 | 3 | OTI03 | the writer's flat in New York |
 
-<details>
-<summary>Technical details</summary>
+<details><summary>Technical details</summary>
 
 - The ★ are event variables `g_eventVars[0xED]` (slots 0 to 7) and `[0xEE]` (slots 8 to 15). `Event_SetStar(n)` (`src/m2_3.c`) sets one bit; scripts reach it through script function 57.
 - When movie 0x18 (the staff roll) has played, `Game_SelectEnding` (`src/m2_2.c`) adds the two late ★ (slot 1 if variable 0x4B is 9, slot 7 if 0x75 is set), then `Game_PickEnding` counts the 16 bits and stores the ending index in `g_endingIndex`: 13 or more gives 3, 10 gives 1, 7 gives 0, 4 gives 2, else 4. The ENDOTI overlay loads file 0x9A plus that index and music stream 0x29 plus that index.
@@ -373,8 +354,7 @@ The morning glory ★ asks for more than players say. The plant must be watered 
 
 Status: 🎮 partly checked: the morning glory's nightly rule was seen with memory edits (one step watered, two dry, bloom nights counted, the plant over past 16 steps), and so were the 13th cut-off, the always-counted night into the 15th and the two ★ added when the ending is prepared. Of the 13 ★ the events give, 10 were seen in the game, each ★ bit set by its own event: Guts' ★ and the wolf photo ★ (see their findings), and in Hunt 7 the corn, both dates with Shirabe, the fireflies, both summit or snake skin slots, あなあなぼぼん and the sun shower, with each event's earlier steps partly written by memory edits. Moe's pressed flowers, the eight kites and finding Shirabe were not reached and are read in the code only.
 
-<details>
-<summary>Technical details</summary>
+<details><summary>Technical details</summary>
 
 | Slot | ★ | Given by | Where and when |
 |---|---|---|---|
@@ -430,8 +410,7 @@ Status: 🎮 checked in the game: the menu, the rainbow ice and the dinner line 
 </p>
 <p><sub>Dinner on the 15th: the aunt's line about the rice crackers normally, Boku's line about a bonus sticker with the cleared flag</sub></p>
 
-<details>
-<summary>Technical details</summary>
+<details><summary>Technical details</summary>
 
 - The flag is `g_clearedSaveFound`. The New Game card screen of the TITLE overlay first clears it, then reads the 12-byte header of each file: a day byte of 0x1F or more sets it to 1 (`src/ovl/title/title.c`). A file saved on the 32nd counts too. A normal night save is written before the day advances, so the night of the 30th saves day 30.
 - Every save copies the flag into header byte 9 (`src/ovl/title/title.c`); nothing reads that byte back. The flag itself lives inside `g_playData` (0x80025908, 0x14 bytes), the first block of the save list `g_saveBlocks`, so every save stores it and every load restores it.
@@ -456,8 +435,7 @@ Status: 🎮 checked in the game: the 61st model was shown on the sumo ring with
 </p>
 <p><sub>Sumo King tier: Guts' 255-win giant, a praying mantis, カマキリ, 80 mm, 255 wins 0 losses</sub></p>
 
-<details>
-<summary>Technical details</summary>
+<details><summary>Technical details</summary>
 
 - Name list `g_hhonSpeciesTexts` (HHON overlay): 61 entries. Species 0 to 59 are names; entry 60 is the placeholder text shown for an empty slot (0x63) or a species not caught yet (`Hhon_DrawBookPage`, `Hhon_DrawLabel` in `src/ovl/hhon/hhon.c`).
 - Book order `g_hhonBookOrder`: 60 entries, a permutation of 0 to 59 (0 to 31, then the females 56 to 59, then 32 to 55). Pose table `g_insectPoses`: 60 bytes. Caught records `g_insectBook`: 60. MUSIDATA.BIN: 600 bytes, 60 rows of 10.
@@ -477,8 +455,7 @@ Repeating the try is a real reroll, as the speedrunners do, but not always a roa
 
 Status: 🎮 checked in the game with memory edits: the reset to 1 each morning, and nearly twice as many field insects at luck 3 as at luck 0 with sizes in the same ranges, were seen in the emulator. In Hunt 7 the other three readers were caught reading luck with breakpoints, each with an outcome that moved with it: the fishing bite chance was 5 at luck 0 and 35 at luck 3; a tree that had just dropped an insect kept a chance of 220 out of 4096 at luck 0 and 2300 at luck 3, and dropped 1 time in 27 kicks against 4 in 26; in a kite flight the wind direction held 90 frames each time at luck 1 and 450 at luck 3, with 16 lulls against none. Only luck was written; the fishing, the kicks and the flights were played by the pad.
 
-<details>
-<summary>Technical details</summary>
+<details><summary>Technical details</summary>
 
 - Luck `g_luck`. `Jizo_DrawFortune` sets it to the number of statues `g_jizoStates[0..2]` in state 2. The day change `Game_StartDay` (`src/m1.c`) sets luck to 1 and the statues to 0.
 - A try (`Jizo_StartTry`, script function 0, and `Jizo_UpdateTry`): K flips, K = rand() % 5 + 2 in mode 0, 3 in mode 1, 5 in mode 2. Flip k touches statue 2, 1, 0, 0, 1, 2 (k % 6) and toggles it between 1 and 2 (0 becomes 1). From (1, 2, 1), for example, one try cannot give 3.
@@ -505,11 +482,10 @@ A walkthrough says kites rise very well on the 11th, 13th and 21st. Nothing in t
 
 Status: 🎮 partly checked: the morning copy was seen in the emulator, and a read watch on variable 0xF3 caught no read over three mornings and the field days between them. In Hunt 7 the same watch caught no read by the game over a whole kite flight from the title to the 120 m goal and back to the field, two flights with variable 0xF3 written as 0 and as 17 gave the same wind frame for frame, and the same flight on an odd date gave a different wind: the date reaches the kite, variable 0xF3 does not.
 
-<details>
-<summary>Technical details</summary>
+<details><summary>Technical details</summary>
 
 - The kite code (`src/ovl/tako/tako.c`) takes only the day's parity from the date.
-- `g_dayVarF3Table`, 31 bytes: [bytes omitted]. Each morning the entry of the day is copied to event variable 0xF3 (0 on the 14th when variable 0x37 is set). No reader of variable 0xF3 was found in the C, in the event start conditions, in the script jumps or in the map variant rules.
+- `g_dayVarF3Table`, 31 bytes, one per day, values from 0x00 to 0x11, 0x09 on 12 of the 31 days. Each morning the entry of the day is copied to event variable 0xF3 (0 on the 14th when variable 0x37 is set). No reader of variable 0xF3 was found in the C, in the event start conditions, in the script jumps or in the map variant rules.
 - Hunt 3, run s1: variable 0xF3 held 08 on the 16th and 09 on the 17th and 18th, entries 16 to 18 of the table.
 - Hunt 4, run after31i: a read breakpoint on variable 0xF3 (0x80035F3B) from the first field frame of day 1 to the morning of counter day 34 (the field, two nights, the save screen, the movies, three morning copies): no read. A watch only covers what was played, so this does not prove that no map or event reads it.
 - Hunt 7, runs kf00, kf17, kday3 and kdbg: a Continue of a file on the 2nd, a warp to B10 and the kite started by event 4026 (TAKO overlay), the flight flown by pad input to the 120 m goal; the kite state (line, altitude, wind speed and its target, wind direction and its target, kite direction) logged every 10 frames, 1106 lines a flight. Variable 0xF3 written as 0 (kf00) or 17 (kf17) before the flight: all 1106 lines the same, the goal reached on the same frame. The day written as 3 before the flight (kday3): the wind parted from the even-day run 520 frames into the flight, once the kite was up, 1054 of the 1106 lines differ, and the goal came 2113 frames sooner. With the interpreter and a read breakpoint on 0x80035F3B over the whole run (kdbg: boot, title, Continue, field, the flight, the kite menu, back to the field): one hit, at frame 104, by the BIOS before the game was loaded (pc 0x80030014, return into the BIOS ROM); none by the game.
@@ -525,8 +501,7 @@ At level 6, from the 16th, Guts brings the King rhinoceros beetle: 55 mm, 100 wi
 
 Status: 🎮 checked in the game: the morning level-up, its one-step limit, the cap at 8 and the King rhino's arrival with memory edits; which wins count in bouts played to their end, with the opponent's or the player's stamina written to 0 during the bout. In Hunt 6, 15 weak-tier wins were played in one day and the tier then gave no 16th opponent: the walkthrough's 15-a-day limit holds in play, although no daily counter was found in the code and what empties the tier was not traced.
 
-<details>
-<summary>Technical details</summary>
+<details><summary>Technical details</summary>
 
 - `Sumo_NewDay` (`src/m3.c`, from the day change): `if (level != 8 && g_sumoLevelWins[level] <= wins) level++`. `g_sumoLevelWins` = 0, 0, 0, 10, 25, 45, 65, 85, 125; the level starts at 3; entry 8 (125) is never used. Level `g_sumoLevel`, wins `D_8003D279`.
 - `Sumo_EndBout` (`src/ovl/musi/musi_2.c`), on a win: tier 1 (middle) wins + 1 unless level 8; tier 2 (King) wins + 2, `g_sumoKingClosed` = 1 (King tier closed for the day), tier back to 1; tier 0 (weak) nothing. The player's insect gains 5 to a hidden value per win (cap 255) and 1 per loss.
@@ -551,8 +526,7 @@ Status: 🎮 checked in the game, by the sumo spot's map variant after forced wa
 </p>
 <p><sub>(left) The sumo spot (A18) on the 15th at 10:00: map variant 000, nobody at the sumo board<br>(right) The sumo spot on the 19th at 9:00 after the morning scene: variant 002, the children are at the sumo board</sub></p>
 
-<details>
-<summary>Technical details</summary>
+<details><summary>Technical details</summary>
 
 - Sumo is mode 7 (`Game_SumoInit` loads MUSI.OVL), entered by event 4025 in map A18 variant 02 when (hour below 18, variable 0x1E above 0, variable 0x19 == 2, day not 15, day below 28) or variable 0xA8 is set. 0xA8 is set by the intro event 650 and never cleared.
 - Map variant rules: A18 variant 02 exists on days 1 to 14 and 16 to 29, when variable 0x19 is 1 or more and (hour 10 or later, or the day is not 19, 21, 23 or 25, or variable 0x6A is set). Event 1907 (A18 variant 000, on those mornings before 10:00) sets 0x6A.
@@ -575,8 +549,7 @@ Status: 🎮 checked in the game with memory edits: the giant came after the sec
 </p>
 <p><sub>Left to right, top to bottom.<br>(1) A King-tier bout against Guts' giant praying mantis: 255 wins, 0 losses, 80 mm, against a 70 mm rhinoceros beetle<br>(2) Guts' second talk at A18 on the 18th: フフフフ、ついにオレの秘密兵器が登場だぜ!<br>(3) The giant fought on the 18th after both real talks: 決まり手 押し出し, our 70 mm beetle pushed out by the 255-win mantis<br>(4) After the giant is beaten on the 18th, Guts and his friends at A18 in event 1754</sub></p>
 
-<details>
-<summary>Technical details</summary>
+<details><summary>Technical details</summary>
 
 - A win against the King rhino (state 1, `Sumo_IsOpponentKingRhino` returns 1) sets variable 0x40 to 1 and the King state to 2. The next morning turns 0x40 from 1 to 2.
 - Event 1650 (day above 6, 0x40 == 2, 0x41 == 0, hour below 18, day below 29) sets 0x41 to 1; the next morning it becomes 2. Event 1750 (day above 6, 0x41 == 2, 0x44 == 0, hour below 18) sets 0x44 to 1. In `src/ovl/musi/musi.c`, King state 2 with 0x44 == 1 sets 0x44 to 2 and forces the opponent to Guts.
@@ -603,8 +576,7 @@ Status: 🎮 partly checked: the last step was played to its end with memory edi
 </p>
 <p><sub>(left) The wolf photo scene at G17 on the 23rd: Boku says ニホンオオカミだぁ! やったね、おねえちゃん!<br>(right) Step 4 at B13 on the 20th at 14:00: Saori by her camera ends her talk, 沙織「てな感じ」</sub></p>
 
-<details>
-<summary>Technical details</summary>
+<details><summary>Technical details</summary>
 
 Event scripts decoded from the event data; "0x38" and the like are event variables.
 
@@ -641,8 +613,7 @@ Status: 🎮 checked in the game with memory edits: the big fish placed first in
 </p>
 <p><sub>(left) The A01 pool on the 9th at 10:00, the visit on which the game placed three fish there, the big yamame first<br>(right) Fishing at A01 on the 12th with the fly: the big yamame hooked, its shadow under the float and the line drawn tight</sub></p>
 
-<details>
-<summary>Technical details</summary>
+<details><summary>Technical details</summary>
 
 - Fish spawn (`src/m1.c`): spots H24 (up to 5 fish), A01 (8), B15 (4), D03 (6). At A01 only: with variable 0x2C == 0 and day 9 or later, 1 to 4 fish and the first is the big one (byte +0x6A = 1); with 0x2C set and 0x75 == 0, 15 % per map entry that the first fish is the big one. The count is `rand() % n` with n the spot's maximum, halved half the time, so it is 0 on 3 entries in 16 and there is no first fish: about 12 % of entries bring the big one.
 - It turns toward the float only with lure `g_fishLure` == 3, and then 30 % per check, not 70 % (`rand() % 100 >= 30` gives the roll 255, above any bite chance; the other 30 % give 0, a turn whenever the chance is 0 or more, so never at luck 0 outside 10:00 to 15:59, where the fly's chance is -5). The hook does not need the turn: CIRCLE or CROSS hooks a swimming fish within 1,200 units of the float (`Fish_TryHook`). Hooking (`src/m3.c`) needs 0x75 == 0, 0x35 == 1 and lure 3; it sets 0x75 = 1, size 625 and diary page 7. 0x75 is the yamame ★ (slot 7 in [where each ★ comes from](#-where-each--comes-from-all-eight-kites-count-and-the-morning-glory-wants-9-nights)).
@@ -677,8 +648,7 @@ The clock moves only when the screen changes and when an event ends. The cost of
 
 Status: 🎮 checked in the game: the clock was read before and after screen changes into each letter.
 
-<details>
-<summary>Technical details</summary>
+<details><summary>Technical details</summary>
 
 - Three clock copies: A 0x80028FA0 (live), B 0x80028FB0 (the time after the next screen change), C 0x80028FC0 (the time the screen was entered). Phase byte `g_dayPhase`: 0 day, 1 evening.
 - `Map_UpdateDoors` (`src/m1.c`, every frame) handles doors. The nearest door (`Map_FindNearestDoor`, then `Map_TargetDoor`) sets B = A + cost. The cost comes from `Clock_AddDoorTime` (`src/m1.c`): byte table `g_doorMinutes` indexed by the first letter of the destination map, skipped for H19 and H26. When Boku steps into the door's area (`Map_EnterDoor`) the map loads, then A = B.
@@ -705,8 +675,7 @@ Status: 🎮 checked in the game: on the 5th, two unlisted screens held the cloc
 </p>
 <p><sub>(left) Day 5, entering H08 at 17:04: the 'play time is over' message, the house in view<br>(middle) Day 5, 18:00: the family at dinner in the kitchen<br>(right) Day 5, 19:00: the family talk after dinner</sub></p>
 
-<details>
-<summary>Technical details</summary>
+<details><summary>Technical details</summary>
 
 - The fetch: `Event_CheckFetch` (`src/m1.c`) runs on clock B while the next screen is preloaded (`Map_PreloadEventsStep`, then `Event_PreloadStep`). It is skipped while `g_modeChanged` == 1 (set by a script warp, `Map_RequestLoad`, or by a change with no preload).
   - Day phase: hour 17 or more and the map name in list `g_fetchMaps` returns event 8, "play time is over". Any G map except G02 (the kitchen) returns event 0xFD7 instead.
@@ -734,8 +703,7 @@ Status: 🎮 checked in the game, on a normal day 5 and on counter day 33.
 </p>
 <p><sub>(left) Counter day 33, 07:00: empty kitchen, no breakfast, the back door shut<br>(right) Counter day 33, 08:08: Boku outside the kitchen's back door after 15 room changes</sub></p>
 
-<details>
-<summary>Technical details</summary>
+<details><summary>Technical details</summary>
 
 - The house exits are events on interaction spots, for example 4012 (G08 to the entrance G09) and 4008 (the kitchen's back door to H07). Their start condition is "hour != 7 and hour != 18".
 - On counter day 33 the kitchen loads G02000, with no breakfast; on other mornings the breakfast event sets 8:00.
@@ -756,8 +724,7 @@ Status: 🎮 checked in the game, on a scratch memory card file, never a real ca
 </p>
 <p><sub>Counter day 33: 'save finished', two files in the list, the text still fading in</sub></p>
 
-<details>
-<summary>Technical details</summary>
+<details><summary>Technical details</summary>
 
 - Save code in the TITLE overlay: state machine `Card_SaveUpdate` (`src/ovl/title/title.c`), state struct at 0x80025AF0. A new file is named BISCPS-10088-<n>; MemCardCreateFile asks for 1 block, then MemCardWriteFile writes a fixed 4480 bytes whatever the day. An overwrite writes only the chosen file; formatting happens only on an unformatted card, after a yes.
 - Hunt 3, run q3a: saves on day 5 and counter day 33 to new files, the diary opened by memory writes (mode 11) and the bed and save menus answered with pad presses. The card then held file 1 titled "August 5" and file 2 titled "August 33", each 4480 bytes in one block.
@@ -777,8 +744,7 @@ Status: 🎮 checked in the game, on a scratch memory card file, never a real ca
 </p>
 <p><sub>(left) The day 130 file in the game's list as 8月D0日, and the day 140 save asking whether to use a new file<br>(right) Day 140: still 'writing, do not remove the memory card' about 1900 frames later</sub></p>
 
-<details>
-<summary>Technical details</summary>
+<details><summary>Technical details</summary>
 
 - `Card_MakeSaveTitle` (`src/ovl/title/title.c`) builds the title from glyph table `g_saveTitleParts`, 13 entries: digits 0 to 9, the title, "August" and "day". The tens digit indexes it directly. Past the end, entry 13 is 0x00540000 and entry 14 is 0xA4000048, read as string pointers.
 - Day 140 reads 0xA4000048, which is not memory. The string copy never ends: the emulator logged reads running from 0xA400xxxx up to 0xA412xxxx in that one copy. A console should take a bus error there. MemCardCreateFile has already run, so the card keeps a directory entry for a one-block file with no data.
@@ -797,8 +763,7 @@ The program keeps a switch, on in the data, that lets every movie play: the open
 
 Status: 🎮 checked in the game.
 
-<details>
-<summary>Technical details</summary>
+<details><summary>Technical details</summary>
 
 - `g_moviesOn` is 1 in the data and no code writes it; `Movie_PlayList` (`src/m2_4.c`) plays no movie when it is 0.
 - Hunt 3, ending runs: 0 written to `g_moviesOn` before the staff roll; the ending film started at once.
@@ -823,8 +788,7 @@ Status: 🎮 checked in the game, with memory edits: nothing turns the bytes on 
 </p>
 <p><sub>The developer launcher: the map picker INPUT MAP NUMBER, AREA NUMBER H02000.TXT, GAME, 1DAY; the KAGO list; DEMO GAME, AMI OFF</sub></p>
 
-<details>
-<summary>Technical details</summary>
+<details><summary>Technical details</summary>
 
 - `Event_Update` (`src/m2.c`) is the per-frame event runner, called through `Event_RunFrame` while an event runs. Its print block (clock, "EVENT %d", "FLAG %d", one "[%02d,%02d]" per loaded character) runs only `if (g_debugDisplayOn != 0)`. `g_debugDisplayOn` is 0 in the data and its only stores write 0 (`Field_StartDemo`). It also gates hit-box drawing in `Field_CheckTriggers` and the editor `Debug_UpdateArrowCursor`.
 - A step mode toggled by START (`Debug_PlaceActorAtCursor`) is gated by `g_debugKeys`, also 0 in the data and only ever cleared.
@@ -847,8 +811,7 @@ The disc has 305 files in the game's own list, and the code never loads 64 of th
 
 Status: 🎮 partly checked: breakpoints on both load functions saw 36 different files loaded over the boot, the title, 18 field areas, the last day, the staff roll, the ending film and the save screen, none of them one of the 64. Hunt 6 added the sumo (17 bouts, a cage pick and the tier screen) and a bedtime diary with its save screen: 15 more files, none of the 64. The insect book, the kite and fishing were not watched, and none of the 64 was shown.
 
-<details>
-<summary>Technical details</summary>
+<details><summary>Technical details</summary>
 
 - The executable's file table has 305 entries (`g_fileCount` = 0x131, names at `g_fileNames`). Files are loaded only by index, through `File_Load`, `File_LoadAsync` and `File_GetSize` (size). Every constant index passed to them in `src/` was collected, plus the computed ranges: the books (Z_A/Z_N 0x10A to 0x115, MOPA/MOPN 0x74 to 0x7F, TOPA/TOPN 0xF7 to 0x102, 0x88 and 0x103), fishing (0x23 to 0x25 by species, 0x27, 0x28) and the containers used as virtual files (EV.BIN 0x1D, H_FILES 0x2B, M_FILES 0x8F, NIKKI.BIN 0x95). The two functions still in assembly load nothing. Four lookup functions are never called: `File_UnusedCdSeek`, `File_UnusedSearch`, `File_UnusedFindByName`, `File_UnusedFindByPart`.
 - The 64 files with no loader:
@@ -884,8 +847,7 @@ Status: 🎮 partly checked: each area was forced in by changing the target of a
 </p>
 <p><sub>Left to right, top to bottom.<br>(1) Unused area I11: Boku hanging on a rope inside a stone well<br>(2) Unused area I17: a mountain range under a summer sky, Boku standing in the air in front of it<br>(3) Unused area I30: a house at night with two lit windows, Boku standing on its roof<br>(4) I30 at 19:30 after event 2805 started: the same house, Boku moved off the roof<br>(5) Unused area J00: a hand with a red ribbon round the wrist in front of a car dashboard and radio</sub></p>
 
-<details>
-<summary>Technical details</summary>
+<details><summary>Technical details</summary>
 
 - A map is entered in only two ways: a door (`Map_EnterDoor` with a door entry, the target name at +0x28), or script op 10 (`Event_CmdGotoMap`, `src/m2_2.c`), a 3-letter name passed to `Map_RequestLoad`, which has no other caller. No map name is built with a format string: neither the executable nor the overlays hold a "%c%02d"-like pattern.
 - The door lists of all 555 map files in M_FILES target 121 areas; op 10 (the bytes 0A 04, a name, 00, scanned in EV.BIN and every map file) adds G05 and 39 I areas.

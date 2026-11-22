@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Progress map: one rectangle per game function of the executable and the overlays, sized by its bytes.
 
   tools/progress_map.py [--output docs/progress]

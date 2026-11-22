@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Convert a PCSX-Redux screenshot dump (frameNNNNN-WxH-BPP.raw) to PNG next to it."""
 import re
 import sys

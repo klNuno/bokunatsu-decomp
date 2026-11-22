@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Show how GCC 2.8.0's global allocator ranks the pseudo registers of a C file.
 
     tools/regdump.py FILE.c [OUTDIR]

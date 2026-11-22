@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Rename functions and globals with evidence, in every file at once.
 
     tools/rename.py NAMES.tsv [--dry-run]

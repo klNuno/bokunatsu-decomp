@@ -1,6 +1,6 @@
 # disks
 
-Put your own dump of the game disc here. Git ignores everything in this folder except this file.
+Put your own dump of the game disc here. Git ignores everything in this folder except this file. The build steps are in the main README, under [Building](../README.md#building).
 
 Expected names:
 

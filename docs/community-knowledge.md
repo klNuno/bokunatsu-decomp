@@ -1,6 +1,6 @@
 # What the community already knows
 
-What players, the press, the developer and earlier projects said about Boku no Natsuyasumi (PS1, SCPS-10088) before this project read the code for itself, gathered on 2026-11-16. Japanese sources come first because the game never left Japan. A claim goes in only when its source could be opened. Nothing here is trusted until this project's own code reading confirms it. The open questions drawn from the gaps are in [mysteries.md](mysteries.md).
+What players, the press, the developer and earlier projects said about Boku no Natsuyasumi (PS1, SCPS-10088) before this project read the code for itself, gathered on 2026-11-16. Japanese sources come first because the game never left Japan. A claim goes in only when its source could be opened. Nothing here is trusted until this project's own code reading confirms it. The open questions drawn from the gaps are in [mysteries.md](mysteries.md), and this project's own findings in [discoveries.md](discoveries.md).
 
 What the Status column means:
 

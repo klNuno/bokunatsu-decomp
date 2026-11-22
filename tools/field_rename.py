@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Rename struct fields, with the compiler finding every access.
 
     tools/field_rename.py FIELDS.tsv [--dry-run]

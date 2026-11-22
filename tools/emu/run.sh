@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
 # Run the game headless in PCSX-Redux (no window, no sound) and drive it with Lua.
 #   tools/emu/run.sh [extra.lua ...]
 # tools/emu/probe.lua always runs first; it reads these variables:

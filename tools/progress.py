@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Progress of the decomp: game functions written in C, bytes, names.
 
   tools/progress.py [--json]

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Unpack the game's hidden _DATA files from extract/BOKU.BIN.
 
 The ISO directory lists only BOKU.BIN; the game reaches its files through a table built into the

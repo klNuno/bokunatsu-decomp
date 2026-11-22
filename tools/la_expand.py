@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Expand `la $r,sym` into `lui $r,%hi(sym)` + `addiu $r,$r,%lo(sym)` (stdin to stdout).
 
 The -G8 middleware units (cont, repeat, pcfile) are assembled with `as -G8`, which would emit a

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Re-encode splat asm to Shift-JIS on stdout: splat decodes the game's strings to UTF-8
 with Python's codec, so the same codec gives the original bytes back.
 

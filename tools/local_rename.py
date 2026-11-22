@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Rename the parameters and locals of one function.
 
     tools/local_rename.py LOCALS.tsv [--dry-run]

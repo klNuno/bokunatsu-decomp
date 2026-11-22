@@ -1,6 +1,6 @@
 # Open questions
 
-Twenty-two questions about how the game works that the community has not settled and that the code or the emulator can answer. A checked box is answered in [discoveries.md](discoveries.md). What the community already believes, with sources: [community-knowledge.md](community-knowledge.md).
+Twenty-two questions about how the game works that the community has not settled and that the code or the emulator can answer: 17 are answered and 5 are still open or partly answered (questions 8, 9, 15, 20 and 22). A checked box is answered in [discoveries.md](discoveries.md), and each answer links to its finding there. What the community already believes, with sources: [community-knowledge.md](community-knowledge.md).
 
 Sections: [August 32nd](#august-32nd) (1 to 7), [other bugs and tricks](#other-bugs-and-tricks) (8, 9), [endings and the second playthrough](#endings-and-the-second-playthrough) (10 to 12), [insects, sumo, luck and fishing](#insects-sumo-luck-and-fishing) (13 to 17), [time](#time) (18), [leftovers](#leftovers) (19 to 22).
 

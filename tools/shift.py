@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Build the game moved by DELTA bytes and write it into a copy of the disc (a shift test).
 
     tools/shift.py [--delta 0x100] [--disc disks/bokunatsu.cue] [--no-disc]

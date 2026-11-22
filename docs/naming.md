@@ -1,6 +1,6 @@
 # Naming guide
 
-How names enter this project: the defaults a symbol keeps until it is understood, the form of our names, the evidence each one needs and where it is recorded. A wrong name misleads every later reader, so a symbol keeps its default name until the code or a run in the emulator shows what it is.
+How names enter this project: the defaults a symbol keeps until it is understood, the form of our names, the evidence each one needs and where it is recorded. A wrong name misleads every later reader, so a symbol keeps its default name until the code or a run in the emulator shows what it is. Where each subsystem's files live: [layout.md](layout.md).
 
 Contents: [defaults](#defaults), [our names](#our-names), [evidence and levels](#evidence-and-levels), [tools](#tools), [glossary](#glossary) of subsystem prefixes.
 

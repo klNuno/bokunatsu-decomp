@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Check that edited C units still compile to the same object, without a full build.
 
     tools/unit_check.py save              after a green `make check`: keep every unit object of

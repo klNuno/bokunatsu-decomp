@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Place a unit's read-only data in its C file: rodata.py UNIT... | --all [--check]
 
 With `migrate_rodata_to_functions` and a `.rodata` subsegment, the unit's .rodata comes from its C

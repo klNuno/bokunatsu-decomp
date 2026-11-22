@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Instruction patterns per code block, to tell compilers and assembler versions apart.
 
   tools/codestats.py        one row per block of the executable and per overlay

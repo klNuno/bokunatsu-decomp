@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Move a matched function from a scratch C file into its unit in src/, then prove the whole build.
 
   tools/integrate.py FUNC FILE.c [--no-check]     FUNC may be <ovl>/FUNC (needed when two overlays share it)

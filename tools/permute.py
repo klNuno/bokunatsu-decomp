@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Run decomp-permuter on one near function, built exactly like the game.
 
   tools/permute.py FUNC FILE.c [--seconds 600] [-j 3]     FUNC may be <ovl>/FUNC
