@@ -7,7 +7,7 @@ A matching decompilation of Boku no Natsuyasumi (PlayStation, Sony Computer Ente
 | Functions in C | 1,384 / 1,384 non-Sony functions (390,392 bytes, 100 %) |
 | Functions read | 1,384 / 1,384; no default name left in `src/` and `include/` |
 | Build | relinks the executable and the seven overlays to the retail bytes (8 sha1 compared by `make check`) |
-| Shiftable | 0 addresses left as numbers; a build moved by 0x100 played the same as retail in PCSX-Redux ([Status](#status)) |
+| Shiftable | 0 RAM addresses of the executable and overlays left as numbers (`tools/rawscan.py`); a build moved by 0x100 played the same as retail in PCSX-Redux ([Status](#status)) |
 | Toolchain | GCC 2.8.0 at `-O2 -G0`, ASPSX 2.56 or later |
 
 The goal is C that rebuilds the retail executable `SCPS_100.88` and the seven overlays of `\_DATA\*.OVL` byte for byte, then readable code that explains how the game works.
@@ -57,7 +57,7 @@ Matching stage done: the build splits and relinks every file to the retail bytes
 - Reading done: all 1,384 functions read (the progress map below counts them), and `src/` and `include/` hold no default name (no `func_`, `D_`, `jtbl_` or `unk_`).
 - Shared records: the 41 records that several files share live in `include/` (`actor.h`, `event.h`, `game.h`, `gfx.h`, `insect.h`, `map.h`) and in one header each for MUSI and TITLE.
 - Layout: [docs/layout.md](docs/layout.md) maps every source file to its address range, with the evidence for each file cut.
-- Shiftable build: its addresses come from symbols, so the game can be relinked at another address. `tools/rawscan.py` relinks the executable and the overlays 0x10000 higher and finds 0 addresses left as numbers; `tools/shift.py` builds the game moved by 0x100 into a copy of the disc, and that build played the same as retail in PCSX-Redux, from the boot logos and the title to the first field, all seven overlays (the ending up to its card prompt), sumo bouts, a kite flight, talks, a save and a load; 2 scenarios also ran moved by 0x1000.
+- Shiftable build: its addresses come from symbols, so the game can be relinked at another address. `tools/rawscan.py` relinks the executable and the overlays 0x10000 higher and finds 0 words that still hold a RAM address of the image as a number (fixed hardware addresses such as the SPU registers are not relocated and not counted); `tools/shift.py` builds the game moved by 0x100 into a copy of the disc, and that build played the same as retail in PCSX-Redux, from the boot logos and the title to the first field, all seven overlays (the ending up to its card prompt), sumo bouts, a kite flight, talks, a save and a load; 2 scenarios also ran moved by 0x1000. Some scenes were reached by writing the game's clock, map and event variables in memory; every overlay was entered by the game's own mode change.
 - Plain `make` follows too: with `.main` moved in the linker script, it writes the same 8 files as `tools/shift.py`, since each overlay takes the executable's names from `build/boku.elf`.
 - Left: 507 labels in the data that no C code names, most of them Sony's ([docs/layout.md, Moving the build](docs/layout.md#moving-the-build)).
 
@@ -90,4 +90,4 @@ Fan project, not affiliated with Sony Interactive Entertainment or Millennium Ki
 
 ## Credits
 
-Built with splat, spimdisasm, maspsx, m2c, decomp-permuter, asm-differ, mipsmatch, objdiff, mkpsxiso, old-gcc and PCSX-Redux; Sony's library functions are identified with lab313ru's psx_psyq_signatures. `include/include_asm.h`, `macro.inc`, `labels.inc` and `gte_macros.inc` are splat's generated files (MIT, Copyright (c) 2021 Ethan Roseman).
+Built with splat, spimdisasm, maspsx, m2c, decomp-permuter, asm-differ, mipsmatch, objdiff, mkpsxiso, old-gcc and PCSX-Redux; Sony's library functions are identified with lab313ru's psx_psyq_signatures; that database declares no licence and is not included here: `tools/psyq/` keeps only our match results (addresses, library, object and function names, version votes), no signature bytes. `include/include_asm.h`, `macro.inc`, `labels.inc` and `gte_macros.inc` are splat's generated files, `gte_macros.inc` taken from rabbitizer; both are MIT, full notices in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
