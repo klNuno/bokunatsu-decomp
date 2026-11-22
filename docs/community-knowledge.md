@@ -1,6 +1,15 @@
 # What the community already knows
 
-What players, the press, the developer and earlier projects said about Boku no Natsuyasumi (PS1, SCPS-10088) before this project read the code for itself, gathered on 2026-11-16. Japanese sources come first because the game never left Japan. Status: "code" means read in the code or data, or measured in an emulator, by an earlier technical project; "observed" means players or the press report seeing it in play; "rumour" means told without proof, or contradicted by a better source; "official" means the developer or publisher said it. A claim goes in only when its source could be opened. Nothing here is trusted until this project's own code reading confirms it. The open questions drawn from the gaps are in [mysteries.md](mysteries.md).
+What players, the press, the developer and earlier projects said about Boku no Natsuyasumi (PS1, SCPS-10088) before this project read the code for itself, gathered on 2026-11-16. Japanese sources come first because the game never left Japan. A claim goes in only when its source could be opened. Nothing here is trusted until this project's own code reading confirms it. The open questions drawn from the gaps are in [mysteries.md](mysteries.md).
+
+What the Status column means:
+
+- `code`: read in the code or data, or measured in an emulator, by an earlier technical project.
+- `observed`: players or the press report seeing it in play.
+- `rumour`: told without proof, or contradicted by a better source.
+- `official`: the developer or publisher said it.
+
+Contents: [August 32nd](#august-32nd-8月32日), [other bugs and tricks](#other-bugs-and-tricks), [endings and the star events](#endings-and-the-star-events-), [second playthrough](#second-playthrough-and-the-finished-file), [insects](#insects), [beetle sumo](#beetle-sumo-虫相撲), [fishing, kites, Jizo luck and items](#fishing-kites-jizo-luck-and-items), [time and daily rules](#time-and-daily-rules), [development and cut content](#development-and-cut-content), [speedrun](#speedrun), [technical](#technical), [myths and legends](#myths-and-legends), [earlier projects](#earlier-projects).
 
 ## August 32nd (8月32日)
 
@@ -179,17 +188,47 @@ What players, the press, the developer and earlier projects said about Boku no N
 
 ## Myths and legends
 
-- **The endless summer.** August 32nd is told as a ghost story: the village empties, people come back wrong, the text turns into a new language, and on the last day the game stops after Boku falls asleep. Nicopedia's August 32nd article is entirely such a story; RENOTE retells the Uncyclopedia parody (Boku changes every day and dies on the 36th). Status: legend built on the observed bug. Sources: [Nicopedia 8月32日 (archive)](https://web.archive.org/web/20260617072940/https://dic.nicovideo.jp/a/8%E6%9C%8832%E6%97%A5), [RENOTE](https://renote.net/articles/40346).
-- **The time gap.** Some players read the 1975 setting and the dark house as a sign that Boku slipped out of time on the 32nd, and took the bug for hidden content because it surfaced two years late. Status: rumour, answered by Ayabe. Source: [Superpixel](https://www.superpixel.com/article/595033/glitch-made-family-game-into-urban-horror-legend-here-comes-its-sequel).
-- **Childhood memory.** A Dengeki writer saw August 32nd at a friend's house before ever owning the game, played it for a whole day, and believed for twenty years that was how the summer ended. Source: [Dengeki 2025](https://dengekionline.com/article/202512/62151).
-- **The wolf.** The Japanese wolf, extinct in reality, glows past the cut tree on the 13th and can be photographed; players treat it as the game's quiet mystery. Status: observed in-game event. Sources: [香華園 (archive)](https://web.archive.org/web/20220807015922/http://ryvo2.web.fc2.com/boku/natu_1ps.html), [アダム道場 hints (archive)](https://web.archive.org/web/20250923230238/http://adam.world.coocan.jp/game/boku/boku_ending3.html).
-- **The Uncyclopedia page.** Its 8月32日 article jokes that the day exists in "a certain boy's summer", where people vanish, the diary cannot be written, the cicadas fall silent, everyone speaks a new language, Boku changes his look grotesquely each day, and on the 36th (sometimes the 34th or 39th) time stops and he dies. Status: parody, but it is where the 34/36/39 numbers repeated by RENOTE come from. Source: [Uncyclopedia (archive 2022)](http://web.archive.org/web/20220206060625/https://ja.uncyclopedia.info/wiki/8%E6%9C%8832%E6%97%A5).
-- **The cape accident.** In the 2006 2ch thread a poster claims the bug is "based on a true story", a family killed in a car crash at a cape named only S; other posters treat it as made up on the spot. Status: legend invented in the thread. Source: [kowai2ch](http://blog.livedoor.jp/kowai2ch/archives/50634901.html).
-- **Not found**: no other ghost story, no "hidden" ending beyond the five, no cheat code, no debug menu, no prototype disc of the PS1 game.
+### The endless summer
+
+August 32nd is told as a ghost story: the village empties, people come back wrong, the text turns into a new language, and on the last day the game stops after Boku falls asleep. Nicopedia's August 32nd article is entirely such a story; RENOTE retells the Uncyclopedia parody (Boku changes every day and dies on the 36th).
+
+Status: legend built on the observed bug. Sources: [Nicopedia 8月32日 (archive)](https://web.archive.org/web/20260617072940/https://dic.nicovideo.jp/a/8%E6%9C%8832%E6%97%A5), [RENOTE](https://renote.net/articles/40346).
+
+### The time gap
+
+Some players read the 1975 setting and the dark house as a sign that Boku slipped out of time on the 32nd, and took the bug for hidden content because it surfaced two years late.
+
+Status: rumour, answered by Ayabe. Source: [Superpixel](https://www.superpixel.com/article/595033/glitch-made-family-game-into-urban-horror-legend-here-comes-its-sequel).
+
+### Childhood memory
+
+A Dengeki writer saw August 32nd at a friend's house before ever owning the game, played it for a whole day, and believed for twenty years that was how the summer ended.
+
+Source: [Dengeki 2025](https://dengekionline.com/article/202512/62151).
+
+### The wolf
+
+The Japanese wolf, extinct in reality, glows past the cut tree on the 13th and can be photographed; players treat it as the game's quiet mystery.
+
+Status: observed in-game event. Sources: [香華園 (archive)](https://web.archive.org/web/20220807015922/http://ryvo2.web.fc2.com/boku/natu_1ps.html), [アダム道場 hints (archive)](https://web.archive.org/web/20250923230238/http://adam.world.coocan.jp/game/boku/boku_ending3.html).
+
+### The Uncyclopedia page
+
+Its 8月32日 article jokes that the day exists in "a certain boy's summer", where people vanish, the diary cannot be written, the cicadas fall silent, everyone speaks a new language, Boku changes his look grotesquely each day, and on the 36th (sometimes the 34th or 39th) time stops and he dies.
+
+Status: parody, but it is where the 34/36/39 numbers repeated by RENOTE come from. Source: [Uncyclopedia (archive 2022)](http://web.archive.org/web/20220206060625/https://ja.uncyclopedia.info/wiki/8%E6%9C%8832%E6%97%A5).
+
+### The cape accident
+
+In the 2006 2ch thread a poster claims the bug is "based on a true story", a family killed in a car crash at a cape named only S; other posters treat it as made up on the spot.
+
+Status: legend invented in the thread. Source: [kowai2ch](http://blog.livedoor.jp/kowai2ch/archives/50634901.html).
+
+Not found: no other ghost story, no "hidden" ending beyond the five, no cheat code, no debug menu, no prototype disc of the PS1 game.
 
 ## Earlier projects
 
-- jeapostrophe/boku-ps1, https://github.com/jeapostrophe/boku-ps1 : English translation patch of the PS1 game (2026). Its research notes cover the save, event scripts, endings, sumo and text, and list where walkthroughs and wikis are wrong about the disc. Cited, never copied. Its Ghidra export is not used.
-- psyouloveme/boku1-reversing, https://github.com/psyouloveme/boku1-reversing : speedrun RAM watches, Lua HUD and Ghidra helper scripts. The same author keeps the speedrun guides cited above.
-- pleonex/Boku-no-Natsuyasumi, https://github.com/pleonex/Boku-no-Natsuyasumi : PSP port extractor. Its wiki (last edit 2021) covers only PSP formats: the cdimg pack, pack files, gzip compression, the font table and script text files. It says nothing about the PS1 code.
+- [jeapostrophe/boku-ps1](https://github.com/jeapostrophe/boku-ps1): English translation patch of the PS1 game (2026). Its research notes cover the save, event scripts, endings, sumo and text, and list where walkthroughs and wikis are wrong about the disc. Cited, never copied. Its Ghidra export is not used.
+- [psyouloveme/boku1-reversing](https://github.com/psyouloveme/boku1-reversing): speedrun RAM watches, Lua HUD and Ghidra helper scripts. The same author keeps the speedrun guides cited above.
+- [pleonex/Boku-no-Natsuyasumi](https://github.com/pleonex/Boku-no-Natsuyasumi): PSP port extractor. Its wiki (last edit 2021) covers only PSP formats: the cdimg pack, pack files, gzip compression, the font table and script text files. It says nothing about the PS1 code.
 - Not found: a decompilation, a GameShark code list, a TCRF page for the PS1 game, a code-level explanation of August 32nd.

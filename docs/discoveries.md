@@ -2,13 +2,15 @@
 
 What reading the game's code taught us about Boku no Natsuyasumi. Each finding below says in plain words what happens when you play, then keeps the proof (functions, addresses, tables, how it was checked) folded under "Technical details". Open questions live in [mysteries.md](mysteries.md); what players already knew, with sources, is in [community-knowledge.md](community-knowledge.md).
 
-Status of each finding:
+## How to read this page
+
+The Status line of each finding:
 
 - 🎮 Checked in the game: we ran the game in an emulator, changed or watched its memory, and saw the predicted result on screen or in memory.
 - 🎮 Partly checked: part of it was seen in the emulator, the rest is read in the code.
 - 📖 Read in the code only: the code says so, nobody has seen it happen yet.
 
-What the mark before each title means:
+The mark before each title:
 
 - 🆕 New: nobody had written it down before us, not the wikis, not the press, not the earlier technical projects.
 - 🧩 Known in part: players had seen it or knew some of it; we add how it works, its exact conditions or its numbers.
@@ -18,11 +20,12 @@ What the mark before each title means:
 
 The emulator runs started from a new game, with memory values written in to reach a state quickly; each finding says what was written. Hunt 5 also started runs from save states taken on the mornings of a holiday played through by the game's own nights: only the bedtime diary was opened by a memory write, the diary, the night, the save screen and the morning were the game's own. In the technical details, "hunt N" is one of our numbered emulator search sessions and "run rN" one of its runs; their logs are not part of this repository.
 
-**Counting the days.** The game keeps the day as a counter. It holds 32 during the night you enter the bug, so the first broken morning is counter day 33, the day players call "the 32nd". Below, "counter day N" is the game's own number; player reports use the other count, one lower.
+Counting the days: the game keeps the day as a counter. It holds 32 during the night you enter the bug, so the first broken morning is counter day 33, the day players call "the 32nd". Below, "counter day N" is the game's own number; player reports use the other count, one lower.
 
 ## The findings at a glance
 
-August 32nd
+[August 32nd](#august-32nd):
+
 - 🧩 [The lamp cord: one cursor move forgets to check the hour](#-the-lamp-cord-one-cursor-move-forgets-to-check-the-hour): "up" from Back always lands on the cord, drawn or not. The cord shows from 18:00, Back hides from 22:00.
 - ✅ [Summer memories sets the clock to the 32nd](#-summer-memories-sets-the-clock-to-the-32nd): the album opens the diary at noon on day 32 so all 31 pages can be read; going to bed from there starts day 33.
 - ✅ [Continue on a cleared file opens Summer memories, the door to the 32nd](#-continue-on-a-cleared-file-opens-summer-memories-the-door-to-the-32nd): a day of exactly 31 sends the game back to the title, and the title then opens straight on the album, whose diary sets day 32.
@@ -30,18 +33,21 @@ August 32nd
 - 🔄 [The freeze is not random: an outfit that does not exist](#-the-freeze-is-not-random-an-outfit-that-does-not-exist): on counter day 37 a family member asks for a model the disc does not have, and the game stops for good right after the wake-up movie.
 - 🧩 [The day is one byte, and the diary cannot print 255](#-the-day-is-one-byte-and-the-diary-cannot-print-255): the counter wraps from 255 to 0, but the diary's dates are 31 fixed pictures; an insect's capture label draws 255 with its last digit over 日.
 
-Glitches and the memory bugs behind them
+[Glitches and the memory bugs behind them](#glitches-and-the-memory-bugs-behind-them):
+
 - 🆕 [The family's noise skins are the game's own program](#-the-familys-noise-skins-are-the-games-own-program): past the 31st the diary takes a picture header for an address and copies system code and the game's program over the family's skins.
 - 🆕 [The empty house of the 32nd is the first day's layout](#-the-empty-house-of-the-32nd-is-the-first-days-layout): each room's day mask wraps every 32 days, so the 32nd loads August 1st, when nobody is home for breakfast.
 - 🆕 [Day 255: 254 crosses on the calendar, 254 stamps on the radio card](#-day-255-254-crosses-on-the-calendar-254-stamps-on-the-radio-card): past the freeze the mornings stay calm, the pause menu does not, and day 0 stops on a division by zero.
 - 🆕 [The specimen box trusts every byte](#-the-specimen-box-trusts-every-byte): a 255 mm butterfly, a catch on August 0th, a ghost specimen made of a memory address.
 
-Stars, endings and the second playthrough
+[Stars, endings and the second playthrough](#stars-endings-and-the-second-playthrough):
+
 - 🔄 [Only the number of ★ picks the ending, and a 16th ★ was cut](#-only-the-number-of--picks-the-ending-and-a-16th--was-cut): nothing else counts, the films sit on the disc as 7-9, 10-12, 4-6, 13-15, 0-3, and one of the 16 slots is set by nothing yet would count.
 - 🧩 [Where each ★ comes from: all eight kites count, and the morning glory wants 9 nights](#-where-each--comes-from-all-eight-kites-count-and-the-morning-glory-wants-9-nights): the 16 slots and their events; one dry day in bloom loses the morning glory ★.
 - 🧩 [The rainbow syrup needs a cleared save on the card, not a cleared game](#-the-rainbow-syrup-needs-a-cleared-save-on-the-card-not-a-cleared-game): checked at New Game, then saved with the game, so it survives a power cycle; it also changes a line at dinner on the 15th.
 
-Insects, sumo, luck and fishing
+[Insects, sumo, luck and fishing](#insects-sumo-luck-and-fishing):
+
 - 🧩 [There are 60 insects; the 61st model is a sumo wrestler](#-there-are-60-insects-the-61st-model-is-a-sumo-wrestler): every list holds 60 species; the extra model file is the 255-win praying mantis, loaded only by the sumo.
 - 🔄 [Jizo luck brings more insects, bites and tree drops, never bigger insects](#-jizo-luck-brings-more-insects-bites-and-tree-drops-never-bigger-insects): luck 0 to 3 scales field insect odds from x0.75 to x1.5, moves fishing bites by -10 to +20 points, and steadies the kite wind at 3.
 - ❌ [No day has a built-in good wind, and no day fortune is in the code](#-no-day-has-a-built-in-good-wind-and-no-day-fortune-is-in-the-code): the kite reads only whether the day is odd or even; a per-day table is copied every morning and read by nothing.
@@ -51,14 +57,16 @@ Insects, sumo, luck and fishing
 - 🧩 [The wolf photo is a chain of nine steps from the 13th to the 27th](#-the-wolf-photo-is-a-chain-of-nine-steps-from-the-13th-to-the-27th): the B13 sighting must fall on the 17th or 18th, the sugar water by the 25th; the earliest photo is the morning of the 23rd.
 - 🧩 [The big yamame waits in the A01 pool from the 9th, but takes only the fly](#-the-big-yamame-waits-in-the-a01-pool-from-the-9th-but-takes-only-the-fly): 62.5 cm, first fish of the pool on the first visit from the 9th, then about one visit in eight; earliest catch the 12th.
 
-Time, the house and the memory card
+[Time, the house and the memory card](#time-the-house-and-the-memory-card):
+
 - 🧩 [Every screen change costs minutes set by the letter of the screen you enter](#-every-screen-change-costs-minutes-set-by-the-letter-of-the-screen-you-enter): A 9, B 12, C 7, D 7, E 2, G 4, H 4, I and J 0, plus 4 at the end of an event that does not set the time.
 - 🧩 [The 17:00 fetch waits for one of 17 screens; dinner is at 18:00](#-the-1700-fetch-waits-for-one-of-17-screens-dinner-is-at-1800): every other outdoor screen holds the clock at 17:00 for good.
 - 🔄 [Stuck indoors on the 32nd: every house door opens at 8:00, no bath needed](#-stuck-indoors-on-the-32nd-every-house-door-opens-at-800-no-bath-needed): the exits are shut while the hour is 7, and on the 32nd no breakfast moves the clock to 8:00.
 - ✅ [A save on the players' 32nd is an ordinary one-block save](#-a-save-on-the-players-32nd-is-an-ordinary-one-block-save): 4480 bytes, titled "August 33", other files untouched.
 - 🆕 [Past day 129 the file title reads junk, and on day 140 the save never ends](#-past-day-129-the-file-title-reads-junk-and-on-day-140-the-save-never-ends): "writing, do not remove the card" for good, an empty one-block file left behind, the other saves intact.
 
-Leftovers
+[Leftovers](#leftovers):
+
 - 🆕 [A switch that skips every movie](#-a-switch-that-skips-every-movie): on in the data, never touched; off, the game skips the opening, bedtime films and staff roll.
 - 🆕 [A debug switch nothing turns on, and a developer menu nothing calls](#-a-debug-switch-nothing-turns-on-and-a-developer-menu-nothing-calls): the event runner can print event numbers and a clock, the title screen code holds a map and day picker, and neither is reachable.
 - 🆕 [64 files on the disc that nothing loads](#-64-files-on-the-disc-that-nothing-loads): dummies, loose copies of packed pictures, book-opening frames, an alternative insect-book page and a few unique test pictures.
@@ -78,6 +86,7 @@ Status: 🎮 checked in the game, at noon (cord hidden, cursor on its spot, bedt
 <img src="img/game/august32-cord-noon-cursor.png" alt="Diary at noon: no cord drawn, yet the pointing hand sits on its spot at the top left" width="49%">
 <img src="img/game/august32-cord-evening.png" alt="Diary at 20:00: the cord is drawn at the top left and the hand is on it" width="49%">
 </p>
+<p><sub>(left) Diary at noon: no cord drawn, yet the pointing hand sits on its spot at the top left<br>(right) Diary at 20:00: the cord is drawn at the top left and the hand is on it</sub></p>
 
 <details>
 <summary>Technical details</summary>
@@ -99,6 +108,7 @@ Status: 🎮 checked in the game, with the album's clock writes made by hand on 
 <p>
 <img src="img/game/august32-diary-day32-date31.png" alt="After going to bed on day 32: the first day's page, dated August 31st" width="49%">
 </p>
+<p><sub>After going to bed on day 32: the first day's page, dated August 31st</sub></p>
 
 <details>
 <summary>Technical details</summary>
@@ -119,6 +129,7 @@ Status: 🎮 checked in the game, first on a scratch memory card file whose day 
 <p>
 <img src="img/game/continue-cleared-file-album.png" alt="Continue on a day-31 file: the game opens on the Summer memories album, not on the title menu" width="49%">
 </p>
+<p><sub>Continue on a day-31 file: the game opens on the Summer memories album, not on the title menu</sub></p>
 
 <details>
 <summary>Technical details</summary>
@@ -142,10 +153,12 @@ Status: 🎮 partly checked: the diary pages and dates of counter days 32 to 34 
 <img src="img/game/august32-diary-day33.png" alt="Diary on counter day 33: the date's number is a broken glyph" width="49%">
 <img src="img/game/august32-diary-day34.png" alt="Diary on counter day 34: noise around the book, the date's number is a block of noise" width="49%">
 </p>
+<p><sub>(left) Diary on counter day 33: the date's number is a broken glyph<br>(right) Diary on counter day 34: noise around the book, the date's number is a block of noise</sub></p>
 <p>
 <img src="img/game/august32-calendar-day31.png" alt="The desk calendar on the 31st: days 1 to 30 crossed" width="32%">
 <img src="img/game/august32-calendar-day36.png" alt="The desk calendar on counter day 36: all 31 days crossed and a stray red line at the top left of the screen" width="32%">
 </p>
+<p><sub>(left) The desk calendar on the 31st: days 1 to 30 crossed<br>(right) The desk calendar on counter day 36: all 31 days crossed and a stray red line at the top left of the screen</sub></p>
 
 <details>
 <summary>Technical details</summary>
@@ -177,10 +190,12 @@ Status: 🎮 checked in the game, twice: once sleeping day after day from day 32
 <img src="img/game/august32-day34-breakfast.png" alt="Counter day 34, breakfast: the family is back, some bodies wrongly textured" width="32%">
 <img src="img/game/august32-day36-breakfast.png" alt="Counter day 36, breakfast: most of the family is covered in noise" width="32%">
 </p>
+<p><sub>(left) Counter day 33, morning: the kitchen and the breakfast table are empty, only Boku is there<br>(middle) Counter day 34, breakfast: the family is back, some bodies wrongly textured<br>(right) Counter day 36, breakfast: most of the family is covered in noise</sub></p>
 <p>
 <img src="img/game/august32-day37-wakeup-movie.png" alt="The wake-up movie that plays just before counter day 37 loads" width="49%">
 <img src="img/game/august32-day37-frozen.png" alt="Counter day 37: black screen after the model loader's error, for good" width="49%">
 </p>
+<p><sub>(left) The wake-up movie that plays just before counter day 37 loads<br>(right) Counter day 37: black screen after the model loader's error, for good</sub></p>
 
 <details>
 <summary>Technical details</summary>
@@ -204,6 +219,7 @@ Status: 🎮 checked in the game with memory edits: the blank diary date of day 
 <img src="img/game/glitch-catch-label-day255.png" alt="Capture label of a specimen stored with day 255: 8月25日, the last 5 drawn over 日" width="49%">
 <img src="img/game/glitch-catch-label-day100.png" alt="Capture label of a specimen stored with day 100: 8月10日, the 0 drawn over 日" width="49%">
 </p>
+<p><sub>(left) Capture label of a specimen stored with day 255: 8月25日, the last 5 drawn over 日<br>(right) Capture label of a specimen stored with day 100: 8月10日, the 0 drawn over 日</sub></p>
 
 <details>
 <summary>Technical details</summary>
@@ -231,6 +247,7 @@ Status: 🎮 checked in the game: video memory watched as the diary closed, and 
 <img src="img/game/glitch-family-program-bytes.png" alt="Breakfast on counter day 35: the family's bodies are covered in purple and red stripes made of program bytes" width="49%">
 <img src="img/game/glitch-diary-dates-day33-36.png" alt="The diary's date on counter days 33 to 36: blank, striped, striped, then a plain blue block" width="49%">
 </p>
+<p><sub>(left) Breakfast on counter day 35: the family's bodies are covered in purple and red stripes made of program bytes<br>(right) The diary's date on counter days 33 to 36: blank, striped, striped, then a plain blue block</sub></p>
 
 <details>
 <summary>Technical details</summary>
@@ -257,6 +274,7 @@ Status: 🎮 checked in the game.
 <p>
 <img src="img/game/glitch-kitchen-day1-layout.png" alt="The same kitchen on day 2 (family at breakfast), on counter day 33 (empty table, only Boku) and on counter day 34 (family back, some skins broken)" width="100%">
 </p>
+<p><sub>The same kitchen on day 2 (family at breakfast), on counter day 33 (empty table, only Boku) and on counter day 34 (family back, some skins broken)</sub></p>
 
 <details>
 <summary>Technical details</summary>
@@ -278,6 +296,7 @@ Status: 🎮 checked in the game with memory edits (the day written through the 
 <img src="img/game/glitch-day255-calendar.png" alt="Pause menu on counter day 255: red lines cross the calendar and run out over the desk" width="49%">
 <img src="img/game/glitch-day255-radio-card.png" alt="Radio exercise card on counter day 255: red stamps all over the screen, on the card, the frame and the text" width="49%">
 </p>
+<p><sub>(left) Pause menu on counter day 255: red lines cross the calendar and run out over the desk<br>(right) Radio exercise card on counter day 255: red stamps all over the screen, on the card, the frame and the text</sub></p>
 
 <details>
 <summary>Technical details</summary>
@@ -299,6 +318,7 @@ Status: 🎮 checked in the game, every case with memory edits. No player action
 <img src="img/game/glitch-box-ghost-slot205.png" alt="Specimen box, slot 205 of 150: a butterfly label, 88 mm, caught on August 13th, read from a memory address" width="49%">
 <img src="img/game/glitch-box-255mm.png" alt="Specimen box: the same butterfly labelled 255 mm, caught on August 0th" width="49%">
 </p>
+<p><sub>(left) Specimen box, slot 205 of 150: a butterfly label, 88 mm, caught on August 13th, read from a memory address<br>(right) Specimen box: the same butterfly labelled 255 mm, caught on August 0th</sub></p>
 
 <details>
 <summary>Technical details</summary>
@@ -324,6 +344,7 @@ Status: 🎮 checked in the game for the five films, each at the low edge of its
 <p>
 <img src="img/game/stars-five-endings.png" alt="The five ending films, one frame each: 0 to 3 ★ the village under the dam, 4 to 6 ★ the programmer's office, 7 to 9 ★ the sunflower, 10 to 12 ★ the potter's wheel, 13 to 15 ★ the New York flat" width="100%">
 </p>
+<p><sub>The five ending films, one frame each: 0 to 3 ★ the village under the dam, 4 to 6 ★ the programmer's office, 7 to 9 ★ the sunflower, 10 to 12 ★ the potter's wheel, 13 to 15 ★ the New York flat</sub></p>
 
 | ★ | Ending index | Film on the disc | What it shows |
 |---|---|---|---|
@@ -403,9 +424,11 @@ Status: 🎮 checked in the game: the menu, the rainbow ice and the dinner line 
 <p>
 <img src="img/game/stars-cleared-card-syrup.png" alt="The syrup choice on the 4th: four syrups normally, five with the cleared flag, then the rainbow shaved ice" width="100%">
 </p>
+<p><sub>The syrup choice on the 4th: four syrups normally, five with the cleared flag, then the rainbow shaved ice</sub></p>
 <p>
 <img src="img/game/stars-cleared-card-dinner15.png" alt="Dinner on the 15th: the aunt's line about the rice crackers normally, Boku's line about a bonus sticker with the cleared flag" width="100%">
 </p>
+<p><sub>Dinner on the 15th: the aunt's line about the rice crackers normally, Boku's line about a bonus sticker with the cleared flag</sub></p>
 
 <details>
 <summary>Technical details</summary>
@@ -431,6 +454,7 @@ Status: 🎮 checked in the game: the 61st model was shown on the sumo ring with
 <p>
 <img src="img/game/sumo-giant-mantis-255-wins.png" alt="Sumo King tier: Guts' 255-win giant, a praying mantis, カマキリ, 80 mm, 255 wins 0 losses" width="49%">
 </p>
+<p><sub>Sumo King tier: Guts' 255-win giant, a praying mantis, カマキリ, 80 mm, 255 wins 0 losses</sub></p>
 
 <details>
 <summary>Technical details</summary>
@@ -525,6 +549,7 @@ Status: 🎮 checked in the game, by the sumo spot's map variant after forced wa
 <img src="img/game/sumo-a18-closed-day15.png" alt="The sumo spot (A18) on the 15th at 10:00: map variant 000, nobody at the sumo board" width="49%">
 <img src="img/game/sumo-a18-open-day19-0900.png" alt="The sumo spot on the 19th at 9:00 after the morning scene: variant 002, the children are at the sumo board" width="49%">
 </p>
+<p><sub>(left) The sumo spot (A18) on the 15th at 10:00: map variant 000, nobody at the sumo board<br>(right) The sumo spot on the 19th at 9:00 after the morning scene: variant 002, the children are at the sumo board</sub></p>
 
 <details>
 <summary>Technical details</summary>
@@ -548,6 +573,7 @@ Status: 🎮 checked in the game with memory edits: the giant came after the sec
 <img src="img/game/sumo-giant-after-talks-push-out.png" alt="The giant fought on the 18th after both real talks: 決まり手 押し出し, our 70 mm beetle pushed out by the 255-win mantis" width="49%">
 <img src="img/game/sumo-giant-won-guts-talk-day18.png" alt="After the giant is beaten on the 18th, Guts and his friends at A18 in event 1754" width="49%">
 </p>
+<p><sub>Left to right, top to bottom.<br>(1) A King-tier bout against Guts' giant praying mantis: 255 wins, 0 losses, 80 mm, against a 70 mm rhinoceros beetle<br>(2) Guts' second talk at A18 on the 18th: フフフフ、ついにオレの秘密兵器が登場だぜ!<br>(3) The giant fought on the 18th after both real talks: 決まり手 押し出し, our 70 mm beetle pushed out by the 255-win mantis<br>(4) After the giant is beaten on the 18th, Guts and his friends at A18 in event 1754</sub></p>
 
 <details>
 <summary>Technical details</summary>
@@ -575,6 +601,7 @@ Status: 🎮 partly checked: the last step was played to its end with memory edi
 <img src="img/game/wolf-photo-g17-day23.png" alt="The wolf photo scene at G17 on the 23rd: Boku says ニホンオオカミだぁ! やったね、おねえちゃん!" width="49%">
 <img src="img/game/wolf-b13-saori-talk-day20.png" alt="Step 4 at B13 on the 20th at 14:00: Saori by her camera ends her talk, 沙織「てな感じ」" width="49%">
 </p>
+<p><sub>(left) The wolf photo scene at G17 on the 23rd: Boku says ニホンオオカミだぁ! やったね、おねえちゃん!<br>(right) Step 4 at B13 on the 20th at 14:00: Saori by her camera ends her talk, 沙織「てな感じ」</sub></p>
 
 <details>
 <summary>Technical details</summary>
@@ -612,6 +639,7 @@ Status: 🎮 checked in the game with memory edits: the big fish placed first in
 <img src="img/game/fish-a01-pool-day9.png" alt="The A01 pool on the 9th at 10:00, the visit on which the game placed three fish there, the big yamame first" width="49%">
 <img src="img/game/fish-a01-yamame-hooked.png" alt="Fishing at A01 on the 12th with the fly: the big yamame hooked, its shadow under the float and the line drawn tight" width="49%">
 </p>
+<p><sub>(left) The A01 pool on the 9th at 10:00, the visit on which the game placed three fish there, the big yamame first<br>(right) Fishing at A01 on the 12th with the fly: the big yamame hooked, its shadow under the float and the line drawn tight</sub></p>
 
 <details>
 <summary>Technical details</summary>
@@ -675,6 +703,7 @@ Status: 🎮 checked in the game: on the 5th, two unlisted screens held the cloc
 <img src="img/game/time-dinner-1800.png" alt="Day 5, 18:00: the family at dinner in the kitchen" width="32%">
 <img src="img/game/time-family-1900.png" alt="Day 5, 19:00: the family talk after dinner" width="32%">
 </p>
+<p><sub>(left) Day 5, entering H08 at 17:04: the 'play time is over' message, the house in view<br>(middle) Day 5, 18:00: the family at dinner in the kitchen<br>(right) Day 5, 19:00: the family talk after dinner</sub></p>
 
 <details>
 <summary>Technical details</summary>
@@ -698,10 +727,12 @@ Status: 🎮 checked in the game, on a normal day 5 and on counter day 33.
 <img src="img/game/house-g08-0730-door-shut.png" alt="Day 5, 07:30, in the room next to the entrance: the way out does nothing" width="49%">
 <img src="img/game/house-g09-genkan-0804.png" alt="Day 5, the same way out at 08:00 leads to the entrance, 08:04" width="49%">
 </p>
+<p><sub>(left) Day 5, 07:30, in the room next to the entrance: the way out does nothing<br>(right) Day 5, the same way out at 08:00 leads to the entrance, 08:04</sub></p>
 <p>
 <img src="img/game/house-day33-kitchen-0700.png" alt="Counter day 33, 07:00: empty kitchen, no breakfast, the back door shut" width="49%">
 <img src="img/game/house-day33-outside-0808.png" alt="Counter day 33, 08:08: Boku outside the kitchen's back door after 15 room changes" width="49%">
 </p>
+<p><sub>(left) Counter day 33, 07:00: empty kitchen, no breakfast, the back door shut<br>(right) Counter day 33, 08:08: Boku outside the kitchen's back door after 15 room changes</sub></p>
 
 <details>
 <summary>Technical details</summary>
@@ -723,6 +754,7 @@ Status: 🎮 checked in the game, on a scratch memory card file, never a real ca
 <p>
 <img src="img/game/card-day33-save-done.png" alt="Counter day 33: 'save finished', two files in the list, the text still fading in" width="49%">
 </p>
+<p><sub>Counter day 33: 'save finished', two files in the list, the text still fading in</sub></p>
 
 <details>
 <summary>Technical details</summary>
@@ -743,6 +775,7 @@ Status: 🎮 checked in the game, on a scratch memory card file, never a real ca
 <img src="img/game/card-day130-file-in-list.png" alt="The day 130 file in the game's list as 8月D0日, and the day 140 save asking whether to use a new file" width="49%">
 <img src="img/game/card-day140-writing-forever.png" alt="Day 140: still 'writing, do not remove the memory card' about 1900 frames later" width="49%">
 </p>
+<p><sub>(left) The day 130 file in the game's list as 8月D0日, and the day 140 save asking whether to use a new file<br>(right) Day 140: still 'writing, do not remove the memory card' about 1900 frames later</sub></p>
 
 <details>
 <summary>Technical details</summary>
@@ -784,9 +817,11 @@ Status: 🎮 checked in the game, with memory edits: nothing turns the bytes on 
 <img src="img/game/debug-panel-breakfast.png" alt="The debug panel over breakfast on the 1st: YAJI_POS and YAJI_ANG, six [nn,nn] character entries, then 0006_01, EVENT 6, FLAG 0" width="49%">
 <img src="img/game/debug-kite-tuning.png" alt="The kite with the second debug byte: the wind lines and the tuning list INIT_SPD, BACK_SPD, KASOKU, KIHON_W and more" width="49%">
 </p>
+<p><sub>(left) The debug panel over breakfast on the 1st: YAJI_POS and YAJI_ANG, six [nn,nn] character entries, then 0006_01, EVENT 6, FLAG 0<br>(right) The kite with the second debug byte: the wind lines and the tuning list INIT_SPD, BACK_SPD, KASOKU, KIHON_W and more</sub></p>
 <p>
 <img src="img/game/debug-launcher-screens.png" alt="The developer launcher: the map picker INPUT MAP NUMBER, AREA NUMBER H02000.TXT, GAME, 1DAY; the KAGO list; DEMO GAME, AMI OFF" width="100%">
 </p>
+<p><sub>The developer launcher: the map picker INPUT MAP NUMBER, AREA NUMBER H02000.TXT, GAME, 1DAY; the KAGO list; DEMO GAME, AMI OFF</sub></p>
 
 <details>
 <summary>Technical details</summary>
@@ -847,6 +882,7 @@ Status: 🎮 partly checked: each area was forced in by changing the target of a
 <img src="img/game/unused-map-i30-event2805.png" alt="I30 at 19:30 after event 2805 started: the same house, Boku moved off the roof" width="24%">
 <img src="img/game/unused-map-j00.png" alt="Unused area J00: a hand with a red ribbon round the wrist in front of a car dashboard and radio" width="24%">
 </p>
+<p><sub>Left to right, top to bottom.<br>(1) Unused area I11: Boku hanging on a rope inside a stone well<br>(2) Unused area I17: a mountain range under a summer sky, Boku standing in the air in front of it<br>(3) Unused area I30: a house at night with two lit windows, Boku standing on its roof<br>(4) I30 at 19:30 after event 2805 started: the same house, Boku moved off the roof<br>(5) Unused area J00: a hand with a red ribbon round the wrist in front of a car dashboard and radio</sub></p>
 
 <details>
 <summary>Technical details</summary>
