@@ -1,2 +1,274 @@
 // Symbols of TAKO.OVL and the executable symbols it reaches (read by splat).
-D_80081245 = 0x80081245; // size:0x1 // own byte, func_8007E2AC
+g_boyBlinkTimer = 0x80081245; // size:0x1 // own byte, func_8007E2AC
+// Names with evidence (tools/rename.py).
+g_tuneNameNigaoedako = 0x80079E9C; // // half-width kana ﾆｶﾞｵｴﾀﾞｺ (nigaoe kite, portrait kite), entry 7 of g_tuneKiteNames
+g_tuneNameRendako = 0x80079E94; // // half-width kana ﾚﾝﾀﾞｺ (rendako, train kite), entry 6 of g_tuneKiteNames, kite 6 is the 7-segment train kite of Tako_LoadKite
+g_tuneNameHikoukitako = 0x80079E8C; // // half-width kana ﾋｺｳｷﾀｺ (hikouki kite, airplane), entry 5 of g_tuneKiteNames
+g_tuneNameKoinoboritako = 0x80079E80; // // half-width kana ｺｲﾉﾎﾞﾘﾀｺ (koinobori kite, carp streamer), entry 4 of g_tuneKiteNames, kite 4 is the one Tako_DrawKiteLines ends at Tako_GetCarpLinePoint
+g_tuneNameToritako = 0x80079E78; // // half-width kana ﾄﾘﾀｺ (toritako, bird kite), entry 3 of g_tuneKiteNames
+g_tuneNameSemitako = 0x80079E70; // // half-width kana ｾﾐﾀｺ (semitako, cicada kite), entry 2 of g_tuneKiteNames
+g_tuneNameNinatako = 0x80079E68; // // half-width kana ﾆﾅﾀｺ (ninatako), entry 1 of g_tuneKiteNames, what kite 1's name stands for is not read
+g_tuneNameKakutako = 0x80079E60; // // half-width kana ｶｸﾀｺ (kakutako, square kite), entry 0 of g_tuneKiteNames, the kite names Tako_DebugDrawParams prints for g_tuneKite
+g_takoUnusedTab = 0x80079A08; // // the string "\t" (bytes 09 00), first rodata of the overlay, no instruction or data word of TAKO refers to 0x80079A08 (grep of asm/ovl/tako matchings and data finds only its own label)
+g_windTargetFormat = 0x8007A0D4; // // "ﾓｸﾋｮｳ  = %e (%d)" (target), the wind speed target and the hold seconds, printed by Tako_FlightScreen under g_debugKeys
+g_windSpeedFormat = 0x8007A0C8; // // "ﾌｳｿｸ   = %e" (wind speed), printed by Tako_FlightScreen under g_debugKeys
+g_tuneCursorText = 0x80079FD4; // // "<          >", the red cursor Tako_DebugTuneParams draws around the selected row
+g_tuneStabilityFormat = 0x80079FC0; // // "%kｱﾝﾃｲｾｲ     = %d" (stability), Tako_DebugDrawParams's row of the kite's stability
+g_tuneCatchUpSpeedFormat = 0x80079FAC; // // "%kｵｲﾂｸ%kｽﾋﾟｰﾄﾞ = %d" (catch-up speed), Tako_DebugDrawParams's row of the kite's catchUpSpeed
+g_tuneBaseLiftFormat = 0x80079F98; // // "%kｷﾎﾝﾖｳﾘｮｸ   = %d" (base lift), Tako_DebugDrawParams's row of the kite's baseLift
+g_tuneLimDownFormat = 0x80079F7C; // // "LIM_DOWN   = %d  (MAX%d)", Tako_DebugDrawParams's row of g_kiteSinkLimit and the computed sink
+g_tuneLimUpFormat = 0x80079F60; // // "LIM_UP     = %d  (MAX%d)", Tako_DebugDrawParams's row of g_kiteClimbLimit and the computed climb
+g_tuneTspdDownFormat = 0x80079F4C; // // "TSPD_DOWN  = %e(%d)", Tako_DebugDrawParams's row of g_kiteSinkRate
+g_tuneTspdUpFormat = 0x80079F38; // // "TSPD_UP    = %e(%d)", Tako_DebugDrawParams's row of g_kiteClimbRate
+g_tuneKihonWFormat = 0x80079F28; // // "KIHON_W    = %e" (base wind), Tako_DebugDrawParams's row of g_kiteWindScale
+g_tuneDownMaxFormat = 0x80079F18; // // "DOWN_MAX   = %f", Tako_DebugDrawParams's row of g_kiteDownBoost
+g_tuneUpMaxFormat = 0x80079F08; // // "UP_MAX     = %f", Tako_DebugDrawParams's row of g_kiteUpBoost
+g_tuneTakoFrmFormat = 0x80079EF8; // // "TAKO_FRM   = %d", Tako_DebugDrawParams's row of g_kiteFollowDelay
+g_tuneKatamukiFormat = 0x80079EE8; // // "KATAMUKI   = %d" (tilt), Tako_DebugDrawParams's row of g_kiteTilt
+g_tuneBackSpdFormat = 0x80079ED8; // // "BACK_SPD   = %d", Tako_DebugDrawParams's row of g_kiteTurnDecel
+g_tuneInitSpdFormat = 0x80079EC8; // // "INIT_SPD   = %d", Tako_DebugDrawParams's row of g_kiteTurnSpeed
+g_tuneKiteNames = 0x80079EA8; // // 8 pointers to the half-width kana kite names (ｶｸﾀｺ to ﾆｶﾞｵｴﾀﾞｺ) that Tako_DebugDrawParams prints for g_tuneKite
+g_textStopOrChangeKite = 0x80079A0C; // type:u16 // two glyph strings drawn as Tako_MenuScreen's choices (decoded with the ONMEM.BIN font) - 凧上げをやめる (stop flying the kite) and 凧を取り替える (change the kite)
+g_kiteSwapBufferUnused = 0x80081248; // // only written - Tako_ChangeKiteScreen copies g_modeBuffer into it before the kite list, nothing reads it
+g_kiteSwapResult = 0x80080CDE; // // Tako_ChangeKiteScreen - Menu_KitesUpdate's result, 1 when the kite list closes
+g_kiteSwapUnused = 0x80080CDC; // // only written - Tako_ChangeKiteScreen sets it to 0 at the end, nothing reads it
+g_kiteSwapState = 0x80080CDA; // // state 0..5 of Tako_ChangeKiteScreen - wait for the fade, open the kite list, run it, restore, reset the buffer, wait and restart
+g_boyCamYaw = 0x800810D2; // // g_boyCamAngles[1] - Tako_FlightScreen sets it to (viewDir >> 2) - 0x290 each frame
+g_tuneValuesShown = 0x800811A2; // // toggled by L2 under g_debugKeys in Tako_FlightScreen - Tako_DebugDrawParams draws the values during the flight
+g_tuneRow = 0x800811A8; // // row of the debug tuner, 0..13 - which tuning value right/left and R1/L1 change, the red cursor drawn at text row + 8
+g_tuneKite = 0x800811A0; // // the kite the debug tuner shows and selects (L2/R2, 0..7, circle makes it g_selectedKite), Tako_LaunchScreen sets it to g_selectedKite
+g_goalFaceTimer = 0x80080CD4; // // Tako_UpdateGoalFace - frames to the next random mouth, every 21 (the next halfword is the crash face timer of Tako_UpdateCrashFace)
+g_boyEyesClosed = 0x80081244; // // Tako_UpdateBoyBlink - 1 while the boy's blink cell (mouth column 3) is shown
+g_viewFollowUnused = 0x80080CD2; // // only written - Tako_UpdateViewDir sets it to 0 when the view has caught up with the kite, nothing reads it
+g_kitePullVibTimer = 0x80080CD0; // // Tako_DriftWithWind - frames since the last g_kitePullVib, replayed at 16
+g_kitePullVib = 0x80079C58; // // vibration byte sequence {0x10, 0x08, 0x84, 0} that Tako_DriftWithWind plays with Pad_StartVibSequence while the wind pulls the kite
+g_reelActionTimer = 0x80080CCC; // // Tako_UpdateReelAction - frame count of a let-out or reel-in action, 0 to 15 (the next halfword is the drift delay counter of Tako_DriftWithWind)
+g_kiteBaseParams = 0x80079C5C; // // 8 records of 3 s16 (baseLift, catchUpSpeed, stability) indexed by g_selectedKite - the debug labels ｷﾎﾝﾖｳﾘｮｸ (base lift), ｵｲﾂｸｽﾋﾟｰﾄﾞ (catch-up speed), ｱﾝﾃｲｾｲ (stability) print them, values {56,4,1} {56,3,2} {72,5,1} {72,2,3} {76,3,2} {76,8,2} {64,4,2} {80,4,3}
+g_windDirHoldTimer = 0x80080CCA; // // Tako_UpdateWindDir - frames the wind direction has held its target, up to holdSeconds * 30
+g_windDirTargetSet = 0x80080CC8; // // Tako_UpdateWindDir - 1 once a wind direction target is picked, 0 when its hold time is over
+Tako_OffsetKiteUvs = 0x8008084C; // type:func // copy of Model_OffsetUvs - adds the texture part's (u, v) and the TIM's place to every textured polygon's uvs, called only by Tako_SetupKiteModel when uvsDone is 0
+Tako_AddKitePolys = 0x8007FAC0; // type:func // copy of Model_AddPolys (same group, vertex and polygon walk, same GTE code) for the kite models, called only by Tako_DrawKiteModel, it also keeps the nearest polygon depth in g_kiteNearDepth and draws group 0 flat grey semi-transparent for every kite but the train kite (6)
+Tako_RestartScreen = 0x8007F7F0; // type:func // screen 6 of g_takoScreens - g_lastFrameMode = 2, so Game_BeginFrame sees a mode change and runs TAKO's init again with the newly selected kite (after Tako_ChangeKiteScreen or the tuner)
+Tako_ExitScreen = 0x8007F760; // type:func // screen 4 of g_takoScreens - fade out once, then SUB.TIM back, mode buffer reset, fade in and Game_SetMode(g_prevMode), back to the mode that started TAKO
+Tako_ChangeKiteScreen = 0x8007F604; // type:func // screen 5 of g_takoScreens - after the fade out, Menu_SaveAreaMap and the field menu's kite list (Menu_KitesInit, Menu_KitesUpdate until it closes), then SUB.TIM back (Tim_LoadSubTim), Menu_RestoreAreaMap, fade out, mode buffer reset, screen 6 (restart)
+Tako_MenuScreen = 0x8007F538; // type:func // screen 3 of g_takoScreens (opened by triangle or square in Tako_ReadPad) - Text_RunChoice of g_textStopOrChangeKite - 凧上げをやめる (stop flying, screen 4) or 凧を取り替える (change the kite, screen 5 with a fade out), cross goes back to the flight
+Tako_CrashScreen = 0x8007F49C; // type:func // screen 2 of g_takoScreens - crash face, from frame 31 the dark box Tako_DrawCrashBox, after 61 box frames the light text Tako_DrawCrashText (墜落！), at frame 151 screen 4 (exit)
+Tako_FlightScreen = 0x8007F264; // type:func // screen 1 of g_takoScreens - debug keys (START tuner, L2 value list, wind speed and target printed), else per frame the line angle, wind speed and direction, reel, turn, drift, view, lift, pad, boost, climb, altitude and goal updates, after 150 frames an altitude under 10 m goes to screen 2 (crash), viewDir clamp 0x200..0x600 and the boy camera's yaw from it
+Tako_DebugTuneParams = 0x8007E968; // type:func // the tuner, run instead of the flight when g_kiteTuneMode (toggled by START under g_debugKeys) - right/left +-1, R1/L1 +-10 on row g_tuneRow (14 rows), up/down change the row, L2/R2 the kite, the red cursor "<          >", Tako_DebugDrawParams, circle on another kite selects it and restarts (screen 6)
+Tako_DebugDrawParams = 0x8007E638; // type:func // Debug_PrintCell of the 11 flight tuning values and the kite's three base values with their debug labels (INIT_SPD, BACK_SPD, KATAMUKI, TAKO_FRM, UP_MAX, DOWN_MAX, KIHON_W, TSPD_UP, TSPD_DOWN, LIM_UP, LIM_DOWN, base lift, catch-up speed, stability) and the tuner's kite name, reached only through g_debugKeys (never set in the retail game)
+Tako_LaunchScreen = 0x8007E564; // type:func // screen 0 of g_takoScreens - after the fade-in, 15 frames of 16 the line grows by 1 m (altitude = line * 16) while the kite's depth has settled, up to 50 m, then screen 1 (flight), the tuner's kite = g_selectedKite, altitudeTarget = altitude, Tako_UpdateLineAngle, the boy blinks
+Tako_UpdateGoal = 0x8007E410; // type:func // at altitude >> 5 >= 120 (120 m on the HUD) once - boy anim 5, the kite's bit in g_kitesFlown (on its first flight event variables 0xF6 = 0, 0xF4 = 1), Xa_Play(0x21, kite) (Xa_Play takes one argument - XA track 0x21 for every kite), then the goal face until anim 5 reaches frame 0x4E, goalState 2 and the idle anim, else the blink
+Tako_UpdateCrashFace = 0x8007E39C; // type:func // every 21 frames Actor_SetFaceAndMouth(0, 2, rand() % 3) - expression 2 with a random mouth, called only by the crash screen Tako_CrashScreen
+Tako_UpdateGoalFace = 0x8007E328; // type:func // every 21 frames Actor_SetFaceAndMouth(0, 1, rand() % 3) - expression 1 with a random mouth, called by Tako_UpdateGoal while the goal animation plays
+Tako_UpdateBoyBlink = 0x8007E2AC; // type:func // Actor_SetFaceAndMouth(0, 0, closed * 3) - column 3 of g_faceFrames is the blink, eyes open about 90 frames, closed about 6, toggled by g_boyEyesClosed and g_boyBlinkTimer
+Tako_UpdateViewDir = 0x8007E1E4; // type:func // keeps 30 frames of kiteDir in g_kiteDirHistory, the view direction (+0x14) follows the kiteDir of 30 frames ago by 2 a frame (up to 0x5FF) when 9 or more apart, the gap in viewLag (+0x1C)
+Tako_DriftWithWind = 0x8007E088; // type:func // the kite drifts toward the wind - (windDir - kiteDir) * catchUpSpeed * lift / g_kiteTilt added to kiteDir after a delay of g_kiteFollowDelay frames, with the pad vibration g_kitePullVib every 16 frames, small gaps close by 1 a frame
+Tako_UpdateTurn = 0x8007DF60; // type:func // kiteDirPrev = kiteDir, g_kiteSideSpeed decays to 0 by g_kiteTurnDecel, then actions 3 and 4 (left, right) end with the idle anim, kiteDir += side speed inside 0x65..0x76B, clamped to 0x64..0x76C
+Tako_UpdateAltitude = 0x8007DE14; // type:func // altitudeTarget (+0x04) up by min(climb, g_kiteClimbLimit) unless Tako_LimitTargetAngle stops it, or down by min(climb, g_kiteSinkLimit) above 6 m, then altitude eases a quarter of the gap toward the target when the gap is 6 or more
+Tako_UpdateClimb = 0x8007DD68; // type:func // climb (+0x28) and sinking (+0x2A) from lift against the kite's baseLift - (lift - base) / 2 * g_kiteClimbRate >> 12 climbing, (base - lift) / 3 * g_kiteSinkRate >> 12 sinking, rounded
+Tako_ApplyPullBoost = 0x8007DC0C; // type:func // actions 1 (pull up, 30 frames) and 2 (down, 60 frames) of Tako_ReadPad add a lift boost g_kiteUpBoost or g_kiteDownBoost decaying linearly over the action, then action 0 and the boy's idle anim unless at the goal
+Tako_UpdateReelAction = 0x8007DAA0; // type:func // actions 5 (let out) and 6 (reel in) of Tako_ReadPad last 15 frames - every 4th frame the reel sprite frame (+0x2C) steps forward or back and its stage (+0x2B) follows the line length (20, 80, 140, 200 m), then action 0 and Actor_BlendAnimLoop(g_boy, 0, 8) unless at the goal
+Tako_UpdateLift = 0x8007D7A0; // type:func // the lift (+0x0A) - liftFull = windSpeed * rcos(windDir - kiteDir) >> 12 * g_kiteWindScale >> 12, or during a lull (g_lullRoll <= the kite's stability, luck not 3, cooldown over 90 frames) lift = liftFull * (25 + regained) / 100 rising back over g_lullLength frames, then new lull roll and length
+Tako_UpdateWindDir = 0x8007D640; // type:func // called each flight frame by func_8007F264 - picks a wind direction target (rand() % 64) * 16 + 0x200, moves windDir (+0x10) toward it by 0x10 a frame, holds it holdSeconds * 30 frames (15 at g_luck 3, else 3 on even days and 6 on odd days of g_clock), clamps windDir to 0x200..0x600
+SetDrawTPage = 0x8005620C; // type:func // the executable's PSY-Q symbol at this address (config/symbol_addrs.psyq.txt), the overlay calls it by address
+SetTile = 0x800561CC; // type:func // the executable's PSY-Q symbol at this address (config/symbol_addrs.psyq.txt), the overlay calls it by address
+SetSemiTrans = 0x8005617C; // type:func // the executable's PSY-Q symbol at this address (config/symbol_addrs.psyq.txt), the overlay calls it by address
+AddPrim = 0x800560FC; // type:func // the executable's PSY-Q symbol at this address (config/symbol_addrs.psyq.txt), the overlay calls it by address
+GetClut = 0x800560DC; // type:func // the executable's PSY-Q symbol at this address (config/symbol_addrs.psyq.txt), the overlay calls it by address
+GetTPage = 0x8005609C; // type:func // the executable's PSY-Q symbol at this address (config/symbol_addrs.psyq.txt), the overlay calls it by address
+SetDrawArea = 0x80054164; // type:func // the executable's PSY-Q symbol at this address (config/symbol_addrs.psyq.txt), the overlay calls it by address
+DrawSync = 0x800533D8; // type:func // the executable's PSY-Q symbol at this address (config/symbol_addrs.psyq.txt), the overlay calls it by address
+SetDispMask = 0x80053340; // type:func // the executable's PSY-Q symbol at this address (config/symbol_addrs.psyq.txt), the overlay calls it by address
+ratan2 = 0x80052DAC; // type:func // the executable's PSY-Q symbol at this address (config/symbol_addrs.psyq.txt), the overlay calls it by address
+SquareRoot0 = 0x80052CCC; // type:func // the executable's PSY-Q symbol at this address (config/symbol_addrs.psyq.txt), the overlay calls it by address
+rcos = 0x8005289C; // type:func // the executable's PSY-Q symbol at this address (config/symbol_addrs.psyq.txt), the overlay calls it by address
+rsin = 0x800527CC; // type:func // the executable's PSY-Q symbol at this address (config/symbol_addrs.psyq.txt), the overlay calls it by address
+rand = 0x8004A56C; // type:func // the executable's PSY-Q symbol at this address (config/symbol_addrs.psyq.txt), the overlay calls it by address
+g_kiteNearDepth = 0x8003E044; // // executable word used only by TAKO - func_8007FAC0 starts it at 8000 and keeps the nearest depth of the kite model, Tako_DrawKites picks the kite's OT entry from it
+g_handLineEndY = 0x8008125C; // // y where the hand line meets the ground panel's edge (x 99), 0x14 to 0x5A (Tako_DrawHandLine)
+g_kiteRollStep = 0x80081258; // // most roll change a frame, 0x28 (Tako_ResetFlight)
+g_kiteRollNow = 0x80081254; // // the roll moving toward g_kiteRollTarget by g_kiteRollStep a frame (Tako_PlaceKites)
+g_kiteRollPrev = 0x80081250; // // last frame's roll (Tako_PlaceKites)
+g_kiteRollTarget = 0x8008124C; // // (kiteDir - kiteDirPrev) * 8 limited to -+0x200 (Tako_PlaceKites)
+g_crashBoxTimer = 0x80081240; // // counts 4 a frame to 0x40 in Tako_DrawCrashBox, the crash text waits for 61
+g_crashFrames = 0x8008123E; // // frame count of the crash screen - the box from 31, the text from box timer 61, the field at 151 (func_8007F49C)
+g_launchFrames = 0x8008123C; // // frame count of the launch screen, func_8007E564 lets out line on 15 frames of 16 while the kite keeps up
+g_kiteOtEntries = 0x80081220; // // per kite segment the OT entry at its model's nearest depth (Tako_DrawKites), where Tako_DrawKiteLines adds its line
+g_lullCooldown = 0x80081212; // // frames since the last lull, up to 95, a lull needs more than 90 (func_8007D7A0)
+g_lullFrame = 0x80081210; // // frame inside the lull (func_8007D7A0)
+g_lullLength = 0x8008120E; // // frames of the lull, 90 + rand() % 120 (func_8007D7A0)
+g_lullRoll = 0x8008120C; // // rand() % 100 compared with the kite's stability to start a lull (func_8007D7A0), off at luck 3
+g_kiteDirHistory = 0x800811D0; // // the kite direction of the last 30 frames, the view direction follows the oldest (func_8007E1E4)
+g_kiteDownBoost = 0x800811CE; // // DOWN_MAX - lift added by a down press, fading over 60 frames (func_8007DC0C)
+g_kiteUpBoost = 0x800811CC; // // UP_MAX - lift added by an up press, fading over 30 frames (func_8007DC0C)
+g_kiteTurnDecel = 0x800811CA; // // BACK_SPD - side speed lost a frame (func_8007DF60)
+g_kiteSideSpeed = 0x800811C8; // // the kite's side speed added to its direction, -+INIT_SPD on left or right (Tako_ReadPad), less BACK_SPD a frame (func_8007DF60)
+g_kiteTurnSpeed = 0x800811C6; // // INIT_SPD - the side speed a left or right press gives (Tako_ReadPad)
+g_kiteFollowDelay = 0x800811C4; // // TAKO_FRM - frames before the kite starts to drift with the wind (func_8007E088)
+g_kiteSinkLimit = 0x800811C0; // // LIM_DOWN - most altitude target lost a frame (func_8007DE14)
+g_kiteClimbLimit = 0x800811BC; // // LIM_UP - most altitude target gained a frame (func_8007DE14)
+g_kiteTilt = 0x800811B8; // // KATAMUKI (tilt) - divides the kite's drift toward the wind direction (func_8007E088)
+g_kiteSinkRate = 0x800811B4; // // TSPD_DOWN - sink per lift below the base lift (func_8007DD68)
+g_kiteClimbRate = 0x800811B0; // // TSPD_UP - climb per lift above the kite's base lift (func_8007DD68)
+g_kiteWindScale = 0x800811AC; // // KIHON_W (debug text of func_8007E638) - lift = (wind * rcos(wind - kite direction) >> 12) * KIHON_W >> 12 (func_8007D7A0)
+g_kiteTuneMode = 0x800811A4; // // toggled by START with the developer keys (func_8007F264) - the kite parameter editor func_8007E968 runs instead of the flight
+g_kiteAngleOffset = 0x80081198; // // angles added to every kite's camera angles - 0 except the airplane kite (5) - 0xFF, 0x800, 0x800 (Tako_ResetFlight)
+g_kiteDepthNow = 0x80081162; // // g_kiteDepths[0] depth under its own label, the lead kite's z
+g_kiteDepths = 0x80081160; // // per kite segment (target depth, depth) eased by 8 a frame in Tako_PlaceKites, Tako_ResetFlight starts them at -4000
+g_kiteRoll = 0x80081124; // // g_kiteCamAngles[0][2] under its own label, the lead kite's roll (negated for the airplane kite 5)
+g_kiteYaw = 0x80081122; // // g_kiteCamAngles[0][1] under its own label, the lead kite's yaw from its screen place (Tako_PlaceKites)
+g_kiteCamAngles = 0x80081120; // // per kite segment the camera angles of Tako_PlaceKites (spin, yaw, roll), read by Tako_DrawKites
+g_kiteCamPos = 0x800810E0; // // per kite segment the camera position of Tako_PlaceKites (x, y, z), read by Tako_DrawKites
+g_boyCamAngles = 0x800810D0; // // camera angles Tako_DrawBoy puts in g_camera, func_8007F264 sets the yaw from the view direction
+g_boyCamPos = 0x800810C8; // // camera position Tako_DrawBoy puts in g_camera (0x1B8, -0xB4, -0x1040)
+g_kiteModelFile = 0x800810C4; // // TA0x.BIN at the mode buffer (Tako_LoadKite)
+g_kiteModelArgs = 0x800810B0; // // Tako_SetupKiteModel's args, filled by Tako_SetKiteModelArgs
+g_kiteActors = 0x80080D80; // // 7 kite actors of 0x74 bytes (one used unless the train kite) loaded by Tako_LoadKite and drawn by Tako_DrawKites
+g_boyModelFile = 0x80080D74; // // BO12.BIN at the mode buffer (Tako_LoadBoy)
+g_boyModelArgs = 0x80080D60; // // Model_Setup's args for the boy (Tako_LoadBoy)
+g_boy = 0x80080CE0; // // the boy's actor in TAKO (BO12.BIN's model) - drawn by Tako_DrawBoy, its anim set by Tako_ReadPad
+g_windStepTimer = 0x80080CC6; // // frames to the next 4-unit wind step of Tako_UpdateWindSpeed (30)
+g_windTargetSet = 0x80080CC4; // // 1 once Tako_UpdateWindSpeed has picked a wind target, 0 after a hold ends
+g_lineSwayAngle = 0x80080CC2; // // angle of the hand line's sway (+0x70 a frame, rsin) in Tako_DrawHandLine
+g_kiteSegmentCount = 0x80080CC0; // // kite actors loaded by Tako_LoadKite - 7 for the train kite (6), else 1
+g_windArrowPolys = 0x80080C70; // // 2 POLY_FT4, one per display buffer, of Tako_DrawWindArrow
+g_dialAngle = 0x80080C60; // // the angle Tako_DrawCompassDial last drew
+g_dialPolys = 0x80080C10; // // 2 POLY_FT4, one per display buffer, of Tako_DrawCompassDial
+g_boyLinePoints = 0x80080C00; // // screen xy of the boy's groups 17 and 22 (Tako_ProjectBoyLinePoints), the ends of the hand line
+g_kiteInputArmed = 0x80080BFC; // // g_kite +0x3C under its own label - Tako_ReadPad ignores held buttons until a press sets it, the menu's cross clears it
+g_kiteGroundDist = 0x80080BE4; // // g_kite +0x24 under its own label, the ground distance to the kite, the lead kite's depth is -100 times it
+g_kiteLineAngle = 0x80080BE0; // // g_kite +0x20 under its own label, the line angle Tako_DrawHandLine reads after the launch
+g_kiteViewDir = 0x80080BD4; // // g_kite +0x14 under its own label, the view direction, func_8007F264 turns the boy camera with it
+g_kiteWindTarget = 0x80080BC8; // // g_kite +8 under its own label, the wind speed target Tako_RandAvoidingWindTarget keeps away from
+g_kite = 0x80080BC0; // // the flight state - line length, altitude (x32), its target, wind speed and target, lift, wind and kite directions, the view direction, the pad action, the 120 m goal state, line angle and ground distance, climb, the reel's stage and frame
+g_takoBgFile = 0x80080BBC; // // TBG00.BIN or TBG01.BIN (0xF0 + (entry hour >= 15)) loaded at the mode buffer by Tako_OvlInit, the evening picture from 15 -00
+g_hudBlink = 0x80080BB0; // // the flash state of Tako_DrawHudNumbers - red level and direction (line 200, altitude 120), white level, direction and hold (altitude below 20)
+g_takoUnusedInit = 0x80080BA0; // // 4 halfwords set to 0x49, 0x6A, 0x63, 0x5A by Tako_OvlInit and read by nothing in the overlay
+g_trainLineShades = 0x80079E50; // // 8 (grey, 0) pairs 0xFF down to 0x11 - the line shade of each train kite segment by (line - 10 * segment) / 25 (Tako_DrawKiteLines)
+g_crashGlyphs = 0x80079E48; // // glyph codes 0x598, 0x2B9, 9, 0 = 「墜落！」 (crash!), decoded with the ONMEM font, drawn by Tako_DrawCrashText
+g_trainKiteClutRows = 0x80079E38; // // CLUT row added per segment of the train kite (6) by Tako_LoadKite - 5, 4, 1, 6, 2, 3, 0, so each of the seven kites has its own colours
+g_reelFrameV = 0x80079DF0; // // [stage][frame] v of the reel frames, 5 x 4 (Tako_DrawReel)
+g_reelFrameU = 0x80079DC8; // // [stage][frame] u of the reel frames, 5 x 4 (Tako_DrawReel)
+g_dialCornerY = 0x80079DB0; // // y of the 4 corners of the compass dial (-16, -16, 16, 16)
+g_dialCornerX = 0x80079DA8; // // x of the 4 corners of the compass dial (-16, 16, -16, 16) before Tako_DrawCompassDial's rotation
+g_windHoldSeconds = 0x80079DA4; // // the four hold lengths 1, 5, 10, 15 s (times 30 frames) of Tako_UpdateWindSpeed
+g_windHoldOdds = 0x80079DA0; // // cumulative percent thresholds 5, 30, 75, 200 of the four hold lengths of Tako_UpdateWindSpeed
+g_windHoldTimer = 0x80079D9C; // // frames the reached wind speed is held (Tako_UpdateWindSpeed), shown in seconds by the debug line ﾓｸﾋｮｳ
+g_kiteSinkLimitTable = 0x80079D7C; // // per kite LIM_DOWN copied to g_kiteSinkLimit by Tako_ResetFlight
+g_kiteClimbLimitTable = 0x80079D5C; // // per kite LIM_UP copied to g_kiteClimbLimit by Tako_ResetFlight
+g_kiteSinkRateTable = 0x80079D3C; // // per kite TSPD_DOWN copied to g_kiteSinkRate by Tako_ResetFlight
+g_kiteClimbRateTable = 0x80079D1C; // // per kite TSPD_UP copied to g_kiteClimbRate by Tako_ResetFlight
+g_kiteWindScaleTable = 0x80079CFC; // // per kite KIHON_W copied to g_kiteWindScale by Tako_ResetFlight
+g_kiteDownBoostTable = 0x80079CEC; // // per kite DOWN_MAX copied to g_kiteDownBoost by Tako_ResetFlight
+g_kiteUpBoostTable = 0x80079CDC; // // per kite UP_MAX copied to g_kiteUpBoost by Tako_ResetFlight
+g_kiteFollowDelayTable = 0x80079CCC; // // per kite TAKO_FRM copied to g_kiteFollowDelay by Tako_ResetFlight
+g_kiteTiltTable = 0x80079CAC; // // per kite KATAMUKI (tilt) copied to g_kiteTilt by Tako_ResetFlight
+g_kiteTurnDecelTable = 0x80079C9C; // // per kite BACK_SPD copied to g_kiteTurnDecel by Tako_ResetFlight
+g_kiteTurnSpeedTable = 0x80079C8C; // // per kite INIT_SPD (debug text of func_8007E638) copied to g_kiteTurnSpeed by Tako_ResetFlight
+g_skySprites = 0x80079C00; // // 4 sprite descriptors of the sky picture (TBG0x.BIN TIMs 1 and 2) drawn by Tako_DrawSky
+g_skyPieceX = 0x80079BF8; // // x of the four sky sprites before the pan of Tako_DrawSky
+g_hudDigitSprites = 0x80079B1C; // // 9 digit sprite descriptors (12x16), x and u rewritten by Tako_DrawHudNumbers
+g_hudNumberX = 0x80079B14; // // x of the three HUD numbers - 0x23 line length, 0xA0 wind speed, 0xF0 altitude
+g_hudDigitU = 0x80079B00; // // 10 (u, 0) byte pairs, the u of digits 0 to 9 in TIM 0 (digit 0 at 0x6C) read by Tako_DrawHudNumbers
+g_groundPanelSprite = 0x80079AE8; // // the 100x240 grass picture drawn by Tako_DrawGroundPanel
+g_reelSprite = 0x80079AD0; // // the reel's sprite descriptor, u and v rewritten by Tako_DrawReel
+g_hudLabelSprites = 0x80079A8C; // // 3 sprite descriptors drawn by Tako_DrawHudLabels - 風向, 風速, 高度 (decoded)
+g_hudUnitSprites = 0x80079A48; // // 3 sprite descriptors drawn by Tako_DrawHudUnits - "m", "m/h", "m" (decoded)
+g_takoScreens = 0x80079A2C; // // the 7 screen functions Tako_OvlUpdate calls with g_ovlScreen - 0 launch, 1 flight, 2 crash text, 3 the stop or change menu, 4 back to the field, 5 the kite list, 6 sets g_lastFrameMode to 2 after a kite change
+Tako_LoadBgTims = 0x8007F800; // type:func // the three TIMs of TBG00.BIN or TBG01.BIN (archive entries 0 to 2) to VRAM (0x140, 0) CLUT row 0xF0, (0x340, 0) row 0xF4, (0x140, 0x110) row 0xF2, then DrawSync - the HUD, sky and ground pictures (decoded)
+Tako_DrawKiteModel = 0x8007F8B4; // type:func // (actor, prim, kite, segment) projects the kite actor's position (screen xy to +0x20), sets its rotation with the actor's angle +0x10 from g_sinCosTable on the scratchpad matrix, then draws it with func_8007FAC0
+Tako_SetupKiteModel = 0x80080A6C; // type:func // (file, args, clutRow) Model_Setup's work for a kite file - tpage, CLUT (clutY + clutRow), UV offset (func_8008084C) unless args uvsDone, Tim_LoadAt, model, vertex buffer, animation data, Tako_LoadKite calls it per segment
+Tako_UpdateWindSpeed = 0x8007D368; // type:func // picks a wind speed target by altitude band (< 50, < 100, above) with Tako_RandAvoidingWindTarget, moves the wind 4 toward it every 30 frames, holds it 1, 5, 10 or 15 s (5, 25, 45, 25 %) once reached, debug text ﾌｳｿｸ (wind speed) and ﾓｸﾋｮｳ (target)
+Tako_RandAvoidingWindTarget = 0x8007D1FC; // type:func // (from, to) rand() in [from, to) that keeps 8 away from the current wind target g_kiteWindTarget, the new wind target of Tako_UpdateWindSpeed
+Tako_ReadPad = 0x8007CF48; // type:func // flight input once a button was pressed - triangle or square opens the menu (screen 3), up and down add lift that fades over 30 or 60 frames (actions 1, 2, func_8007DC0C), left and right turn with g_kiteSideSpeed = -+INIT_SPD (3, 4), circle lets out line to 200 (5, faster with wind 0x30 up), cross reels in (6), the boy's anim follows
+Tako_LimitTargetAngle = 0x8007CEAC; // type:func // Tako_UpdateLineAngle's test on altitudeTarget - when the angle would reach the limit lowers the target by 8 and returns 1, so a climb stops (func_8007DE14)
+Tako_UpdateLineAngle = 0x8007CE04; // type:func // groundDist = SquareRoot0(line^2 - altitude^2), lineAngle = ratan2(altitude, groundDist), at 0x1C0 or more (0x200 from altitude 80) lowers the altitude by 1/32 and returns 1
+Tako_DrawKiteLines = 0x8007CA90; // type:func // per kite segment a LINE_G2 at its OT entry - from the kite's screen place to the next segment, the last one to (0xD2, 0xF0), the bottom of the sky view (kite 4 ends at Tako_GetCarpLinePoint), grey 0x11 for one kite, shades of g_trainLineShades by distance for the train kite
+Tako_DrawHandLine = 0x8007C75C; // type:func // the line from the boy's hand (g_boyLinePoints) to the right edge of the ground panel (x 99, y g_handLineEndY = 0x5A - line angle / 8 plus a rsin sway, eased) as a LINE_G2, and a LINE_F2 between the two hand points except in frames 4 to 6 of anim 6 (letting out)
+Tako_DrawCrashText = 0x8007C684; // type:func // the 4 glyph codes of g_crashGlyphs (0x598, 0x2B9, 9, 0 = 「墜落！」, crash!, decoded with the ONMEM font) down a column at x 0x9A from y 0x56, screen 2 when the kite falls below altitude 10
+Tako_DrawCrashBox = 0x8007C5B0; // type:func // a black semi-transparent TILE at (125, 66) 70x108 at OT entry 0x3E0 plus a DR_TPAGE, behind the vertical 墜落！ text, g_crashBoxTimer counts to 0x40
+Tako_DrawKites = 0x8007C384; // type:func // for each kite segment (7 for kite 6, else 1) - Tako_PlaceKites's camera record plus g_kiteAngleOffset into g_camera, Camera_BuildMatrix, Tako_DrawKiteModel, Model_StepAnim, and its OT entry from g_kiteNearDepth into g_kiteOtEntries
+Tako_PlaceKites = 0x8007BEC8; // type:func // per frame the camera record of each kite - x from viewDir - kiteDir, y altitude / 2, z the depth easing toward -groundDist * 100, yaw from the kite's screen place (ratan2 against (0xD2, 0xF0)), roll from the turn (kiteDir - kiteDirPrev) * 8 limited to 0x200 and g_kiteRollStep a frame, for the train kite (6) the six followers along the line
+Tako_DrawBoy = 0x8007BDD8; // type:func // sets g_camera from g_boyCamPos, g_boyCamAngles (screen distance 0x400, centre 160, 120), draws g_boy and its shadow 0x5DC OT entries nearer, steps its animation and face, then Tako_ProjectBoyLinePoints
+Tako_ProjectBoyLinePoints = 0x8007BC40; // type:func // screen xy of point (10, 0, 40) of the boy's model group 17 and of group 22's origin into g_boyLinePoints, the two ends Tako_DrawHandLine uses
+Tako_GetCarpLinePoint = 0x8007BB4C; // type:func // screen xy of vertex 1 of the lead kite's model in its group 0 frame (Model_WalkJoints, RTPS) - Tako_DrawKiteLines ends the line there only for kite 4, the 鯉のぼり凧 (carp streamer kite) of the debug name table
+Tako_LoadKite = 0x8007B99C; // type:func // File_Load(0xE7 + g_selectedKite = TA00..TA07.BIN), then 1 kite actor (7 for kite 6, the 連凧 train kite of the debug name table) each set up by Tako_SetupKiteModel with the CLUT row of g_trainKiteClutRows, anim 0, the buffer advances by TA01.BIN's size (0xE8, the largest of the eight)
+Tako_SetKiteModelArgs = 0x8007B934; // type:func // (segment) fills g_kiteModelArgs for kite actor g_kiteActors[segment] - texture at VRAM (0x3C0, 0x160), CLUT (0x1D0, 0xF6), uvsDone = segment (only segment 0 offsets the UVs)
+Tako_LoadBoy = 0x8007B7C4; // type:func // File_Load(5 = BO12.BIN) at the mode buffer, Model_Setup into g_boy (texture at VRAM 0x3C0, 0x100, CLUT 0x1C0, 0xF6), the boy's texture part places (VRAM 0x240, 0), anim 0, pose buffers, Camera_Reset
+Tako_ResetFlight = 0x8007B43C; // type:func // called by Tako_OvlInit - g_kite starts at line -0x28 (shown as 0), altitude -0x320, wind 0x40, directions 0x400, boy camera, kite depths, the airplane kite's (5) flip offsets, and the per-kite parameters copied from the eleven g_kite*Table rows
+Tako_DrawSky = 0x8007B358; // type:func // (viewDir) the four sky picture sprites g_skySprites at the back of the OT (0x7FFC), x = g_skyPieceX[i] + 0xCA - viewDir / 5, so the sky pans with the view (TBG0x.BIN TIMs 1 and 2 decoded - clouds, hills)
+Tako_DrawHudNumbers = 0x8007ADBC; // type:func // (lineLength, windSpeed, altitude, blink) three 3-digit numbers with g_hudDigitSprites at x g_hudNumberX - line length, wind speed * 10 / 16 with a decimal point, altitude, leading zeros hidden, flashes red at line 200 or altitude 120 and white below altitude 20
+Tako_DrawDecimalPoint = 0x8007AC98; // type:func // (x, y) a white 2x2 TILE over two black TILEs (4x2 and 2x4) - the dot of the wind speed, called once with (0xB7, 0xD9) by Tako_DrawHudNumbers
+Tako_DrawGroundPanel = 0x8007AC60; // type:func // the 100x240 grass picture g_groundPanelSprite at x 0 (TBG0x.BIN, VRAM 320, 0, 8-bit) at OT entry 0x2BC, behind the boy
+Tako_DrawReel = 0x8007AA80; // type:func // (stage, frame) the 32x40 reel sprite with u, v from g_reelFrameU, g_reelFrameV [stage][frame] - 5 rows of 4 turning frames in TIM 0, the stage set from the line length and the frame turned by letting out or reeling in (func_8007DAA0)
+Tako_DrawWindArrow = 0x8007A814; // type:func // (angle) the 6x24 arrow (TIM 0 at u 0x20, v 0x98) as a POLY_FT4 rotated around its foot at (126, 214), Tako_DrawFlight passes windDir - viewDir, the wind relative to the view
+Tako_DrawCompassDial = 0x8007A5A0; // type:func // (angle) the 32x32 oval dial (TIM 0 at u 0, v 0x98) as a POLY_FT4 rotated by rsin, rcos around (126, 214), Tako_DrawFlight passes 0x800 - g_kite.viewDir
+Tako_DrawHudLabels = 0x8007A510; // type:func // 3 sprites of g_hudLabelSprites at OT entry 3 - the labels 風向 (wind direction), 風速 (wind speed), 高度 (altitude) (TBG0x.BIN TIM 0 decoded)
+Tako_DrawHudUnits = 0x8007A480; // type:func // 3 sprites of g_hudUnitSprites at OT entry 3 - the "m", "m/h" and "m" unit marks after the three HUD numbers (TBG0x.BIN TIM 0 decoded)
+Tako_DrawFlight = 0x8007A258; // type:func // called by Tako_OvlUpdate while g_ovlScreen < 5 - draws the boy, the ground panel, the hand line, the HUD (units, labels, wind arrow, compass dial, reel, numbers), the sky, the kites and their lines, between two DR_AREAs (x 100..320 for the sky layer, then the full screen)
+Menu_RestoreAreaMap = 0x800436EC; // type:func // copies VRAM (0x1C8, 0) back to (0x38E, 0x84), then reads the 1-row rect (0x100, 0x100) (not the row 0x101 that Menu_SaveAreaMap wrote) and loads it into CLUT rows 0xFF and 0x100
+Menu_SaveAreaMap = 0x80043608; // type:func // StoreImage of VRAM (0x38E, 0x84) 0x31 x 0x4F to (0x1C8, 0) and of CLUT row (0x100, 0xFF) to row 0x101, before a desk screen loads over it, TAKO also calls it
+Debug_SetTextColor = 0x800221AC; // type:func // (r, g, b) - the colour word of the debug text state with the SPRT_8 code 0x74, copied into every glyph, the MUSI, TAKO and TITLE debug screens and the mode 17 variable editor call it before Debug_PrintCell
+Actor_SetFaceAndMouth = 0x8001EA04; // type:func // (slot, expression, mouth) for face slot < 11 - talking 1, expression, and g_lipSyncMouth = mouth, so Actor_AnimateFace shows that mouth column, Player_Update after a net swing (expression 1 and 3), TAKO with rand() % 3 mouths
+g_savedModeBuffer = 0x8003E04C; // // g_modeBuffer saved by a sub-game's init and restored at its end - Fish_RodInit and Fish_RodUpdate, HHON, MUSI and TAKO do the same
+Pad_StartVibSequence = 0x80020D80; // type:func // (m1.c) sets the byte list Pad_UpdateVibSequence plays (a byte per 8 frames - bits 0-6 small motor * 2, bit 7 big motor, 0 ends) and its frame count 0, the counterpart of Pad_StopVibSequence
+g_kitesFlown = 0x8003E094; // // docs/discoveries.md kites - TAKO sets the kite's bit on a first flight at altitude 120 or more, ZUKAN's kite menu tests the bits, 0 on a new game (Insect_ResetRecords)
+g_jizoStates = 0x8003E052; // // 3 bytes, the Jizo statues (docs/discoveries.md luck - luck is the number in state 2), 0 each morning (Game_StartDay)
+g_luck = 0x8003DD1D; // // docs/discoveries.md luck - 0 to 3, set by the Jizo try, 1 every morning (Game_StartDay)
+g_selectedKite = 0x8003DD18; // // m4's kite list sets it to the picked kite on circle and marks it as current, TAKO indexes its nine per-kite tables with it
+Text_RunChoice = 0x8002D10C; // type:func // Event_RunChoice without a script - circle closes the box and returns the cursor, else moves the cursor, draws the given choice strings and the shade box and returns -1, called by menus in m4, HHON, MUSI, TAKO and ZUKAN
+Model_WalkJoints = 0x8001A2EC; // type:func // builds the group matrices of an actor model from its keyframe angles in the scratchpad with the GTE, as the model draw does, and stops after group n with its matrix loaded
+g_actorTexPartPos = 0x800277CC; // // g_actorTexParts +4, its 4 places (also TAKO)
+g_charTexPartPos = 0x80024940; // // per character, the (x / 4, y) place of its 4 texture parts in the page at VRAM (0x240, 0) - func_8001EC70 loads the part TIMs there, Actor_SetupModels builds the part table from it (also TAKO)
+g_pads = 0x80072760; // // two 0x18-byte pad records written by repeat.c func_8005BD9C (+2 held, +6 pressed this frame, +8 released) and read by every mode, +0x0A is the auto-repeat
+Menu_KitesUpdate = 0x8004258C; // type:func // m4.c - kite screen frame, returns 1 when it closes, the field menu and Title_MemoriesKites poll it
+Menu_KitesInit = 0x800425F4; // type:func // m4.c - kite screen init - loads TK_WAL.BIN (0xF6) and TK_ITM.BIN (0xF5), lists the kites with bit 0 of g_kitesOwned, Pad_SetRepeat, the field menu (case 2) and the album's 凧 row call it
+Sprite_Draw = 0x800368C8; // type:func // m3.c - one SPRT + DR_TPAGE from a 0x16-byte sprite descriptor at (x + dx, y + dy), colour 0x80, Sprite_DrawDesc is the same with a colour
+g_entryClockHour = 0x80028FC1; // // hour byte of clock C 0x80028FC0 (the time the screen was entered, docs/discoveries.md), the album sets it to 12 with the live clock before the diary
+g_sinCosTable = 0x8006B080; // // 4096 (s16 sin, s16 cos) pairs indexed by an angle 0..0xFFF, Event_ResolveMoveTarget and Camera_BuildMatrix
+g_eventVars = 0x80035E48; // // byte event variables read and written by Event_GetVar and Event_SetVar, 0xED and 0xEE hold the stars, 0xFF the last choice
+g_camera = 0x80026B80; // // the camera - position +0x20 and angles +0x30 read by Camera_BuildMatrix (func_80015A24), saved and turned by Event_SaveCamera and Event_UpdateCameraOrbit
+Debug_PrintCell = 0x80022C38; // type:func // printf-like text (func_800229A4) at column * 8, row * 8, the MUSI debug menu uses it - missing what the other callers (title, tako, m2, m4) draw
+Text_SetLight = 0x8002BCAC; // type:func // 1 - glyph colour 0x7C with a dark shadow, 0 - 0x10 with a light shadow
+Text_AddFontTPage = 0x8002B95C; // type:func // adds a DR_TPAGE 0x4C (VRAM 768, 0, 4-bit) for the glyph sprites
+Text_DrawGlyph = 0x8002BA2C; // type:func // one 12 x 12 glyph of the font page (column code % 21, row code / 21 >> 2, CLUT (code / 21) & 3) with 3 shadow sprites
+Camera_Reset = 0x80015DA4; // type:func // camera position (0, 0, -5000), angles 0, screen distance 0x400, geometry offset (160, 120), the centre of a 320x240 screen, called 5 times in m4.c and by HHON, MUSI and TAKO
+Actor_SetPoseBuffers = 0x800159F8; // type:func // (actor, buf) carves poseOut and poseFrom, groupCount * 8 bytes each, from buf and returns the end, the field's actor setup and MUSI, TAKO call it after Model_Setup
+Actor_BlendAnimLoop = 0x800153A8; // type:func // (actor, anim, frames) like Actor_BlendAnim (copies the current pose into poseFrom, blends over frames) but toward the clip's loop frame, and +0x4C = 1 so Model_StepAnim ends the blend with Actor_SetAnim
+Actor_StartAnim = 0x8001521C; // type:func // (actor, anim) plays clip anim from frame 0 - clip = animData + entry offset, keyframe after the header, frame count from header bits 0 to 9, frame and loop count 0, Model_StepAnim calls it when a blend made by Actor_BlendAnim ends
+Model_Setup = 0x800150D4; // type:func // (file, args) splits a model file of 4 entries (animations, model, texture parts, TIM) - sets the actor's tpage and CLUT from the place, Model_OffsetUvs unless args->uvsDone, Tim_LoadAt, model, vertex buffer, group count, Actor_SetAnimData, returns the texture part table
+Tim_LoadSubTim = 0x80014E60; // type:func // loads file 0xE1 (\_DATA\SUB.TIM in the executable's file table) into the buffer given and uploads it with Tim_LoadAt at (0x340, 0), CLUT (0x100, 0xFB), the place Game_LoadSubBin uses for SUB.BIN's TIM, HHON, MUSI, TAKO, TITLE, ZUKAN and m4 call it with the mode buffer
+g_clock = 0x80028FA0; // // clock A, the live clock - day, hour, minute bytes (docs/discoveries.md, three clock copies)
+g_lastFrameMode = 0x800237E1; // // g_modeState +1 - Game_BeginFrame stores the mode after the init, so during an init it is the mode of the last frame (Game_TitleScreenInit skips the overlay load when it is 2)
+Tako_OvlInit = 0x8007A100; // type:func // TAKO overlay function called by Game_TakoInit after it loads \_DATA\TAKO.OVL
+Tako_OvlUpdate = 0x8007A41C; // type:func // TAKO overlay function called every frame of mode 6 by Game_TakoUpdate
+Actor_AnimateFace = 0x8001EA38; // type:func // for actor slot n < 11, MoveImage of one cell of its face sheet (D_800249C8) - a talk frame D_80028E38 or a random blink every 20 frames, that the cells are eyes and mouth is not checked
+Snd_PlaySe = 0x8001CF94; // type:func // func_8001CEB4(bank slot, n, m, 0x1000, 0x1000, 0x1000) - starts a sound effect of sound slot `bank` (func_80066044) at full volumes and records it, menus call it with (0, 0, 2) and (0, 0, 1)
+Model_DrawShadow = 0x80016C98; // type:func // the round shadow of Field_Update's actors whose model flag 0x100000 is set - 8 semi-transparent grey triangles (0x32606060) on the ground under the actor, at its depth in the OT
+Model_Draw = 0x80015DE4; // type:func // projects an actor's position with the camera of D_80026B80 (RTPS - screen xy to +0x20, depth to +0x1C) and adds its model's primitives at g_primNext, returns the next free primitive
+Camera_BuildMatrix = 0x80015A24; // type:func // builds the GTE rotation of D_80026B80 from its three angles (+0x30, +0x32, +0x34 through the sine table D_8006B080), the translation from -(+0x20, +0x24, +0x28), then SetGeomOffset (+0x3A, +0x3C) and SetGeomScreen (+0x38)
+Model_StepAnim = 0x80015900; // type:func // advances an actor's animation frame (+0x4E) and keyframe pointer (+0x3C), looping at the count, with no keyframe table counts +0x62 to +0x60 and restarts the clip, not while paused
+g_bufferIndex = 0x80025940; // // 0 or 1, the display buffer being drawn - toggled by the flip, indexes the OTs, primitive buffers and the environments
+g_scratch2k = 0x800258C4; // // 0x800 bytes carved first at boot, put in the +4 word of every record passed to func_800150D4 (m1, m3, m4, HHON, MUSI, TAKO) - missing what func_800150D4 keeps there
+g_pad1Pressed = 0x80072766; // // D_80072760[0] +6, written by func_8005BD9C as now & (now ^ before) from pad port 1, controller bytes 3 and 4 inverted - 0x800 START, 0x20 circle, 0x1000 0x2000 0x4000 0x8000 the analog stick's up right down left
+g_ovlScreen = 0x8003DE10; // // index of the current screen inside an overlay - Bumper_Update and MUSI call their own function tables with it, BUMPER, MUSI and TITLE set it
+g_fadeFlags = 0x80025B54; // // Fade_Start sets bit 1 (fade in running) or 2 (fade out running), func_80014014 swaps them for 4 (fade in done) and 8 (fade out done)
+g_ot = 0x8002593C; // // the current ordering table - ClearOTagR(D_8002593C, 0x2000) each frame, DrawOTag of its last entry by the frame flip, which swaps it with D_80025948[buffer], AddPrim targets are D_8002593C + depth * 4
+g_debugKeys = 0x80025938; // // cleared at boot (m1.c) and written nowhere else, every reader gates a developer pad action - logo skip (BUMPER), screen jumps and toggles (MUSI, TAKO, TITLE), pad 2 START step mode (m2.c)
+g_primNext = 0x800258F0; // // next free byte of the frame's primitive buffer - the frame flip resets it to D_800258E8[buffer], every draw routine takes primitives from it and stores the advanced pointer back
+g_modeBuffer = 0x800258E0; // // Game_SetMode sets it from the mode table entry's buffer pointer, BUMPER and ENDOTI load their data file there
+g_vsyncWait = 0x800237EC; // // copied from word 2 of the mode table entry when a mode starts (func_80011C94), passed to VSync by the frame flip func_800126C4
+g_prevMode = 0x800237E5; // // byte +5 of the mode record D_800237E0 - Game_SetMode stores the previously requested mode there, Ending_Update returns to the title when it is 2
+Sprite_DrawDesc = 0x80036A3C; // type:func // draws a 0x16-byte sprite descriptor (semi-transparency, x, y, u, v, w, h, tpage x, tpage row, CLUT x, y, colour mode, blend) as SPRT + DR_TPAGE into D_800258F0 at the given OT entry, colour 0x80 - level (or level - 0x80 when the last argument is set)
+Xa_Update = 0x8002B598; // type:func // per frame - voice level for D_80028E38, lid-open stop, CdlReadS retries, the end-of-track check against the track's end position, and the fade-out steps of D_800357AA
+Xa_FadeOut = 0x8002B560; // type:func // sets D_800357AA = 1 when a stream is active, func_8002B598 then lowers the volume by 0x20 per frame, pauses the CD and clears the playing flag
+Xa_Play = 0x8002B4E4; // type:func // func_8002B3E4 on track n - CdlPause, CdlSetfilter (file, channel), DsPacket CdlReadS, flag 1 (playing), volume 0x7F
+Tim_LoadAt = 0x80014C98; // type:func // LoadImage of a TIM's CLUT block to (place[2], place[3]) and its pixel block to (place[0], place[1]), then writes both sizes back into place
+Fade_Start = 0x80013EA4; // type:func // sets up the full-screen tile D_80025B20 - kind 1 from black (colour 0xFF, subtractive), 2 to black, 17 and 18 the same in additive blending (white), func_80014014 steps it by the second argument each frame and sets the done bits in D_80025B54
+File_GetSize = 0x80012D64; // type:func // returns D_800246A0[n] or, on the PC host, the size of the named file, callers add it to the load address to find the end of the file
+File_Load = 0x800129E0; // type:func // loads file number n to the address given - from the CD (func_800127C8) or, when D_80023830, from the PC host by the name D_800241D4[n], numbers checked - 8 BUMPER.OVL, 0x1C ENDOTI.OVL, 0x9A OTI00.BIN, 0x105 T_BUMPER.BIN
+Game_SetMode = 0x80011A98; // type:func // writes the mode into D_800237E0 (+0 current, +4 requested, +5 the previous one), sets D_800258E0 from entry 'mode' of the mode table D_800236BC and the change flag D_80024728, the main loop runs that entry's init and update
+main_SDATA_START = 0x8007220C; // // link symbol of the executable, the start of its .sdata and its $gp (ld_gp_expression)
+main_BSS_START = 0x80072670; // // link symbol of the executable, the start of its bss
+main_BSS_SIZE = 0x7398; // // link symbol of the executable, the size of its bss (a size, not an address) - main_BSS_START + main_BSS_SIZE is the overlay load address
+D_80080B9C = 0x80080B9C; // type:u32 // first word of the data, holds 0x8007BA0C = Tako_LoadKite + 0x70 (the beq on the train kite, not a label), read by no instruction and pointed to by no data word of TAKO or the executable, so its value never matters - kept a number (spimdisasm writes no function plus addend) and skipped by tools/rawscan.py as a declared number

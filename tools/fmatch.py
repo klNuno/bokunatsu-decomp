@@ -53,13 +53,14 @@ def find_asm(func):
 
 
 def rodata_includes(asm):
-    """The INCLUDE_RODATA files (asm/**/nonmatchings/**/D_x.s) that the function references, so the
-    target object holds the strings and constants and objdiff can compare their bytes."""
+    """The INCLUDE_RODATA files (asm/**/nonmatchings/**/NAME.s, D_x.s or a name of ours, holding no
+    function) that the function references, so the target object holds the strings and constants
+    and objdiff can compare their bytes."""
     text = open(os.path.join(ROOT, asm), encoding="utf-8").read()
     out = []
-    for name in sorted(set(re.findall(r"%(?:hi|lo)\((D_[0-9A-F]{8})\)", text))):
+    for name in sorted(set(re.findall(r"%(?:hi|lo)\(((?!jtbl_)\w+)\)", text))):
         hits = glob.glob(f"{ROOT}/asm/**/nonmatchings/**/{name}.s", recursive=True)
-        if hits:
+        if hits and "glabel " not in open(hits[0], encoding="utf-8").read():
             out.append(os.path.relpath(hits[0], ROOT))
     return out
 

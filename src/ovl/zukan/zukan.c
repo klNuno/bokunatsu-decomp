@@ -1,1512 +1,1519 @@
 #include "common.h"
+#include "gfx.h"
 
 typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-} func_8007A2BC_rect_t;
-typedef struct { s32 unk_00[0x66]; } D_8007CDF8_t;
-extern D_8007CDF8_t *D_8007CDF8[];
-extern u8 D_8003E094;
-void func_8007C5A4(void);
-extern s32 D_800258E0;
-extern s32 D_8007D030;
-void func_8003E6B4();
-extern s32 D_8007CDF4;
-void func_8007A280();
-void func_8005153C();
-extern s32 D_80047EB8;
-void func_8005DDE8();
-extern s32 D_800237EC;
-extern s32 D_800459DC;
-void func_8007BA30(void);
-void func_8007B73C(void);
-void func_8007BAC0(void);
-void func_8007BC0C();
-void func_8007A5F4(void);
-void func_8007A7E8(void);
-void func_8007AA00(void);
-void func_8007AA9C(void);
-void func_80037F70();
-void func_80042AF0();
-extern u8 *D_8002593C;
-extern u8 D_8007D03C;
-void func_8007A8F8(void);
-void func_8007C2A0(void);
-void func_8007C338();
-void func_8007C38C(void);
-void func_8007C3F0(void);
-void func_8007C1D0(void);
-void func_8007C4B8(void);
+    s16 imageX;
+    s16 imageY;
+    s16 clutX;
+    s16 clutY;
+} TimPlace;
+typedef struct { s32 words[0x66]; } FrameTable;
+extern FrameTable *g_zukanFrameSlots[];
+extern u8 g_kitesFlown;
+void Zukan_DrawBookOpenFrame(void);
+extern s32 g_modeBuffer;
+extern s32 g_bookIcons;
+void Tim_LoadTo();
+extern s32 g_diaryPageTim;
+void Zukan_DiaryLoadPage();
+void memcpy();
+extern s32 g_menuScreenSprites;
+void Pad_SetRepeat();
+extern s32 g_vsyncWait;
+extern s32 g_menuScreenState;
+void Zukan_InsectAnimateChime(void);
+void Zukan_InsectDrawIcons(void);
+void Zukan_InsectDrawPage(void);
+void Zukan_InsectDrawOpenFrame();
+void Zukan_DiaryDrawDate(void);
+void Zukan_DiaryDrawPage(void);
+void Zukan_DiaryDrawOpenFrame(void);
+void Zukan_DiaryDrawButtons(void);
+void Insect_UpdateRecords();
+void Sprite_DrawEntryBlend();
+extern u8 *g_ot;
+extern u8 g_kiteBookPickable;
+void Zukan_DiaryDrawPageWipe(void);
+void Zukan_KiteCheckPickable(void);
+void Zukan_KiteDrawPickIcon();
+void Zukan_KiteDrawOwnedMark(void);
+void Zukan_KiteDrawFlownMark(void);
+void Zukan_KiteDrawIcons(void);
+void Zukan_KiteDrawPage(void);
 typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-} Struct_8007B86C;
-s32 func_8007A2BC(s32 arg0, s32 *arg1, func_8007A2BC_rect_t *arg2);
+    s16 imageX;
+    s16 imageY;
+    s16 clutX;
+    s16 clutY;
+} IconFilePlace;
+s32 Zukan_LoadSpriteFile(s32 file, s32 *buf, TimPlace *place);
 typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-} Struct_8007A53C;
-void func_80014C98();
-extern s32 *D_8007CDF0;
+    s16 imageX;
+    s16 imageY;
+    s16 clutX;
+    s16 clutY;
+} DatePlace;
+void Tim_LoadAt();
+extern s32 *g_diaryDateTims;
 typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-} func_8007B97C_t_2;
+    s16 imageX;
+    s16 imageY;
+    s16 clutX;
+    s16 clutY;
+} BookPagePlace;
 typedef struct {
-    s32 unk_00;
-    s32 unk_04;
-} func_8007B97C_t;
-extern u8 D_8007CCEC;
-extern u8 D_80047EC0[];
-void func_80042ABC();
-void func_8003E760();
-extern s32 D_8007D028;
-extern s32 D_8007D02C;
-void func_800129E0();
-void func_8003FA20();
-s32 func_80012D64();
-s32 func_8007C188(void);
-extern u8 D_80035E48[];
-void func_80017A80();
-extern u8 D_80028FA0;
-extern u8 D_8007CD24;
-extern s32 D_8007CFC0;
+    s32 prevSize;
+    s32 offset;
+} ArchiveSlot;
+extern u8 g_kiteBookPage;
+extern u8 g_kitesOwned[];
+void Sprite_DrawEntry();
+void Tim_LoadToSync();
+extern s32 g_chimeTims;
+extern s32 g_bookPageTims;
+void File_Load();
+void Archive_MakeAbsolute();
+s32 File_GetSize();
+s32 Zukan_KiteGetTier(void);
+extern u8 g_eventVars[];
+void Map_ResetState();
+extern u8 g_clock;
+extern u8 g_diaryShownDay;
+extern s32 g_zukanFrameIndex;
 typedef struct {
     u8 pad_00[4];
-    u16 unk_04;
-    u16 unk_06;
+    u16 u;
+    u16 v;
     u8 pad_08[4];
-} D_8007CE08_t;
-extern s32 *D_8007CE04;
-extern D_8007CE08_t D_8007CE08[];
+} FramePiece;
+extern s32 *g_zukanFrameTable;
+extern FramePiece g_zukanFramePieces[];
 typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-} func_8007BBAC_t;
-void func_8007B9C4();
-extern u8 D_8007CCC4[];
-extern s32 D_8007CCD0;
-extern s32 D_8007CCD4;
-extern s32 D_8007CCD8;
-extern s32 D_8007CFC8;
+    s16 imageX;
+    s16 imageY;
+    s16 clutX;
+    s16 clutY;
+} OpenFramePlace;
+void Zukan_InsectLoadChimeFrame();
+extern u8 g_chimeStepTicks[];
+extern s32 g_chimeTimer;
+extern s32 g_chimeStep;
+extern s32 g_chimeFrame;
+extern s32 g_insectBookDaytime;
 typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-} func_8007A3D8_t;
-extern u8 D_80028FA1;
-extern s16 D_8007CCDC[];
-extern u8 D_80028FC1;
+    s16 imageX;
+    s16 imageY;
+    s16 clutX;
+    s16 clutY;
+} DiaryFramePlace;
+extern u8 g_clockHour;
+extern s16 g_kiteBookIconPos[];
+extern u8 g_entryClockHour;
 typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-    u8 unk_02;
-} D_8003DF90_t;
-extern D_8003DF90_t D_8003DF90[];
-extern u8 D_8007CCA4;
-extern s16 D_8007CCA8[];
-extern u8 D_8007CCB8[];
-extern u8 D_80046130[];
-extern s16 D_8007CC88[];
-extern s32 D_8007CD2C;
-extern s32 D_8007CD34;
-extern s32 D_8007CD3C;
-extern s32 D_8007CD40;
-extern s32 D_8007CDEC;
+    u8 unused;
+    u8 recordSize;
+    u8 status;
+} InsectBookEntry;
+extern InsectBookEntry g_insectBook[];
+extern u8 g_insectBookPage;
+extern s16 g_insectBookIconPos[];
+extern u8 g_insectBookSpecies[];
+extern u8 g_diaryPages[];
+extern s16 g_diarySpritePos[];
+extern s32 g_diaryCordOffset;
+extern s32 g_diaryBackOffset;
+extern s32 g_diaryBackShown;
+extern s32 g_diaryCordShown;
+extern s32 g_diarySprites;
 typedef struct {
-    u16 unk_00;
-    u16 unk_02;
-    u16 unk_04;
-} D_8007CE00_e;
+    u16 page;
+    u16 size;
+    u16 sector;
+} DiaryPageSector;
 typedef struct {
-    s32 unk_00;
-    D_8007CE00_e unk_04[1];
-} D_8007CE00_t;
+    s32 count;
+    DiaryPageSector pages[1];
+} DiaryPageIndex;
 typedef struct {
     u8 pad_00[0x254];
-    s32 unk_254;
-} D_80024698_t;
-void func_8004B1EC();
-extern D_8007CE00_t *D_8007CE00;
-extern D_80024698_t *D_80024698[];
-extern char D_800278B8[];
-extern char D_80079A0C[];
-extern s32 D_80048018;
+    s32 nikkiEntry;
+} FileTableNikkiView;
+void sprintf();
+extern DiaryPageIndex *g_diaryPageIndex;
+extern FileTableNikkiView *g_fileCount[];
+extern char g_hostPathBuf[];
+extern char g_diaryPageHostFormat[];
+extern s32 g_nikkiLba;
 typedef struct {
-    u32 unk_00;
-    u8 unk_04;
-    u8 unk_05;
-    u8 unk_06;
-    u8 unk_07;
-    s16 unk_08;
-    s16 unk_0A;
-    u8 unk_0C;
-    u8 unk_0D;
-    u16 unk_0E;
-    s16 unk_10;
-    s16 unk_12;
-    u8 unk_14;
-    u8 unk_15;
-    u16 unk_16;
-    s16 unk_18;
-    s16 unk_1A;
-    u8 unk_1C;
-    u8 unk_1D;
-    u16 unk_1E;
-    s16 unk_20;
-    s16 unk_22;
-    u8 unk_24;
-    u8 unk_25;
-    u16 unk_26;
-} D_8007D048_t;
-extern u8 D_80025940;
-extern D_8007D048_t D_8007D048[];
+    u32 tag;
+    u8 r0;
+    u8 g0;
+    u8 b0;
+    u8 code;
+    s16 x0;
+    s16 y0;
+    u8 u0;
+    u8 v0;
+    u16 clut;
+    s16 x1;
+    s16 y1;
+    u8 u1;
+    u8 v1;
+    u16 tpage;
+    s16 x2;
+    s16 y2;
+    u8 u2;
+    u8 v2;
+    u16 pad1;
+    s16 x3;
+    s16 y3;
+    u8 u3;
+    u8 v3;
+    u16 pad2;
+} KitePagePoly;
+extern u8 g_bufferIndex;
+extern KitePagePoly g_kiteBookPagePolys[];
 typedef struct {
-    s32 unk_00[0x6D];
-} func_8007A2BC_t;
-void func_8002A500();
+    s32 words[0x6D];
+} FramePieceCopy;
+void Sprite_PlaceTable();
 typedef struct {
-    u32 unk_00;
-    u8 unk_04;
-    u8 unk_05;
-    u8 unk_06;
-    u8 unk_07;
-    s16 unk_08;
-    s16 unk_0A;
-    u8 unk_0C;
-    u8 unk_0D;
-    u16 unk_0E;
-    s16 unk_10;
-    s16 unk_12;
-    u8 unk_14;
-    u8 unk_15;
-    u16 unk_16;
-    s16 unk_18;
-    s16 unk_1A;
-    u8 unk_1C;
-    u8 unk_1D;
+    u32 tag;
+    u8 r0;
+    u8 g0;
+    u8 b0;
+    u8 code;
+    s16 x0;
+    s16 y0;
+    u8 u0;
+    u8 v0;
+    u16 clut;
+    s16 x1;
+    s16 y1;
+    u8 u1;
+    u8 v1;
+    u16 tpage;
+    s16 x2;
+    s16 y2;
+    u8 u2;
+    u8 v2;
     u16 pad_1E;
-    s16 unk_20;
-    s16 unk_22;
-    u8 unk_24;
-    u8 unk_25;
+    s16 x3;
+    s16 y3;
+    u8 u3;
+    u8 v3;
     u16 pad_26;
-} D_8007CD48_t;
+} DiaryDatePoly;
 typedef struct {
-    u16 unk_00;
-    u16 unk_02;
-    u16 unk_04;
-    u16 unk_06;
-} func_8007A5F4_rect_t;
-extern D_8007CD48_t D_8007CD48[];
-void func_8007A054(void);
-void func_8007A07C(D_8007CDF8_t *arg0, s32 arg1);
-void func_8007B6DC(s32 arg0);
-void func_8007B704(s32 arg0);
-void func_8007B86C(s32 arg0);
-void func_8007B8B4(void);
-void func_8007B97C(func_8007B97C_t *arg0, s32 arg1);
-void func_8007BBAC(s32 arg0);
-void func_8007BC0C(void);
-void func_8007BC2C(void);
-extern u16 D_8007276A;
-extern s32 D_80025B54;
-extern u8 D_800237E5;
-extern char D_80079D44[];
-void func_80011A98();
-void func_80013EA4();
-void func_80014E60();
-void func_80017DB0();
-void func_8001CF94();
-void func_80042C78();
-void func_8007C44C(void);
-void func_8007C640(void);
-extern char D_80079ECC[];
-void func_8007A3D8(s32 arg0);
-void func_8007A53C(s32 arg0);
-void func_8007A590(void);
-void func_8007A5BC(void);
-void func_8007AC14(void);
-void func_8007AC4C(s32 arg0);
-extern u8 D_8004612C;
-extern s32 D_8004763C;
-extern u8 D_8007CCF0[];
-extern s32 D_8007CD38;
-extern s16 D_8007CDE8;
-extern char D_80079A28[];
-s32 func_80012B10();
-void func_800190E0();
-s32 func_8002D10C();
-void func_80031BAC();
-void func_80042C98();
-void func_8007A0D4(void);
-void func_8007A454(void);
+    u16 imageX;
+    u16 imageY;
+    u16 clutX;
+    u16 clutY;
+} DateTexPlace;
+extern DiaryDatePoly g_diaryDatePolys[];
+void Zukan_AllocFrameTables(void);
+void Zukan_CopyFrameTable(FrameTable *src, s32 slot);
+void Zukan_AllocIcons(s32 count);
+void Zukan_CopyIcons(s32 count);
+void Zukan_LoadIconFile(s32 file);
+void Zukan_InsectLoadPages(void);
+void Zukan_LoadPageTim(ArchiveSlot *archive, s32 page);
+void Zukan_LoadBookOpenFrame(s32 file);
+void Zukan_InsectDrawOpenFrame(void);
+void Zukan_InsectDraw(void);
+extern u16 g_pad1Repeat;
+extern s32 g_fadeFlags;
+extern u8 g_prevMode;
+extern char g_insectBookExitMap[];
+void Game_SetMode();
+void Fade_Start();
+void Tim_LoadSubTim();
+void Map_Enter();
+void Snd_PlaySe();
+void Menu_DrawCursorSlow();
+void Zukan_KiteLoadPages(void);
+void Zukan_KiteDraw(void);
+extern char g_kiteBookExitMap[];
+void Zukan_DiaryLoadOpenFrame(s32 frame);
+void Zukan_DiaryLoadDate(s32 day);
+void Zukan_DiaryRequestPage(void);
+void Zukan_DiaryUploadPage(void);
+void Zukan_DiaryDraw(void);
+void Zukan_DiaryDrawTurning(s32 showDate);
+extern u8 g_diaryNextPage;
+extern s32 g_menuNextState;
+extern u8 g_diarySleepChoice[];
+extern s32 g_diarySlideTimer;
+extern s16 g_diaryWipeWidth;
+extern char g_diaryExitMap[];
+s32 File_GetAsyncLeft();
+void Game_StartBedtimeMovie();
+s32 Text_RunChoice();
+void Diary_CheckPage();
+void Menu_DrawCursorFast();
+void Zukan_DiaryDrawGoodNightBubble(void);
+void Zukan_DiaryLoadSprites(void);
 typedef struct {
-    u32 unk_00;
-    u8 unk_04;
-    u8 unk_05;
-    u8 unk_06;
-    u8 unk_07;
-    s16 unk_08;
-    s16 unk_0A;
-    u8 unk_0C;
-    u8 unk_0D;
-    u16 unk_0E;
-    s16 unk_10;
-    s16 unk_12;
-    u8 unk_14;
-    u8 unk_15;
-    u16 unk_16;
-    s16 unk_18;
-    s16 unk_1A;
-    u8 unk_1C;
-    u8 unk_1D;
+    u32 tag;
+    u8 r0;
+    u8 g0;
+    u8 b0;
+    u8 code;
+    s16 x0;
+    s16 y0;
+    u8 u0;
+    u8 v0;
+    u16 clut;
+    s16 x1;
+    s16 y1;
+    u8 u1;
+    u8 v1;
+    u16 tpage;
+    s16 x2;
+    s16 y2;
+    u8 u2;
+    u8 v2;
     u16 pad_1E;
-    s16 unk_20;
-    s16 unk_22;
-    u8 unk_24;
-    u8 unk_25;
+    s16 x3;
+    s16 y3;
+    u8 u3;
+    u8 v3;
     u16 pad_26;
-} D_8007CFD8_t;
-extern D_8007CFD8_t D_8007CFD8[];
-void func_80012AB0();
-s32 func_8007A180(s32 arg0);
+} InsectPagePoly;
+extern InsectPagePoly g_insectBookPagePolys[];
+void File_LoadAsync();
+s32 Zukan_DiarySetPageFile(s32 page);
 typedef struct {
-    u32 unk_00;
-    u8 unk_04;
-    u8 unk_05;
-    u8 unk_06;
-    u8 unk_07;
-    s16 unk_08;
-    s16 unk_0A;
-    u8 unk_0C;
-    u8 unk_0D;
-    u16 unk_0E;
-    s16 unk_10;
-    s16 unk_12;
-    u8 unk_14;
-    u8 unk_15;
-    u16 unk_16;
-    s16 unk_18;
-    s16 unk_1A;
-    u8 unk_1C;
-    u8 unk_1D;
-    u16 unk_1E;
-    s16 unk_20;
-    s16 unk_22;
-    u8 unk_24;
-    u8 unk_25;
-    u16 unk_26;
-} D_8007CD98_t;
-extern D_8007CD98_t D_8007CD98[];
-extern u8 D_80047E50;
-extern u16 D_80047E52;
+    u32 tag;
+    u8 r0;
+    u8 g0;
+    u8 b0;
+    u8 code;
+    s16 x0;
+    s16 y0;
+    u8 u0;
+    u8 v0;
+    u16 clut;
+    s16 x1;
+    s16 y1;
+    u8 u1;
+    u8 v1;
+    u16 tpage;
+    s16 x2;
+    s16 y2;
+    u8 u2;
+    u8 v2;
+    u16 pad1;
+    s16 x3;
+    s16 y3;
+    u8 u3;
+    u8 v3;
+    u16 pad2;
+} DiaryPagePoly;
+extern DiaryPagePoly g_diaryPagePolys[];
+extern u8 g_pageHintShown;
+extern u16 g_pageHintTimer;
 
-void func_8007A054(void) {
-    D_8007CDF8_t *temp = (D_8007CDF8_t *)D_800258E0;
+void Zukan_AllocFrameTables(void) {
+    FrameTable *table = (FrameTable *)g_modeBuffer;
 
-    D_8007CDF8[0] = temp;
-    temp++;
-    D_8007CDF8[1] = temp;
-    temp++;
-    D_800258E0 = (s32)temp;
+    g_zukanFrameSlots[0] = table;
+    table++;
+    g_zukanFrameSlots[1] = table;
+    table++;
+    g_modeBuffer = (s32)table;
 }
 
-void func_8007A07C(D_8007CDF8_t *arg0, s32 arg1) {
-    *D_8007CDF8[arg1] = *arg0;
+void Zukan_CopyFrameTable(FrameTable *src, s32 slot) {
+    *g_zukanFrameSlots[slot] = *src;
 }
 
-void func_8007A0D4(void) {
-    if (D_8007276A & 0xE020) {
-        D_80047E50 = 0;
-        D_80047E52 = 0;
+void Zukan_DiaryDrawGoodNightBubble(void) {
+    if (g_pad1Repeat & 0xE020) {
+        g_pageHintShown = 0;
+        g_pageHintTimer = 0;
     }
-    if (D_80047E50 != 0) {
-        func_80042ABC(D_8002593C + 0x28, D_8007CDEC, 6, D_8007CC88[0xC], D_8007CC88[0xD]);
+    if (g_pageHintShown != 0) {
+        Sprite_DrawEntry(g_ot + 0x28, g_diarySprites, 6, g_diarySpritePos[0xC], g_diarySpritePos[0xD]);
     } else {
-        D_80047E52++;
-        if (D_80047E52 >= 61) {
-            D_80047E50 = 1;
-            D_80047E52 = 0;
+        g_pageHintTimer++;
+        if (g_pageHintTimer >= 61) {
+            g_pageHintShown = 1;
+            g_pageHintTimer = 0;
         }
     }
 }
 
-s32 func_8007A180(s32 arg0) {
+s32 Zukan_DiarySetPageFile(s32 page) {
     s32 *p;
-    D_8007CE00_e *e;
+    DiaryPageSector *e;
     s32 i;
     s32 n;
-    s32 temp;
+    s32 lba;
 
-    p = (s32 *)D_800258E0;
-    D_8007CE00 = (D_8007CE00_t *)p;
-    func_800129E0(0x96, p);
-    D_800258E0 = (s32)(p + func_80012D64(0x96));
+    p = (s32 *)g_modeBuffer;
+    g_diaryPageIndex = (DiaryPageIndex *)p;
+    File_Load(0x96, p);
+    /* p is an s32 pointer: the buffer moves by 4 times the file size, 0x8E0 bytes on every page load */
+    g_modeBuffer = (s32)(p + File_GetSize(0x96));
     n = *p;
-    e = D_8007CE00->unk_04;
+    e = g_diaryPageIndex->pages;
     for (i = 0; i < n; i++, e++) {
-        if (arg0 == e->unk_00) {
-            temp = D_80048018;
-            D_80024698[1]->unk_254 = temp + e->unk_04;
-            D_80024698[2]->unk_254 = e->unk_02;
-            func_8004B1EC(D_800278B8, D_80079A0C, e->unk_00);
-            D_80024698[4]->unk_254 = (s32)D_800278B8;
+        if (page == e->page) {
+            lba = g_nikkiLba;
+            g_fileCount[1]->nikkiEntry = lba + e->sector;
+            g_fileCount[2]->nikkiEntry = e->size;
+            sprintf(g_hostPathBuf, g_diaryPageHostFormat, e->page);
+            g_fileCount[4]->nikkiEntry = (s32)g_hostPathBuf;
             return 1;
         }
     }
     return 0;
 }
 
-void func_8007A280(arg0)
-    s32 arg0;
+void Zukan_DiaryLoadPage(page)
+    s32 page;
 {
-    if (func_8007A180(arg0) != 0) {
-        func_80012AB0(0x95, D_8007CDF4 = D_800258E0);
+    if (Zukan_DiarySetPageFile(page) != 0) {
+        File_LoadAsync(0x95, g_diaryPageTim = g_modeBuffer);
     }
 }
 
-s32 func_8007A2BC(s32 arg0, s32 *arg1, func_8007A2BC_rect_t *arg2) {
-    func_8007A2BC_rect_t temp;
-    func_8007A2BC_t *temp2;
-    s32 *temp3;
+s32 Zukan_LoadSpriteFile(s32 file, s32 *buf, TimPlace *place) {
+    TimPlace placeCopy;
+    FramePieceCopy *pieces;
+    s32 *header;
 
-    temp3 = arg1;
-    func_800129E0(arg0, temp3);
-    func_8003FA20(temp3);
-    temp3++;
-    temp2 = (func_8007A2BC_t *)*temp3;
-    D_80047EB8 = (s32)temp2;
-    *(func_8007A2BC_t *)D_8007CE08 = *temp2;
-    temp.unk_00 = arg2->unk_00;
-    temp.unk_02 = arg2->unk_02;
-    temp.unk_04 = arg2->unk_04;
-    temp.unk_06 = arg2->unk_06;
-    func_8002A500(temp2, temp.unk_00, temp.unk_02, temp.unk_04, temp.unk_06);
-    temp.unk_00 = arg2->unk_00;
-    temp.unk_02 = arg2->unk_02;
-    temp.unk_04 = arg2->unk_04;
-    temp.unk_06 = arg2->unk_06;
-    temp3 += 2;
-    func_80014C98(*temp3, &temp);
-    return (s32)temp3;
+    header = buf;
+    File_Load(file, header);
+    Archive_MakeAbsolute(header);
+    header++;
+    pieces = (FramePieceCopy *)*header;
+    g_menuScreenSprites = (s32)pieces;
+    /* the table before placement: each record's u * 2 and v are the piece's screen position */
+    *(FramePieceCopy *)g_zukanFramePieces = *pieces;
+    placeCopy.imageX = place->imageX;
+    placeCopy.imageY = place->imageY;
+    placeCopy.clutX = place->clutX;
+    placeCopy.clutY = place->clutY;
+    Sprite_PlaceTable(pieces, placeCopy.imageX, placeCopy.imageY, placeCopy.clutX, placeCopy.clutY);
+    placeCopy.imageX = place->imageX;
+    placeCopy.imageY = place->imageY;
+    placeCopy.clutX = place->clutX;
+    placeCopy.clutY = place->clutY;
+    header += 2;
+    Tim_LoadAt(*header, &placeCopy);
+    /* the header's entry 1 slot: the caller's buffer restarts there, so the file is not kept */
+    return (s32)header;
 }
 
-void func_8007A3D8(s32 arg0) {
-    func_8007A3D8_t rect;
+void Zukan_DiaryLoadOpenFrame(s32 frame) {
+    DiaryFramePlace rect;
     s32 y = 0;
-    s32 x = 0;
+    s32 clutShift = 0;
 
-    if (arg0 & 1) {
+    if (frame & 1) {
         y = 0x10F;
-        x = 0x100;
+        clutShift = 0x100;
     }
-    rect.unk_00 = 0x140;
-    rect.unk_02 = y;
-    rect.unk_04 = 0x100 - x;
-    rect.unk_06 = 0xF1;
-    if (D_80028FA1 >= 19) {
-        arg0 += 0x110;
+    rect.imageX = 0x140;
+    rect.imageY = y;
+    rect.clutX = 0x100 - clutShift;
+    rect.clutY = 0xF1;
+    if (g_clockHour >= 19) {
+        frame += 0x110;
     } else {
-        arg0 += 0x10A;
+        frame += 0x10A;
     }
-    func_8007A2BC(arg0, D_800258E0, &rect);
+    Zukan_LoadSpriteFile(frame, g_modeBuffer, &rect);
 }
 
-void func_8007A454(void) {
+void Zukan_DiaryLoadSprites(void) {
     s16 r[4];
     s32 *p;
-    s32 temp;
+    s32 entry;
 
-    p = (s32 *)D_800258E0;
-    func_800129E0(0x97, p);
-    func_8003FA20(p);
+    p = (s32 *)g_modeBuffer;
+    File_Load(0x97, p);
+    Archive_MakeAbsolute(p);
     p++;
-    temp = *p;
-    D_8007CDF0 = (s32 *)temp;
-    func_8003FA20(temp);
+    entry = *p;
+    g_diaryDateTims = (s32 *)entry;
+    Archive_MakeAbsolute(entry);
     p = (s32 *)p[2];
-    func_8003FA20(p);
+    Archive_MakeAbsolute(p);
     p++;
-    temp = *p;
+    entry = *p;
     r[0] = 0x340;
     r[3] = 0x104;
     r[1] = 0;
     r[2] = 0;
-    D_80047EB8 = temp;
-    D_8007CDEC = temp;
-    func_8002A500(temp, r[0], r[1], r[2], r[3]);
+    g_menuScreenSprites = entry;
+    g_diarySprites = entry;
+    Sprite_PlaceTable(entry, r[0], r[1], r[2], r[3]);
     r[0] = 0x340;
     r[1] = 0;
     r[2] = 0;
     r[3] = 0x104;
     p += 2;
-    func_80014C98(*p, r);
+    Tim_LoadAt(*p, r);
     p = (s32 *)((((s32)p + 3) >> 2) << 2);
-    D_800258E0 = *p;
+    g_modeBuffer = *p;
 }
 
-void func_8007A53C(s32 arg0) {
-    Struct_8007A53C sp10;
-    s32 *temp;
+void Zukan_DiaryLoadDate(s32 day) {
+    DatePlace place;
+    s32 *entry;
 
-    temp = D_8007CDF0;
-    temp++;
-    sp10.unk_00 = 0x360;
-    sp10.unk_04 = 0x100;
-    sp10.unk_02 = 0;
-    sp10.unk_06 = 0xF7;
-    temp += arg0 * 2;
-    func_80014C98(*temp, &sp10);
+    entry = g_diaryDateTims;
+    entry++;
+    place.imageX = 0x360;
+    place.clutX = 0x100;
+    place.imageY = 0;
+    place.clutY = 0xF7;
+    entry += day * 2;
+    Tim_LoadAt(*entry, &place);
 }
 
-void func_8007A590(void) {
-    D_8007CDF4 = D_800258E0;
-    func_8007A280();
+/* the page value of the caller reaches Zukan_DiaryLoadPage through a0 (callers cast it to take one argument) */
+void Zukan_DiaryRequestPage(void) {
+    g_diaryPageTim = g_modeBuffer;
+    Zukan_DiaryLoadPage();
 }
 
-void func_8007A5BC(void) {
-    s32 sp18[2];
+void Zukan_DiaryUploadPage(void) {
+    s32 unusedPlace[2];
 
-    func_8003E6B4(D_8007CDF4, 0x380, 0, 0x100, 0x10E);
+    Tim_LoadTo(g_diaryPageTim, 0x380, 0, 0x100, 0x10E);
 }
 
-void func_8007A5F4(void) {
-    func_8007A5F4_rect_t rect;
-    D_8007CD48_t *p;
+void Zukan_DiaryDrawDate(void) {
+    DateTexPlace rect;
+    DiaryDatePoly *p;
     u8 *ot;
 
-    if (D_80046130[D_8007CD24] != 0) {
-        rect.unk_00 = 0x340;
-        rect.unk_02 = 0;
-        rect.unk_04 = 0x100;
-        rect.unk_06 = 0xF7;
-        ot = D_8002593C;
-        p = &D_8007CD48[D_80025940];
-        ((u8 *)p)[3] = 9;
-        p->unk_07 = 0x2C;
-        p->unk_04 = 0x80;
-        p->unk_05 = 0x80;
-        p->unk_06 = 0x80;
-        p->unk_0C = 0x40;
-        p->unk_0D = 0;
-        p->unk_14 = 0x4E;
-        p->unk_15 = 0;
-        p->unk_1C = 0x40;
-        p->unk_1D = 0xA;
-        p->unk_24 = 0x4E;
-        p->unk_25 = 0xA;
-        p->unk_08 = 0x114;
-        p->unk_0A = 0x9C;
-        p->unk_10 = 0x122;
-        p->unk_12 = 0x9C;
-        p->unk_18 = 0x114;
-        p->unk_1A = 0xA6;
-        p->unk_20 = 0x122;
-        p->unk_22 = 0xA6;
-        p->unk_16 = ((1 & 3) << 7) | ((0 & 3) << 5) | (s16)((s16)(rect.unk_02 & 0x100) >> 4) | ((rect.unk_00 & 0x3FF) >> 6) | ((rect.unk_02 & 0x200) << 2);
-        p->unk_0E = (rect.unk_06 << 6) | ((rect.unk_04 >> 4) & 0x3F);
-        p->unk_00 = (p->unk_00 & 0xFF000000) | (*(u32 *)(ot + 0x2C) & 0xFFFFFF);
+    if (g_diaryPages[g_diaryShownDay] != 0) {
+        rect.imageX = 0x340;
+        rect.imageY = 0;
+        rect.clutX = 0x100;
+        rect.clutY = 0xF7;
+        ot = g_ot;
+        p = &g_diaryDatePolys[g_bufferIndex];
+        ((PrimTag *)p)->len = 9;
+        p->code = 0x2C;
+        p->r0 = 0x80;
+        p->g0 = 0x80;
+        p->b0 = 0x80;
+        p->u0 = 0x40;
+        p->v0 = 0;
+        p->u1 = 0x4E;
+        p->v1 = 0;
+        p->u2 = 0x40;
+        p->v2 = 0xA;
+        p->u3 = 0x4E;
+        p->v3 = 0xA;
+        p->x0 = 0x114;
+        p->y0 = 0x9C;
+        p->x1 = 0x122;
+        p->y1 = 0x9C;
+        p->x2 = 0x114;
+        p->y2 = 0xA6;
+        p->x3 = 0x122;
+        p->y3 = 0xA6;
+        p->tpage = ((1 & 3) << 7) | ((0 & 3) << 5) | (s16)((s16)(rect.imageY & 0x100) >> 4) | ((rect.imageX & 0x3FF) >> 6) | ((rect.imageY & 0x200) << 2);
+        p->clut = (rect.clutY << 6) | ((rect.clutX >> 4) & 0x3F);
+        p->tag = (p->tag & 0xFF000000) | (*(u32 *)(ot + 0x2C) & 0xFFFFFF);
         *(u32 *)(ot + 0x2C) = (*(u32 *)(ot + 0x2C) & 0xFF000000) | ((u32)p & 0xFFFFFF);
-        if (D_80035E48[0xD6] != 0) {
-            if (D_8007CD24 + 1 == D_80035E48[0xD6]) {
-                func_80042ABC(D_8002593C + 0x2C, D_8007CDEC, 4, D_8007CC88[8], D_8007CC88[9]);
+        if (g_eventVars[0xD6] != 0) {
+            if (g_diaryShownDay + 1 == g_eventVars[0xD6]) {
+                Sprite_DrawEntry(g_ot + 0x2C, g_diarySprites, 4, g_diarySpritePos[8], g_diarySpritePos[9]);
             } else {
-                func_80042ABC(D_8002593C + 0x2C, D_8007CDEC, 5, D_8007CC88[10], D_8007CC88[11]);
+                Sprite_DrawEntry(g_ot + 0x2C, g_diarySprites, 5, g_diarySpritePos[10], g_diarySpritePos[11]);
             }
         } else {
-            func_80042ABC(D_8002593C + 0x2C, D_8007CDEC, 5, D_8007CC88[10], D_8007CC88[11]);
+            Sprite_DrawEntry(g_ot + 0x2C, g_diarySprites, 5, g_diarySpritePos[10], g_diarySpritePos[11]);
         }
     }
 }
 
-void func_8007A7E8(void) {
-    D_8007CD98_t *p;
+void Zukan_DiaryDrawPage(void) {
+    DiaryPagePoly *p;
     u8 *ot;
 
-    if (D_80046130[D_8007CD24] != 0) {
-        ot = D_8002593C;
-        p = &D_8007CD98[D_80025940];
-        ((u8 *)p)[3] = 9;
-        p->unk_07 = 0x2C;
-        p->unk_04 = 0x80;
-        p->unk_05 = 0x80;
-        p->unk_06 = 0x80;
-        p->unk_0C = 0;
-        p->unk_0D = 0;
-        p->unk_14 = 0xF0;
-        p->unk_15 = 0;
-        p->unk_1C = 0;
-        p->unk_1D = 0xC0;
-        p->unk_24 = 0xF0;
-        p->unk_25 = 0xC0;
-        p->unk_08 = 0x35;
-        p->unk_0A = 0x10;
-        p->unk_10 = 0x35 + 0xF0;
-        p->unk_12 = 0x10;
-        p->unk_18 = 0x35;
-        p->unk_1A = 0x10 + 0xC0;
-        p->unk_20 = 0x35 + 0xF0;
-        p->unk_22 = 0x10 + 0xC0;
-        p->unk_16 = 0x8E;
-        p->unk_0E = 0x4390;
-        p->unk_00 = (p->unk_00 & 0xFF000000) | (*(u32 *)(ot + 0x2C) & 0xFFFFFF);
+    if (g_diaryPages[g_diaryShownDay] != 0) {
+        ot = g_ot;
+        p = &g_diaryPagePolys[g_bufferIndex];
+        ((PrimTag *)p)->len = 9;
+        p->code = 0x2C;
+        p->r0 = 0x80;
+        p->g0 = 0x80;
+        p->b0 = 0x80;
+        p->u0 = 0;
+        p->v0 = 0;
+        p->u1 = 0xF0;
+        p->v1 = 0;
+        p->u2 = 0;
+        p->v2 = 0xC0;
+        p->u3 = 0xF0;
+        p->v3 = 0xC0;
+        p->x0 = 0x35;
+        p->y0 = 0x10;
+        p->x1 = 0x35 + 0xF0;
+        p->y1 = 0x10;
+        p->x2 = 0x35;
+        p->y2 = 0x10 + 0xC0;
+        p->x3 = 0x35 + 0xF0;
+        p->y3 = 0x10 + 0xC0;
+        p->tpage = 0x8E;
+        p->clut = 0x4390;
+        p->tag = (p->tag & 0xFF000000) | (*(u32 *)(ot + 0x2C) & 0xFFFFFF);
         *(u32 *)(ot + 0x2C) = (*(u32 *)(ot + 0x2C) & 0xFF000000) | ((u32)p & 0xFFFFFF);
     }
 }
 
-void func_8007A8F8(void) {
-    D_8007CD98_t *temp;
-    u8 *temp2;
+void Zukan_DiaryDrawPageWipe(void) {
+    DiaryPagePoly *poly;
+    u8 *otEntry;
     s16 x;
 
-    temp2 = D_8002593C + 0x2C;
-    temp = &D_8007CD98[D_80025940];
-    ((u8 *)temp)[3] = 9;
-    temp->unk_07 = 0x2C;
-    temp->unk_04 = 0x80;
-    temp->unk_05 = 0x80;
-    temp->unk_06 = 0x80;
-    temp->unk_0C = -0x10 - D_8007CDE8;
-    temp->unk_0D = 0;
-    temp->unk_14 = 0xF0;
-    temp->unk_15 = 0;
-    temp->unk_1C = -0x10 - D_8007CDE8;
-    temp->unk_1D = 0xC0;
-    temp->unk_24 = 0xF0;
-    temp->unk_25 = 0xC0;
-    x = 0x125 - D_8007CDE8;
-    temp->unk_08 = x;
-    temp->unk_0A = 0x10;
-    temp->unk_10 = 0x125;
-    temp->unk_12 = 0x10;
-    temp->unk_18 = x;
-    temp->unk_1A = 0xD0;
-    temp->unk_20 = 0x125;
-    temp->unk_22 = 0xD0;
-    temp->unk_16 = 0x8E;
-    temp->unk_0E = 0x4390;
-    temp->unk_00 = (temp->unk_00 & 0xFF000000) | (*(u32 *)temp2 & 0xFFFFFF);
-    *(u32 *)temp2 = (*(u32 *)temp2 & 0xFF000000) | ((u32)temp & 0xFFFFFF);
+    otEntry = g_ot + 0x2C;
+    poly = &g_diaryPagePolys[g_bufferIndex];
+    ((PrimTag *)poly)->len = 9;
+    poly->code = 0x2C;
+    poly->r0 = 0x80;
+    poly->g0 = 0x80;
+    poly->b0 = 0x80;
+    poly->u0 = -0x10 - g_diaryWipeWidth;
+    poly->v0 = 0;
+    poly->u1 = 0xF0;
+    poly->v1 = 0;
+    poly->u2 = -0x10 - g_diaryWipeWidth;
+    poly->v2 = 0xC0;
+    poly->u3 = 0xF0;
+    poly->v3 = 0xC0;
+    x = 0x125 - g_diaryWipeWidth;
+    poly->x0 = x;
+    poly->y0 = 0x10;
+    poly->x1 = 0x125;
+    poly->y1 = 0x10;
+    poly->x2 = x;
+    poly->y2 = 0xD0;
+    poly->x3 = 0x125;
+    poly->y3 = 0xD0;
+    poly->tpage = 0x8E;
+    poly->clut = 0x4390;
+    poly->tag = (poly->tag & 0xFF000000) | (*(u32 *)otEntry & 0xFFFFFF);
+    *(u32 *)otEntry = (*(u32 *)otEntry & 0xFF000000) | ((u32)poly & 0xFFFFFF);
 }
 
-void func_8007AA00(void) {
+void Zukan_DiaryDrawOpenFrame(void) {
     s32 i;
 
-    for (i = 0; i < *D_8007CE04; i++) {
-        func_80042ABC(D_8002593C + 0x30, D_8007CE04, i, D_8007CE08[i].unk_04 * 2, D_8007CE08[i].unk_06);
+    for (i = 0; i < *g_zukanFrameTable; i++) {
+        Sprite_DrawEntry(g_ot + 0x30, g_zukanFrameTable, i, g_zukanFramePieces[i].u * 2, g_zukanFramePieces[i].v);
     }
 }
 
-void func_8007AA9C(void) {
-    s32 a;
-    s32 b;
+void Zukan_DiaryDrawButtons(void) {
+    s32 noNext;
+    s32 noPrev;
 
-    a = D_80046130[D_8007CD24 + 1] == 0;
-    b = 0;
-    if (D_8007CD24 == 0x1F) {
-        a = 1;
+    noNext = g_diaryPages[g_diaryShownDay + 1] == 0;
+    noPrev = 0;
+    if (g_diaryShownDay == 0x1F) {
+        noNext = 1;
     }
-    if (D_8007CD24 == 0) {
-        b = 1;
+    if (g_diaryShownDay == 0) {
+        noPrev = 1;
     }
-    if (D_80028FA0 != 1) {
-        func_80042AF0(D_8002593C + 0x2C, D_8007CDEC, 2, D_8007CC88[4], D_8007CC88[5], a);
-        func_80042AF0(D_8002593C + 0x2C, D_8007CDEC, 3, D_8007CC88[6], D_8007CC88[7], b);
+    if (g_clock != 1) {
+        Sprite_DrawEntryBlend(g_ot + 0x2C, g_diarySprites, 2, g_diarySpritePos[4], g_diarySpritePos[5], noNext);
+        Sprite_DrawEntryBlend(g_ot + 0x2C, g_diarySprites, 3, g_diarySpritePos[6], g_diarySpritePos[7], noPrev);
     }
-    if (D_8007CD40 != 0) {
-        func_80042ABC(D_8002593C + 0x2C, D_8007CDEC, 0, D_8007CC88[0], D_8007CC88[1] + D_8007CD2C);
+    if (g_diaryCordShown != 0) {
+        Sprite_DrawEntry(g_ot + 0x2C, g_diarySprites, 0, g_diarySpritePos[0], g_diarySpritePos[1] + g_diaryCordOffset);
     }
-    if (D_8007CD3C != 0) {
-        func_80042AF0(D_8002593C + 0x2C, D_8007CDEC, 1, D_8007CC88[2], D_8007CC88[3] + D_8007CD34, 1);
+    if (g_diaryBackShown != 0) {
+        Sprite_DrawEntryBlend(g_ot + 0x2C, g_diarySprites, 1, g_diarySpritePos[2], g_diarySpritePos[3] + g_diaryBackOffset, 1);
     }
 }
 
-void func_8007AC14(void) {
-    func_8007AA9C();
-    func_8007A5F4();
-    func_8007A7E8();
-    func_8007AA00();
+void Zukan_DiaryDraw(void) {
+    Zukan_DiaryDrawButtons();
+    Zukan_DiaryDrawDate();
+    Zukan_DiaryDrawPage();
+    Zukan_DiaryDrawOpenFrame();
 }
 
-void func_8007AC4C(s32 arg0) {
-    func_8007AA9C();
-    if (arg0 != 0) {
-        func_8007A5F4();
+void Zukan_DiaryDrawTurning(s32 showDate) {
+    Zukan_DiaryDrawButtons();
+    if (showDate != 0) {
+        Zukan_DiaryDrawDate();
     }
-    func_8007A8F8();
-    func_8007AA00();
+    Zukan_DiaryDrawPageWipe();
+    Zukan_DiaryDrawOpenFrame();
 }
 
-INCLUDE_RODATA("asm/ovl/zukan/nonmatchings/zukan", D_80079A0C);
-INCLUDE_RODATA("asm/ovl/zukan/nonmatchings/zukan", D_80079A28);
+INCLUDE_RODATA("asm/ovl/zukan/nonmatchings/zukan", g_diaryPageHostFormat);
+INCLUDE_RODATA("asm/ovl/zukan/nonmatchings/zukan", g_diaryExitMap);
 
-s32 func_8007AC90(void) {
+s32 Zukan_OvlDiaryUpdate(void) {
     u16 pad;
     s32 ret;
-    s32 temp;
+    s32 day;
     s32 res;
 
-    pad = D_8007276A;
+    pad = g_pad1Repeat;
     ret = 0;
-    switch (D_800459DC) {
+    switch (g_menuScreenState) {
     case 0xA:
-        if (D_80028FA1 < 0x16) {
-            D_8007CD3C = 1;
+        if (g_clockHour < 0x16) {
+            g_diaryBackShown = 1;
         } else {
-            D_8007CD3C = 0;
+            g_diaryBackShown = 0;
         }
-        if (D_80028FA1 < 0x12) {
-            D_8007CD40 = 0;
+        if (g_clockHour < 0x12) {
+            g_diaryCordShown = 0;
         } else {
-            D_8007CD40 = 1;
+            g_diaryCordShown = 1;
         }
-        D_8007CD38 = 0;
-        D_8007CD2C = -0x40;
-        D_8007CD34 = 0x28;
-        func_8007A054();
-        func_8007A454();
-        func_8007A53C(D_8007CD24);
-        D_800459DC++;
+        g_diarySlideTimer = 0;
+        g_diaryCordOffset = -0x40;
+        g_diaryBackOffset = 0x28;
+        Zukan_AllocFrameTables();
+        Zukan_DiaryLoadSprites();
+        Zukan_DiaryLoadDate(g_diaryShownDay);
+        g_menuScreenState++;
         break;
     case 0xB:
-        func_8007A3D8(D_8007CFC0);
-        func_8007A07C((D_8007CDF8_t *)D_80047EB8, D_8007CFC0 % 2);
-        D_8007CE04 = (s32 *)D_8007CDF8[D_8007CFC0 % 2];
-        func_80013EA4(1, 0x20, D_8007CDF8);
-        D_800459DC++;
+        Zukan_DiaryLoadOpenFrame(g_zukanFrameIndex);
+        Zukan_CopyFrameTable((FrameTable *)g_menuScreenSprites, g_zukanFrameIndex % 2);
+        g_zukanFrameTable = (s32 *)g_zukanFrameSlots[g_zukanFrameIndex % 2];
+        Fade_Start(1, 0x20, g_zukanFrameSlots);
+        g_menuScreenState++;
         break;
     case 0xC:
-        func_8007AA00();
-        if (D_80025B54 & 4) {
-            D_8007CFC0++;
-            D_800459DC++;
-            func_8001CF94(0, 0, 6);
+        Zukan_DiaryDrawOpenFrame();
+        if (g_fadeFlags & 4) {
+            g_zukanFrameIndex++;
+            g_menuScreenState++;
+            Snd_PlaySe(0, 0, 6);
             return ret;
         }
         break;
     case 0xD:
-        func_8007A3D8(D_8007CFC0);
-        func_8007A07C((D_8007CDF8_t *)D_80047EB8, D_8007CFC0 % 2);
-        D_8007CE04 = (s32 *)D_8007CDF8[D_8007CFC0 % 2];
-        func_8007AA00();
-        if (D_8007CFC0 != 5) {
-            D_8007CFC0++;
+        Zukan_DiaryLoadOpenFrame(g_zukanFrameIndex);
+        Zukan_CopyFrameTable((FrameTable *)g_menuScreenSprites, g_zukanFrameIndex % 2);
+        g_zukanFrameTable = (s32 *)g_zukanFrameSlots[g_zukanFrameIndex % 2];
+        Zukan_DiaryDrawOpenFrame();
+        if (g_zukanFrameIndex != 5) {
+            g_zukanFrameIndex++;
         } else {
-            D_800459DC++;
+            g_menuScreenState++;
         }
         break;
     case 0xE:
-        func_8007AA00();
-        D_800459DC++;
+        Zukan_DiaryDrawOpenFrame();
+        g_menuScreenState++;
         break;
     case 0xF:
-        func_8007AA00();
-        ((void (*)())func_8007A590)(D_80046130[D_8007CD24]);
-        D_800459DC = 0x32;
-        D_8007CDE8 = 0;
+        Zukan_DiaryDrawOpenFrame();
+        ((void (*)())Zukan_DiaryRequestPage)(g_diaryPages[g_diaryShownDay]);
+        g_menuScreenState = 0x32;
+        g_diaryWipeWidth = 0;
         break;
     case 0x32:
-        func_8007AA9C();
-        func_8007AA00();
-        D_8007CD2C += 8;
-        D_8007CD34 -= 5;
-        if (++D_8007CD38 >= 9) {
-            D_800459DC = 0x1F;
-            D_8004763C = 6;
-            D_8007CD2C = 0;
-            D_8007CD34 = 0;
-            if (D_80028FA0 == 1) {
-                D_8004763C = 5;
+        Zukan_DiaryDrawButtons();
+        Zukan_DiaryDrawOpenFrame();
+        g_diaryCordOffset += 8;
+        g_diaryBackOffset -= 5;
+        if (++g_diarySlideTimer >= 9) {
+            g_menuScreenState = 0x1F;
+            g_menuNextState = 6;
+            g_diaryCordOffset = 0;
+            g_diaryBackOffset = 0;
+            if (g_clock == 1) {
+                g_menuNextState = 5;
             }
         }
         break;
     case 0x5:
-        func_80042C98(D_8002593C + 0x2C, 0xC, 0x30, 1);
-        func_8007A0D4();
-        func_8007AC14();
-        if (D_80028FA0 == 1) {
+        Menu_DrawCursorFast(g_ot + 0x2C, 0xC, 0x30, 1);
+        Zukan_DiaryDrawGoodNightBubble();
+        Zukan_DiaryDraw();
+        if (g_clock == 1) {
             if (pad & 0x20) {
-                func_8001CF94(0, 0, 2);
-                D_800459DC = 0xC8;
+                Snd_PlaySe(0, 0, 2);
+                g_menuScreenState = 0xC8;
             } else if (pad & 0x6040) {
-                if (D_8007CD3C == 1) {
-                    func_8001CF94(0, 0, 1);
-                    D_800459DC = 0x63;
+                if (g_diaryBackShown == 1) {
+                    Snd_PlaySe(0, 0, 1);
+                    g_menuScreenState = 0x63;
                 }
             }
         } else if (pad & 0x6000) {
-            func_8001CF94(0, 0, 1);
-            D_800459DC = 6;
+            Snd_PlaySe(0, 0, 1);
+            g_menuScreenState = 6;
         } else if (pad & 0x20) {
-            func_8001CF94(0, 0, 2);
-            D_800459DC = 0xC8;
+            Snd_PlaySe(0, 0, 2);
+            g_menuScreenState = 0xC8;
         } else if (pad & 0x40) {
-            if (D_8007CD3C == 1) {
-                func_8001CF94(0, 0, 1);
-                D_800459DC = 0x63;
+            if (g_diaryBackShown == 1) {
+                Snd_PlaySe(0, 0, 1);
+                g_menuScreenState = 0x63;
             }
         }
         break;
     case 0xC8:
-        res = func_8002D10C(D_8007CCF0, 4, 4, 1);
-        func_8007AC14();
+        res = Text_RunChoice(g_diarySleepChoice, 4, 4, 1);
+        Zukan_DiaryDraw();
         if (res == 0) {
-            D_8007CD24 = D_80028FA0 - 1;
-            func_80031BAC();
-            D_80046130[D_8007CD24] = D_8004612C;
-            ((void (*)())func_8007A590)(D_80046130[D_8007CD24]);
-            D_8007CD3C = 0;
-            D_800459DC = 0x16;
-            D_8004763C = 0xC9;
-            func_8001CF94(0, 0x13, 0xE);
+            g_diaryShownDay = g_clock - 1;
+            Diary_CheckPage();
+            g_diaryPages[g_diaryShownDay] = g_diaryNextPage;
+            ((void (*)())Zukan_DiaryRequestPage)(g_diaryPages[g_diaryShownDay]);
+            g_diaryBackShown = 0;
+            g_menuScreenState = 0x16;
+            g_menuNextState = 0xC9;
+            Snd_PlaySe(0, 0x13, 0xE);
         }
         if (res == 1) {
-            D_800459DC = 5;
+            g_menuScreenState = 5;
         }
         break;
     case 0xC9:
-        func_80042C98(D_8002593C + 0x2C, 0xC, 0x30, 1);
-        func_8007AC14();
+        Menu_DrawCursorFast(g_ot + 0x2C, 0xC, 0x30, 1);
+        Zukan_DiaryDraw();
         if (pad & 0x20) {
-            func_8001CF94(0, 0, 2);
-            D_800459DC++;
+            Snd_PlaySe(0, 0, 2);
+            g_menuScreenState++;
         }
         break;
     case 0xCA:
-        func_80042C98(D_8002593C + 0x2C, 0xC, 0x30, 1);
-        func_8007AC4C(0);
+        Menu_DrawCursorFast(g_ot + 0x2C, 0xC, 0x30, 1);
+        Zukan_DiaryDrawTurning(0);
         ret = 1;
-        func_80014E60(D_800258E0);
-        func_800190E0();
+        Tim_LoadSubTim(g_modeBuffer);
+        Game_StartBedtimeMovie();
         break;
     case 0x6:
-        func_80042C98(D_8002593C + 0x2C, 0x78, 0xD0, 1);
-        func_8007AC14();
+        Menu_DrawCursorFast(g_ot + 0x2C, 0x78, 0xD0, 1);
+        Zukan_DiaryDraw();
         if (pad & 0x2000) {
-            func_8001CF94(0, 0, 1);
-            D_800459DC = 7;
+            Snd_PlaySe(0, 0, 1);
+            g_menuScreenState = 7;
         } else if (pad & 0x9000) {
-            if (D_8007CD40 == 1) {
-                func_8001CF94(0, 0, 1);
-                D_800459DC = 5;
+            if (g_diaryCordShown == 1) {
+                Snd_PlaySe(0, 0, 1);
+                g_menuScreenState = 5;
             }
         } else if (pad & 0x20) {
-            if (D_8007CD24 + 1 < 0x1F && D_80046130[D_8007CD24 + 1] != 0) {
-                func_8001CF94(0, 0, 5);
-                D_800459DC = 0x1E;
-                D_8004763C = 6;
-                temp = D_8007CD24 + 1;
-                if (temp > 0x1F) {
-                    temp = 0x1F;
+            if (g_diaryShownDay + 1 < 0x1F && g_diaryPages[g_diaryShownDay + 1] != 0) {
+                Snd_PlaySe(0, 0, 5);
+                g_menuScreenState = 0x1E;
+                g_menuNextState = 6;
+                day = g_diaryShownDay + 1;
+                if (day > 0x1F) {
+                    day = 0x1F;
                 }
-                D_8007CD24 = temp;
+                g_diaryShownDay = day;
             }
         } else if (pad & 0x40) {
-            if (D_8007CD3C == 1) {
-                func_8001CF94(0, 0, 1);
-                D_800459DC = 0x63;
+            if (g_diaryBackShown == 1) {
+                Snd_PlaySe(0, 0, 1);
+                g_menuScreenState = 0x63;
             }
         }
         break;
     case 0x7:
-        func_80042C98(D_8002593C + 0x2C, 0xA8, 0xD0, 1);
-        func_8007AC14();
+        Menu_DrawCursorFast(g_ot + 0x2C, 0xA8, 0xD0, 1);
+        Zukan_DiaryDraw();
         if (pad & 0x8000) {
-            func_8001CF94(0, 0, 1);
-            D_800459DC = 6;
+            Snd_PlaySe(0, 0, 1);
+            g_menuScreenState = 6;
         } else if (pad & 0x2040) {
-            if (D_8007CD3C == 1) {
-                func_8001CF94(0, 0, 1);
-                D_800459DC = 0x63;
+            if (g_diaryBackShown == 1) {
+                Snd_PlaySe(0, 0, 1);
+                g_menuScreenState = 0x63;
             }
         } else if (pad & 0x1000) {
-            if (D_8007CD40 == 1) {
-                func_8001CF94(0, 0, 1);
-                D_800459DC = 5;
+            if (g_diaryCordShown == 1) {
+                Snd_PlaySe(0, 0, 1);
+                g_menuScreenState = 5;
             }
         }
         if (pad & 0x20) {
-            if (D_8007CD24 - 1 >= 0) {
-                func_8001CF94(0, 0, 5);
-                D_800459DC = 0x1E;
-                temp = D_8007CD24 - 1;
-                D_8004763C = 7;
-                if (temp < 0) {
-                    temp = 0;
+            if (g_diaryShownDay - 1 >= 0) {
+                Snd_PlaySe(0, 0, 5);
+                g_menuScreenState = 0x1E;
+                day = g_diaryShownDay - 1;
+                g_menuNextState = 7;
+                if (day < 0) {
+                    day = 0;
                 }
-                D_8007CD24 = temp;
+                g_diaryShownDay = day;
             }
         }
         break;
     case 0x63:
-        func_80042C98(D_8002593C + 0x2C, 0x108, 0xB8, 0);
-        func_8007AC14();
-        if (D_80028FA0 == 1) {
+        Menu_DrawCursorFast(g_ot + 0x2C, 0x108, 0xB8, 0);
+        Zukan_DiaryDraw();
+        if (g_clock == 1) {
             if (pad & 0x9000) {
                 goto state5;
             }
         } else if (pad & 0x1000) {
         state5:
-            func_8001CF94(0, 0, 1);
-            D_800459DC = 5;
+            Snd_PlaySe(0, 0, 1);
+            g_menuScreenState = 5;
             break;
         } else if (pad & 0x8000) {
-            func_8001CF94(0, 0, 1);
-            D_800459DC = 7;
+            Snd_PlaySe(0, 0, 1);
+            g_menuScreenState = 7;
             break;
         }
         if (pad & 0x20) {
-            func_8001CF94(0, 0, 2);
-            D_800459DC = 0x64;
-            func_80013EA4(2, 0x20);
+            Snd_PlaySe(0, 0, 2);
+            g_menuScreenState = 0x64;
+            Fade_Start(2, 0x20);
             return ret;
         }
         break;
     case 0x64:
-        func_8007AC14();
-        if (D_80025B54 & 8) {
-            func_80014E60(D_800258E0);
-            func_80011A98(D_800237E5);
-            func_80017DB0(D_80079A28);
+        Zukan_DiaryDraw();
+        if (g_fadeFlags & 8) {
+            Tim_LoadSubTim(g_modeBuffer);
+            Game_SetMode(g_prevMode);
+            Map_Enter(g_diaryExitMap);
             return ret;
         }
         break;
     case 0x1E:
-        D_8007CDE8 = 0;
-        ((void (*)())func_8007A590)(D_80046130[D_8007CD24]);
-        func_8007AC4C(0);
-        D_800459DC++;
+        g_diaryWipeWidth = 0;
+        ((void (*)())Zukan_DiaryRequestPage)(g_diaryPages[g_diaryShownDay]);
+        Zukan_DiaryDrawTurning(0);
+        g_menuScreenState++;
         break;
     case 0x1F:
-        func_8007AC4C(0);
-        if (func_80012B10(1) == 0) {
-            func_8007A53C(D_8007CD24);
-            func_8007A5BC();
-            D_800459DC = D_8004763C;
+        Zukan_DiaryDrawTurning(0);
+        if (File_GetAsyncLeft(1) == 0) {
+            Zukan_DiaryLoadDate(g_diaryShownDay);
+            Zukan_DiaryUploadPage();
+            g_menuScreenState = g_menuNextState;
         }
         break;
     case 0x14:
-        D_8007CDE8 = 0xF0;
-        ((void (*)())func_8007A590)(D_80046130[D_8007CD24]);
-        func_8007AC4C(1);
-        D_800459DC++;
+        g_diaryWipeWidth = 0xF0;
+        ((void (*)())Zukan_DiaryRequestPage)(g_diaryPages[g_diaryShownDay]);
+        Zukan_DiaryDrawTurning(1);
+        g_menuScreenState++;
         break;
     case 0x15:
-        D_8007CDE8 -= 8;
-        func_8007AC4C(1);
-        if (D_8007CDE8 == 8) {
-            D_800459DC++;
+        g_diaryWipeWidth -= 8;
+        Zukan_DiaryDrawTurning(1);
+        if (g_diaryWipeWidth == 8) {
+            g_menuScreenState++;
         }
         break;
     case 0x16:
-        D_8007CDE8 = 0;
-        func_8007AC4C(0);
-        if (func_80012B10(1) == 0) {
-            func_8007A53C(D_8007CD24);
-            func_8007A5BC();
-            D_800459DC++;
+        g_diaryWipeWidth = 0;
+        Zukan_DiaryDrawTurning(0);
+        if (File_GetAsyncLeft(1) == 0) {
+            Zukan_DiaryLoadDate(g_diaryShownDay);
+            Zukan_DiaryUploadPage();
+            g_menuScreenState++;
         }
         break;
     case 0x17:
-        D_8007CDE8 = 8;
-        func_8007AC4C(0);
-        D_800459DC++;
+        g_diaryWipeWidth = 8;
+        Zukan_DiaryDrawTurning(0);
+        g_menuScreenState++;
         break;
     case 0x18:
-        D_8007CDE8 += 8;
-        func_8007AC4C(1);
-        if (D_8007CDE8 == 0xF0) {
-            D_800459DC = D_8004763C;
+        g_diaryWipeWidth += 8;
+        Zukan_DiaryDrawTurning(1);
+        if (g_diaryWipeWidth == 0xF0) {
+            g_menuScreenState = g_menuNextState;
         }
         break;
     }
     return ret;
 }
 
-void func_8007B670(void) {
-    s32 temp;
+void Zukan_OvlDiaryInit(void) {
+    s32 day;
 
-    func_80017A80();
-    D_8007CFC0 = 0;
-    D_800459DC = 10;
-    D_800237EC = 2;
-    temp = D_80028FA0 - 2;
-    if (temp < 0) {
-        temp = 0;
+    Map_ResetState();
+    g_zukanFrameIndex = 0;
+    g_menuScreenState = 10;
+    g_vsyncWait = 2;
+    day = g_clock - 2;
+    if (day < 0) {
+        day = 0;
     }
-    D_8007CD24 = temp;
-    func_8005DDE8(0, 0x18, 10);
+    g_diaryShownDay = day;
+    Pad_SetRepeat(0, 0x18, 10);
 }
 
-void func_8007B6DC(s32 arg0) {
-    D_8007D030 = D_800258E0;
-    D_800258E0 += arg0 * 0xC;
+void Zukan_AllocIcons(s32 count) {
+    g_bookIcons = g_modeBuffer;
+    g_modeBuffer += count * 0xC;
 }
 
-void func_8007B704(s32 arg0) {
-    func_8005153C(D_8007D030, D_80047EB8, arg0 * 12);
+void Zukan_CopyIcons(s32 count) {
+    memcpy(g_bookIcons, g_menuScreenSprites, count * 12);
 }
 
-void func_8007B73C(void) {
-    s32 temp;
+void Zukan_InsectDrawIcons(void) {
+    s32 isLastPage;
 
-    func_80042AF0(D_8002593C + 4, D_8007D030, 1, D_8007CCA8[2], D_8007CCA8[3], 1);
-    temp = D_8007CCA4 == 8;
-    func_80042AF0(D_8002593C + 4, D_8007D030, 2, D_8007CCA8[4], D_8007CCA8[5], D_8007CCA4 == 0);
-    func_80042AF0(D_8002593C + 4, D_8007D030, 3, D_8007CCA8[6], D_8007CCA8[7], temp);
-    if (D_8003DF90[D_8007CCB8[D_8007CCA4] - 1].unk_02 != 0) {
-        func_80042ABC(D_8002593C + 4, D_8007D030, 0, D_8007CCA8[0], D_8007CCA8[1]);
+    Sprite_DrawEntryBlend(g_ot + 4, g_bookIcons, 1, g_insectBookIconPos[2], g_insectBookIconPos[3], 1);
+    isLastPage = g_insectBookPage == 8;
+    Sprite_DrawEntryBlend(g_ot + 4, g_bookIcons, 2, g_insectBookIconPos[4], g_insectBookIconPos[5], g_insectBookPage == 0);
+    Sprite_DrawEntryBlend(g_ot + 4, g_bookIcons, 3, g_insectBookIconPos[6], g_insectBookIconPos[7], isLastPage);
+    if (g_insectBook[g_insectBookSpecies[g_insectBookPage] - 1].status != 0) {
+        Sprite_DrawEntry(g_ot + 4, g_bookIcons, 0, g_insectBookIconPos[0], g_insectBookIconPos[1]);
     }
 }
 
-void func_8007B86C(s32 arg0) {
-    Struct_8007B86C sp10;
+void Zukan_LoadIconFile(s32 file) {
+    IconFilePlace place;
 
-    sp10.unk_00 = 0x340;
-    sp10.unk_04 = 0x340;
-    sp10.unk_02 = 0;
-    sp10.unk_06 = 0xF0;
-    D_800258E0 = func_8007A2BC(arg0, D_800258E0, &sp10);
+    place.imageX = 0x340;
+    place.clutX = 0x340;
+    place.imageY = 0;
+    place.clutY = 0xF0;
+    g_modeBuffer = Zukan_LoadSpriteFile(file, g_modeBuffer, &place);
 }
 
-void func_8007B8B4(void) {
-    s32 temp;
+void Zukan_InsectLoadPages(void) {
+    s32 buf;
 
-    temp = D_800258E0;
-    D_8007D02C = temp;
-    if (D_80028FC1 >= 0x13) {
-        D_8007CFC8 = 0;
+    buf = g_modeBuffer;
+    g_bookPageTims = buf;
+    if (g_entryClockHour >= 0x13) {
+        g_insectBookDaytime = 0;
     } else {
-        D_8007CFC8 = 1;
+        g_insectBookDaytime = 1;
     }
-    func_800129E0(D_8007CFC8 + 0x89, temp);
-    func_8003FA20(temp);
-    temp = temp + ((func_80012D64(0x89) >> 2) << 2);
-    temp = ((temp + 3) >> 2) << 2;
-    D_8007D028 = temp;
-    func_800129E0(0x87, temp);
-    func_8003FA20(temp);
-    temp = temp + ((func_80012D64(0x87) >> 2) << 2);
-    D_800258E0 = temp;
+    File_Load(g_insectBookDaytime + 0x89, buf);
+    Archive_MakeAbsolute(buf);
+    buf = buf + ((File_GetSize(0x89) >> 2) << 2);
+    buf = ((buf + 3) >> 2) << 2;
+    g_chimeTims = buf;
+    File_Load(0x87, buf);
+    Archive_MakeAbsolute(buf);
+    buf = buf + ((File_GetSize(0x87) >> 2) << 2);
+    g_modeBuffer = buf;
 }
 
-void func_8007B97C(func_8007B97C_t *arg0, s32 arg1) {
-    func_8007B97C_t_2 temp;
+void Zukan_LoadPageTim(ArchiveSlot *archive, s32 page) {
+    BookPagePlace place;
 
-    temp.unk_00 = 0x380;
-    temp.unk_04 = 0x100;
-    temp.unk_02 = 0;
-    temp.unk_06 = 0x10E;
-    arg0 += arg1;
-    func_80014C98(arg0->unk_04, &temp);
+    place.imageX = 0x380;
+    place.clutX = 0x100;
+    place.imageY = 0;
+    place.clutY = 0x10E;
+    archive += page;
+    Tim_LoadAt(archive->offset, &place);
 }
 
-void func_8007B9C4(s32 arg0) {
-    s32 *temp;
-    s32 temp2[2];
+void Zukan_InsectLoadChimeFrame(s32 frame) {
+    s32 *entry;
+    s32 unusedPlace[2];
 
-    temp = (s32 *)(D_8007D028 + 4);
-    temp += arg0 * 2;
-    func_8003E760(*temp, 0x144, 0x163, 0x100, 0xF6);
-    func_8003E760(*temp, 0x144, 0x54, 0x100, 0xF6);
+    entry = (s32 *)(g_chimeTims + 4);
+    entry += frame * 2;
+    Tim_LoadToSync(*entry, 0x144, 0x163, 0x100, 0xF6);
+    Tim_LoadToSync(*entry, 0x144, 0x54, 0x100, 0xF6);
 }
 
-void func_8007BA30(void) {
-    if (D_8007CFC8 != 0) {
-        D_8007CCD0++;
-        if (D_8007CCC4[D_8007CCD4] * 2 < D_8007CCD0) {
-            D_8007CCD0 = 0;
-            D_8007CCD4++;
-            if (D_8007CCD4 >= 12) {
-                D_8007CCD4 = 0;
+void Zukan_InsectAnimateChime(void) {
+    if (g_insectBookDaytime != 0) {
+        g_chimeTimer++;
+        if (g_chimeStepTicks[g_chimeStep] * 2 < g_chimeTimer) {
+            g_chimeTimer = 0;
+            g_chimeStep++;
+            if (g_chimeStep >= 12) {
+                g_chimeStep = 0;
             }
-            D_8007CCD8 = (D_8007CCD8 + 1) & 3;
-            func_8007B9C4(D_8007CCD8);
+            g_chimeFrame = (g_chimeFrame + 1) & 3;
+            Zukan_InsectLoadChimeFrame(g_chimeFrame);
         }
     }
 }
 
-void func_8007BAC0(void) {
-    D_8007CFD8_t *p;
+void Zukan_InsectDrawPage(void) {
+    InsectPagePoly *p;
     u8 *ot;
 
-    ot = D_8002593C;
-    p = &D_8007CFD8[D_80025940];
-    ((u8 *)p)[3] = 9;
-    p->unk_07 = 0x2C;
-    p->unk_04 = 0x80;
-    p->unk_05 = 0x80;
-    p->unk_06 = 0x80;
-    p->unk_0C = 0;
-    p->unk_0D = 0;
-    p->unk_14 = 0xFC;
-    p->unk_15 = 0;
-    p->unk_1C = 0;
-    p->unk_1D = 0xBC;
-    p->unk_24 = 0xFC;
-    p->unk_25 = 0xBC;
-    p->unk_08 = 0x2D;
-    p->unk_0A = 0x17;
-    p->unk_10 = 0x2D + 0xFC;
-    p->unk_12 = 0x17;
-    p->unk_18 = 0x2D;
-    p->unk_1A = 0x17 + 0xBC;
-    p->unk_20 = 0x2D + 0xFC;
-    p->unk_22 = 0x17 + 0xBC;
-    p->unk_16 = 0x8E;
-    p->unk_0E = 0x4390;
-    p->unk_00 = (p->unk_00 & 0xFF000000) | (*(u32 *)(ot + 4) & 0xFFFFFF);
+    ot = g_ot;
+    p = &g_insectBookPagePolys[g_bufferIndex];
+    ((PrimTag *)p)->len = 9;
+    p->code = 0x2C;
+    p->r0 = 0x80;
+    p->g0 = 0x80;
+    p->b0 = 0x80;
+    p->u0 = 0;
+    p->v0 = 0;
+    p->u1 = 0xFC;
+    p->v1 = 0;
+    p->u2 = 0;
+    p->v2 = 0xBC;
+    p->u3 = 0xFC;
+    p->v3 = 0xBC;
+    p->x0 = 0x2D;
+    p->y0 = 0x17;
+    p->x1 = 0x2D + 0xFC;
+    p->y1 = 0x17;
+    p->x2 = 0x2D;
+    p->y2 = 0x17 + 0xBC;
+    p->x3 = 0x2D + 0xFC;
+    p->y3 = 0x17 + 0xBC;
+    p->tpage = 0x8E;
+    p->clut = 0x4390;
+    p->tag = (p->tag & 0xFF000000) | (*(u32 *)(ot + 4) & 0xFFFFFF);
     *(u32 *)(ot + 4) = (*(u32 *)(ot + 4) & 0xFF000000) | ((u32)p & 0xFFFFFF);
 }
 
-void func_8007BBAC(s32 arg0) {
-    func_8007BBAC_t sp10;
-    s16 a;
-    s16 b;
+void Zukan_LoadBookOpenFrame(s32 file) {
+    OpenFramePlace place;
+    s16 imageY;
+    s16 clutShift;
 
-    a = 0;
-    b = 0;
-    if (arg0 & 1) {
-        a = 0x10F;
-        b = 0x100;
+    imageY = 0;
+    clutShift = 0;
+    if (file & 1) {
+        imageY = 0x10F;
+        clutShift = 0x100;
     }
-    sp10.unk_00 = 0x140;
-    sp10.unk_02 = a;
-    sp10.unk_04 = 0x100 - b;
-    sp10.unk_06 = 0xF1;
-    func_8007A2BC(arg0, D_800258E0, &sp10);
+    place.imageX = 0x140;
+    place.imageY = imageY;
+    place.clutX = 0x100 - clutShift;
+    place.clutY = 0xF1;
+    Zukan_LoadSpriteFile(file, g_modeBuffer, &place);
 }
 
-void func_8007BC0C(void) {
-    func_8007C5A4();
+void Zukan_InsectDrawOpenFrame(void) {
+    Zukan_DrawBookOpenFrame();
 }
 
-void func_8007BC2C(void) {
-    func_8007BA30();
-    func_8007B73C();
-    func_8007BAC0();
-    func_8007BC0C();
+void Zukan_InsectDraw(void) {
+    Zukan_InsectAnimateChime();
+    Zukan_InsectDrawIcons();
+    Zukan_InsectDrawPage();
+    Zukan_InsectDrawOpenFrame();
 }
 
-INCLUDE_RODATA("asm/ovl/zukan/nonmatchings/zukan", D_80079D44);
+INCLUDE_RODATA("asm/ovl/zukan/nonmatchings/zukan", g_insectBookExitMap);
 
-s32 func_8007BC64(void) {
-    u16 temp;
-    s32 temp2;
+s32 Zukan_OvlInsectBookUpdate(void) {
+    u16 pad;
+    s32 page;
     s32 ret;
 
-    temp = D_8007276A;
+    pad = g_pad1Repeat;
     ret = 0;
-    switch (D_800459DC) {
+    switch (g_menuScreenState) {
     case 10:
-        D_8007CFC0 = 0;
-        D_8007CCD0 = 0;
-        D_8007CCD4 = 0;
-        D_8007CCD8 = 0;
-        func_8007B6DC(5);
-        func_8007B86C(0x88);
-        func_8007B704(5);
-        func_8007B8B4();
-        func_8007A054();
-        D_800459DC = 11;
+        g_zukanFrameIndex = 0;
+        g_chimeTimer = 0;
+        g_chimeStep = 0;
+        g_chimeFrame = 0;
+        Zukan_AllocIcons(5);
+        Zukan_LoadIconFile(0x88);
+        Zukan_CopyIcons(5);
+        Zukan_InsectLoadPages();
+        Zukan_AllocFrameTables();
+        g_menuScreenState = 11;
         break;
     case 11:
-        func_8007BBAC(D_80028FC1 >= 0x13 ? 0x7A : 0x74);
-        func_8007A07C((D_8007CDF8_t *)D_80047EB8, 0);
-        D_8007CE04 = (s32 *)D_8007CDF8[0];
-        func_80013EA4(1, 0x20);
-        D_800459DC = 20;
+        Zukan_LoadBookOpenFrame(g_entryClockHour >= 0x13 ? 0x7A : 0x74);
+        Zukan_CopyFrameTable((FrameTable *)g_menuScreenSprites, 0);
+        g_zukanFrameTable = (s32 *)g_zukanFrameSlots[0];
+        Fade_Start(1, 0x20);
+        g_menuScreenState = 20;
         break;
     case 20:
-        func_8007C5A4();
-        if (D_80025B54 & 4) {
-            func_8001CF94(0, 0, 6);
-            D_8007CFC0++;
-            D_800459DC = 12;
+        Zukan_DrawBookOpenFrame();
+        if (g_fadeFlags & 4) {
+            Snd_PlaySe(0, 0, 6);
+            g_zukanFrameIndex++;
+            g_menuScreenState = 12;
         }
         break;
     case 12:
-        if (D_80028FC1 >= 0x13) {
-            func_8007BBAC(D_8007CFC0 + 0x7A);
+        if (g_entryClockHour >= 0x13) {
+            Zukan_LoadBookOpenFrame(g_zukanFrameIndex + 0x7A);
         } else {
-            func_8007BBAC(D_8007CFC0 + 0x74);
+            Zukan_LoadBookOpenFrame(g_zukanFrameIndex + 0x74);
         }
-        func_8007A07C((D_8007CDF8_t *)D_80047EB8, D_8007CFC0 % 2);
-        D_8007CE04 = (s32 *)D_8007CDF8[D_8007CFC0 % 2];
-        func_8007C5A4();
-        if (D_8007CFC0 == 5) {
-            D_800459DC = 13;
+        Zukan_CopyFrameTable((FrameTable *)g_menuScreenSprites, g_zukanFrameIndex % 2);
+        g_zukanFrameTable = (s32 *)g_zukanFrameSlots[g_zukanFrameIndex % 2];
+        Zukan_DrawBookOpenFrame();
+        if (g_zukanFrameIndex == 5) {
+            g_menuScreenState = 13;
         } else {
-            D_8007CFC0++;
+            g_zukanFrameIndex++;
         }
         break;
     case 13:
-        func_8007BC0C();
-        D_800459DC++;
+        Zukan_InsectDrawOpenFrame();
+        g_menuScreenState++;
         break;
     case 14:
-        func_8007B97C((func_8007B97C_t *)D_8007D02C, D_8007CCA4);
-        func_8007BC0C();
-        D_800459DC = 7;
+        Zukan_LoadPageTim((ArchiveSlot *)g_bookPageTims, g_insectBookPage);
+        Zukan_InsectDrawOpenFrame();
+        g_menuScreenState = 7;
         break;
     case 5:
-        func_80042C78(D_8002593C + 4, 0x108, 0xB8, 0);
-        if (temp & 0x8000) {
-            D_800459DC = 6;
-            func_8001CF94(0, 0, 1);
-        } else if (temp & 0x20) {
-            func_80013EA4(2, 0x20);
-            func_8001CF94(0, 0, 2);
-            D_800459DC = 99;
+        Menu_DrawCursorSlow(g_ot + 4, 0x108, 0xB8, 0);
+        if (pad & 0x8000) {
+            g_menuScreenState = 6;
+            Snd_PlaySe(0, 0, 1);
+        } else if (pad & 0x20) {
+            Fade_Start(2, 0x20);
+            Snd_PlaySe(0, 0, 2);
+            g_menuScreenState = 99;
         }
-        func_8007BC2C();
+        Zukan_InsectDraw();
         break;
     case 6:
-        if (temp & 0x2000) {
-            func_8001CF94(0, 0, 1);
-            D_800459DC = 5;
-        } else if (temp & 0x8000) {
-            func_8001CF94(0, 0, 1);
-            D_800459DC = 7;
-        } else if (temp & 0x20) {
-            if (D_8007CCA4 != 0) {
-                func_8001CF94(0, 0, 2);
+        if (pad & 0x2000) {
+            Snd_PlaySe(0, 0, 1);
+            g_menuScreenState = 5;
+        } else if (pad & 0x8000) {
+            Snd_PlaySe(0, 0, 1);
+            g_menuScreenState = 7;
+        } else if (pad & 0x20) {
+            if (g_insectBookPage != 0) {
+                Snd_PlaySe(0, 0, 2);
             }
-            temp2 = D_8007CCA4 - 1;
-            if (temp2 < 0) {
-                temp2 = 0;
+            page = g_insectBookPage - 1;
+            if (page < 0) {
+                page = 0;
             }
-            D_8007CCA4 = temp2;
-            func_8007B97C((func_8007B97C_t *)D_8007D02C, D_8007CCA4);
+            g_insectBookPage = page;
+            Zukan_LoadPageTim((ArchiveSlot *)g_bookPageTims, g_insectBookPage);
         }
-        func_80042C78(D_8002593C + 4, 0xA4, 0xD0, 1);
-        func_8007BC2C();
+        Menu_DrawCursorSlow(g_ot + 4, 0xA4, 0xD0, 1);
+        Zukan_InsectDraw();
         break;
     case 7:
-        if (temp & 0x2000) {
-            func_8001CF94(0, 0, 1);
-            D_800459DC = 6;
-        } else if (temp & 0x20) {
-            if (D_8007CCA4 != 8) {
-                func_8001CF94(0, 0, 2);
+        if (pad & 0x2000) {
+            Snd_PlaySe(0, 0, 1);
+            g_menuScreenState = 6;
+        } else if (pad & 0x20) {
+            if (g_insectBookPage != 8) {
+                Snd_PlaySe(0, 0, 2);
             }
-            temp2 = D_8007CCA4 + 1;
-            if (temp2 >= 9) {
-                temp2 = 8;
+            page = g_insectBookPage + 1;
+            if (page >= 9) {
+                page = 8;
             }
-            D_8007CCA4 = temp2;
-            func_8007B97C((func_8007B97C_t *)D_8007D02C, D_8007CCA4);
+            g_insectBookPage = page;
+            Zukan_LoadPageTim((ArchiveSlot *)g_bookPageTims, g_insectBookPage);
         }
-        func_80042C78(D_8002593C + 4, 0x74, 0xD0, 1);
-        func_8007BC2C();
+        Menu_DrawCursorSlow(g_ot + 4, 0x74, 0xD0, 1);
+        Zukan_InsectDraw();
         break;
     case 99:
-        func_8007BC2C();
-        if (D_80025B54 & 8) {
-            D_800459DC = 100;
+        Zukan_InsectDraw();
+        if (g_fadeFlags & 8) {
+            g_menuScreenState = 100;
         }
         break;
     case 100:
         ret = 1;
-        func_80014E60(D_800258E0);
-        func_80011A98(D_800237E5);
-        func_80017DB0(D_80079D44);
+        Tim_LoadSubTim(g_modeBuffer);
+        Game_SetMode(g_prevMode);
+        Map_Enter(g_insectBookExitMap);
         break;
     }
-    if (D_800459DC != 5 && (temp & 0x40) && (u32)(D_800459DC - 5) < 3) {
-        func_8001CF94(0, 0, 2);
-        D_800459DC = 5;
+    if (g_menuScreenState != 5 && (pad & 0x40) && (u32)(g_menuScreenState - 5) < 3) {
+        Snd_PlaySe(0, 0, 2);
+        g_menuScreenState = 5;
     }
     return ret;
 }
 
-void func_8007C148(void) {
-    D_800459DC = 0xA;
-    D_800237EC = 0;
-    func_80037F70();
-    func_8005DDE8(0, 0x18, 0xA);
+void Zukan_OvlInsectBookInit(void) {
+    g_menuScreenState = 0xA;
+    g_vsyncWait = 0;
+    Insect_UpdateRecords();
+    Pad_SetRepeat(0, 0x18, 0xA);
 }
 
-s32 func_8007C188(void) {
-    u8 n = D_8003E094;
-    s32 r;
+s32 Zukan_KiteGetTier(void) {
+    u8 flown = g_kitesFlown;
+    s32 tier;
 
-    if (n == 0) {
-        r = 0;
-    } else if (n < 7) {
-        r = 1;
-    } else if (n < 31) {
-        r = 2;
-    } else if (n < 127) {
-        r = 3;
+    /* numeric thresholds on the flown bits: 1, 7, 31, 127 are kites 0, 0-2, 0-4, 0-6 flown in order */
+    if (flown == 0) {
+        tier = 0;
+    } else if (flown < 7) {
+        tier = 1;
+    } else if (flown < 31) {
+        tier = 2;
+    } else if (flown < 127) {
+        tier = 3;
     } else {
-        r = 4;
+        tier = 4;
     }
-    return r;
+    return tier;
 }
 
-void func_8007C1D0(void) {
-    s32 temp_s0;
-    s32 temp_s2;
+void Zukan_KiteDrawIcons(void) {
+    s32 isLastPage;
+    s32 isFirstPage;
 
-    temp_s0 = D_8007CCEC == 7;
-    temp_s2 = D_8007CCEC == 0;
-    func_80042AF0(D_8002593C + 4, D_8007D030, 0, D_8007CCDC[0], D_8007CCDC[1], 1);
-    func_80042AF0(D_8002593C + 4, D_8007D030, 1, D_8007CCDC[2], D_8007CCDC[3], temp_s0);
-    func_80042AF0(D_8002593C + 4, D_8007D030, 2, D_8007CCDC[4], D_8007CCDC[5], temp_s2);
+    isLastPage = g_kiteBookPage == 7;
+    isFirstPage = g_kiteBookPage == 0;
+    Sprite_DrawEntryBlend(g_ot + 4, g_bookIcons, 0, g_kiteBookIconPos[0], g_kiteBookIconPos[1], 1);
+    Sprite_DrawEntryBlend(g_ot + 4, g_bookIcons, 1, g_kiteBookIconPos[2], g_kiteBookIconPos[3], isLastPage);
+    Sprite_DrawEntryBlend(g_ot + 4, g_bookIcons, 2, g_kiteBookIconPos[4], g_kiteBookIconPos[5], isFirstPage);
 }
 
-void func_8007C2A0(void) {
-    D_8007D03C = 0;
-    if (D_80035E48[0xF4] != 0 && D_80047EC0[D_8007CCEC] == 0) {
-        if ((D_8007CCEC + 1) >> 1 == func_8007C188() && D_80035E48[0x51] != D_8007CCEC) {
-            D_8007D03C = 1;
+void Zukan_KiteCheckPickable(void) {
+    g_kiteBookPickable = 0;
+    if (g_eventVars[0xF4] != 0 && g_kitesOwned[g_kiteBookPage] == 0) {
+        if ((g_kiteBookPage + 1) >> 1 == Zukan_KiteGetTier() && g_eventVars[0x51] != g_kiteBookPage) {
+            g_kiteBookPickable = 1;
         }
     }
 }
 
-void func_8007C338(void) {
-    if (D_8007D03C != 0) {
-        func_80042AF0(D_8002593C + 4, D_8007D030, 6, 0x28, 0xC0, 1);
+void Zukan_KiteDrawPickIcon(void) {
+    if (g_kiteBookPickable != 0) {
+        Sprite_DrawEntryBlend(g_ot + 4, g_bookIcons, 6, 0x28, 0xC0, 1);
     }
 }
 
-void func_8007C38C(void) {
-    if (D_80047EC0[D_8007CCEC] & 1) {
-        func_80042ABC(D_8002593C + 4, D_8007D030, 4, 0x2C, 0x1A);
+void Zukan_KiteDrawOwnedMark(void) {
+    if (g_kitesOwned[g_kiteBookPage] & 1) {
+        Sprite_DrawEntry(g_ot + 4, g_bookIcons, 4, 0x2C, 0x1A);
     }
 }
 
-void func_8007C3F0(void) {
-    if ((D_8003E094 >> D_8007CCEC) & 1) {
-        func_80042ABC(D_8002593C + 4, D_8007D030, 5, 0x2C, 0x32);
+void Zukan_KiteDrawFlownMark(void) {
+    if ((g_kitesFlown >> g_kiteBookPage) & 1) {
+        Sprite_DrawEntry(g_ot + 4, g_bookIcons, 5, 0x2C, 0x32);
     }
 }
 
-void func_8007C44C(void) {
-    s32 temp;
+void Zukan_KiteLoadPages(void) {
+    s32 buf;
 
-    temp = D_800258E0;
-    D_8007D02C = temp;
-    func_800129E0(0x104, temp);
-    func_8003FA20(temp);
-    temp += (func_80012D64(0x89) >> 2) << 2;
-    temp = ((temp + 3) >> 2) << 2;
-    D_800258E0 = temp;
+    buf = g_modeBuffer;
+    g_bookPageTims = buf;
+    File_Load(0x104, buf);
+    Archive_MakeAbsolute(buf);
+    /* sized with MZKAN0.BIN (0x89), the insect book's page file, not TZKAN.BIN (0x104) */
+    buf += (File_GetSize(0x89) >> 2) << 2;
+    buf = ((buf + 3) >> 2) << 2;
+    g_modeBuffer = buf;
 }
 
-void func_8007C4B8(void) {
-    D_8007D048_t *p;
+void Zukan_KiteDrawPage(void) {
+    KitePagePoly *p;
     u8 *ot;
 
-    ot = D_8002593C;
-    p = &D_8007D048[D_80025940];
-    ((u8 *)p)[3] = 9;
-    p->unk_07 = 0x2C;
-    p->unk_04 = 0x80;
-    p->unk_05 = 0x80;
-    p->unk_06 = 0x80;
-    p->unk_0C = 0;
-    p->unk_0D = 0;
-    p->unk_14 = 0xF4;
-    p->unk_15 = 0;
-    p->unk_1C = 0;
-    p->unk_1D = 0xBA;
-    p->unk_24 = 0xF4;
-    p->unk_25 = 0xBA;
-    p->unk_08 = 0x26;
-    p->unk_0A = 0x17;
-    p->unk_10 = 0x11A;
-    p->unk_12 = 0x17;
-    p->unk_18 = 0x26;
-    p->unk_1A = 0xD1;
-    p->unk_20 = 0x11A;
-    p->unk_22 = 0xD1;
-    p->unk_16 = 0x8E;
-    p->unk_0E = 0x4390;
-    p->unk_00 = (p->unk_00 & 0xFF000000) | (*(u32 *)(ot + 4) & 0xFFFFFF);
+    ot = g_ot;
+    p = &g_kiteBookPagePolys[g_bufferIndex];
+    ((PrimTag *)p)->len = 9;
+    p->code = 0x2C;
+    p->r0 = 0x80;
+    p->g0 = 0x80;
+    p->b0 = 0x80;
+    p->u0 = 0;
+    p->v0 = 0;
+    p->u1 = 0xF4;
+    p->v1 = 0;
+    p->u2 = 0;
+    p->v2 = 0xBA;
+    p->u3 = 0xF4;
+    p->v3 = 0xBA;
+    p->x0 = 0x26;
+    p->y0 = 0x17;
+    p->x1 = 0x11A;
+    p->y1 = 0x17;
+    p->x2 = 0x26;
+    p->y2 = 0xD1;
+    p->x3 = 0x11A;
+    p->y3 = 0xD1;
+    p->tpage = 0x8E;
+    p->clut = 0x4390;
+    p->tag = (p->tag & 0xFF000000) | (*(u32 *)(ot + 4) & 0xFFFFFF);
     *(u32 *)(ot + 4) = (*(u32 *)(ot + 4) & 0xFF000000) | ((u32)p & 0xFFFFFF);
 }
 
-void func_8007C5A4(void) {
+void Zukan_DrawBookOpenFrame(void) {
     s32 i;
 
-    for (i = 0; i < *D_8007CE04; i++) {
-        func_80042ABC(D_8002593C + 8, D_8007CE04, i, D_8007CE08[i].unk_04 * 2, D_8007CE08[i].unk_06);
+    for (i = 0; i < *g_zukanFrameTable; i++) {
+        Sprite_DrawEntry(g_ot + 8, g_zukanFrameTable, i, g_zukanFramePieces[i].u * 2, g_zukanFramePieces[i].v);
     }
 }
 
-void func_8007C640(void) {
-    func_8007C2A0();
-    func_8007C338();
-    func_8007C38C();
-    func_8007C3F0();
-    func_8007C1D0();
-    func_8007C4B8();
-    func_8007C5A4();
+void Zukan_KiteDraw(void) {
+    Zukan_KiteCheckPickable();
+    Zukan_KiteDrawPickIcon();
+    Zukan_KiteDrawOwnedMark();
+    Zukan_KiteDrawFlownMark();
+    Zukan_KiteDrawIcons();
+    Zukan_KiteDrawPage();
+    Zukan_DrawBookOpenFrame();
 }
 
-INCLUDE_RODATA("asm/ovl/zukan/nonmatchings/zukan", D_80079ECC);
+INCLUDE_RODATA("asm/ovl/zukan/nonmatchings/zukan", g_kiteBookExitMap);
 
-s32 func_8007C690(void) {
+s32 Zukan_OvlKiteBookUpdate(void) {
     u16 pad;
     s32 ret;
-    s32 v;
+    s32 page;
 
-    pad = D_8007276A;
+    pad = g_pad1Repeat;
     ret = 0;
-    switch (D_800459DC) {
+    switch (g_menuScreenState) {
     case 0xA:
-        func_8007B6DC(7);
-        func_8007B86C(0x103);
-        func_8007B704(8);
-        func_8007A054();
-        func_8007C44C();
-        D_8007CFC0 = 0;
-        func_80013EA4(1, 0x20);
-        D_800459DC = 0xB;
+        Zukan_AllocIcons(7);
+        Zukan_LoadIconFile(0x103);
+        Zukan_CopyIcons(8);
+        Zukan_AllocFrameTables();
+        Zukan_KiteLoadPages();
+        g_zukanFrameIndex = 0;
+        Fade_Start(1, 0x20);
+        g_menuScreenState = 0xB;
         break;
     case 0xB:
-        func_8007BBAC(D_80028FC1 >= 0x13 ? 0xFD : 0xF7);
-        func_8007A07C((D_8007CDF8_t *)D_80047EB8, 0);
-        D_8007CE04 = (s32 *)D_8007CDF8[0];
-        func_80013EA4(1, 0x20);
-        D_800459DC = 0x14;
+        Zukan_LoadBookOpenFrame(g_entryClockHour >= 0x13 ? 0xFD : 0xF7);
+        Zukan_CopyFrameTable((FrameTable *)g_menuScreenSprites, 0);
+        g_zukanFrameTable = (s32 *)g_zukanFrameSlots[0];
+        Fade_Start(1, 0x20);
+        g_menuScreenState = 0x14;
         break;
     case 0x14:
-        func_8007C5A4();
-        if (D_80025B54 & 4) {
-            func_8001CF94(0, 0, 6);
-            D_8007CFC0++;
-            D_800459DC = 0xC;
+        Zukan_DrawBookOpenFrame();
+        if (g_fadeFlags & 4) {
+            Snd_PlaySe(0, 0, 6);
+            g_zukanFrameIndex++;
+            g_menuScreenState = 0xC;
         }
         break;
     case 0xC:
-        if (D_80028FC1 >= 0x13) {
-            func_8007BBAC(D_8007CFC0 + 0xFD);
+        if (g_entryClockHour >= 0x13) {
+            Zukan_LoadBookOpenFrame(g_zukanFrameIndex + 0xFD);
         } else {
-            func_8007BBAC(D_8007CFC0 + 0xF7);
+            Zukan_LoadBookOpenFrame(g_zukanFrameIndex + 0xF7);
         }
-        func_8007A07C((D_8007CDF8_t *)D_80047EB8, D_8007CFC0 % 2);
-        D_8007CE04 = (s32 *)D_8007CDF8[D_8007CFC0 % 2];
-        func_8007C5A4();
-        if (D_8007CFC0 == 5) {
-            D_800459DC = 0xD;
+        Zukan_CopyFrameTable((FrameTable *)g_menuScreenSprites, g_zukanFrameIndex % 2);
+        g_zukanFrameTable = (s32 *)g_zukanFrameSlots[g_zukanFrameIndex % 2];
+        Zukan_DrawBookOpenFrame();
+        if (g_zukanFrameIndex == 5) {
+            g_menuScreenState = 0xD;
         } else {
-            D_8007CFC0++;
+            g_zukanFrameIndex++;
         }
         break;
     case 0xD:
-        func_8007C5A4();
-        D_800459DC++;
+        Zukan_DrawBookOpenFrame();
+        g_menuScreenState++;
         break;
     case 0xE:
-        func_8007B97C((func_8007B97C_t *)D_8007D02C, D_8007CCEC);
-        func_8007C5A4();
-        D_800459DC = 7;
+        Zukan_LoadPageTim((ArchiveSlot *)g_bookPageTims, g_kiteBookPage);
+        Zukan_DrawBookOpenFrame();
+        g_menuScreenState = 7;
         break;
     case 5:
-        func_80042C78(D_8002593C + 4, 0x108, 0xB8, 0);
+        Menu_DrawCursorSlow(g_ot + 4, 0x108, 0xB8, 0);
         if (pad & 0x8000) {
-            func_8001CF94(0, 0, 1);
-            D_800459DC = 6;
+            Snd_PlaySe(0, 0, 1);
+            g_menuScreenState = 6;
         } else if (pad & 0x20) {
-            func_80013EA4(2, 0x20);
-            func_8001CF94(0, 0, 2);
-            D_800459DC = 0x63;
+            Fade_Start(2, 0x20);
+            Snd_PlaySe(0, 0, 2);
+            g_menuScreenState = 0x63;
         }
-        func_8007C640();
+        Zukan_KiteDraw();
         break;
     case 6:
         if (pad & 0x2000) {
-            func_8001CF94(0, 0, 1);
-            D_800459DC = 5;
+            Snd_PlaySe(0, 0, 1);
+            g_menuScreenState = 5;
         } else if (pad & 0x8000) {
-            func_8001CF94(0, 0, 1);
-            D_800459DC = 7;
+            Snd_PlaySe(0, 0, 1);
+            g_menuScreenState = 7;
         } else if (pad & 0x20) {
-            if (D_8007CCEC != 0) {
-                func_8001CF94(0, 0, 2);
+            if (g_kiteBookPage != 0) {
+                Snd_PlaySe(0, 0, 2);
             }
-            v = D_8007CCEC - 1;
-            if (v < 0) {
-                v = 0;
+            page = g_kiteBookPage - 1;
+            if (page < 0) {
+                page = 0;
             }
-            D_8007CCEC = v;
-            func_8007B97C((func_8007B97C_t *)D_8007D02C, D_8007CCEC);
+            g_kiteBookPage = page;
+            Zukan_LoadPageTim((ArchiveSlot *)g_bookPageTims, g_kiteBookPage);
         }
-        func_80042C78(D_8002593C + 4, 0x9C, 0xD0, 1);
-        func_8007C640();
+        Menu_DrawCursorSlow(g_ot + 4, 0x9C, 0xD0, 1);
+        Zukan_KiteDraw();
         break;
     case 7:
         if (pad & 0x2000) {
-            func_8001CF94(0, 0, 1);
-            D_800459DC = 6;
+            Snd_PlaySe(0, 0, 1);
+            g_menuScreenState = 6;
         } else if (pad & 0x20) {
-            if (D_8007CCEC != 7) {
-                func_8001CF94(0, 0, 2);
+            if (g_kiteBookPage != 7) {
+                Snd_PlaySe(0, 0, 2);
             }
-            v = D_8007CCEC + 1;
-            if (v >= 8) {
-                v = 7;
+            page = g_kiteBookPage + 1;
+            if (page >= 8) {
+                page = 7;
             }
-            D_8007CCEC = v;
-            func_8007B97C((func_8007B97C_t *)D_8007D02C, D_8007CCEC);
-        } else if ((pad & 0x8000) && D_8007D03C != 0) {
-            func_8001CF94(0, 0, 1);
-            D_800459DC = 8;
+            g_kiteBookPage = page;
+            Zukan_LoadPageTim((ArchiveSlot *)g_bookPageTims, g_kiteBookPage);
+        } else if ((pad & 0x8000) && g_kiteBookPickable != 0) {
+            Snd_PlaySe(0, 0, 1);
+            g_menuScreenState = 8;
         }
-        func_80042C78(D_8002593C + 4, 0x6C, 0xD0, 1);
-        func_8007C640();
+        Menu_DrawCursorSlow(g_ot + 4, 0x6C, 0xD0, 1);
+        Zukan_KiteDraw();
         break;
     case 8:
-        func_80042C78(D_8002593C + 4, 0x18, 0xC8, 1);
+        Menu_DrawCursorSlow(g_ot + 4, 0x18, 0xC8, 1);
         if (pad & 0x2000) {
-            func_8001CF94(0, 0, 1);
-            D_800459DC = 7;
+            Snd_PlaySe(0, 0, 1);
+            g_menuScreenState = 7;
         } else if (pad & 0x20) {
-            func_8001CF94(0, 0, 2);
-            D_80035E48[0xF6] = 2;
-            D_80035E48[0x51] = D_8007CCEC;
-            D_800459DC = 5;
+            Snd_PlaySe(0, 0, 2);
+            g_eventVars[0xF6] = 2;
+            g_eventVars[0x51] = g_kiteBookPage;
+            g_menuScreenState = 5;
         }
-        func_80042ABC(D_8002593C + 4, D_8007D030, 3, D_8007CCDC[6], D_8007CCDC[7]);
-        func_8007C640();
+        Sprite_DrawEntry(g_ot + 4, g_bookIcons, 3, g_kiteBookIconPos[6], g_kiteBookIconPos[7]);
+        Zukan_KiteDraw();
         break;
     case 0x63:
-        func_8007C640();
-        if (D_80025B54 & 8) {
-            D_800459DC++;
+        Zukan_KiteDraw();
+        if (g_fadeFlags & 8) {
+            g_menuScreenState++;
         }
         break;
     case 0x64:
         ret = 1;
-        func_80014E60(D_800258E0);
-        func_80011A98(D_800237E5);
-        func_80017DB0(D_80079ECC);
+        Tim_LoadSubTim(g_modeBuffer);
+        Game_SetMode(g_prevMode);
+        Map_Enter(g_kiteBookExitMap);
         break;
     }
-    if (D_800459DC != 5 && (pad & 0x40) && (u32)(D_800459DC - 5) < 3) {
-        func_8001CF94(0, 0, 2);
-        D_800459DC = 5;
+    if (g_menuScreenState != 5 && (pad & 0x40) && (u32)(g_menuScreenState - 5) < 3) {
+        Snd_PlaySe(0, 0, 2);
+        g_menuScreenState = 5;
     }
     return ret;
 }
 
-void func_8007CC4C(void) {
-    D_800459DC = 10;
-    D_800237EC = 0;
-    func_8005DDE8(0, 0x18, 10);
+void Zukan_OvlKiteBookInit(void) {
+    g_menuScreenState = 10;
+    g_vsyncWait = 0;
+    Pad_SetRepeat(0, 0x18, 10);
 }

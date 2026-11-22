@@ -1,2779 +1,2712 @@
 #include "common.h"
 #include "gte.h"
+#include "insect.h"
+#include "gfx.h"
+#include "actor.h"
+#include "map.h"
 
 typedef struct {
-    s32 unk_00[3];
+    s32 start[3];
     u8 pad_0C[0x14];
-    s32 unk_20[3];
+    s32 target[3];
     u8 pad_2C[4];
-    s32 unk_30[3];
+    s32 delta[3];
     u8 pad_3C[0x14];
-    s16 unk_50;
+    s16 frame;
     u8 pad_52[2];
-    s16 unk_54;
-} func_80044AE0_t;
-extern u8 D_80045B04[];
-typedef struct { s16 unk_00, unk_02, unk_04, unk_06; } RECT;
-void func_80014C98(s32, RECT *);
-typedef struct { u8 unk_00; u8 pad_01[11]; } D_80045A10_t;
+    s16 active;
+} CageTurnDelta;
+extern u8 g_rareSpeciesNo[];
+typedef struct { s16 x, y, w, h; } RECT;
+void Tim_LoadAt(s32, RECT *);
 void *memset(void *, s32, u32);
-extern D_80045A10_t D_80045A10[];
-typedef struct { s32 unk_00, unk_04, unk_08; s32 pad_0C; } VECTOR;
+extern InsectRecord g_insectCage[];
 void ScaleMatrix(void *, VECTOR *);
-extern s32 D_80026B80;
-extern s32 D_800460D4;
-void func_8003F660(void);
-void func_8003F260(void);
-s32 func_8003F724(void);
-void func_8002BCAC();
-void func_80045558(s32 arg0, s32 arg1);
-void func_800407F0(s32 arg0);
-void func_8003FEA4(void);
-extern s32 D_80047638;
-void func_8003E900(void);
-extern s32 D_80047630;
-void func_80042B64(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-s32 func_8003E608(u8 *arg0);
-void func_80022C38();
-void func_800402D8(s32 arg0, u16 arg1, u16 arg2, u16 arg3, s32 arg4);
-void func_800400F8(u32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
-void func_8003E828(void);
-void func_8003EE5C();
-void func_8003EDF0(void);
-extern u8 D_80045B10[];
+extern s32 g_camera;
+extern s32 g_cageSizeDivisor;
+void Cage_DrawScene(void);
+void Cage_Init(void);
+s32 Cage_Update(void);
+void Text_SetLight();
+void Menu_DrawFieldShot(s32 step, s32 steps);
+void Insect_SetupViewModel(s32 modelData);
+void Cage_DrawInfo(void);
+extern s32 g_cageUnusedInfoFlag;
+void Cage_ButtonsInput(void);
+extern s32 g_cageUnusedButtonsFlag;
+void Menu_DrawCursor(s32 ot, s32 x, s32 y, s32 pointRight, s32 speedShift);
+s32 Debug_CenterColumn(u8 *str);
+void Debug_PrintCell();
+void Text_DrawNumber(s32 value, u16 x, u16 y, u16 digits, s32 palette);
+void Text_DrawNumberShaded(u32 value, s32 x, s32 y, s32 digits, s32 palette, s32 shade);
+void Cage_MoveCursor(void);
+void Cage_ShowInfo();
+void Cage_BackInput(void);
+extern u8 g_sumoSpeciesNo[];
 void printf();
-void func_80015DA4();
-extern s32 D_800258E0;
-extern char D_8003E518[];
-extern s32 D_800459DC;
-extern u8 D_80047E18;
-extern u8 D_80047E28[];
-extern s16 D_80045E58[];
-extern s16 D_800478F0[];
+void Camera_Reset();
+extern s32 g_modeBuffer;
+extern char g_cageStartMemFormat[];
+extern s32 g_menuScreenState;
+extern u8 g_belongingsCursor;
+extern u8 g_belongingsItems[];
+extern s16 g_cageCameraAngles[];
+extern s16 g_cageTurn[];
 void ScaleMatrix();
-void func_800437F4(u16 *arg0, s32 *arg1, s32 arg2);
-extern char D_80046364[];
-extern char D_8004636C[];
-extern s32 D_80047FA4;
-void func_80037F70();
-void func_80040BB0(s32 arg0, u8 *arg1);
-extern s32 D_80045A0C;
-extern u8 D_80046F18;
-extern u8 D_8003E0B0[];
-void func_800129E0();
-void func_8003FA20();
-extern s32 D_80047E4C;
-extern s32 D_80047E54;
+void Text_DrawGlyphLine(u16 *glyphs, s32 *x, s32 y);
+extern char g_textTackle[];
+extern char g_textSummerCatch[];
+extern s32 g_fishCaughtMask;
+void Insect_UpdateRecords();
+void Cage_PutRecord(s32 slot, u8 *record);
+extern s32 g_cagePicked;
+extern u8 g_newCageInsect;
+extern u8 g_fishRecords[];
+void File_Load();
+void Archive_MakeAbsolute();
+extern s32 g_belongingsPictureFile;
+extern s32 g_menuScreenPictures;
 typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-} func_800400B0_t;
+    s16 x;
+    s16 y;
+    s16 w;
+    s16 h;
+} ClutStoreRect;
 void StoreImage();
-extern u32 D_80047A00[];
+extern u32 g_unusedClutCopy[];
 typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-} func_80042ABC_t;
-void func_80042A10(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+    s16 index;
+    s16 x;
+    s16 y;
+    s16 unused06;
+} EntryPlace;
+void Sprite_DrawEntryPlace(s32 ot, s32 table, s32 place, s32 semiTrans);
 typedef struct {
-    s32 unk_00;
-    s32 unk_04;
-    s32 unk_08;
-    s32 unk_0C;
-} Struct_80045284;
+    s32 x;
+    s32 y;
+    s32 z;
+    s32 pad;
+} ShadowScale;
 typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-    u8 unk_02;
-} func_80042A10_s;
-void func_800428CC(s32 arg0, u8 *arg1, s16 *arg2, s32 arg3, s32 arg4);
-extern func_80042A10_s D_80046150;
+    u8 r;
+    u8 g;
+    u8 b;
+} SpriteShade;
+void Sprite_DrawEntryEx(s32 ot, u8 *table, s16 *place, s32 semiTrans, s32 abr);
+extern SpriteShade g_spriteShade;
 typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-} func_80042B28_t;
-extern char D_8004637C[];
-extern char D_80046384[];
-extern char D_80046390[];
+    s16 index;
+    s16 x;
+    s16 y;
+    s16 unused06;
+} EntryPlaceShaded;
+extern char g_textIwana[];
+extern char g_textRainbowTrout[];
+extern char g_textYamame[];
 typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-} Struct_80042AF0;
+    s16 index;
+    s16 x;
+    s16 y;
+    s16 unused06;
+} EntryPlaceBlend;
 typedef struct {
-    s32 unk_00;
-    s32 unk_04;
-    s32 unk_08;
+    s32 startX;
+    s32 startY;
+    s32 startZ;
     u8 pad_0C[0x14];
-    s32 unk_20;
-    s32 unk_24;
-    s32 unk_28;
+    s32 targetX;
+    s32 targetY;
+    s32 targetZ;
     u8 pad_2C[4];
-    s32 unk_30;
-    s32 unk_34;
-    s32 unk_38;
+    s32 deltaX;
+    s32 deltaY;
+    s32 deltaZ;
     u8 pad_3C[0x14];
-    s16 unk_50;
+    s16 frame;
     u8 pad_52[2];
-    s16 unk_54;
-} Struct_80044DE0;
+    s16 active;
+} UnusedMoveSetup;
 typedef struct {
-    s32 unk_00;
-    s32 unk_04;
-    s32 unk_08;
-} Struct_80044C1C_V;
+    s32 x;
+    s32 y;
+    s32 z;
+} Angles3;
 typedef struct {
-    Struct_80044C1C_V unk_00;
+    Angles3 start;
     u8 pad_0C[4];
-    Struct_80044C1C_V unk_10;
+    Angles3 now;
     u8 pad_1C[4];
-    s32 unk_20;
-    s32 unk_24;
-    s32 unk_28;
+    s32 targetX;
+    s32 targetY;
+    s32 targetZ;
     u8 pad_2C[0x26];
-    s16 unk_52;
-} Struct_80044C1C;
-void func_80044AE0(func_80044AE0_t *arg0);
+    s16 frames;
+} CageTurnSetup;
+void Cage_SetTurnDelta(CageTurnDelta *turn);
 typedef struct {
-    s32 unk_00;
-    s32 unk_04;
-    s32 unk_08;
+    s32 startX;
+    s32 startY;
+    s32 startZ;
     u8 pad_0C[4];
-    s32 unk_10;
-    s32 unk_14;
-    s32 unk_18;
+    s32 nowX;
+    s32 nowY;
+    s32 nowZ;
     u8 pad_1C[4];
-    s32 unk_20;
-    s32 unk_24;
-    s32 unk_28;
+    s32 targetX;
+    s32 targetY;
+    s32 targetZ;
     u8 pad_2C[4];
-    s32 unk_30;
-    s32 unk_34;
-    s32 unk_38;
+    s32 deltaX;
+    s32 deltaY;
+    s32 deltaZ;
     u8 pad_3C[4];
-    s32 unk_40;
-    s32 unk_44;
-    s32 unk_48;
+    s32 offsetX;
+    s32 offsetY;
+    s32 offsetZ;
     u8 pad_4C[4];
-    s16 unk_50;
-    s16 unk_52;
-    s16 unk_54;
-} func_80044940_t;
-void func_80044940(func_80044940_t *arg0);
-extern u8 D_80045A08;
-extern u8 D_80045A09;
-void func_8002BA2C();
-extern u8 D_80045B1C[];
-extern u8 D_80045B20[];
-void func_80040690(s32 arg0, u8 *arg1);
-void func_80042ABC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-extern s32 D_8002593C;
-extern s32 D_80046978;
-extern s32 D_800477E0;
-extern s32 D_80045B30;
-extern s32 D_80047C00;
-extern u8 D_80035E6A;
-extern s32 D_80047750;
-extern s32 D_80048014;
-void func_80041E74(void);
-void func_8005DDE8();
-void func_80042B28(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-extern s32 D_80045B2C;
-extern s32 D_80045B28;
+    s16 frame;
+    s16 frames;
+    s16 active;
+} CageTurn;
+void Cage_StepTurn(CageTurn *turn);
+extern u8 g_cageCursor;
+extern u8 g_cageTarget;
+void Text_DrawGlyph();
+extern u8 g_femaleSpeciesNo[];
+extern u8 g_maleSpeciesNo[];
+void Cage_LoadSlotModel(s32 slot, u8 *species);
+void Sprite_DrawEntry(s32 ot, s32 table, s32 index, s32 x, s32 y);
+extern s32 g_ot;
+extern s32 g_cageCanTakeOut;
+extern s32 g_cageSprites;
+extern s32 g_newMarkFrame;
+extern s32 g_markFrameCounter;
+extern u8 g_eventVar22;
+extern s32 g_menuScreenResult;
+extern s32 g_menuCursor;
+void Menu_KitesLoad(void);
+void Pad_SetRepeat();
+void Sprite_DrawEntryShaded(s32 ot, s32 table, s32 index, s32 x, s32 y);
+extern s32 g_bigMarkShadedFrame;
+extern s32 g_bigMarkFrame;
 typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-} func_80045494_t;
-void func_80042380(void);
-void func_80042108(s32 arg0);
-void func_80041FE4(void);
-void func_80041464(void);
-extern u8 D_80047EA8[];
-extern s32 D_80045B38;
-extern s32 D_80045B34;
-void func_8003EB14(void);
-void func_80011A98();
-void func_800414F0(void);
-extern u8 D_800237E5;
-extern void (*D_800459B0[])();
-extern u8 D_80048010;
-extern u8 D_80045DD8;
-extern u8 D_80045DD9;
-extern u8 D_80045DDA;
-extern u8 D_80047EC8;
-extern s32 D_80047ECC;
-extern s32 D_80047ED0;
-extern s16 D_80047F4C;
-void func_8002EB30();
-void func_800427F0(void);
-void func_80042C98(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern u16 D_80072766;
-void func_8001CF94();
-void func_8003FE24();
-extern s32 D_80046108;
-extern s32 D_80047FE8;
-s32 func_8003F930(s32 arg0);
-extern s32 D_80045B24;
-void func_80043864();
-extern char D_800462C8[];
-extern char D_800462E4[];
-extern char D_80046314[];
-extern char D_80046334[];
+    s16 x;
+    s16 y;
+} ScreenPoint;
+void Menu_KitesInput(void);
+void Menu_KitesDrawPicture(s32 kite);
+void Menu_KitesDraw(void);
+void Menu_DrawBackdrop(void);
+extern u8 g_kiteMenuList[];
+extern s32 g_crownMarkShadedFrame;
+extern s32 g_crownMarkFrame;
+void Cage_Draw(void);
+void Game_SetMode();
+void Cage_DrawBackground(void);
+extern u8 g_prevMode;
+extern void (*g_cageStateFuncs[])();
+extern u8 g_cageBrowse;
+extern u8 g_fieldMenuPendingInit;
+extern u8 g_deskRow;
+extern u8 g_deskSavedRow;
+extern u8 g_deskLabelDelay;
+extern s32 g_fieldMenuScreen;
+extern s32 g_deskPrevRow;
+extern s16 g_cursorBobPhase;
+void Text_ResetBand();
+void Menu_SetDeskCamera(void);
+void Menu_DrawCursorFast(s32 ot, s32 x, s32 y, s32 pointRight);
+extern u16 g_pad1Pressed;
+void Snd_PlaySe();
+void Cage_DrawButtons();
+extern s32 g_menuClosing;
+extern s32 g_transitionStep;
+s32 Insect_IsRare(s32 species);
+extern s32 g_rareMarkFrame;
+void Text_DrawGlyphLines();
+extern char g_textLureBait[];
+extern char g_textLureFloat[];
+extern char g_textLureFly[];
+extern char g_textLureSpecialFly[];
 typedef struct {
     u8 pad_00[0x10];
-    s16 unk_10;
-    s16 unk_12;
-    s16 unk_14;
-    s16 unk_16;
-} D_80045B48_t;
-extern D_80045B48_t D_80045B48;
-extern s32 D_80047EB8;
-void func_8004534C(s16 arg0);
-void func_80015900();
-void func_80015A24();
-s32 func_80015DE4();
-extern s32 D_800258F0;
-extern u8 D_80047960[];
-extern u8 D_80047C09;
-s32 func_8003F9B0();
+    s16 pageBackX;
+    s16 pageBackY;
+    s16 pageNextX;
+    s16 pageNextY;
+} BelongingsSpritePos;
+extern BelongingsSpritePos g_belongingsSpritePos;
+extern s32 g_menuScreenSprites;
+void Insect_ScaleDropBySize(s16 size);
+void Model_StepAnim();
+void Camera_BuildMatrix();
+s32 Model_Draw();
+extern s32 g_primNext;
+extern u8 g_insectViewModel[];
+extern u8 g_pendingCatchSize;
+s32 Insect_GetSex();
 void LoadImage();
 void DrawSync();
-void func_80040C48(void);
-void func_80040C98(s32 arg0);
-s32 func_8002D10C();
-extern u8 D_80046158[];
-extern s32 D_800237EC;
-typedef struct {
-    u8 pad_00[0x20];
-    s32 unk_20;
-    s32 unk_24;
-    s32 unk_28;
-    u8 pad_2C[4];
-    s16 unk_30;
-    s16 unk_32;
-    s16 unk_34;
-    u8 pad_36[2];
-    s16 unk_38;
-    s16 unk_3A;
-    s16 unk_3C;
-} D_80026B80_t;
-extern s16 D_80047EE8;
-void func_8004522C(s16 arg0);
-void func_800408D0(void);
-extern u16 D_80045B40;
-typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-    u8 unk_02;
-    u8 pad_03[1];
-    u8 unk_04;
-    u8 unk_05;
-    u8 unk_06;
-    u8 unk_07;
-    u8 unk_08;
-} D_80047C08_t;
-extern u8 D_80028FA0;
-extern u8 D_800476C0[];
-extern D_80047C08_t D_80047C08;
-void func_8003FAA4(void);
-extern u8 D_800237E4;
-extern s32 D_800478E4;
-void func_80044C1C(Struct_80044C1C_V *arg0, Struct_80044C1C *arg1, s16 arg2);
-extern s16 D_80046000[];
-void func_80044E20(s32 arg0);
-typedef struct {
-    u8 *unk_00;
-    s32 unk_04;
-    s16 unk_08;
-    s16 unk_0A;
-    s16 unk_0C;
-    s16 unk_0E;
-    s32 unk_10;
-} D_800479E0_t;
-void func_800150D4();
-void func_8001521C();
+void Cage_PutPocketInsect(void);
+void Cage_ClearSlot(s32 slot);
+s32 Text_RunChoice();
+extern u8 g_releaseChoice[];
+extern s32 g_vsyncWait;
+extern s16 g_subModelFacing;
+void Insect_ScaleBySize(s16 size);
+void Insect_ViewIdleAnim(void);
+extern u16 g_catchViewScreenDist;
+extern u8 g_clock;
+extern u8 g_insectKeptCounts[];
+extern CatchRecord g_pendingCatch;
+void Cage_LogStartMem(void);
+extern u8 g_targetMode;
+extern s32 g_cageUnusedInitFlag;
+void Cage_StartTurn(Angles3 *target, CageTurnSetup *turn, s16 frames);
+extern s16 g_cageSlotAngles[];
+void Cage_GetSlotAngles(s32 slot);
+void Model_Setup();
+void Actor_StartAnim();
 s32 rand();
-extern s32 D_800258C4;
-extern D_800479E0_t D_800479E0;
+extern s32 g_scratch2k;
+extern ModelSetupArgs g_insectViewModelArgs;
 typedef struct {
-    u32 unk_00 : 24;
-    u32 unk_03 : 8;
-    u32 unk_04;
-} func_8003F894_arg0_t;
+    u32 next : 24;
+    u32 len : 8;
+    u32 tpage;
+} TPagePrim;
 u16 GetTPage();
 typedef struct {
-    u32 unk_00;
-    u8 unk_04;
-    u8 unk_05;
-    u8 unk_06;
-    u8 unk_07;
-    s16 unk_08;
-    s16 unk_0A;
-    s16 unk_0C;
-    s16 unk_0E;
-} func_800414F0_t;
-void func_800371B8();
+    u32 next : 24;
+    u32 len : 8;
+    u8 r0;
+    u8 g0;
+    u8 b0;
+    u8 code;
+    s16 x0;
+    s16 y0;
+    s16 w;
+    s16 h;
+} CageBackTile;
+void Gfx_DrawEdgeShade();
 typedef struct {
-    u32 unk_00 : 24;
-    u32 unk_03 : 8;
-    u8 unk_04;
-    u8 unk_05;
-    u8 unk_06;
-    u8 unk_07;
-    s16 unk_08;
-    s16 unk_0A;
-    s16 unk_0C;
-    s16 unk_0E;
-} func_80041464_t;
+    u32 next : 24;
+    u32 len : 8;
+    u8 r0;
+    u8 g0;
+    u8 b0;
+    u8 code;
+    s16 x0;
+    s16 y0;
+    s16 w;
+    s16 h;
+} BackdropTile;
 typedef struct {
-    u32 unk_00 : 24;
-    u32 unk_03 : 8;
-} D_8002593C_t;
-void func_8003F394(void);
-void func_800409E8();
-void func_80045050(void);
-extern s16 D_80026BB8;
-extern u8 D_80047640[];
-extern s16 D_80045B3C;
-extern s16 D_80045B3E;
-void func_80041148();
-extern u8 D_80047E1B;
-extern u8 D_80047E50;
-extern u16 D_80047E52;
-extern u16 D_8007276A;
+    u32 next : 24;
+    u32 len : 8;
+} OtLink;
+void Cage_DrawSlots(void);
+void Cage_DrawCatch();
+void Cage_SetCageMatrix(void);
+extern s16 g_cameraScreenDist;
+extern u8 g_cageModel[];
+extern s16 g_insectViewIdleTimer;
+extern s16 g_insectViewIdleClip;
+void Menu_UnusedDrawPageHint();
+extern u8 g_photoButton;
+extern u8 g_pageHintShown;
+extern u16 g_pageHintTimer;
+extern u16 g_pad1Repeat;
 typedef struct {
     u8 pad_00[0x10];
-    s16 unk_10;
+    s16 dir;
     u8 pad_12[0x62];
-} D_80046A80_t;
-extern s16 D_80045ADC[];
-extern s16 D_80045AF0[];
-extern D_80046A80_t D_80046A80[];
+} CageModel;
+extern s16 g_cageIdleTimers[];
+extern s16 g_cageIdleClips[];
+extern CageModel g_cageModels[];
 typedef struct {
-    s32 unk_00[0x1000];
-} D_800278F8_t;
-extern D_800278F8_t *D_800278F8[];
-extern char D_8003E52C[];
-extern char D_8003E540[];
-s32 func_80012D64();
-void func_8004058C(s32 arg0);
-void func_80044EF0(void);
+    s32 words[0x1000];
+} WorkBuffer;
+extern WorkBuffer *g_workBuffers[];
+extern char g_cageModelFileFormat[];
+extern char g_cageModelEndFormat[];
+s32 File_GetSize();
+void Cage_SetupSlotModel(s32 slot);
+void Cage_GetCameraAngles(void);
 typedef struct {
-    s16 unk_00[3][3];
-    u8 pad_12[2];
-    s32 unk_14[3];
-} D_80047FC8_t;
-typedef struct {
-    s32 unk_00[3];
-} D_80045E60_t;
-extern D_80047FC8_t *D_80047FC0;
-extern D_80047FC8_t D_80047FC8;
-extern D_80045E60_t D_80045E60;
+    s32 xyz[3];
+} CageCameraPos;
+extern MATRIX *g_cageBaseMatrixPtr;
+extern MATRIX g_cageBaseMatrix;
+extern CageCameraPos g_cageCameraPos;
 void RotMatrixZXY();
-void func_80042C78(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-void func_80040F0C(s32 arg0);
-extern u8 D_800459E0[][4];
-extern u8 D_80047634;
+void Menu_DrawCursorSlow(s32 ot, s32 x, s32 y, s32 pointRight);
+void Menu_BelongingsDrawPicture(s32 item);
+extern u8 g_cageNeighbours[][4];
+extern u8 g_cageButton;
 typedef struct {
-    u16 unk_00;
-    u16 unk_02;
-    u16 unk_04;
-    u16 unk_06;
-    u16 unk_08;
-    u16 unk_0A;
-} func_80043928_t;
+    u16 u;
+    u16 v;
+    u16 w;
+    u16 h;
+    u16 tpage;
+    u16 clut;
+} UnusedSpriteRec;
 typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-} Struct_80043608;
-void func_8003E634(u8 *arg0, s32 arg1);
+    s16 x;
+    s16 y;
+    s16 w;
+    s16 h;
+} VramSaveRect;
+void Debug_PrintCentered(u8 *str, s32 row);
 void sprintf();
-extern char D_8003E5DC[];
-extern char *D_8004610C[];
-extern u8 D_80046128;
-extern u8 D_80047FF0[];
+extern char g_debugSelectedFormat[];
+extern char *g_debugKagoListNames[];
+extern u8 g_debugKagoListRow;
+extern u8 g_debugLineBuf[];
 typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-} func_800453A4_t;
-extern u8 D_80025940;
+    s16 x;
+    s16 y;
+    s16 w;
+    s16 h;
+} ScreenRect;
+extern u8 g_bufferIndex;
 void SetDrawMove();
 void AddPrim();
 typedef struct {
-    s32 unk_00;
-    s32 unk_04;
-    s32 unk_08;
-    s32 unk_0C;
-} D_80045EC0_t;
+    s32 x;
+    s32 y;
+    s32 z;
+    s32 pad;
+} SlotPosition;
 s32 ratan2(s32, s32);
-extern D_80045EC0_t D_80045EC0[];
-extern D_80045EC0_t D_8004601C[];
-u16 *func_800438F0(u16 *arg0, s32 arg1);
-void func_8002B95C();
-extern s32 D_80047EB0;
-extern u8 D_80047EB4;
-extern u16 D_800461CC[];
-extern s16 D_80045C18[][2];
-extern D_80045A10_t D_80046F28[];
-extern u8 D_80047EC0[];
-extern s32 D_80046154;
-void func_80040690();
-s16 func_80040A7C(void);
-extern s32 D_800478E8;
-void func_8003F894(func_8003F894_arg0_t *arg0);
+extern SlotPosition g_cageSlotPositions[];
+extern SlotPosition g_cageSlotViewAngles[];
+u16 *Text_GetListEntry(u16 *list, s32 index);
+void Text_AddFontTPage();
+extern s32 g_kiteMenuCount;
+extern u8 g_kiteMenuSelectedRow;
+extern u16 g_kiteNames[];
+extern s16 g_kiteMenuSpritePos[][2];
+extern InsectRecord g_specimens[];
+extern u8 g_kitesOwned[];
+extern s32 g_specimenSlot;
+void Cage_LoadSlotModel();
+s16 Insect_FindFreeCageSlot(void);
+extern s32 g_cageNewSlot;
+void Text_AddDigitTPage(TPagePrim *prim);
 typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-} func_800436EC_t;
+    s16 x;
+    s16 y;
+    s16 w;
+    s16 h;
+} VramRestoreRect;
 typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-} func_8003E760_t;
+    s16 x;
+    s16 y;
+    s16 w;
+    s16 h;
+} TimRect;
 typedef struct {
-    s32 unk_00;
-    s32 unk_04;
-    s16 unk_08;
-    s16 unk_0A;
-} func_8003E760_t2;
-extern u8 D_80045D5C[];
+    s32 len;
+    s32 flags;
+    s16 w;
+    s16 h;
+} TimBlock;
+extern u8 g_calendarCrossLines[];
 void SetLineF2();
 typedef struct {
-    u32 unk_00;
-    u8 unk_04;
-    u8 unk_05;
-    u8 unk_06;
-    u8 unk_07;
-    s16 unk_08;
-    s16 unk_0A;
-    s16 unk_0C;
-    s16 unk_0E;
-} func_80042CBC_t;
+    u32 tag;
+    u8 r0;
+    u8 g0;
+    u8 b0;
+    u8 code;
+    s16 x0;
+    s16 y0;
+    s16 x1;
+    s16 y1;
+} CalendarLine;
 typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    u8 unk_04;
-    u8 unk_05;
-    s16 unk_06;
-    s16 unk_08;
-    s16 unk_0A;
-} func_80040E3C_t;
-extern s16 D_80047E1C;
-extern u8 D_80047E38[];
-void func_80040CE4(void);
-extern s32 D_80028FD0;
-extern u8 D_80047E19;
-extern u8 D_80047E1A;
-extern u8 D_80047E1E;
-extern u8 D_80047E1F;
-void func_8003FA20(s32 *arg0);
-void func_8002A500();
-void func_80040E3C();
-extern char D_8003E550[];
+    s16 x;
+    s16 y;
+    u8 u;
+    u8 v;
+    s16 w;
+    s16 h;
+    s16 clutRow;
+} ItemPictureUnusedQuad;
+extern s16 g_photoIndex;
+extern u8 g_ownedPhotos[];
+void Menu_BelongingsLoad(void);
+extern s32 g_progressBits;
+extern u8 g_belongingsTop;
+extern u8 g_belongingsLastCursor;
+extern u8 g_belongingsCount;
+extern u8 g_photoCount;
+void Archive_MakeAbsolute(s32 *entry);
+void Sprite_PlaceTable();
+void Menu_BelongingsLoadPicture();
+extern char g_pkItmAddrFormat[];
 typedef struct {
-    s32 unk_00;
-    s32 unk_04;
-    s32 unk_08;
+    s32 startX;
+    s32 startY;
+    s32 startZ;
     u8 pad_0C[4];
-    s32 unk_10;
-    s32 unk_14;
-    s32 unk_18;
+    s32 nowX;
+    s32 nowY;
+    s32 nowZ;
     u8 pad_1C[4];
-    s32 unk_20;
-    s32 unk_24;
-    s32 unk_28;
+    s32 targetX;
+    s32 targetY;
+    s32 targetZ;
     u8 pad_2C[4];
-    s32 unk_30;
-    s32 unk_34;
-    s32 unk_38;
+    s32 deltaX;
+    s32 deltaY;
+    s32 deltaZ;
     u8 pad_3C[4];
-    s32 unk_40;
-    s32 unk_44;
-    s32 unk_48;
+    s32 offsetX;
+    s32 offsetY;
+    s32 offsetZ;
     u8 pad_4C[4];
-    s16 unk_50;
-    s16 unk_52;
-    s16 unk_54;
-} func_80044C78_t;
+    s16 frame;
+    s16 frames;
+    s16 active;
+} UnusedMove;
 typedef struct {
     u8 pad_00[3];
-    u8 unk_03;
-    u8 unk_04;
-    u8 unk_05;
-    u8 unk_06;
-    u8 unk_07;
-    s16 unk_08;
-    s16 unk_0A;
-    u8 unk_0C;
-    u8 unk_0D;
-    u16 unk_0E;
-    s16 unk_10;
-    s16 unk_12;
-} Struct_80040340;
-void func_8002BC5C();
-extern u8 D_8003DD18;
+    u8 len;
+    u8 r0;
+    u8 g0;
+    u8 b0;
+    u8 code;
+    s16 x0;
+    s16 y0;
+    u8 u0;
+    u8 v0;
+    u16 clut;
+    s16 w;
+    s16 h;
+} UnitSprt;
+void Text_CloseBox();
+extern u8 g_selectedKite;
 void SetSprt();
 void SetSemiTrans();
 void SetDrawTPage();
 typedef struct {
-    u32 unk_00;
-    u8 unk_04;
-    u8 unk_05;
-    u8 unk_06;
-    u8 unk_07;
-    s16 unk_08;
-    s16 unk_0A;
-    u8 unk_0C;
-    u8 unk_0D;
-    u16 unk_0E;
-    u16 unk_10;
-    u16 unk_12;
-} func_800428CC_t;
+    u32 tag;
+    u8 r0;
+    u8 g0;
+    u8 b0;
+    u8 code;
+    s16 x0;
+    s16 y0;
+    u8 u0;
+    u8 v0;
+    u16 clut;
+    u16 w;
+    u16 h;
+} EntrySprt;
 typedef struct {
-    u16 unk_00;
-    u16 unk_02;
-    u16 unk_04;
-    u16 unk_06;
-    u16 unk_08;
-    u16 unk_0A;
-} func_800428CC_e_t;
+    u16 u;
+    u16 v;
+    u16 w;
+    u16 h;
+    u16 tpage;
+    u16 clut;
+} SpriteRec;
 typedef struct {
-    s32 unk_00[3];
-} D_800460C4_t;
-void func_80045158();
+    s32 xyz[3];
+} CagePos;
+void Cage_SetBaseMatrix();
 void RotMatrixZYX();
 void CompMatrix();
 void SetRotMatrix();
 void SetTransMatrix();
-extern s16 D_800460BC[];
-extern D_800460C4_t D_800460C4;
+extern s16 g_cageModelRotation[];
+extern CagePos g_cageModelPos;
 typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-} D_80045E70_t;
-extern D_80045E70_t D_80045E70[];
+    s16 x;
+    s16 y;
+    s16 z;
+    s16 pad;
+} SlotRotation;
+extern SlotRotation g_cageSlotRotations[];
+extern ModelSetupArgs g_cageModelArgs[];
+extern s32 g_cageTurnSignX;
+extern s32 g_cageTurnSignY;
+extern s32 g_cageTurnSignZ;
 typedef struct {
-    D_80046A80_t *unk_00;
-    s32 unk_04;
-    s16 unk_08;
-    s16 unk_0A;
-    s16 unk_0C;
-    s16 unk_0E;
-    s32 unk_10;
-} D_800477E8_t;
-extern D_800477E8_t D_800477E8[];
-extern s32 D_80047FB0;
-extern s32 D_80047FB4;
-extern s32 D_80047FB8;
+    s16 index;
+    s16 x;
+    s16 y;
+    s16 unused06;
+} MenuSpritePlace;
 typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-} Struct_80042A4C;
+    u8 bestThird;
+    u8 count;
+    s16 averageSize;
+    s16 maxSize;
+} FishRecord;
+extern u8 g_fishingKind;
 typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-    s16 unk_02;
-    s16 unk_04;
-} Struct_8003E0B0;
-extern u8 D_80047FA0;
+    s16 index;
+    s16 x;
+    s16 y;
+    s16 unused06;
+} MenuCursorPlace;
+extern s32 g_sinCosTable[];
+extern MenuCursorPlace g_deskCursorPlaces;
+extern s32 g_sysSprites;
+void Menu_BelongingsLoadPicture(s32 item);
+void Cage_DrawButtons(void);
+extern s32 g_hhonSlotState;
+extern InsectRecord *g_cagePickedRecord;
 typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-} D_80045D24_t;
-extern s32 D_8006B080[];
-extern D_80045D24_t D_80045D24;
-extern s32 D_80025900;
-void func_80040E3C(s32 arg0);
-void func_8003FE24(void);
-extern s32 D_800804E0;
-extern D_80045A10_t *D_800476FC;
+    u32 next : 24;
+    u32 len : 8;
+    u8 r0;
+    u8 g0;
+    u8 b0;
+    u8 code;
+    s16 x0;
+    s16 y0;
+    u8 u0;
+    u8 v0;
+    u16 clut;
+    s16 x1;
+    s16 y1;
+    u8 u1;
+    u8 v1;
+    u16 tpage;
+    s16 x2;
+    s16 y2;
+    u8 u2;
+    u8 v2;
+    u16 pad1;
+    s16 x3;
+    s16 y3;
+    u8 u3;
+    u8 v3;
+    u16 pad2;
+} FishPictureFt4;
+extern FishPictureFt4 g_fishPicturePrims[];
+void Cage_AnimSlot(s32 slot);
+void Cage_SetSlotMatrix(s32 slot);
+void Cage_ScaleBySize(s16 size);
 typedef struct {
-    u32 unk_00;
-    u8 unk_04;
-    u8 unk_05;
-    u8 unk_06;
-    u8 unk_07;
-    s16 unk_08;
-    s16 unk_0A;
-    u8 unk_0C;
-    u8 unk_0D;
-    u16 unk_0E;
-    s16 unk_10;
-    s16 unk_12;
-    u8 unk_14;
-    u8 unk_15;
-    u16 unk_16;
-    s16 unk_18;
-    s16 unk_1A;
-    u8 unk_1C;
-    u8 unk_1D;
-    u16 unk_1E;
-    s16 unk_20;
-    s16 unk_22;
-    u8 unk_24;
-    u8 unk_25;
-    u16 unk_26;
-} func_80043D34_t;
-extern func_80043D34_t D_80047F50[];
-void func_8003F7BC(s32 arg0);
-void func_80044F28(s32 arg0);
-void func_800452DC(s16 arg0);
-typedef struct {
-    s32 unk_00;
-    s32 unk_04;
-    s32 unk_08;
+    s32 x;
+    s32 y;
+    s32 z;
     u8 pad_0C[0x14];
-    s32 unk_20;
-} func_8003F2F8_s;
-s32 func_8003F2F8(func_8003F2F8_s *arg0);
+    s32 sxy;
+} CageModelPos;
+s32 Cage_ProjectModel(CageModelPos *model);
 typedef struct {
     u8 pad_00[0xA];
-    u8 unk_0A;
-} Struct_80047758;
-typedef struct {
-    u8 *unk_00;
-    s32 unk_04;
-    s16 unk_08;
-    s16 unk_0A;
-    s16 unk_0C;
-    s16 unk_0E;
-    s32 unk_10;
-} Struct_80047948;
+    u8 unused0A;
+} UnusedCageRecord;
 typedef struct {
     u8 pad_00[0x254];
-    s32 unk_254;
-} Struct_8002469C;
-void func_8003E6B4(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-extern Struct_8002469C *D_8002469C;
-extern Struct_80047758 D_80047758;
-extern s32 D_800477DC;
-extern s32 D_800478B0;
-extern s32 D_800478B8[];
-extern Struct_80047948 D_80047948;
-extern s32 D_80048018;
-void func_8003EE5C(void);
-extern s32 D_80046A70;
-extern u8 D_800461BC[];
-extern u8 D_80046178[];
-void func_80038198();
+    s32 nikkiLba;
+} FileLbaView;
+void Tim_LoadTo(u8 *tim, s32 x, s32 y, s32 clutX, s32 clutY);
+extern FileLbaView *g_fileLbas;
+extern UnusedCageRecord g_kagoUnusedRecords;
+extern s32 g_kagoModelFile;
+extern s32 g_kagoVertexBuf;
+extern s32 g_kagoUnusedBuffers[];
+extern ModelSetupArgs g_kagoModelArgs;
+extern s32 g_nikkiLba;
+void Cage_ShowInfo(void);
+extern s32 g_cageFull;
+extern u8 g_keepChoice[];
+extern u8 g_cageFullChoice[];
+void Insect_UndoRecordScan();
 typedef struct {
-    u16 unk_00;
-    u16 unk_02;
+    u16 u;
+    u16 v;
     u8 pad_04[4];
-    u16 unk_08;
-    u16 unk_0A;
-} func_80042654_t4;
+    u16 tpage;
+    u16 clut;
+} SubSpriteRec;
 typedef struct {
     u8 pad_00[0xDC];
-    func_80042654_t4 unk_DC;
-} func_80042654_t;
+    SubSpriteRec modelTexture;
+} SubSpriteTable;
 typedef struct {
-    s32 unk_00;
-    s32 unk_04;
-    s32 unk_08;
-    u8 pad_0C[0x18];
-    s16 *unk_24;
-    s32 unk_28;
-    s16 unk_2C;
-    s16 unk_2E;
-    u8 pad_30[8];
-    s32 unk_38;
-    u8 pad_3C[4];
-    s32 unk_40;
-    u8 pad_44[4];
-    s16 unk_48;
-} func_80042654_t2;
-typedef struct {
-    s32 unk_00;
-    s32 unk_04;
-    s32 unk_08;
-} func_80042654_t3;
-void *func_80033D54();
+    s32 count;
+    s32 part0Uv;
+    s32 part0Rest;
+} SubTexParts;
+void *Archive_GetEntry();
 u16 GetClut();
-void func_80014EB4();
-extern func_80042654_t *D_800258D8;
-extern func_80042654_t2 D_80047ED8;
+void Model_OffsetUvs();
+extern SubSpriteTable *g_subSprites;
+extern Actor g_subModel;
 typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-} Struct_80041248;
+    s16 x;
+    s16 y;
+} SpritePos;
 typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-    s16 unk_08;
-    s16 unk_0A;
+    s16 upArrowX;
+    s16 upArrowY;
+    s16 downArrowX;
+    s16 downArrowY;
+    s16 titleX;
+    s16 titleY;
     u8 pad_0C[0xC];
-    s16 unk_18;
-    s16 unk_1A;
-} Struct_80041248_2;
+    s16 photoButtonsX;
+    s16 photoButtonsY;
+} BelongingsSpritePosView;
 typedef struct {
     u8 pad_00[0x1A];
-    u8 unk_1A;
+    u8 var1A;
     u8 pad_1B[0x92];
-    u8 unk_AD;
-} D_80035E48_t;
-extern D_80035E48_t D_80035E48;
-extern Struct_80041248 D_80045B8C[];
+    u8 varAD;
+} RadioCardEventVars;
+extern RadioCardEventVars g_eventVars;
+extern SpritePos g_radioStampPos[];
 typedef struct {
-    u32 unk_00;
-    u8 unk_04;
-    u8 unk_05;
-    u8 unk_06;
-    u8 unk_07;
-    s16 unk_08;
-    s16 unk_0A;
-    u8 unk_0C;
-    u8 unk_0D;
-    u16 unk_0E;
-    s16 unk_10;
-    s16 unk_12;
-    u8 unk_14;
-    u8 unk_15;
-    u16 unk_16;
-    s16 unk_18;
-    s16 unk_1A;
-    u8 unk_1C;
-    u8 unk_1D;
+    u32 next : 24;
+    u32 len : 8;
+    u8 r0;
+    u8 g0;
+    u8 b0;
+    u8 code;
+    s16 x0;
+    s16 y0;
+    u8 u0;
+    u8 v0;
+    u16 clut;
+    s16 x1;
+    s16 y1;
+    u8 u1;
+    u8 v1;
+    u16 tpage;
+    s16 x2;
+    s16 y2;
+    u8 u2;
+    u8 v2;
     u8 pad_1E[2];
-    s16 unk_20;
-    s16 unk_22;
-    u8 unk_24;
-    u8 unk_25;
+    s16 x3;
+    s16 y3;
+    u8 u3;
+    u8 v3;
     u8 pad_26[2];
-} D_80047E58_t;
+} KitePictureFt4;
 typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    u8 unk_04;
-    u8 unk_05;
-    s16 unk_06;
-    s16 unk_08;
-    s16 unk_0A;
-} func_80042108_t;
-extern D_80047E58_t D_80047E58[];
-s32 func_8003F970(s32 arg0);
-s32 func_8003F9B0(s32 arg0);
-void func_8003FAD8(s32 arg0, s32 arg1, s32 arg2);
-void func_8003FB70(s32 arg0, s32 arg1, s32 arg2);
-void func_8003FC50(s32 arg0, s32 arg1);
-void func_8003FCB8(s32 arg0, s32 arg1, s32 arg2);
-void func_8003FDA8(s32 arg0, s32 arg1, s32 arg2, u8 arg3);
-void func_80040340(s32 arg0, u16 arg1, u16 arg2, u16 arg3, s32 arg4, u8 arg5);
-void func_80040438(u32 arg0, u16 arg1, u16 arg2, u16 arg3, s32 arg4, u8 arg5);
-s32 func_80037BA8(u8, s16, s32, s32, s32);
-void func_80037544();
-void func_800377F8();
-s32 func_80045494(s32 arg0, s32 arg1, func_80045494_t *arg2, func_80045494_t *arg3);
+    s16 x;
+    s16 y;
+    u8 u;
+    u8 v;
+    s16 w;
+    s16 h;
+    s16 clutRow;
+} KitePictureQuad;
+extern KitePictureFt4 g_kitePicturePrims[];
+s32 Insect_IsSumoSpecies(s32 species);
+s32 Insect_GetSex(s32 no);
+void Insect_DrawRareMark(s32 species, s32 x, s32 y);
+void Insect_DrawBigMark(s32 x, s32 y, s32 hold);
+void Insect_DrawNewMark(s32 x, s32 y);
+void Insect_DrawCrownMark(s32 x, s32 y, s32 hold);
+void Insect_DrawSexMark(s32 no, s32 x, s32 y, u8 shade);
+void Text_DrawSizeMm(s32 value, u16 x, u16 y, u16 digits, s32 palette, u8 shade);
+void Text_DrawNumberOrInfinity(u32 value, u16 x, u16 y, u16 digits, s32 palette, u8 shade);
+s32 Insect_DrawName(u8, s16, s32, s32, s32);
+void Insect_DrawCatchDate();
+void Insect_DrawWinsLosses();
+s32 Menu_LerpPoint(s32 step, s32 steps, ScreenPoint *from, ScreenPoint *to);
 typedef struct {
-    u32 unk_00;
-    u8 unk_04;
-    u8 unk_05;
-    u8 unk_06;
-    u8 unk_07;
-    s16 unk_08;
-    s16 unk_0A;
-    u8 unk_0C;
-    u8 unk_0D;
-    u16 unk_0E;
-    s16 unk_10;
-    s16 unk_12;
-    u8 unk_14;
-    u8 unk_15;
-    u16 unk_16;
-    s16 unk_18;
-    s16 unk_1A;
-    u8 unk_1C;
-    u8 unk_1D;
-    u16 unk_1E;
-    s16 unk_20;
-    s16 unk_22;
-    u8 unk_24;
-    u8 unk_25;
-    u16 unk_26;
-} func_80045558_t;
-extern func_80045494_t D_800460D8[];
-extern func_80045494_t D_800460F8[];
+    u32 tag;
+    u8 r0;
+    u8 g0;
+    u8 b0;
+    u8 code;
+    s16 x0;
+    s16 y0;
+    u8 u0;
+    u8 v0;
+    u16 clut;
+    s16 x1;
+    s16 y1;
+    u8 u1;
+    u8 v1;
+    u16 tpage;
+    s16 x2;
+    s16 y2;
+    u8 u2;
+    u8 v2;
+    u16 pad1;
+    s16 x3;
+    s16 y3;
+    u8 u3;
+    u8 v3;
+    u16 pad2;
+} FieldShotFt4;
+extern ScreenPoint g_fieldShotDeskCorners[];
+extern ScreenPoint g_fieldShotScreenCorners[];
 void SetPolyFT4();
 typedef struct {
-    u32 unk_00;
-    u8 unk_04;
-    u8 unk_05;
-    u8 unk_06;
-    u8 unk_07;
-    s16 unk_08;
-    s16 unk_0A;
-    u8 unk_0C;
-    u8 unk_0D;
-    u16 unk_0E;
-    s16 unk_10;
-    s16 unk_12;
-    u8 unk_14;
-    u8 unk_15;
-    u16 unk_16;
-    s16 unk_18;
-    s16 unk_1A;
-    u8 unk_1C;
-    u8 unk_1D;
+    u32 next : 24;
+    u32 len : 8;
+    u8 r0;
+    u8 g0;
+    u8 b0;
+    u8 code;
+    s16 x0;
+    s16 y0;
+    u8 u0;
+    u8 v0;
+    u16 clut;
+    s16 x1;
+    s16 y1;
+    u8 u1;
+    u8 v1;
+    u16 tpage;
+    s16 x2;
+    s16 y2;
+    u8 u2;
+    u8 v2;
     u16 pad_1E;
-    s16 unk_20;
-    s16 unk_22;
-    u8 unk_24;
-    u8 unk_25;
+    s16 x3;
+    s16 y3;
+    u8 u3;
+    u8 v3;
     u16 pad_26;
-} func_80040F0C_prim_t;
+} PictureFt4;
 typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    u8 unk_04;
-    u8 unk_05;
-    s16 unk_06;
-    s16 unk_08;
-    s16 unk_0A;
+    s16 x;
+    s16 y;
+    u8 u;
+    u8 v;
+    s16 w;
+    s16 h;
+    s16 clutRow;
     u8 pad_0C[4];
-} func_80040F0C_spr_t;
+} ItemPictureQuad;
 typedef struct {
-    u16 unk_00;
-    u16 unk_02;
-    u16 unk_04;
-    u16 unk_06;
-} func_80040F0C_rect_t;
-void func_800415A0(void);
-s32 func_8004258C(void);
-void func_800425F4(void);
-void func_800436EC(void);
-void func_80014E60();
-s32 func_80041DE0(void);
-void func_80042DDC(void);
-void func_80043BE8(void);
-s32 func_800444C8(void);
+    u16 x;
+    u16 y;
+    u16 clutX;
+    u16 clutY;
+} PicturePlace;
+void Menu_BelongingsInit(void);
+s32 Menu_KitesUpdate(void);
+void Menu_KitesInit(void);
+void Menu_RestoreAreaMap(void);
+void Tim_LoadSubTim();
+s32 Menu_BelongingsUpdate(void);
+void Menu_DeskUpdate(void);
+void Menu_FishingInit(void);
+s32 Menu_FishingUpdate(void);
 typedef struct {
     u8 pad_00[0x14];
-    s16 unk_14;
-    s16 unk_16;
-} D_80045E1C_t;
-s32 func_80043A50(u32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern u8 D_80035E52;
-extern u8 D_80035E7D;
-extern u8 D_8003E104;
-extern s32 D_8004763C;
-extern D_80045E1C_t D_80045E1C;
-extern s32 D_80047FA8;
-void func_800441F8(void);
-void func_80042A4C(s32 arg0, Struct_80042A4C *arg1, s32 arg2, s32 arg3);
-void func_80042CBC(void);
-void func_80043608(void);
-void func_80045870(void);
+    s16 backX;
+    s16 backY;
+} FishingCursorTable;
+s32 Fish_NextCaughtKind(u32 caughtMask, s32 kind, s32 unused, s32 dir);
+extern u8 g_eventVar0A;
+extern u8 g_eventVar35;
+extern u8 g_fishLure;
+extern s32 g_menuNextState;
+extern FishingCursorTable g_fishingCursorPlaces;
+extern s32 g_fishingSavedBuffer;
+void Menu_DrawFishing(void);
+void Sprite_DrawEntryPlaceMoved(s32 table, MenuSpritePlace *place, s32 dx, s32 dy);
+void Menu_DrawCalendarCrosses(void);
+void Menu_SaveAreaMap(void);
+void Menu_DrawDeskFieldShot(void);
 typedef struct {
     u8 pad_00[6];
-    u16 unk_06;
+    u16 pressed;
     u8 pad_08[2];
-    u16 unk_0A;
-} D_80072760_t;
-typedef struct {
-    u8 pad_00[0x3C];
-    s16 unk_3C;
-    s16 unk_3E;
-} D_80026BE0_t;
-extern D_80072760_t D_80072760;
-extern D_80026BE0_t D_80026BE0;
-extern u16 D_80045C44[];
-extern Struct_80042A4C D_80045CEC[];
-extern Struct_80042A4C D_80045CB4[];
-extern s16 D_80045C54[];
-void func_80017A80();
-s32 func_8001FBB0();
-s32 func_8001FC24();
-s32 func_8003E5E4(u8 *arg0);
-void func_80040DF8(s32 arg0);
-void func_8004188C(void);
+    u16 repeat;
+} PadState;
+extern PadState g_pads;
+extern MapLayout g_mapLayout;
+extern u16 g_deskNeighbours[];
+extern MenuSpritePlace g_deskLabels[];
+extern MenuSpritePlace g_deskHighlights[];
+extern s16 g_deskSprites[];
+void Map_ResetState();
+s32 Player_TakeOutNet();
+s32 Player_PutAwayNet();
+s32 Debug_StrLength(u8 *str);
+void Menu_BelongingsLoadPictureFile(s32 which);
+void Menu_BelongingsLeaveList(void);
 typedef struct {
     u8 pad_00[0x10];
-    s32 unk_10;
-    s32 unk_14;
-    s32 unk_18;
-} Struct_800478F0;
-void func_80041248(void);
-extern void (*D_80045C04[])();
-void func_800416E8(void);
-void func_8004448C(void);
+    s32 nowX;
+    s32 nowY;
+    s32 nowZ;
+} CageTurnView;
+void Menu_BelongingsDrawSprites(void);
+extern void (*g_belongingsStateFuncs[])();
+void Menu_BelongingsDrawText(void);
+void Fish_GetCaughtMask(void);
 typedef struct {
-    u32 unk_00;
-    u8 unk_04;
-    u8 unk_05;
-    u8 unk_06;
-    u8 unk_07;
-    s16 unk_08;
-    s16 unk_0A;
-    u8 unk_0C;
-    u8 unk_0D;
-    u16 unk_0E;
-    s16 unk_10;
-    s16 unk_12;
-} func_800400F8_t;
-void func_80043864(s16 *arg0, s32 arg1, s32 arg2);
+    u32 tag;
+    u8 r0;
+    u8 g0;
+    u8 b0;
+    u8 code;
+    s16 x0;
+    s16 y0;
+    u8 u0;
+    u8 v0;
+    u16 clut;
+    s16 w;
+    s16 h;
+} DigitSprt;
+void Text_DrawGlyphLines(s16 *glyphs, s32 x, s32 y);
 typedef struct {
     u8 pad_00[0xEC];
-    u8 unk_EC;
-} func_800416E8_t;
-extern u8 D_80035F34;
-extern u16 D_80046214[];
-extern u16 D_80046398[];
-extern u16 D_80046614[];
-void func_80043D34(s32 arg0);
-void func_80043ED8(void);
-void func_80043F5C(void);
-void func_80043FAC(s32 arg0);
-void func_80044008(void);
+    u8 varEC;
+} ItemEventVars;
+extern u8 g_eventVarEC;
+extern u16 g_itemNames[];
+extern u16 g_itemTexts[];
+extern u16 g_photoTexts[];
+void Menu_DrawFishPicture(s32 picture);
+void Menu_DrawLureText(void);
+void Menu_DrawFishingHeaders(void);
+void Menu_DrawFishName(s32 kind);
+void Menu_DrawFishRecord(void);
 typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-} D_80045DDC_t;
-extern D_80045DDC_t D_80045DDC[];
+    s16 x;
+    s16 y;
+} FishingSpritePos;
+extern FishingSpritePos g_fishingSpritePos[];
 
-s32 func_8003E5E4(u8 *arg0) {
-    s32 temp = 0;
+s32 Debug_StrLength(u8 *str) {
+    s32 len = 0;
 
 loop:
-    if (*arg0++ != 0) {
-        temp++;
+    if (*str++ != 0) {
+        len++;
         goto loop;
     }
-    return temp;
+    return len;
 }
 
-s32 func_8003E608(u8 *arg0) {
-    s32 temp;
-    s32 w;
-    temp = func_8003E5E4(arg0);
-    temp <<= 3;
-    w = 0x140 - temp;
-    return w >> 4;
+s32 Debug_CenterColumn(u8 *str) {
+    s32 width;
+    s32 column;
+    width = Debug_StrLength(str);
+    width <<= 3;
+    column = 0x140 - width;
+    return column >> 4;
 }
 
-void func_8003E634(u8 *arg0, s32 arg1) {
-    func_80022C38(func_8003E608(arg0), arg1, arg0);
+void Debug_PrintCentered(u8 *str, s32 row) {
+    Debug_PrintCell(Debug_CenterColumn(str), row, str);
 }
 
-void func_8003E674(void) {
-    func_8003F724();
+void Insect_ViewUpdate(void) {
+    Cage_Update();
 }
 
-void func_8003E694(void) {
-    func_8003F260();
+void Insect_ViewInit(void) {
+    Cage_Init();
 }
 
-void func_8003E6B4(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+void Tim_LoadTo(u8 *tim, s32 x, s32 y, s32 clutX, s32 clutY) {
     RECT r;
-    s32 temp;
+    s32 flags;
 
-    temp = *(u32 *)(arg0 + 4);
-    arg0 += 8;
-    if (temp & 8) {
-        r.unk_00 = arg3;
-        r.unk_02 = arg4;
-        r.unk_04 = *(u16 *)(arg0 + 8);
-        r.unk_06 = *(u16 *)(arg0 + 0xA);
-        LoadImage(&r, arg0 + 0xC);
-        arg0 += *(u32 *)arg0;
+    flags = *(u32 *)(tim + 4);
+    tim += 8;
+    if (flags & 8) {
+        r.x = clutX;
+        r.y = clutY;
+        r.w = *(u16 *)(tim + 8);
+        r.h = *(u16 *)(tim + 0xA);
+        LoadImage(&r, tim + 0xC);
+        tim += *(u32 *)tim;
     }
-    r.unk_00 = arg1;
-    r.unk_02 = arg2;
-    r.unk_04 = *(u16 *)(arg0 + 8);
-    r.unk_06 = *(u16 *)(arg0 + 0xA);
-    LoadImage(&r, arg0 + 0xC);
+    r.x = x;
+    r.y = y;
+    r.w = *(u16 *)(tim + 8);
+    r.h = *(u16 *)(tim + 0xA);
+    LoadImage(&r, tim + 0xC);
     DrawSync(0);
 }
 
-void func_8003E760(u8 *arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4) {
-    func_8003E760_t temp;
-    s32 temp2;
+void Tim_LoadToSync(u8 *tim, s16 x, s16 y, s16 clutX, s32 clutY) {
+    TimRect rect;
+    s32 flags;
 
     DrawSync(0);
-    temp2 = ((func_8003E760_t2 *)arg0)->unk_04;
-    arg0 += 8;
-    if (temp2 & 8) {
-        temp.unk_00 = arg3;
-        temp.unk_02 = arg4;
-        temp.unk_04 = ((func_8003E760_t2 *)arg0)->unk_08;
-        temp.unk_06 = ((func_8003E760_t2 *)arg0)->unk_0A;
-        LoadImage(&temp, arg0 + 0xC);
-        arg0 += ((func_8003E760_t2 *)arg0)->unk_00;
+    flags = ((TimBlock *)tim)->flags;
+    tim += 8;
+    if (flags & 8) {
+        rect.x = clutX;
+        rect.y = clutY;
+        rect.w = ((TimBlock *)tim)->w;
+        rect.h = ((TimBlock *)tim)->h;
+        LoadImage(&rect, tim + 0xC);
+        tim += ((TimBlock *)tim)->len;
     }
     DrawSync(0);
-    temp.unk_00 = arg1;
-    temp.unk_02 = arg2;
-    temp.unk_04 = ((func_8003E760_t2 *)arg0)->unk_08;
-    temp.unk_06 = ((func_8003E760_t2 *)arg0)->unk_0A;
-    LoadImage(&temp, arg0 + 0xC);
+    rect.x = x;
+    rect.y = y;
+    rect.w = ((TimBlock *)tim)->w;
+    rect.h = ((TimBlock *)tim)->h;
+    LoadImage(&rect, tim + 0xC);
     DrawSync(0);
 }
 
-void func_8003E828(void) {
-    s32 i;
+void Cage_MoveCursor(void) {
+    s32 dir;
     u16 pad;
-    u8 temp;
+    u8 next;
 
-    pad = D_80072766;
+    pad = g_pad1Pressed;
     if (pad & 0x1000) {
-        i = 0;
+        dir = 0;
     } else if (pad & 0x4000) {
-        i = 1;
+        dir = 1;
     } else if (pad & 0x8000) {
-        i = 2;
+        dir = 2;
     } else if (pad & 0x2000) {
-        i = 3;
+        dir = 3;
     }
     if (pad & 0xF000) {
-        temp = D_800459E0[D_80045A08][i];
-        if (temp != 99) {
-            D_80045A09 = temp;
-            D_800459DC = 2;
+        next = g_cageNeighbours[g_cageCursor][dir];
+        if (next != 99) {
+            g_cageTarget = next;
+            g_menuScreenState = 2;
         }
     } else if (pad & 0x60) {
-        D_800459DC = 5;
-        func_8001CF94(0, 0, 2);
-        D_80047634 = 1;
+        g_menuScreenState = 5;
+        Snd_PlaySe(0, 0, 2);
+        g_cageButton = 1;
     }
 }
 
-void func_8003E900(void) {
-    u16 temp_s0;
+void Cage_ButtonsInput(void) {
+    u16 pressed;
 
-    temp_s0 = D_80072766;
-    D_80046978 = 0;
-    if (D_800237E4 == 0xA) {
-        if (D_800804E0 != 1) {
-            if (D_80045A10[D_80045A08].unk_00 != 0x63) {
-                D_80046978 = 1;
+    pressed = g_pad1Pressed;
+    g_cageCanTakeOut = 0;
+    if (g_targetMode == 0xA) {
+        if (g_hhonSlotState != 1) {
+            if (g_insectCage[g_cageCursor].species != 0x63) {
+                g_cageCanTakeOut = 1;
             }
         }
-    } else if (D_80045A10[D_80045A08].unk_00 != 0x63) {
-        D_80046978 = 1;
+    } else if (g_insectCage[g_cageCursor].species != 0x63) {
+        g_cageCanTakeOut = 1;
     }
-    if (D_80046978 != 0) {
-        if (temp_s0 & 0xA000) {
-            D_80047634 ^= 1;
-            func_8001CF94(0, 0, 1);
+    if (g_cageCanTakeOut != 0) {
+        if (pressed & 0xA000) {
+            g_cageButton ^= 1;
+            Snd_PlaySe(0, 0, 1);
         }
-        func_80042C98(D_8002593C, D_80047634 * 0x30 + 0xE4, 0xA8, 0);
+        Menu_DrawCursorFast(g_ot, g_cageButton * 0x30 + 0xE4, 0xA8, 0);
     } else {
-        D_80047634 = 1;
-        func_80042C98(D_8002593C, 0x114, 0xA8, 0);
+        g_cageButton = 1;
+        Menu_DrawCursorFast(g_ot, 0x114, 0xA8, 0);
     }
-    func_8003FE24();
-    if (temp_s0 & 0x20) {
-        func_8001CF94(0, 0, 2);
-        if (D_80047634 == 0) {
-            if (D_800237E4 != 4) {
-                D_800237EC = 0;
-                D_80047750 = 2;
-                D_80045A0C = D_80045A08;
-                D_800476FC = &D_80045A10[D_80045A08];
+    Cage_DrawButtons();
+    if (pressed & 0x20) {
+        Snd_PlaySe(0, 0, 2);
+        if (g_cageButton == 0) {
+            if (g_targetMode != 4) {
+                g_vsyncWait = 0;
+                g_menuScreenResult = 2;
+                g_cagePicked = g_cageCursor;
+                g_cagePickedRecord = &g_insectCage[g_cageCursor];
             }
-            D_800459DC = 6;
+            g_menuScreenState = 6;
         } else {
-            D_800237EC = 0;
-            D_80047750 = 1;
+            g_vsyncWait = 0;
+            g_menuScreenResult = 1;
         }
-    } else if (temp_s0 & 0x40) {
-        D_80047630 = 0;
-        D_80047634 = 1;
-        D_800459DC = 4;
+    } else if (pressed & 0x40) {
+        g_cageUnusedButtonsFlag = 0;
+        g_cageButton = 1;
+        g_menuScreenState = 4;
     }
 }
 
-void func_8003EB14(void) {
-    func_8003F660();
+void Cage_Draw(void) {
+    Cage_DrawScene();
 }
 
-void func_8003EB34(void) {
+void Cage_StateStart(void) {
     s32 temp;
     s32 i;
-    s32 temp2;
+    s32 seFlag;
 
-    D_80047630 = 0;
-    if (D_80048010 == 0) {
-        D_80046000[0] = 0;
-        ((Struct_800478F0 *)D_800478F0)->unk_10 = 0;
-        D_80046000[1] = 0;
-        ((Struct_800478F0 *)D_800478F0)->unk_14 = 0;
-        D_80046000[2] = 0;
-        ((Struct_800478F0 *)D_800478F0)->unk_18 = 0;
-        D_800459DC = 8;
-        if (D_800476C0[D_80047C08.unk_00] == 0) {
-            temp2 = 1;
-            func_8001CF94(0, 0x13, 0xE);
+    g_cageUnusedButtonsFlag = 0;
+    if (g_cageBrowse == 0) {
+        g_cageSlotAngles[0] = 0;
+        ((CageTurnView *)g_cageTurn)->nowX = 0;
+        g_cageSlotAngles[1] = 0;
+        ((CageTurnView *)g_cageTurn)->nowY = 0;
+        g_cageSlotAngles[2] = 0;
+        ((CageTurnView *)g_cageTurn)->nowZ = 0;
+        g_menuScreenState = 8;
+        if (g_insectKeptCounts[g_pendingCatch.species] == 0) {
+            seFlag = 1;
+            Snd_PlaySe(0, 0x13, 0xE);
         } else {
-            temp2 = 1;
+            seFlag = 1;
         }
-        i = ((s32 (*)(void))func_80040A7C)();
+        i = ((s32 (*)(void))Insect_FindFreeCageSlot)();
         if (i >= 0) {
-            D_80046A70 = 0;
-            D_800478E8 = i;
+            g_cageFull = 0;
+            g_cageNewSlot = i;
         } else {
-            D_80046A70 = temp2;
+            g_cageFull = seFlag;
         }
     } else {
-        func_80044E20(D_80045A08);
-        D_800459DC = 4;
-        ((Struct_800478F0 *)D_800478F0)->unk_10 = D_80046000[0];
-        ((Struct_800478F0 *)D_800478F0)->unk_14 = D_80046000[1];
-        ((Struct_800478F0 *)D_800478F0)->unk_18 = D_80046000[2];
+        Cage_GetSlotAngles(g_cageCursor);
+        g_menuScreenState = 4;
+        ((CageTurnView *)g_cageTurn)->nowX = g_cageSlotAngles[0];
+        ((CageTurnView *)g_cageTurn)->nowY = g_cageSlotAngles[1];
+        ((CageTurnView *)g_cageTurn)->nowZ = g_cageSlotAngles[2];
     }
     for (i = 0; i < 10; i++) {
-        if (D_80045A10[i].unk_00 != 0x63) {
-            D_80046A80[i].unk_10 = rand() % 640 - 320;
+        if (g_insectCage[i].species != 0x63) {
+            g_cageModels[i].dir = rand() % 640 - 320;
         }
     }
-    D_80045A09 = D_80045A08;
-    func_80037F70();
+    g_cageTarget = g_cageCursor;
+    Insect_UpdateRecords();
 }
 
-void func_8003ECD4(void) {
-    Struct_80044C1C_V v;
+void Cage_StateTurnStart(void) {
+    Angles3 target;
 
-    D_80047638 = 0;
-    func_80044E20(D_80045A09);
-    v.unk_00 = D_80046000[0];
-    v.unk_04 = D_80046000[1];
-    v.unk_08 = D_80046000[2];
-    func_80044C1C(&v, (Struct_80044C1C *)D_800478F0, 0x11);
-    D_800459DC = 3;
+    g_cageUnusedInfoFlag = 0;
+    Cage_GetSlotAngles(g_cageTarget);
+    target.x = g_cageSlotAngles[0];
+    target.y = g_cageSlotAngles[1];
+    target.z = g_cageSlotAngles[2];
+    Cage_StartTurn(&target, (CageTurnSetup *)g_cageTurn, 0x11);
+    g_menuScreenState = 3;
 }
 
-void func_8003ED3C(void) {
-    func_80044940((func_80044940_t *)D_800478F0);
-    if (D_800478F0[0x2A] == 0) {
-        D_800459DC = 4;
-        D_80045A08 = D_80045A09;
+void Cage_StateTurn(void) {
+    Cage_StepTurn((CageTurn *)g_cageTurn);
+    if (g_cageTurn[0x2A] == 0) {
+        g_menuScreenState = 4;
+        g_cageCursor = g_cageTarget;
     }
 }
 
-void func_8003ED90(void) {
-    D_80047638 = 1;
-    func_8003E828();
-    func_8003FEA4();
+void Cage_StateBrowse(void) {
+    g_cageUnusedInfoFlag = 1;
+    Cage_MoveCursor();
+    Cage_DrawInfo();
 }
 
-void func_8003EDC0(void) {
+void Cage_UnusedStub(void) {
 }
 
-void func_8003EDC8(void) {
-    D_80047630 = 1;
-    func_8003E900();
+void Cage_StateButtons(void) {
+    g_cageUnusedButtonsFlag = 1;
+    Cage_ButtonsInput();
 }
 
-void func_8003EDF0(void) {
+void Cage_BackInput(void) {
     u16 temp;
 
-    D_80046978 = 0;
-    temp = D_80072766;
-    func_80042C98(D_8002593C, 0x114, 0xA8, 0);
-    func_8003FE24();
+    g_cageCanTakeOut = 0;
+    temp = g_pad1Pressed;
+    Menu_DrawCursorFast(g_ot, 0x114, 0xA8, 0);
+    Cage_DrawButtons();
     if (temp & 0x20) {
-        func_8001CF94(0, 0, 2);
-        D_800459DC = 9;
+        Snd_PlaySe(0, 0, 2);
+        g_menuScreenState = 9;
     }
 }
 
-void func_8003EE5C(void) {
-    D_80047638 = 1;
-    func_8003FEA4();
+void Cage_ShowInfo(void) {
+    g_cageUnusedInfoFlag = 1;
+    Cage_DrawInfo();
 }
 
-void func_8003EE84(void) {
-    s32 i;
-    s32 v;
-    D_80045A10_t *p;
-    D_80045A10_t *b;
+void Cage_StoreCatch(void) {
+    s32 slot;
+    s32 count;
+    InsectRecord *rec;
+    InsectRecord *cage;
 
-    i = ((s32 (*)(void))func_80040A7C)();
-    if (i >= 0) {
-        b = D_80045A10;
-        p = &b[i];
-        p->unk_00 = D_80047C08.unk_00;
-        p->pad_01[0] = D_80047C08.unk_01;
-        v = D_800476C0[D_80047C08.unk_00] + 1;
-        if (v > 100) {
-            v = 100;
+    slot = ((s32 (*)(void))Insect_FindFreeCageSlot)();
+    if (slot >= 0) {
+        cage = g_insectCage;
+        rec = &cage[slot];
+        rec->species = g_pendingCatch.species;
+        rec->size = g_pendingCatch.size;
+        count = g_insectKeptCounts[g_pendingCatch.species] + 1;
+        if (count > 100) {
+            count = 100;
         }
-        D_800476C0[D_80047C08.unk_00] = v;
-        p->pad_01[3] = D_800476C0[D_80047C08.unk_00];
-        func_80037F70();
-        p->pad_01[4] = D_80028FA0;
-        p->pad_01[7] = D_80047C08.unk_08;
-        p->pad_01[5] = D_80047C08.unk_06;
-        p->pad_01[6] = D_80047C08.unk_07;
-        p->pad_01[1] = D_80047C08.unk_02;
-        func_80040690(i, D_80047C08.unk_00);
-        D_800478E8 = i;
-        D_80045A0C = D_80045A08 = D_800478E8;
+        g_insectKeptCounts[g_pendingCatch.species] = count;
+        rec->serial = g_insectKeptCounts[g_pendingCatch.species];
+        Insect_UpdateRecords();
+        rec->day = g_clock;
+        rec->sumoBoost = g_pendingCatch.sumoBoost;
+        rec->wins = g_pendingCatch.wins;
+        rec->losses = g_pendingCatch.losses;
+        rec->rankOrTired = g_pendingCatch.tired;
+        Cage_LoadSlotModel(slot, g_pendingCatch.species);
+        g_cageNewSlot = slot;
+        g_cagePicked = g_cageCursor = g_cageNewSlot;
     }
-    D_80047C08.unk_00 = 99;
-    D_800237EC = 0;
-    D_80047750 = 1;
+    g_pendingCatch.species = 99;
+    g_vsyncWait = 0;
+    g_menuScreenResult = 1;
 }
 
-void func_8003EFC8(void) {
-    D_80047630 = 1;
-    func_8003EE5C();
-    func_8003EDF0();
+void Cage_StateKeep(void) {
+    g_cageUnusedButtonsFlag = 1;
+    Cage_ShowInfo();
+    Cage_BackInput();
 }
 
-void func_8003EFF8(void) {
-    s32 temp;
-    s32 val;
+void Cage_StateCatchChoice(void) {
+    s32 choice;
+    s32 count;
 
-    if (D_80046A70 == 0) {
-        temp = func_8002D10C(D_800461BC, 5, 1, 1);
-        if (temp == 0) {
-            D_800459DC = 7;
-            func_8001CF94(0, 0, 2);
-        } else if (temp == 1) {
-            func_8001CF94(0, 0, 2);
-            D_80047C08.unk_00 = 0x63;
-            func_80038198();
-            D_800237EC = 0;
-            D_80047750 = temp;
+    if (g_cageFull == 0) {
+        choice = Text_RunChoice(g_keepChoice, 5, 1, 1);
+        if (choice == 0) {
+            g_menuScreenState = 7;
+            Snd_PlaySe(0, 0, 2);
+        } else if (choice == 1) {
+            Snd_PlaySe(0, 0, 2);
+            g_pendingCatch.species = 0x63;
+            Insect_UndoRecordScan();
+            g_vsyncWait = 0;
+            g_menuScreenResult = choice;
         }
     } else {
-        temp = func_8002D10C(D_80046178, 6, 1, 1);
-        if (temp == 0) {
-            D_800237EC = 0;
-            D_80047750 = 1;
-            D_80047C08.unk_00 = 0x63;
-            func_80038198();
-        } else if (temp == 1) {
-            (&D_80046F18)[0] = D_80047C08.unk_00;
-            (&D_80046F18)[1] = D_80047C08.unk_01;
-            val = D_800476C0[D_80047C08.unk_00] + 1;
-            if (val > 100) {
-                val = 100;
+        choice = Text_RunChoice(g_cageFullChoice, 6, 1, 1);
+        if (choice == 0) {
+            g_vsyncWait = 0;
+            g_menuScreenResult = 1;
+            g_pendingCatch.species = 0x63;
+            Insect_UndoRecordScan();
+        } else if (choice == 1) {
+            (&g_newCageInsect)[0] = g_pendingCatch.species;
+            (&g_newCageInsect)[1] = g_pendingCatch.size;
+            count = g_insectKeptCounts[g_pendingCatch.species] + 1;
+            if (count > 100) {
+                count = 100;
             }
-            D_800476C0[D_80047C08.unk_00] = val;
-            (&D_80046F18)[4] = D_800476C0[D_80047C08.unk_00];
-            func_80037F70();
-            (&D_80046F18)[2] = 0;
-            D_80047C08.unk_00 = 0x63;
-            D_800237EC = 0;
-            D_80047750 = temp;
-            (&D_80046F18)[5] = D_80028FA0;
-            (&D_80046F18)[8] = D_80047C08.unk_08;
-            (&D_80046F18)[6] = D_80047C08.unk_06;
-            (&D_80046F18)[7] = D_80047C08.unk_07;
+            g_insectKeptCounts[g_pendingCatch.species] = count;
+            (&g_newCageInsect)[4] = g_insectKeptCounts[g_pendingCatch.species];
+            Insect_UpdateRecords();
+            (&g_newCageInsect)[2] = 0;
+            g_pendingCatch.species = 0x63;
+            g_vsyncWait = 0;
+            g_menuScreenResult = choice;
+            (&g_newCageInsect)[5] = g_clock;
+            (&g_newCageInsect)[8] = g_pendingCatch.sumoBoost;
+            (&g_newCageInsect)[6] = g_pendingCatch.wins;
+            (&g_newCageInsect)[7] = g_pendingCatch.losses;
         }
     }
-    D_80047630 = 0;
-    func_8003EE5C();
+    g_cageUnusedButtonsFlag = 0;
+    Cage_ShowInfo();
 }
 
-void func_8003F1C8(void) {
-    s32 temp;
+void Cage_StateReleaseChoice(void) {
+    s32 choice;
 
-    temp = func_8002D10C(D_80046158, 3, 3, 1);
-    if (temp == 0) {
-        D_80045A0C = D_80045A08;
-        func_80040C98(D_80045A08);
-        func_8001CF94(0, 0x13, 0xF);
-        ((void (*)(s32))func_80040C48)(D_80045A0C);
-        D_800237EC = 0;
-        D_80047750 = 2;
-    } else if (temp == 1) {
-        D_800459DC = 5;
+    choice = Text_RunChoice(g_releaseChoice, 3, 3, 1);
+    if (choice == 0) {
+        g_cagePicked = g_cageCursor;
+        Cage_ClearSlot(g_cageCursor);
+        Snd_PlaySe(0, 0x13, 0xF);
+        ((void (*)(s32))Cage_PutPocketInsect)(g_cagePicked);
+        g_vsyncWait = 0;
+        g_menuScreenResult = 2;
+    } else if (choice == 1) {
+        g_menuScreenState = 5;
     }
 }
 
-void func_8003F260(void) {
-    u8 *p;
+void Cage_Init(void) {
+    u8 *cam;
 
-    D_800478E4 = 2;
-    if (D_800237E4 == 9) {
-        D_80048010 = 0;
+    g_cageUnusedInitFlag = 2;
+    if (g_targetMode == 9) {
+        g_cageBrowse = 0;
     } else {
-        D_80048010 = 1;
+        g_cageBrowse = 1;
     }
-    func_8003FAA4();
-    p = (u8 *)&D_80026B80;
-    *(s16 *)(p + 0x38) = 0x200;
-    *(s32 *)(p + 0x20) = 0;
-    *(s32 *)(p + 0x24) = 0;
-    *(s32 *)(p + 0x28) = 0;
-    *(s16 *)(p + 0x30) = 0;
-    *(s16 *)(p + 0x32) = 0;
-    *(s16 *)(p + 0x34) = 0;
-    D_800237EC = 2;
-    D_80047750 = 0;
-    D_800459DC = 1;
+    Cage_LogStartMem();
+    cam = (u8 *)&g_camera;
+    *(s16 *)(cam + 0x38) = 0x200;
+    *(s32 *)(cam + 0x20) = 0;
+    *(s32 *)(cam + 0x24) = 0;
+    *(s32 *)(cam + 0x28) = 0;
+    *(s16 *)(cam + 0x30) = 0;
+    *(s16 *)(cam + 0x32) = 0;
+    *(s16 *)(cam + 0x34) = 0;
+    g_vsyncWait = 2;
+    g_menuScreenResult = 0;
+    g_menuScreenState = 1;
 }
 
-s32 func_8003F2F8(func_8003F2F8_s *arg0) {
-    s32 temp;
-    s32 temp_v0;
+s32 Cage_ProjectModel(CageModelPos *model) {
+    s32 xy;
+    s32 depth;
 
-    gte_SetRotMatrix(&D_80026B80);
-    gte_SetTransMatrix(&D_80026B80);
-    temp_v0 = arg0->unk_04 >> 4;
-    temp = arg0->unk_00 >> 4;
-    temp = (temp_v0 << 16) | (temp & 0xFFFF);
-    gte_ldVXYZ0(temp, arg0->unk_08 >> 4);
+    gte_SetRotMatrix(&g_camera);
+    gte_SetTransMatrix(&g_camera);
+    depth = model->y >> 4;
+    xy = model->x >> 4;
+    xy = (depth << 16) | (xy & 0xFFFF);
+    gte_ldVXYZ0(xy, model->z >> 4);
     gte_rtps();
-    gte_swc2(14, 0, &arg0->unk_20);
-    gte_mfc2(temp_v0, 27);
-    return temp_v0;
+    gte_swc2(14, 0, &model->sxy);
+    gte_mfc2(depth, 27);
+    return depth;
 }
 
-void func_8003F394(void) {
+void Cage_DrawSlots(void) {
     s16 i;
-    D_80046A80_t *q;
+    CageModel *model;
 
     for (i = 0; i < 10; i++) {
-        if (D_80045A10[i].unk_00 == 0x63) {
+        if (g_insectCage[i].species == 0x63) {
             continue;
         }
-        if (i == 7 && (D_80045A09 == 6 || D_80045A08 == 6)) {
+        if (i == 7 && (g_cageTarget == 6 || g_cageCursor == 6)) {
             continue;
         }
-        if (i == 6 && (D_80045A09 == 7 || D_80045A08 == 7)) {
+        if (i == 6 && (g_cageTarget == 7 || g_cageCursor == 7)) {
             continue;
         }
-        if (i == 8 && (D_80045A09 == 3 || D_80045A08 == 3 || D_80045A09 == 4 || D_80045A08 == 4 || D_80045A09 == 5 || D_80045A08 == 5)) {
+        if (i == 8 && (g_cageTarget == 3 || g_cageCursor == 3 || g_cageTarget == 4 || g_cageCursor == 4 || g_cageTarget == 5 || g_cageCursor == 5)) {
             continue;
         }
-        if (i == 9 && (D_80045A09 == 3 || D_80045A08 == 3 || D_80045A09 == 4 || D_80045A08 == 4 || D_80045A09 == 5 || D_80045A08 == 5)) {
+        if (i == 9 && (g_cageTarget == 3 || g_cageCursor == 3 || g_cageTarget == 4 || g_cageCursor == 4 || g_cageTarget == 5 || g_cageCursor == 5)) {
             continue;
         }
-        if (i == 3 && (D_80045A09 == 8 || D_80045A08 == 8 || D_80045A09 == 9 || D_80045A08 == 9)) {
+        if (i == 3 && (g_cageTarget == 8 || g_cageCursor == 8 || g_cageTarget == 9 || g_cageCursor == 9)) {
             continue;
         }
-        if (i == 4 && (D_80045A09 == 8 || D_80045A08 == 8 || D_80045A09 == 9 || D_80045A08 == 9)) {
+        if (i == 4 && (g_cageTarget == 8 || g_cageCursor == 8 || g_cageTarget == 9 || g_cageCursor == 9)) {
             continue;
         }
-        if (i == 5 && (D_80045A09 == 8 || D_80045A08 == 8 || D_80045A09 == 9 || D_80045A08 == 9)) {
+        if (i == 5 && (g_cageTarget == 8 || g_cageCursor == 8 || g_cageTarget == 9 || g_cageCursor == 9)) {
             continue;
         }
-        func_80044F28(i);
-        func_800452DC(D_80045A10[i].pad_01[0]);
-        q = &D_80046A80[i];
-        if (func_8003F2F8(q) >= 0) {
-            D_800258F0 = func_80015DE4(q, D_800258F0);
+        Cage_SetSlotMatrix(i);
+        Cage_ScaleBySize(g_insectCage[i].size);
+        model = &g_cageModels[i];
+        if (Cage_ProjectModel(model) >= 0) {
+            g_primNext = Model_Draw(model, g_primNext);
         }
-        func_8003F7BC(i);
-        func_80015900(q);
+        Cage_AnimSlot(i);
+        Model_StepAnim(model);
     }
 }
 
-void func_8003F660(void) {
-    u8 *temp;
+void Cage_DrawScene(void) {
+    u8 *ot;
 
-    if (D_80048010 != 0) {
-        func_80015A24();
-        func_80045050();
-        temp = (u8 *)D_8002593C;
-        D_8002593C = (s32)(temp + 0x1000);
-        D_800258F0 = func_80015DE4(D_80047640, D_800258F0);
-        D_8002593C = (s32)temp;
-        func_8003F394();
+    if (g_cageBrowse != 0) {
+        Camera_BuildMatrix();
+        Cage_SetCageMatrix();
+        ot = (u8 *)g_ot;
+        g_ot = (s32)(ot + 0x1000);
+        g_primNext = Model_Draw(g_cageModel, g_primNext);
+        g_ot = (s32)ot;
+        Cage_DrawSlots();
     } else {
-        func_80015DA4();
-        D_80026BB8 = 0x735;
-        func_80015A24();
-        temp = (u8 *)D_8002593C;
-        D_8002593C = (s32)(temp + 0x1000);
-        D_800258F0 = func_80015DE4(D_80047640, D_800258F0);
-        D_8002593C = (s32)temp;
-        func_800409E8();
+        Camera_Reset();
+        g_cameraScreenDist = 0x735;
+        Camera_BuildMatrix();
+        ot = (u8 *)g_ot;
+        g_ot = (s32)(ot + 0x1000);
+        g_primNext = Model_Draw(g_cageModel, g_primNext);
+        g_ot = (s32)ot;
+        Cage_DrawCatch();
     }
 }
 
-void func_8003F71C(void) {
+void Cage_StateIdle(void) {
 }
 
-s32 func_8003F724(void) {
-    D_800459B0[D_800459DC]();
-    func_8003EB14();
-    func_800414F0();
-    if (D_80047750 != 0 && D_80048010 == 0 && D_800237E5 == 5) {
-        func_80011A98(5);
+s32 Cage_Update(void) {
+    g_cageStateFuncs[g_menuScreenState]();
+    Cage_Draw();
+    Cage_DrawBackground();
+    if (g_menuScreenResult != 0 && g_cageBrowse == 0 && g_prevMode == 5) {
+        Game_SetMode(5);
     }
-    return D_80047750;
+    return g_menuScreenResult;
 }
 
-void func_8003F7BC(s32 arg0) {
-    if (D_80045ADC[arg0] < 0) {
-        D_80045ADC[arg0] = (rand() % 120) + 0x3C;
-        func_8001521C(&D_80046A80[arg0], D_80045AF0[arg0]);
-        D_80045AF0[arg0] ^= 1;
+void Cage_AnimSlot(s32 slot) {
+    if (g_cageIdleTimers[slot] < 0) {
+        g_cageIdleTimers[slot] = (rand() % 120) + 0x3C;
+        Actor_StartAnim(&g_cageModels[slot], g_cageIdleClips[slot]);
+        g_cageIdleClips[slot] ^= 1;
     } else {
-        D_80045ADC[arg0]--;
+        g_cageIdleTimers[slot]--;
     }
 }
 
-void func_8003F894(func_8003F894_arg0_t *arg0) {
-    arg0->unk_03 = 1;
-    arg0->unk_04 = 0xE1000200 | (GetTPage(0, 0, 0x240, 0x100) & 0x9FF);
-    arg0->unk_00 = ((func_8003F894_arg0_t *)(D_8002593C + 4))->unk_00;
-    ((func_8003F894_arg0_t *)(D_8002593C + 4))->unk_00 = (u32)arg0;
-    arg0++;
-    D_800258F0 = (s32)arg0;
+void Text_AddDigitTPage(TPagePrim *prim) {
+    prim->len = 1;
+    prim->tpage = 0xE1000200 | (GetTPage(0, 0, 0x240, 0x100) & 0x9FF);
+    prim->next = ((TPagePrim *)(g_ot + 4))->next;
+    ((TPagePrim *)(g_ot + 4))->next = (u32)prim;
+    prim++;
+    g_primNext = (s32)prim;
 }
 
-s32 func_8003F930(s32 arg0) {
+s32 Insect_IsRare(s32 species) {
     s32 i;
 
     for (i = 0; i < 9; i++) {
-        if (arg0 + 1 == D_80045B04[i]) {
+        if (species + 1 == g_rareSpeciesNo[i]) {
             return 1;
         }
     }
     return 0;
 }
 
-s32 func_8003F970(s32 arg0) {
+s32 Insect_IsSumoSpecies(s32 species) {
     s32 i;
 
     for (i = 0; i < 12; i++) {
-        if (arg0 + 1 == D_80045B10[i]) {
+        if (species + 1 == g_sumoSpeciesNo[i]) {
             return 1;
         }
     }
     return 0;
 }
 
-s32 func_8003F9B0(s32 arg0) {
+s32 Insect_GetSex(s32 no) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        if (arg0 == D_80045B1C[i]) {
+        if (no == g_femaleSpeciesNo[i]) {
             return 1;
         }
     }
     for (i = 0; i < 4; i++) {
-        if (arg0 == D_80045B20[i]) {
+        if (no == g_maleSpeciesNo[i]) {
             return 2;
         }
     }
     return 0;
 }
 
-void func_8003FA20(s32 *arg0) {
-    s32 temp;
-    s32 temp2;
-    s32 *temp3;
+void Archive_MakeAbsolute(s32 *entry) {
+    s32 count;
+    s32 i;
+    s32 *base;
 
-    temp = *arg0;
-    temp3 = arg0;
-    arg0++;
-    for (temp2 = 0; temp2 < temp; temp2++) {
-        *arg0 += (s32)temp3;
-        arg0 += 2;
+    count = *entry;
+    base = entry;
+    entry++;
+    for (i = 0; i < count; i++) {
+        *entry += (s32)base;
+        entry += 2;
     }
 }
 
-void func_8003FA58(s32 arg0, RECT *arg1) {
-    RECT r;
+void Tim_UnusedLoadAtCopy(s32 tim, RECT *place) {
+    RECT copy;
 
-    r.unk_00 = arg1->unk_00;
-    r.unk_02 = arg1->unk_02;
-    r.unk_04 = arg1->unk_04;
-    r.unk_06 = arg1->unk_06;
-    func_80014C98(arg0, &r);
+    copy.x = place->x;
+    copy.y = place->y;
+    copy.w = place->w;
+    copy.h = place->h;
+    Tim_LoadAt(tim, &copy);
 }
 
-void func_8003FAA4(void) {
-    s32 temp = D_800258E0;
+void Cage_LogStartMem(void) {
+    s32 temp = g_modeBuffer;
 
-    printf(D_8003E518, temp);
-    func_80015DA4();
+    printf(g_cageStartMemFormat, temp);
+    Camera_Reset();
 }
 
-void func_8003FAD8(s32 arg0, s32 arg1, s32 arg2) {
-    if (func_8003F930(arg0) != 0) {
-        if (!(D_80047C00 & 3)) {
-            D_80045B24++;
-            if (D_80045B24 >= 3) {
-                D_80045B24 = 0;
+void Insect_DrawRareMark(s32 species, s32 x, s32 y) {
+    if (Insect_IsRare(species) != 0) {
+        if (!(g_markFrameCounter & 3)) {
+            g_rareMarkFrame++;
+            if (g_rareMarkFrame >= 3) {
+                g_rareMarkFrame = 0;
             }
         }
-        func_80042ABC(D_8002593C + 4, D_800477E0, D_80045B24 + 3, arg1, arg2);
+        Sprite_DrawEntry(g_ot + 4, g_cageSprites, g_rareMarkFrame + 3, x, y);
     }
 }
 
-void func_8003FB70(s32 arg0, s32 arg1, s32 arg2) {
-    if (arg2 == 0 && !(D_80047C00 & 3)) {
-        D_80045B28 ^= 1;
+void Insect_DrawBigMark(s32 x, s32 y, s32 hold) {
+    if (hold == 0 && !(g_markFrameCounter & 3)) {
+        g_bigMarkFrame ^= 1;
     }
-    func_80042ABC(D_8002593C + 4, D_800477E0, D_80045B28, arg0, arg1);
+    Sprite_DrawEntry(g_ot + 4, g_cageSprites, g_bigMarkFrame, x, y);
 }
 
-void func_8003FBE0(s32 arg0, s32 arg1, s32 arg2) {
-    if (arg2 == 0 && !(D_80047C00 & 3)) {
-        D_80045B2C ^= 1;
+void Insect_DrawBigMarkShaded(s32 x, s32 y, s32 hold) {
+    if (hold == 0 && !(g_markFrameCounter & 3)) {
+        g_bigMarkShadedFrame ^= 1;
     }
-    func_80042B28(D_8002593C + 4, D_800477E0, D_80045B2C, arg0, arg1);
+    Sprite_DrawEntryShaded(g_ot + 4, g_cageSprites, g_bigMarkShadedFrame, x, y);
 }
 
-void func_8003FC50(s32 arg0, s32 arg1) {
-    if (!(D_80047C00 & 7)) {
-        D_80045B30 ^= 1;
+void Insect_DrawNewMark(s32 x, s32 y) {
+    if (!(g_markFrameCounter & 7)) {
+        g_newMarkFrame ^= 1;
     }
-    func_80042ABC(D_8002593C + 4, D_800477E0, D_80045B30 + 9, arg0, arg1);
+    Sprite_DrawEntry(g_ot + 4, g_cageSprites, g_newMarkFrame + 9, x, y);
 }
 
-void func_8003FCB8(s32 arg0, s32 arg1, s32 arg2) {
-    if (arg2 == 0 && !(D_80047C00 & 3)) {
-        D_80045B34 = (D_80045B34 + 1) & 3;
+void Insect_DrawCrownMark(s32 x, s32 y, s32 hold) {
+    if (hold == 0 && !(g_markFrameCounter & 3)) {
+        g_crownMarkFrame = (g_crownMarkFrame + 1) & 3;
     }
-    func_80042ABC(D_8002593C + 4, D_800477E0, D_80045B34 + 0xB, arg0, arg1);
+    Sprite_DrawEntry(g_ot + 4, g_cageSprites, g_crownMarkFrame + 0xB, x, y);
 }
 
-void func_8003FD30(s32 arg0, s32 arg1, s32 arg2) {
-    if (arg2 == 0 && !(D_80047C00 & 3)) {
-        D_80045B38 = (D_80045B38 + 1) & 3;
+void Insect_DrawCrownMarkShaded(s32 x, s32 y, s32 hold) {
+    if (hold == 0 && !(g_markFrameCounter & 3)) {
+        g_crownMarkShadedFrame = (g_crownMarkShadedFrame + 1) & 3;
     }
-    func_80042B28(D_8002593C + 4, D_800477E0, D_80045B38 + 0xB, arg0, arg1);
+    Sprite_DrawEntryShaded(g_ot + 4, g_cageSprites, g_crownMarkShadedFrame + 0xB, x, y);
 }
 
-void func_8003FDA8(s32 arg0, s32 arg1, s32 arg2, u8 arg3) {
-    s32 temp;
+void Insect_DrawSexMark(s32 no, s32 x, s32 y, u8 shade) {
+    s32 sex;
 
-    temp = func_8003F9B0(arg0);
-    if (temp != 0) {
-        D_80046150.unk_00 = arg3;
-        D_80046150.unk_01 = arg3;
-        D_80046150.unk_02 = arg3;
-        func_80042B28(D_8002593C + 4, D_800477E0, temp + 5, arg1, arg2);
-    }
-}
-
-void func_8003FE24(void) {
-    func_80042ABC(D_8002593C + 4, D_800477E0, 8, 0x108, 0xC0);
-    if (D_80046978 != 0) {
-        func_80042ABC(D_8002593C + 4, D_800477E0, 2, 0xD8, 0xC0);
+    sex = Insect_GetSex(no);
+    if (sex != 0) {
+        g_spriteShade.r = shade;
+        g_spriteShade.g = shade;
+        g_spriteShade.b = shade;
+        Sprite_DrawEntryShaded(g_ot + 4, g_cageSprites, sex + 5, x, y);
     }
 }
 
-void func_8003FEA4(void) {
-    D_80047C08_t *p;
-    s32 mode;
-    u8 temp;
+void Cage_DrawButtons(void) {
+    Sprite_DrawEntry(g_ot + 4, g_cageSprites, 8, 0x108, 0xC0);
+    if (g_cageCanTakeOut != 0) {
+        Sprite_DrawEntry(g_ot + 4, g_cageSprites, 2, 0xD8, 0xC0);
+    }
+}
+
+void Cage_DrawInfo(void) {
+    CatchRecord *rec;
+    s32 markKind;
+    u8 mark;
     s32 y;
 
-    if (D_80048010 != 0) {
-        p = (D_80047C08_t *)&D_80045A10[D_80045A08];
+    if (g_cageBrowse != 0) {
+        rec = (CatchRecord *)&g_insectCage[g_cageCursor];
     } else {
-        p = &D_80047C08;
+        rec = &g_pendingCatch;
     }
-    if (p->unk_00 == 0x63) {
+    if (rec->species == 0x63) {
         return;
     }
-    func_8002BCAC(1);
-    D_80047C00++;
-    temp = ((u8 *)p)[3];
-    mode = 0;
-    if (temp == 1) {
-        mode = 1;
-    } else if (temp == 2) {
-        mode = 2;
+    Text_SetLight(1);
+    g_markFrameCounter++;
+    mark = rec->mark;
+    markKind = 0;
+    if (mark == 1) {
+        markKind = 1;
+    } else if (mark == 2) {
+        markKind = 2;
     }
-    if (mode == 1) {
-        func_8003FCB8(0x17, 0x17, 0);
+    if (markKind == 1) {
+        Insect_DrawCrownMark(0x17, 0x17, 0);
         y = 0x31;
-    } else if (mode == 2) {
-        func_8003FB70(0x18, 0x1A, 0);
+    } else if (markKind == 2) {
+        Insect_DrawBigMark(0x18, 0x1A, 0);
         y = 0x3D;
     } else {
         y = 0x18;
     }
-    y += func_80037BA8(p->unk_00, y, 0x1A, 0, 0) * 12;
-    if (func_8003F9B0(p->unk_00 + 1)) {
-        func_8003FDA8(p->unk_00 + 1, y, 0x19, 0x80);
+    y += Insect_DrawName(rec->species, y, 0x1A, 0, 0) * 12;
+    if (Insect_GetSex(rec->species + 1)) {
+        Insect_DrawSexMark(rec->species + 1, y, 0x19, 0x80);
         y += 0xF;
     }
-    func_80040438(p->unk_04, y, 0x1C, 2, 0, 0x80);
-    func_80037544(0xE5, 0x1A, p->unk_05, 0, 0x80);
-    if (func_8003F970(p->unk_00)) {
-        func_800377F8(0x1A, 0xCE, p->unk_06, p->unk_07, 0, 0, p->unk_02, 0x80);
+    Text_DrawNumberOrInfinity(rec->serial, y, 0x1C, 2, 0, 0x80);
+    Insect_DrawCatchDate(0xE5, 0x1A, rec->day, 0, 0x80);
+    if (Insect_IsSumoSpecies(rec->species)) {
+        Insect_DrawWinsLosses(0x1A, 0xCE, rec->wins, rec->losses, 0, 0, rec->tired, 0x80);
     }
-    func_8003FAD8(p->unk_00, 0xC1, 0x14);
-    func_80040340(p->unk_01, 0x10E, 0x2D, 3, 0, 0x80);
-    if (D_800237E4 == 9 && p->unk_04 == 1) {
-        func_8003FC50(0x92, 0x34);
+    Insect_DrawRareMark(rec->species, 0xC1, 0x14);
+    Text_DrawSizeMm(rec->size, 0x10E, 0x2D, 3, 0, 0x80);
+    if (g_targetMode == 9 && rec->serial == 1) {
+        Insect_DrawNewMark(0x92, 0x34);
     }
 }
 
-void func_800400B0(void) {
-    func_800400B0_t sp10;
+/* unused: nothing calls it */
+void Gfx_UnusedStoreClutRow(void) {
+    ClutStoreRect rect;
 
-    sp10.unk_00 = 0x270;
-    sp10.unk_02 = 0x1EC;
-    sp10.unk_04 = 0x10;
-    sp10.unk_06 = 1;
-    StoreImage(&sp10, D_80047A00);
+    rect.x = 0x270;
+    rect.y = 0x1EC;
+    rect.w = 0x10;
+    rect.h = 1;
+    StoreImage(&rect, g_unusedClutCopy);
 }
 
-void func_800400F8(u32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    u16 temp_y;
-    u16 temp_z;
-    func_800400F8_t *temp_p;
-    s32 temp_div;
-    s32 temp_n;
-    s32 temp_flag;
-    s32 temp_draw;
-    u8 temp_d;
-    u8 temp_c;
-    s32 temp_u;
+void Text_DrawNumberShaded(u32 value, s32 x, s32 y, s32 digits, s32 palette, s32 shade) {
+    u16 top;
+    u16 minDigits;
+    DigitSprt *sprt;
+    s32 divisor;
+    s32 place;
+    s32 started;
+    s32 drawn;
+    u8 digit;
+    u8 level;
+    s32 u;
 
-    temp_c = arg5;
-    temp_y = arg2;
-    temp_z = arg3;
-    temp_n = 10;
-    temp_p = (func_800400F8_t *)D_800258F0;
-    temp_flag = 0;
-    for (temp_div = 1000000000; temp_div != 0; temp_div /= 10) {
-        temp_d = arg0 / temp_div;
-        temp_draw = 0;
-        arg0 -= temp_d * temp_div;
-        if (temp_d != 0 || temp_div == 1) {
-            temp_flag = 1;
+    level = shade;
+    top = y;
+    minDigits = digits;
+    place = 10;
+    sprt = (DigitSprt *)g_primNext;
+    started = 0;
+    for (divisor = 1000000000; divisor != 0; divisor /= 10) {
+        digit = value / divisor;
+        drawn = 0;
+        value -= digit * divisor;
+        if (digit != 0 || divisor == 1) {
+            started = 1;
         }
-        if (temp_d != 0) {
-            temp_draw = 1;
-            SetSprt(temp_p);
-            temp_u = temp_d * 8 + 0x48;
-            temp_p->unk_0D = 0xF0;
-            temp_p->unk_10 = 8;
-            temp_p->unk_08 = arg1;
-            temp_p->unk_04 = temp_c;
-            temp_p->unk_05 = temp_c;
-            temp_p->unk_06 = temp_c;
-            temp_p->unk_0C = temp_u;
-            temp_p->unk_12 = 0xC;
-            temp_p->unk_0A = temp_y;
-            arg1 += 7;
-            temp_p->unk_0E = ((arg4 + 0x1FD) << 6) | 0x25;
-        } else if (temp_flag) {
-            temp_draw = 1;
-            SetSprt(temp_p);
-            temp_u = 0x48;
-            temp_p->unk_0D = 0xF0;
-            temp_p->unk_10 = 8;
-            temp_p->unk_08 = arg1;
-            temp_p->unk_04 = temp_c;
-            temp_p->unk_05 = temp_c;
-            temp_p->unk_06 = temp_c;
-            temp_p->unk_0C = temp_u;
-            temp_p->unk_12 = 0xC;
-            temp_p->unk_0A = temp_y;
-            arg1 += 7;
-            temp_p->unk_0E = ((arg4 + 0x1FD) << 6) | 0x25;
-        } else if (temp_z >= temp_n && temp_z != 0) {
-            arg1 += 7;
+        if (digit != 0) {
+            drawn = 1;
+            SetSprt(sprt);
+            u = digit * 8 + 0x48;
+            sprt->v0 = 0xF0;
+            sprt->w = 8;
+            sprt->x0 = x;
+            sprt->r0 = level;
+            sprt->g0 = level;
+            sprt->b0 = level;
+            sprt->u0 = u;
+            sprt->h = 0xC;
+            sprt->y0 = top;
+            x += 7;
+            sprt->clut = ((palette + 0x1FD) << 6) | 0x25;
+        } else if (started) {
+            drawn = 1;
+            SetSprt(sprt);
+            u = 0x48;
+            sprt->v0 = 0xF0;
+            sprt->w = 8;
+            sprt->x0 = x;
+            sprt->r0 = level;
+            sprt->g0 = level;
+            sprt->b0 = level;
+            sprt->u0 = u;
+            sprt->h = 0xC;
+            sprt->y0 = top;
+            x += 7;
+            sprt->clut = ((palette + 0x1FD) << 6) | 0x25;
+        } else if (minDigits >= place && minDigits != 0) {
+            /* leading zero within the minimum width: a blank 7-px cell */
+            x += 7;
         }
-        temp_n--;
-        if (temp_draw) {
-            AddPrim(D_8002593C + 4, temp_p);
-            temp_p++;
+        place--;
+        if (drawn) {
+            AddPrim(g_ot + 4, sprt);
+            sprt++;
         }
     }
-    func_8003F894((func_8003F894_arg0_t *)temp_p);
+    Text_AddDigitTPage((TPagePrim *)sprt);
 }
 
-void func_800402D8(s32 arg0, u16 arg1, u16 arg2, u16 arg3, s32 arg4) {
-    func_800400F8(arg0, arg1, arg2, arg3, arg4, 0x80);
+void Text_DrawNumber(s32 value, u16 x, u16 y, u16 digits, s32 palette) {
+    Text_DrawNumberShaded(value, x, y, digits, palette, 0x80);
 }
 
-void func_80040310(s32 arg0, u16 arg1, u16 arg2, u16 arg3, s32 arg4) {
-    func_800402D8(arg0, arg1, arg2, arg3, arg4);
+void Text_UnusedDrawNumberCopy(s32 value, u16 x, u16 y, u16 digits, s32 palette) {
+    Text_DrawNumber(value, x, y, digits, palette);
 }
 
-void func_80040340(s32 arg0, u16 arg1, u16 arg2, u16 arg3, s32 arg4, u8 arg5) {
-    Struct_80040340 *temp;
+void Text_DrawSizeMm(s32 value, u16 x, u16 y, u16 digits, s32 palette, u8 shade) {
+    UnitSprt *unit;
 
-    func_800400F8(arg0, arg1, arg2, arg3, arg4, arg5);
-    temp = (Struct_80040340 *)D_800258F0;
-    temp->unk_03 = 4;
-    temp->unk_07 = 0x64;
-    temp->unk_0C = 0x98;
-    temp->unk_0D = 0xF0;
-    temp->unk_10 = 0x10;
-    temp->unk_12 = 0xC;
-    temp->unk_04 = arg5;
-    temp->unk_05 = arg5;
-    temp->unk_06 = arg5;
-    temp->unk_0E = ((arg4 + 0x1FD) << 6) | 0x25;
-    temp->unk_08 = arg1 + arg3 * 7;
-    temp->unk_0A = arg2;
-    AddPrim(D_8002593C + 4, temp);
-    func_8003F894((func_8003F894_arg0_t *)((u8 *)temp + 0x14));
+    Text_DrawNumberShaded(value, x, y, digits, palette, shade);
+    unit = (UnitSprt *)g_primNext;
+    unit->len = 4;
+    unit->code = 0x64;
+    unit->u0 = 0x98;
+    unit->v0 = 0xF0;
+    unit->w = 0x10;
+    unit->h = 0xC;
+    unit->r0 = shade;
+    unit->g0 = shade;
+    unit->b0 = shade;
+    unit->clut = ((palette + 0x1FD) << 6) | 0x25;
+    unit->x0 = x + digits * 7;
+    unit->y0 = y;
+    AddPrim(g_ot + 4, unit);
+    Text_AddDigitTPage((TPagePrim *)((u8 *)unit + 0x14));
 }
 
-void func_80040438(u32 arg0, u16 arg1, u16 arg2, u16 arg3, s32 arg4, u8 arg5) {
-    u8 *temp;
-    s32 temp2;
+void Text_DrawNumberOrInfinity(u32 value, u16 x, u16 y, u16 digits, s32 palette, u8 shade) {
+    u8 *prim;
+    s32 ot;
 
-    if (arg0 < 100) {
-        func_800400F8(arg0, arg1, arg2, arg3, arg4, arg5);
+    if (value < 100) {
+        Text_DrawNumberShaded(value, x, y, digits, palette, shade);
         return;
     }
-    temp = (u8 *)D_800258F0;
-    temp[3] = 4;
-    temp[7] = 0x64;
-    *(u16 *)(temp + 0xE) = ((arg4 + 0x1FD) << 6) | 0x25;
-    temp[0xC] = 0xA8;
-    temp[0xD] = 0xF0;
-    *(s16 *)(temp + 0x10) = 0x10;
-    temp[4] = arg5;
-    temp[5] = arg5;
-    temp[6] = arg5;
-    temp2 = D_8002593C;
-    *(s16 *)(temp + 0x12) = 0xC;
-    *(s16 *)(temp + 0x8) = arg1;
-    *(s16 *)(temp + 0xA) = arg2;
-    AddPrim(temp2 + 4, temp);
-    func_8003F894((func_8003F894_arg0_t *)(temp + 0x14));
+    prim = (u8 *)g_primNext;
+    prim[3] = 4;
+    prim[7] = 0x64;
+    *(u16 *)(prim + 0xE) = ((palette + 0x1FD) << 6) | 0x25;
+    prim[0xC] = 0xA8;
+    prim[0xD] = 0xF0;
+    *(s16 *)(prim + 0x10) = 0x10;
+    prim[4] = shade;
+    prim[5] = shade;
+    prim[6] = shade;
+    ot = g_ot;
+    *(s16 *)(prim + 0x12) = 0xC;
+    *(s16 *)(prim + 0x8) = x;
+    *(s16 *)(prim + 0xA) = y;
+    AddPrim(ot + 4, prim);
+    Text_AddDigitTPage((TPagePrim *)(prim + 0x14));
 }
 
-void func_80040514(s32 arg0, u8 arg1, s32 arg2) {
-    D_80047C08.unk_00 = arg0;
-    D_80047C08.unk_01 = arg1;
-    D_80047C08.unk_04 = D_800476C0[arg0] + 1;
-    func_80037F70(&D_800476C0[arg0]);
-    D_80047C08.unk_06 = 0;
-    D_80047C08.unk_07 = 0;
-    D_80047C08.unk_08 = 0;
-    D_80047C08.unk_02 = 0;
-    D_80047C08.unk_05 = D_80028FA0;
-    func_800407F0(arg2);
+void Insect_SetupView(s32 species, u8 size, s32 modelData) {
+    g_pendingCatch.species = species;
+    g_pendingCatch.size = size;
+    g_pendingCatch.serial = g_insectKeptCounts[species] + 1;
+    Insect_UpdateRecords(&g_insectKeptCounts[species]);
+    g_pendingCatch.wins = 0;
+    g_pendingCatch.losses = 0;
+    g_pendingCatch.sumoBoost = 0;
+    g_pendingCatch.tired = 0;
+    g_pendingCatch.day = g_clock;
+    Insect_SetupViewModel(modelData);
 }
 
-void func_8004058C(s32 arg0) {
-    D_800477E8_t *temp;
-    D_800477E8_t *p;
-    D_80046A80_t *q;
+void Cage_SetupSlotModel(s32 slot) {
+    ModelSetupArgs *argsTable;
+    ModelSetupArgs *args;
+    CageModel *model;
 
-    temp = D_800477E8;
-    p = &temp[arg0];
-    q = &D_80046A80[arg0];
-    p->unk_00 = q;
-    p->unk_04 = D_800258C4;
-    p->unk_08 = (arg0 / 2) * 16 + 0x200;
-    p->unk_0A = (arg0 % 2) * 128 + 0x100;
-    p->unk_0C = 0x270;
-    p->unk_0E = arg0 * 4 + 0x158;
-    p->unk_10 = 0;
-    func_800150D4(D_800278F8[arg0], p);
-    func_8001521C(q, 0);
-    q->unk_10 = rand() % 640 - 320;
+    argsTable = g_cageModelArgs;
+    args = &argsTable[slot];
+    model = &g_cageModels[slot];
+    args->actor = model;
+    args->vertexBuf = g_scratch2k;
+    args->x = (slot / 2) * 16 + 0x200;
+    args->y = (slot % 2) * 128 + 0x100;
+    args->clutX = 0x270;
+    args->clutY = slot * 4 + 0x158;
+    args->uvsDone = 0;
+    Model_Setup(g_workBuffers[slot], args);
+    Actor_StartAnim(model, 0);
+    model->dir = rand() % 640 - 320;
 }
 
-void func_80040690(s32 arg0, u8 *arg1) {
-    D_800278F8_t *temp;
-    s32 temp2;
+void Cage_LoadSlotModel(s32 slot, u8 *species) {
+    WorkBuffer *buf;
+    s32 words;
 
-    temp = (D_800278F8_t *)D_800258E0;
-    func_800129E0(arg1 + 0x36, temp);
-    *D_800278F8[arg0] = *temp;
-    temp2 = func_80012D64(arg1 + 0x36) >> 2;
-    printf(D_8003E52C, arg1, temp2);
-    printf(D_8003E540, (s32 *)temp + temp2);
-    func_8004058C(arg0);
+    buf = (WorkBuffer *)g_modeBuffer;
+    File_Load(species + 0x36, buf);
+    *g_workBuffers[slot] = *buf;
+    words = File_GetSize(species + 0x36) >> 2;
+    printf(g_cageModelFileFormat, species, words);
+    printf(g_cageModelEndFormat, (s32 *)buf + words);
+    Cage_SetupSlotModel(slot);
 }
 
-void func_8004075C(void) {
+void Insect_RefreshBoxSlots(void) {
     s16 temp;
     s32 temp2;
 
     for (temp = 0; temp < 10; temp++) {
-        temp2 = D_80045A10[temp].unk_00;
+        temp2 = g_insectCage[temp].species;
         if (temp2 == 0x63) {
             temp2 = 0;
         }
-        func_80040690(temp, temp2);
+        Cage_LoadSlotModel(temp, temp2);
     }
 }
 
-s32 func_800407E8(s32 arg0) {
-    return arg0;
+s32 Insect_IdentityStub(s32 value) {
+    return value;
 }
 
-void func_800407F0(s32 arg0) {
+void Insect_SetupViewModel(s32 modelData) {
     s16 *p;
 
-    D_800479E0.unk_00 = D_80047960;
-    D_800479E0.unk_08 = 0x140;
-    D_800479E0.unk_0C = 0x140;
-    D_800479E0.unk_0A = 0;
-    D_800479E0.unk_0E = 0x80;
-    D_800479E0.unk_10 = 0;
-    D_800479E0.unk_04 = D_800258C4;
-    func_800150D4(arg0, &D_800479E0);
-    func_8001521C(D_80047960, 0);
-    func_80015DA4();
-    p = (s16 *)&D_80026B80;
+    g_insectViewModelArgs.actor = g_insectViewModel;
+    g_insectViewModelArgs.x = 0x140;
+    g_insectViewModelArgs.clutX = 0x140;
+    g_insectViewModelArgs.y = 0;
+    g_insectViewModelArgs.clutY = 0x80;
+    g_insectViewModelArgs.uvsDone = 0;
+    g_insectViewModelArgs.vertexBuf = g_scratch2k;
+    Model_Setup(modelData, &g_insectViewModelArgs);
+    Actor_StartAnim(g_insectViewModel, 0);
+    Camera_Reset();
+    p = (s16 *)&g_camera;
     p[0x18] = 0x400;
     p[0x19] = 0x800;
-    *(s16 *)(D_80047960 + 0x10) = rand() % 640 - 320;
+    *(s16 *)(g_insectViewModel + 0x10) = rand() % 640 - 320;
 }
 
-void func_800408B0(s32 arg0, s32 arg1, s32 arg2) {
-    func_800407F0(arg2);
+void Insect_UnusedSetupViewModel(s32 unused0, s32 unused1, s32 modelData) {
+    Insect_SetupViewModel(modelData);
 }
 
-void func_800408D0(void) {
-    if (D_80045B3C < 0) {
-        D_80045B3C = rand() % 30 + 10;
-        func_8001521C(D_80047960, D_80045B3E);
-        D_80045B3E ^= 1;
+void Insect_ViewIdleAnim(void) {
+    if (g_insectViewIdleTimer < 0) {
+        g_insectViewIdleTimer = rand() % 30 + 10;
+        Actor_StartAnim(g_insectViewModel, g_insectViewIdleClip);
+        g_insectViewIdleClip ^= 1;
     } else {
-        D_80045B3C--;
+        g_insectViewIdleTimer--;
     }
 }
 
-void func_8004096C(void) {
+void Insect_DrawDropModel(void) {
     u8 *temp;
 
-    func_80015DA4();
-    temp = (u8 *)&D_80026B80;
+    Camera_Reset();
+    temp = (u8 *)&g_camera;
     *(s16 *)(temp + 0x30) = 0x400;
     *(s16 *)(temp + 0x32) = 0x800;
     *(s32 *)(temp + 0x28) = -0x1F40;
-    func_80015A24();
-    func_8004534C(D_80047C09);
-    D_800258F0 = func_80015DE4(D_80047960, D_800258F0);
-    func_80015900(D_80047960);
+    Camera_BuildMatrix();
+    Insect_ScaleDropBySize(g_pendingCatchSize);
+    g_primNext = Model_Draw(g_insectViewModel, g_primNext);
+    Model_StepAnim(g_insectViewModel);
 }
 
-void func_800409E8(void) {
+void Cage_DrawCatch(void) {
     s32 temp;
     s16 *p;
     s32 temp2;
 
-    temp = D_800258F0;
-    func_80015DA4();
-    p = (s16 *)&D_80026B80;
+    temp = g_primNext;
+    Camera_Reset();
+    p = (s16 *)&g_camera;
     p[0x18] = 0x400;
     p[0x19] = 0x800;
-    temp2 = D_80045B40;
+    temp2 = g_catchViewScreenDist;
     p[0x1C] = temp2;
-    func_80015A24(temp2);
-    func_8004522C(D_80047C09);
-    D_800258F0 = func_80015DE4(D_80047960, temp);
-    func_80015900(D_80047960);
-    func_800408D0();
+    Camera_BuildMatrix(temp2);
+    Insect_ScaleBySize(g_pendingCatchSize);
+    g_primNext = Model_Draw(g_insectViewModel, temp);
+    Model_StepAnim(g_insectViewModel);
+    Insect_ViewIdleAnim();
 }
 
-s16 func_80040A7C(void) {
+s16 Insect_FindFreeCageSlot(void) {
     s16 i;
 
     for (i = 0; i < 10; i++) {
-        if (D_80045A10[i].unk_00 == 0x63) {
+        if (g_insectCage[i].species == 0x63) {
             return i;
         }
     }
     return -1;
 }
 
-void func_80040ADC(s32 arg0, s32 arg1) {
-    s32 temp;
-    s32 temp4;
+void Insect_PutInCage(s32 species, s32 size) {
+    s32 slot;
+    s32 serial;
 
-    temp = ((s32 (*)(void))func_80040A7C)();
-    if (temp >= 0) {
-        D_80045A10[temp].unk_00 = arg0;
-        D_80045A10[temp].pad_01[0] = arg1;
-        temp4 = D_800476C0[arg0] + 1;
-        if (temp4 > 100) {
-            temp4 = 100;
+    slot = ((s32 (*)(void))Insect_FindFreeCageSlot)();
+    if (slot >= 0) {
+        g_insectCage[slot].species = species;
+        g_insectCage[slot].size = size;
+        serial = g_insectKeptCounts[species] + 1;
+        if (serial > 100) {
+            serial = 100;
         }
-        D_800476C0[arg0] = temp4;
-        D_80045A10[temp].pad_01[3] = temp4;
-        func_80037F70(&D_800476C0[arg0]);
-        D_80045A10[temp].pad_01[4] = D_80028FA0;
-        D_80045A10[temp].pad_01[7] = 0;
-        D_80045A10[temp].pad_01[5] = 0;
-        D_80045A10[temp].pad_01[6] = 0;
-        func_80040690(temp, arg0);
-        D_800478E8 = temp;
-        D_80045A08 = D_800478E8;
+        g_insectKeptCounts[species] = serial;
+        g_insectCage[slot].serial = serial;
+        Insect_UpdateRecords(&g_insectKeptCounts[species]);
+        g_insectCage[slot].day = g_clock;
+        g_insectCage[slot].sumoBoost = 0;
+        g_insectCage[slot].wins = 0;
+        g_insectCage[slot].losses = 0;
+        Cage_LoadSlotModel(slot, species);
+        g_cageNewSlot = slot;
+        g_cageCursor = g_cageNewSlot;
     }
 }
 
-void func_80040BB0(s32 arg0, u8 *arg1) {
-    D_80045A10[arg0].unk_00 = arg1[0];
-    D_80045A10[arg0].pad_01[0] = arg1[1];
-    D_80045A10[arg0].pad_01[3] = arg1[4];
-    D_80045A10[arg0].pad_01[4] = arg1[5];
-    D_80045A10[arg0].pad_01[7] = arg1[8];
-    D_80045A10[arg0].pad_01[5] = arg1[6];
-    D_80045A10[arg0].pad_01[6] = arg1[7];
-    D_80045A10[arg0].pad_01[1] = arg1[2];
-    func_80040690(arg0, arg1[0]);
+void Cage_PutRecord(s32 slot, u8 *record) {
+    g_insectCage[slot].species = record[0];
+    g_insectCage[slot].size = record[1];
+    g_insectCage[slot].serial = record[4];
+    g_insectCage[slot].day = record[5];
+    g_insectCage[slot].sumoBoost = record[8];
+    g_insectCage[slot].wins = record[6];
+    g_insectCage[slot].losses = record[7];
+    g_insectCage[slot].rankOrTired = record[2];
+    Cage_LoadSlotModel(slot, record[0]);
 }
 
-void func_80040C48(void) {
-    if (D_80046F18 != 0x63) {
-        func_80040BB0(D_80045A0C, &D_80046F18);
-        D_80046F18 = 0x63;
-        func_80037F70();
+void Cage_PutPocketInsect(void) {
+    if (g_newCageInsect != 0x63) {
+        Cage_PutRecord(g_cagePicked, &g_newCageInsect);
+        g_newCageInsect = 0x63;
+        Insect_UpdateRecords();
     }
 }
 
-void func_80040C98(s32 arg0) {
-    D_80045A10_t *p = &D_80045A10[arg0];
+void Cage_ClearSlot(s32 slot) {
+    InsectRecord *p = &g_insectCage[slot];
 
-    memset(p, 0, sizeof(D_80045A10_t));
-    p->unk_00 = 99;
+    memset(p, 0, sizeof(InsectRecord));
+    p->species = 99;
 }
 
-void func_80040CE4(void) {
+void Menu_BelongingsLoad(void) {
     RECT rect;
-    s32 *p;
-    s32 *r;
+    s32 *file;
+    s32 *end;
 
-    p = (s32 *)D_800258E0;
-    func_800129E0(0xA2, p);
-    func_8003FA20(p);
-    D_80047EB8 = *++p;
-    rect.unk_00 = 0x340;
-    rect.unk_02 = 0;
-    rect.unk_04 = 0x100;
-    rect.unk_06 = 0xF2;
-    func_8002A500(D_80047EB8, rect.unk_00, rect.unk_02, rect.unk_04, rect.unk_06);
-    p += 2;
-    rect.unk_00 = 0x340;
-    rect.unk_02 = 0;
-    rect.unk_04 = 0x100;
-    rect.unk_06 = 0xF2;
-    func_80014C98(*p, &rect);
-    p = (s32 *)*p;
-    D_80047E4C = (s32)p;
-    func_800129E0(0xA0, p);
-    func_8003FA20(p);
-    r = p + (func_80012D64(0xA0) >> 2);
-    func_80012D64(0xA0);
-    printf(D_8003E550, r);
-    p++;
-    D_80047E54 = (s32)p;
-    func_80040E3C(0);
-    func_80040F0C(0);
+    file = (s32 *)g_modeBuffer;
+    File_Load(0xA2, file);
+    Archive_MakeAbsolute(file);
+    g_menuScreenSprites = *++file;
+    rect.x = 0x340;
+    rect.y = 0;
+    rect.w = 0x100;
+    rect.h = 0xF2;
+    Sprite_PlaceTable(g_menuScreenSprites, rect.x, rect.y, rect.w, rect.h);
+    file += 2;
+    rect.x = 0x340;
+    rect.y = 0;
+    rect.w = 0x100;
+    rect.h = 0xF2;
+    Tim_LoadAt(*file, &rect);
+    file = (s32 *)*file;
+    g_belongingsPictureFile = (s32)file;
+    File_Load(0xA0, file);
+    Archive_MakeAbsolute(file);
+    end = file + (File_GetSize(0xA0) >> 2);
+    File_GetSize(0xA0);
+    printf(g_pkItmAddrFormat, end);
+    file++;
+    g_menuScreenPictures = (s32)file;
+    Menu_BelongingsLoadPicture(0);
+    Menu_BelongingsDrawPicture(0);
 }
 
-void func_80040DF8(s32 arg0) {
-    s32 temp;
+void Menu_BelongingsLoadPictureFile(s32 which) {
+    s32 archive;
 
-    temp = D_80047E4C;
-    func_800129E0(arg0 + 0xA0, temp);
-    func_8003FA20(temp);
-    temp += 4;
-    D_80047E54 = temp;
+    archive = g_belongingsPictureFile;
+    File_Load(which + 0xA0, archive);
+    Archive_MakeAbsolute(archive);
+    archive += 4;
+    g_menuScreenPictures = archive;
 }
 
-void func_80040E3C(s32 arg0) {
-    func_80040E3C_t s;
+void Menu_BelongingsLoadPicture(s32 item) {
+    ItemPictureUnusedQuad quad;
     RECT rect;
 
-    if (arg0 == 0) {
-        s.unk_00 = 0xB0;
-        s.unk_02 = 0x1A;
-        s.unk_04 = 0;
-        s.unk_05 = 0;
-        s.unk_06 = 0x70;
-        s.unk_08 = 0x96;
-        s.unk_0A = 0;
+    if (item == 0) {
+        quad.x = 0xB0;
+        quad.y = 0x1A;
+        quad.u = 0;
+        quad.v = 0;
+        quad.w = 0x70;
+        quad.h = 0x96;
+        quad.clutRow = 0;
     } else {
-        s.unk_00 = 0xA8;
-        s.unk_02 = 0x1C;
-        s.unk_04 = 0;
-        s.unk_05 = 0;
-        s.unk_06 = 0x80;
-        s.unk_08 = 0x58;
-        s.unk_0A = 0;
+        quad.x = 0xA8;
+        quad.y = 0x1C;
+        quad.u = 0;
+        quad.v = 0;
+        quad.w = 0x80;
+        quad.h = 0x58;
+        quad.clutRow = 0;
     }
-    rect.unk_00 = 0x3C0;
-    rect.unk_02 = 0;
-    rect.unk_04 = 0x100;
-    rect.unk_06 = 0xF1;
-    if (arg0 == 0xD) {
-        func_80014C98(*(s32 *)(D_80047E54 + D_80047E38[D_80047E1C] * 8), &rect);
+    rect.x = 0x3C0;
+    rect.y = 0;
+    rect.w = 0x100;
+    rect.h = 0xF1;
+    if (item == 0xD) {
+        Tim_LoadAt(*(s32 *)(g_menuScreenPictures + g_ownedPhotos[g_photoIndex] * 8), &rect);
     } else {
-        func_80014C98(*(s32 *)(D_80047E54 + arg0 * 8), &rect);
+        Tim_LoadAt(*(s32 *)(g_menuScreenPictures + item * 8), &rect);
     }
 }
 
-void func_80040F0C(s32 arg0) {
-    func_80040F0C_spr_t spr;
-    func_80040F0C_rect_t rect;
-    func_80040F0C_prim_t *p;
+void Menu_BelongingsDrawPicture(s32 item) {
+    ItemPictureQuad quad;
+    PicturePlace place;
+    PictureFt4 *prim;
     u32 *ot;
-    u32 temp;
-    u32 pm;
+    u32 head;
+    u32 addr;
 
-    if (arg0 == 0) {
-        spr.unk_00 = 0xB0;
-        spr.unk_02 = 0x1A;
-        spr.unk_06 = 0x70;
-        spr.unk_04 = 0;
-        spr.unk_05 = 0;
-        spr.unk_08 = 0x96;
-        spr.unk_0A = 0;
+    if (item == 0) {
+        quad.x = 0xB0;
+        quad.y = 0x1A;
+        quad.w = 0x70;
+        quad.u = 0;
+        quad.v = 0;
+        quad.h = 0x96;
+        quad.clutRow = 0;
     } else {
-        spr.unk_00 = 0xA8;
-        spr.unk_02 = 0x1C;
-        spr.unk_06 = 0x80;
-        spr.unk_04 = 0;
-        spr.unk_05 = 0;
-        spr.unk_08 = 0x58;
-        spr.unk_0A = 0;
+        quad.x = 0xA8;
+        quad.y = 0x1C;
+        quad.w = 0x80;
+        quad.u = 0;
+        quad.v = 0;
+        quad.h = 0x58;
+        quad.clutRow = 0;
     }
-    p = (func_80040F0C_prim_t *)D_800258F0;
-    rect.unk_00 = 0x3C0;
-    rect.unk_02 = 0;
-    rect.unk_04 = 0x100;
-    rect.unk_06 = 0xF1;
-    ((u8 *)p)[3] = 9;
-    p->unk_07 = 0x2C;
-    p->unk_04 = 0x80;
-    p->unk_05 = 0x80;
-    p->unk_06 = 0x80;
-    p->unk_0C = spr.unk_04;
-    p->unk_0D = spr.unk_05;
-    p->unk_14 = spr.unk_04 + spr.unk_06;
-    p->unk_15 = spr.unk_05;
-    p->unk_1C = spr.unk_04;
-    p->unk_1D = spr.unk_05 + spr.unk_08;
-    p->unk_24 = spr.unk_04 + spr.unk_06;
-    p->unk_25 = spr.unk_05 + spr.unk_08;
-    p->unk_08 = spr.unk_00;
-    p->unk_0A = spr.unk_02;
-    p->unk_10 = spr.unk_00 + spr.unk_06;
-    p->unk_12 = spr.unk_02;
-    p->unk_18 = spr.unk_00;
-    p->unk_1A = spr.unk_02 + spr.unk_08;
-    p->unk_20 = spr.unk_00 + spr.unk_06;
-    p->unk_22 = spr.unk_02 + spr.unk_08;
-    p->unk_16 = ((1 & 3) << 7) | ((0 & 3) << 5) | (s16)((s16)(rect.unk_02 & 0x100) >> 4) | ((rect.unk_00 & 0x3FF) >> 6) | ((rect.unk_02 & 0x200) << 2);
-    p->unk_0E = ((rect.unk_06 + spr.unk_0A) << 6) | ((rect.unk_04 >> 4) & 0x3F);
-    ot = (u32 *)(D_8002593C + 8);
-    pm = (u32)p & 0xFFFFFF;
-    p->unk_00 = (p->unk_00 & 0xFF000000) | (*ot & 0xFFFFFF);
-    temp = *ot & 0xFF000000;
-    p++;
-    D_800258F0 = (s32)p;
-    *ot = temp | pm;
+    prim = (PictureFt4 *)g_primNext;
+    place.x = 0x3C0;
+    place.y = 0;
+    place.clutX = 0x100;
+    place.clutY = 0xF1;
+    prim->len = 9;
+    prim->code = 0x2C;
+    prim->r0 = 0x80;
+    prim->g0 = 0x80;
+    prim->b0 = 0x80;
+    prim->u0 = quad.u;
+    prim->v0 = quad.v;
+    prim->u1 = quad.u + quad.w;
+    prim->v1 = quad.v;
+    prim->u2 = quad.u;
+    prim->v2 = quad.v + quad.h;
+    prim->u3 = quad.u + quad.w;
+    prim->v3 = quad.v + quad.h;
+    prim->x0 = quad.x;
+    prim->y0 = quad.y;
+    prim->x1 = quad.x + quad.w;
+    prim->y1 = quad.y;
+    prim->x2 = quad.x;
+    prim->y2 = quad.y + quad.h;
+    prim->x3 = quad.x + quad.w;
+    prim->y3 = quad.y + quad.h;
+    prim->tpage = ((1 & 3) << 7) | ((0 & 3) << 5) | (s16)((s16)(place.y & 0x100) >> 4) | ((place.x & 0x3FF) >> 6) | ((place.y & 0x200) << 2);
+    prim->clut = ((place.clutY + quad.clutRow) << 6) | ((place.clutX >> 4) & 0x3F);
+    ot = (u32 *)(g_ot + 8);
+    addr = (u32)prim & 0xFFFFFF;
+    prim->next = *ot;
+    head = *ot & 0xFF000000;
+    prim++;
+    g_primNext = (s32)prim;
+    *ot = head | addr;
 }
 
-void func_80041148(s32 arg0) {
-    s32 temp;
-
-    temp = D_8002593C + 4;
-    if (arg0 == 0) {
-        func_80042ABC(temp, D_80047EB8, 4, D_80045B48.unk_10, D_80045B48.unk_12);
-    } else {
-        func_80042ABC(temp, D_80047EB8, 5, D_80045B48.unk_14, D_80045B48.unk_16);
-    }
-}
-
-void func_800411BC(void) {
-    if (D_8007276A & 0xA020) {
-        D_80047E50 = 0;
-        D_80047E52 = 0;
-    }
-    if (D_80047E50 != 0) {
-        func_80041148(D_80047E1B);
-    } else if (++D_80047E52 > 60) {
-        D_80047E50 = 1;
-        D_80047E52 = 0;
-    }
-}
-
-void func_80041248(void) {
-    s32 i;
-    s32 n;
-    s32 k;
+void Menu_UnusedDrawPageHint(s32 button) {
     s32 ot;
 
-    func_80042ABC(D_8002593C, D_80047EB8, 2, ((Struct_80041248_2 *)&D_80045B48)->unk_08, ((Struct_80041248_2 *)&D_80045B48)->unk_0A);
-    if (D_80047E19 != 0) {
-        func_80042ABC(D_8002593C, D_80047EB8, 0, ((Struct_80041248_2 *)&D_80045B48)->unk_00, ((Struct_80041248_2 *)&D_80045B48)->unk_02);
+    ot = g_ot + 4;
+    if (button == 0) {
+        Sprite_DrawEntry(ot, g_menuScreenSprites, 4, g_belongingsSpritePos.pageBackX, g_belongingsSpritePos.pageBackY);
+    } else {
+        Sprite_DrawEntry(ot, g_menuScreenSprites, 5, g_belongingsSpritePos.pageNextX, g_belongingsSpritePos.pageNextY);
     }
-    if (D_80047E1E >= 9 && D_80047E1E - 8 != D_80047E19) {
-        func_80042ABC(D_8002593C, D_80047EB8, 1, ((Struct_80041248_2 *)&D_80045B48)->unk_04, ((Struct_80041248_2 *)&D_80045B48)->unk_06);
+}
+
+/* unused: nothing calls it; shows a page bubble after 60 idle frames */
+void Menu_UnusedPageHint(void) {
+    if (g_pad1Repeat & 0xA020) {
+        g_pageHintShown = 0;
+        g_pageHintTimer = 0;
     }
-    if (D_80047E28[D_80047E18] == 0xD) {
-        func_80042ABC(D_8002593C, D_80047EB8, 6, ((Struct_80041248_2 *)&D_80045B48)->unk_18, ((Struct_80041248_2 *)&D_80045B48)->unk_1A);
+    if (g_pageHintShown != 0) {
+        Menu_UnusedDrawPageHint(g_photoButton);
+    } else if (++g_pageHintTimer > 60) {
+        g_pageHintShown = 1;
+        g_pageHintTimer = 0;
     }
-    if (D_80047E28[D_80047E18] == 0) {
-        n = D_80028FA0 - 1;
-        for (i = 0; i < n; i++) {
-            if (D_80035E48.unk_1A == 0 || D_80035E48.unk_AD == 1 || i != 4) {
-                func_80042ABC(D_8002593C, D_80047EB8, 3, D_80045B8C[i].unk_00, D_80045B8C[i].unk_02);
+}
+
+void Menu_BelongingsDrawSprites(void) {
+    s32 i;
+    s32 stamps;
+    s32 sprite;
+    s32 ot;
+
+    Sprite_DrawEntry(g_ot, g_menuScreenSprites, 2, ((BelongingsSpritePosView *)&g_belongingsSpritePos)->titleX, ((BelongingsSpritePosView *)&g_belongingsSpritePos)->titleY);
+    if (g_belongingsTop != 0) {
+        Sprite_DrawEntry(g_ot, g_menuScreenSprites, 0, ((BelongingsSpritePosView *)&g_belongingsSpritePos)->upArrowX, ((BelongingsSpritePosView *)&g_belongingsSpritePos)->upArrowY);
+    }
+    if (g_belongingsCount >= 9 && g_belongingsCount - 8 != g_belongingsTop) {
+        Sprite_DrawEntry(g_ot, g_menuScreenSprites, 1, ((BelongingsSpritePosView *)&g_belongingsSpritePos)->downArrowX, ((BelongingsSpritePosView *)&g_belongingsSpritePos)->downArrowY);
+    }
+    if (g_belongingsItems[g_belongingsCursor] == 0xD) {
+        Sprite_DrawEntry(g_ot, g_menuScreenSprites, 6, ((BelongingsSpritePosView *)&g_belongingsSpritePos)->photoButtonsX, ((BelongingsSpritePosView *)&g_belongingsSpritePos)->photoButtonsY);
+    }
+    if (g_belongingsItems[g_belongingsCursor] == 0) {
+        stamps = g_clock - 1;
+        /* one stamp per day lived; day 5's is left out while var 0x1A is set and var 0xAD is not 1 */
+        for (i = 0; i < stamps; i++) {
+            if (g_eventVars.var1A == 0 || g_eventVars.varAD == 1 || i != 4) {
+                Sprite_DrawEntry(g_ot, g_menuScreenSprites, 3, g_radioStampPos[i].x, g_radioStampPos[i].y);
             }
         }
     }
-    ot = D_8002593C + 0x7FF8;
+    ot = g_ot + 0x7FF8;
     for (i = 0; i < 10; i++) {
-        k = i + 7;
-        func_80042ABC(ot, D_80047EB8, k, ((Struct_80041248 *)&D_80045B48)[k].unk_00, ((Struct_80041248 *)&D_80045B48)[k].unk_02);
+        sprite = i + 7;
+        Sprite_DrawEntry(ot, g_menuScreenSprites, sprite, ((SpritePos *)&g_belongingsSpritePos)[sprite].x, ((SpritePos *)&g_belongingsSpritePos)[sprite].y);
     }
 }
 
-void func_80041464(void) {
-    func_80041464_t *temp = (func_80041464_t *)D_800258F0;
+void Menu_DrawBackdrop(void) {
+    BackdropTile *temp = (BackdropTile *)g_primNext;
 
-    temp->unk_03 = 3;
-    temp->unk_07 = 0x60;
-    temp->unk_04 = 0xE8;
-    temp->unk_05 = 0xE8;
-    temp->unk_06 = 0xE8;
-    temp->unk_0C = 0x13F;
-    temp->unk_0E = 0xEF;
-    temp->unk_08 = 0;
-    temp->unk_0A = 0;
-    temp->unk_00 = ((D_8002593C_t *)D_8002593C)[0x1FFF].unk_00;
-    ((D_8002593C_t *)D_8002593C)[0x1FFF].unk_00 = (u32)temp;
+    temp->len = 3;
+    temp->code = 0x60;
+    temp->r0 = 0xE8;
+    temp->g0 = 0xE8;
+    temp->b0 = 0xE8;
+    temp->w = 0x13F;
+    temp->h = 0xEF;
+    temp->x0 = 0;
+    temp->y0 = 0;
+    temp->next = ((OtLink *)g_ot)[0x1FFF].next;
+    ((OtLink *)g_ot)[0x1FFF].next = (u32)temp;
     temp++;
-    D_800258F0 = (s32)temp;
+    g_primNext = (s32)temp;
 }
 
-void func_800414F0(void) {
-    func_800414F0_t *p = (func_800414F0_t *)D_800258F0;
+void Cage_DrawBackground(void) {
+    CageBackTile *p = (CageBackTile *)g_primNext;
     u32 *ot;
 
-    ((u8 *)p)[3] = 3;
-    p->unk_07 = 0x60;
-    p->unk_04 = 180;
-    p->unk_05 = 220;
-    p->unk_06 = 80;
-    p->unk_0C = 319;
-    p->unk_0E = 239;
-    ot = (u32 *)D_8002593C;
-    p->unk_08 = 0;
-    p->unk_0A = 0;
-    p->unk_00 = (p->unk_00 & 0xFF000000) | (ot[0x1FFF] & 0xFFFFFF);
+    p->len = 3;
+    p->code = 0x60;
+    p->r0 = 180;
+    p->g0 = 220;
+    p->b0 = 80;
+    p->w = 319;
+    p->h = 239;
+    ot = (u32 *)g_ot;
+    p->x0 = 0;
+    p->y0 = 0;
+    p->next = ot[0x1FFF];
     ot[0x1FFF] = (ot[0x1FFF] & 0xFF000000) | ((u32)p & 0xFFFFFF);
     p++;
-    D_800258F0 = (s32)p;
-    func_800371B8(ot + 1);
+    g_primNext = (s32)p;
+    Gfx_DrawEdgeShade(ot + 1);
 }
 
-void func_800415A0(void) {
+void Menu_BelongingsInit(void) {
     s32 i;
     s32 n;
 
-    func_80040CE4();
-    D_80047750 = 0;
-    D_80047E18 = 0;
-    D_80048014 = 0;
-    D_80047E1A = 0;
-    D_80047E1B = 0;
-    D_80047E1C = 0;
-    D_80047E19 = 0;
-    D_80047E1E = 1;
+    Menu_BelongingsLoad();
+    g_menuScreenResult = 0;
+    g_belongingsCursor = 0;
+    g_menuCursor = 0;
+    g_belongingsLastCursor = 0;
+    g_photoButton = 0;
+    g_photoIndex = 0;
+    g_belongingsTop = 0;
+    g_belongingsCount = 1;
     n = 0;
     for (i = 0; i < 13; i++) {
-        if ((D_80028FD0 >> i) & 1) {
-            D_80047E28[n] = i;
+        if ((g_progressBits >> i) & 1) {
+            g_belongingsItems[n] = i;
             n++;
         }
     }
-    D_80047E1E = n;
+    g_belongingsCount = n;
     n = 0;
     for (i = 13; i < 32; i++) {
-        if ((D_80028FD0 >> i) & 1) {
-            D_80047E38[n] = i - 13;
+        if ((g_progressBits >> i) & 1) {
+            g_ownedPhotos[n] = i - 13;
             n++;
         }
     }
-    D_80047E1F = n;
-    if (D_80047E1F != 0) {
-        D_80047E28[D_80047E1E] = 13;
-        D_80047E1E++;
+    g_photoCount = n;
+    if (g_photoCount != 0) {
+        g_belongingsItems[g_belongingsCount] = 13;
+        g_belongingsCount++;
     }
-    D_800459DC = 2;
-    func_8005DDE8(0, 0x18, 0xA);
+    g_menuScreenState = 2;
+    Pad_SetRepeat(0, 0x18, 0xA);
 }
 
-void func_800416E8(void) {
+void Menu_BelongingsDrawText(void) {
     s32 i;
-    s32 count;
-    u8 base;
-    u8 *p;
-    u16 *str;
-    u8 temp;
+    s32 rows;
+    u8 top;
+    u8 *item;
+    u16 *name;
+    u8 current;
 
-    count = 8;
-    if (D_80047E1E < (u32)count) {
-        count = (s16)D_80047E1E;
+    rows = 8;
+    if (g_belongingsCount < (u32)rows) {
+        rows = (s16)g_belongingsCount;
     }
-    func_8002BCAC(0);
-    base = D_80047E19;
-    for (i = 0; i < count; i++) {
-        p = &D_80047E28[base + i];
-        if (*p == 5) {
-            if (((func_800416E8_t *)&D_80035E48)->unk_EC == 1) {
-                str = func_800438F0(D_80046214, 0xE);
+    Text_SetLight(0);
+    top = g_belongingsTop;
+    for (i = 0; i < rows; i++) {
+        item = &g_belongingsItems[top + i];
+        if (*item == 5) {
+            /* event variable 0xEC turns item 5 (mysterious object) into 14 (whale ear bone) */
+            if (((ItemEventVars *)&g_eventVars)->varEC == 1) {
+                name = Text_GetListEntry(g_itemNames, 0xE);
             } else {
-                str = func_800438F0(D_80046214, *p);
+                name = Text_GetListEntry(g_itemNames, *item);
             }
         } else {
-            str = func_800438F0(D_80046214, *p);
+            name = Text_GetListEntry(g_itemNames, *item);
         }
-        func_800437F4(str, (s32 *)0x28, i * 16 + 0x52);
+        Text_DrawGlyphLine(name, (s32 *)0x28, i * 16 + 0x52);
     }
-    temp = D_80047E28[D_80047E18];
-    if (temp != 0) {
-        if (temp != 13) {
-            if (temp == 5) {
-                if (D_80035F34 == 1) {
-                    func_80043864(func_800438F0(D_80046398, 0xC), 0xB8, 0x7E);
+    current = g_belongingsItems[g_belongingsCursor];
+    if (current != 0) {
+        if (current != 13) {
+            if (current == 5) {
+                if (g_eventVarEC == 1) {
+                    Text_DrawGlyphLines(Text_GetListEntry(g_itemTexts, 0xC), 0xB8, 0x7E);
                 } else {
-                    func_80043864(func_800438F0(D_80046398, D_80047E28[D_80047E18] - 1), 0xB8, 0x7E);
+                    Text_DrawGlyphLines(Text_GetListEntry(g_itemTexts, g_belongingsItems[g_belongingsCursor] - 1), 0xB8, 0x7E);
                 }
             } else {
-                func_80043864(func_800438F0(D_80046398, D_80047E28[D_80047E18] - 1), 0xB8, 0x7E);
+                Text_DrawGlyphLines(Text_GetListEntry(g_itemTexts, g_belongingsItems[g_belongingsCursor] - 1), 0xB8, 0x7E);
             }
         } else {
-            func_80043864(func_800438F0(D_80046614, D_80047E38[D_80047E1C]), 0xB8, 0x7E);
+            Text_DrawGlyphLines(Text_GetListEntry(g_photoTexts, g_ownedPhotos[g_photoIndex]), 0xB8, 0x7E);
         }
     }
-    func_8002B95C();
+    Text_AddFontTPage();
 }
 
-void func_8004188C(void) {
-    if (D_80047E28[D_80047E18] >= 13) {
-        D_800459DC = 3;
+void Menu_BelongingsLeaveList(void) {
+    if (g_belongingsItems[g_belongingsCursor] >= 13) {
+        g_menuScreenState = 3;
     } else {
-        D_800459DC = 4;
+        g_menuScreenState = 4;
     }
 }
 
-void func_800418CC(void) {
-    s32 temp;
-    s32 a;
-    s32 b;
-    s32 v;
+void Menu_BelongingsListInput(void) {
+    s32 wasPhotos;
+    s32 cursor;
+    s32 nextRow;
+    s32 row;
 
-    if (D_8007276A & 0x1000) {
-        if (D_80047E18 != 0) {
-            if (D_80047E28[D_80047E18] == 0xD) {
-                func_80040DF8(0);
+    if (g_pad1Repeat & 0x1000) {
+        if (g_belongingsCursor != 0) {
+            if (g_belongingsItems[g_belongingsCursor] == 0xD) {
+                Menu_BelongingsLoadPictureFile(0);
             }
-            D_80047E18--;
+            g_belongingsCursor--;
         }
-        if (D_80048014 == 0) {
-            if (D_80047E19 != 0) {
-                D_80047E19--;
+        if (g_menuCursor == 0) {
+            if (g_belongingsTop != 0) {
+                g_belongingsTop--;
             }
         }
-        D_80048014 = (D_80048014 - 1 < 0) ? 0 : D_80048014 - 1;
-        goto temp_call;
-    } else if (D_8007276A & 0x4000) {
-        temp = D_80047E28[D_80047E18] == 0xD;
-        a = D_80047E1E - 1;
-        if (D_80047E18 + 1 < a) {
-            a = D_80047E18 + 1;
+        g_menuCursor = (g_menuCursor - 1 < 0) ? 0 : g_menuCursor - 1;
+        goto loadPicture;
+    } else if (g_pad1Repeat & 0x4000) {
+        wasPhotos = g_belongingsItems[g_belongingsCursor] == 0xD;
+        cursor = g_belongingsCount - 1;
+        if (g_belongingsCursor + 1 < cursor) {
+            cursor = g_belongingsCursor + 1;
         }
-        D_80047E18 = a;
-        if (D_80048014 == 7) {
-            D_80047E19 = a - 7;
+        g_belongingsCursor = cursor;
+        if (g_menuCursor == 7) {
+            g_belongingsTop = cursor - 7;
         }
-        v = D_80047E1E - 1;
-        if (D_80047E1E >= 8) {
-            v = D_80048014 + 1;
-            if (v >= 8) {
-                v = 7;
+        row = g_belongingsCount - 1;
+        if (g_belongingsCount >= 8) {
+            row = g_menuCursor + 1;
+            if (row >= 8) {
+                row = 7;
             }
-            D_80048014 = v;
+            g_menuCursor = row;
         } else {
-            b = D_80048014 + 1;
-            if (b < v) {
-                v = b;
+            nextRow = g_menuCursor + 1;
+            if (nextRow < row) {
+                row = nextRow;
             }
-            D_80048014 = v;
+            g_menuCursor = row;
         }
-        if (D_80047E28[D_80047E18] == 0xD && temp == 0) {
-            func_80040DF8(1);
+        if (g_belongingsItems[g_belongingsCursor] == 0xD && wasPhotos == 0) {
+            Menu_BelongingsLoadPictureFile(1);
         }
-temp_call:
-        func_80040E3C(D_80047E28[D_80047E18]);
-    } else if (D_8007276A & 0x2000) {
-        func_8001CF94(0, 0, 1);
-        func_8004188C();
+loadPicture:
+        Menu_BelongingsLoadPicture(g_belongingsItems[g_belongingsCursor]);
+    } else if (g_pad1Repeat & 0x2000) {
+        Snd_PlaySe(0, 0, 1);
+        Menu_BelongingsLeaveList();
     }
-    if (D_80047E18 != D_80047E1A) {
-        func_8001CF94(0, 0, 1);
-        D_80047E1A = D_80047E18;
+    if (g_belongingsCursor != g_belongingsLastCursor) {
+        Snd_PlaySe(0, 0, 1);
+        g_belongingsLastCursor = g_belongingsCursor;
     }
-    func_80040F0C(D_80047E28[D_80047E18]);
-    func_80042C78(D_8002593C, 8, D_80048014 * 0x10 + 0x50, 1);
+    Menu_BelongingsDrawPicture(g_belongingsItems[g_belongingsCursor]);
+    Menu_DrawCursorSlow(g_ot, 8, g_menuCursor * 0x10 + 0x50, 1);
 }
 
-void func_80041B30(void) {
-    u16 temp = D_8007276A;
+void Menu_BelongingsPhotoInput(void) {
+    u16 pressed = g_pad1Repeat;
 
-    if (D_80047E1B == 0) {
-        if (temp & 0x8000) {
-            func_8001CF94(0, 0, 1);
-            D_800459DC = 2;
-        } else if (temp & 0x2000) {
-            func_8001CF94(0, 0, 1);
-            D_80047E1B = 1;
-        } else if (temp & 0x20) {
-            func_8001CF94(0, 0, 2);
-            if (--D_80047E1C < 0) {
-                D_80047E1C = D_80047E1F - 1;
+    if (g_photoButton == 0) {
+        if (pressed & 0x8000) {
+            Snd_PlaySe(0, 0, 1);
+            g_menuScreenState = 2;
+        } else if (pressed & 0x2000) {
+            Snd_PlaySe(0, 0, 1);
+            g_photoButton = 1;
+        } else if (pressed & 0x20) {
+            Snd_PlaySe(0, 0, 2);
+            if (--g_photoIndex < 0) {
+                g_photoIndex = g_photoCount - 1;
             }
-            func_80040E3C(D_80047E28[D_80047E18]);
+            Menu_BelongingsLoadPicture(g_belongingsItems[g_belongingsCursor]);
         }
-    } else if (temp & 0x8000) {
-        func_8001CF94(0, 0, 1);
-        D_80047E1B = 0;
-    } else if (temp & 0x2000) {
-        func_8001CF94(0, 0, 1);
-        D_800459DC = 4;
-    } else if (temp & 0x20) {
-        func_8001CF94(0, 0, 2);
-        if (++D_80047E1C > D_80047E1F - 1) {
-            D_80047E1C = 0;
+    } else if (pressed & 0x8000) {
+        Snd_PlaySe(0, 0, 1);
+        g_photoButton = 0;
+    } else if (pressed & 0x2000) {
+        Snd_PlaySe(0, 0, 1);
+        g_menuScreenState = 4;
+    } else if (pressed & 0x20) {
+        Snd_PlaySe(0, 0, 2);
+        if (++g_photoIndex > g_photoCount - 1) {
+            g_photoIndex = 0;
         }
-        func_80040E3C(D_80047E28[D_80047E18]);
+        Menu_BelongingsLoadPicture(g_belongingsItems[g_belongingsCursor]);
     }
-    func_80040F0C(D_80047E28[D_80047E18]);
-    func_80042C78(D_8002593C, D_80047E1B * 0x18 + 0xB8, 0xB0, 0);
+    Menu_BelongingsDrawPicture(g_belongingsItems[g_belongingsCursor]);
+    Menu_DrawCursorSlow(g_ot, g_photoButton * 0x18 + 0xB8, 0xB0, 0);
 }
 
-void func_80041CF4(void) {
-    if (D_8007276A & 0x8000) {
-        if (D_80047E28[D_80047E18] >= 0xD) {
-            func_8001CF94(0, 0, 1);
-            D_800459DC = 3;
+void Menu_BelongingsBackInput(void) {
+    if (g_pad1Repeat & 0x8000) {
+        if (g_belongingsItems[g_belongingsCursor] >= 0xD) {
+            Snd_PlaySe(0, 0, 1);
+            g_menuScreenState = 3;
         } else {
-            func_8001CF94(0, 0, 1);
-            D_800459DC = 2;
+            Snd_PlaySe(0, 0, 1);
+            g_menuScreenState = 2;
         }
-    } else if (D_8007276A & 0x20) {
-        func_8001CF94(0, 0, 2);
-        D_80047750 = 1;
+    } else if (g_pad1Repeat & 0x20) {
+        Snd_PlaySe(0, 0, 2);
+        g_menuScreenResult = 1;
     }
-    func_80042C78(D_8002593C, 0x108, 0xAC, 0);
-    func_80040F0C(D_80047E28[D_80047E18]);
+    Menu_DrawCursorSlow(g_ot, 0x108, 0xAC, 0);
+    Menu_BelongingsDrawPicture(g_belongingsItems[g_belongingsCursor]);
 }
 
-void func_80041DD8(void) {
+void Menu_BelongingsStateIdle(void) {
 }
 
-s32 func_80041DE0(void) {
+s32 Menu_BelongingsUpdate(void) {
     s16 temp;
-    temp = D_80072766;
-    D_80045C04[D_800459DC]();
+    temp = g_pad1Pressed;
+    g_belongingsStateFuncs[g_menuScreenState]();
     temp &= 0x40;
     if (temp != 0) {
-        func_8001CF94(0, 0, 2);
-        D_800459DC = 4;
+        Snd_PlaySe(0, 0, 2);
+        g_menuScreenState = 4;
     }
-    func_800416E8();
-    func_80041248();
-    func_80041464();
-    return D_80047750 == 1;
+    Menu_BelongingsDrawText();
+    Menu_BelongingsDrawSprites();
+    Menu_DrawBackdrop();
+    return g_menuScreenResult == 1;
 }
 
-void func_80041E74(void) {
-    RECT r;
-    s32 *p;
-    s32 n;
+void Menu_KitesLoad(void) {
+    RECT rect;
+    s32 *file;
+    s32 count;
     s32 i;
 
-    p = (s32 *)D_800258E0;
-    func_800129E0(0xF6, p);
-    func_8003FA20(p);
-    p++;
-    D_80047EB8 = *p;
-    r.unk_00 = 0x340;
-    r.unk_02 = 0;
-    r.unk_04 = 0x100;
-    r.unk_06 = 0xF2;
-    func_8002A500(D_80047EB8, r.unk_00, r.unk_02, r.unk_04, r.unk_06);
-    r.unk_00 = 0x340;
-    r.unk_02 = 0;
-    r.unk_04 = 0x100;
-    r.unk_06 = 0xF2;
-    p += 2;
-    func_80014C98(*p, &r);
+    file = (s32 *)g_modeBuffer;
+    File_Load(0xF6, file);
+    Archive_MakeAbsolute(file);
+    file++;
+    g_menuScreenSprites = *file;
+    rect.x = 0x340;
+    rect.y = 0;
+    rect.w = 0x100;
+    rect.h = 0xF2;
+    Sprite_PlaceTable(g_menuScreenSprites, rect.x, rect.y, rect.w, rect.h);
+    rect.x = 0x340;
+    rect.y = 0;
+    rect.w = 0x100;
+    rect.h = 0xF2;
+    file += 2;
+    Tim_LoadAt(*file, &rect);
     DrawSync(0);
-    p = (s32 *)*p;
-    func_800129E0(0xF5, p);
-    func_8003FA20(p);
-    p++;
-    D_80047E54 = (s32)p;
-    func_8002BC5C();
-    n = 0;
+    file = (s32 *)*file;
+    File_Load(0xF5, file);
+    Archive_MakeAbsolute(file);
+    file++;
+    g_menuScreenPictures = (s32)file;
+    Text_CloseBox();
+    count = 0;
     for (i = 0; i < 8; i++) {
-        if (D_80047EC0[i] & 1) {
-            D_80047EA8[n++] = i;
+        if (g_kitesOwned[i] & 1) {
+            g_kiteMenuList[count++] = i;
         }
     }
-    D_80047EB0 = n;
-    for (i = 0; i < n; i++) {
-        if (D_80047EA8[i] == D_8003DD18) {
-            D_80047EB4 = i;
+    g_kiteMenuCount = count;
+    for (i = 0; i < count; i++) {
+        if (g_kiteMenuList[i] == g_selectedKite) {
+            g_kiteMenuSelectedRow = i;
         }
     }
 }
 
-void func_80041FE4(void) {
+void Menu_KitesDraw(void) {
     s32 i;
 
-    if (D_80047EB0 != 0) {
-        func_80042ABC(D_8002593C + 0x20, D_800477E0, 0x11, 8, D_80047EB4 * 16 + 0x50);
+    if (g_kiteMenuCount != 0) {
+        Sprite_DrawEntry(g_ot + 0x20, g_cageSprites, 0x11, 8, g_kiteMenuSelectedRow * 16 + 0x50);
     }
-    func_8002BCAC(0);
-    for (i = 0; i < D_80047EB0; i++) {
-        func_800437F4(func_800438F0(D_800461CC, D_80047EA8[i]), (s32 *)0x30, i * 16 + 0x50);
+    Text_SetLight(0);
+    for (i = 0; i < g_kiteMenuCount; i++) {
+        Text_DrawGlyphLine(Text_GetListEntry(g_kiteNames, g_kiteMenuList[i]), (s32 *)0x30, i * 16 + 0x50);
     }
-    func_8002B95C();
+    Text_AddFontTPage();
     for (i = 0; i < 11; i++) {
-        func_80042ABC(D_8002593C + 0x28, D_80047EB8, i, D_80045C18[i][0], D_80045C18[i][1]);
+        Sprite_DrawEntry(g_ot + 0x28, g_menuScreenSprites, i, g_kiteMenuSpritePos[i][0], g_kiteMenuSpritePos[i][1]);
     }
 }
 
-void func_80042108(s32 arg0) {
-    func_80042108_t s;
-    RECT r;
-    D_80047E58_t *p;
+void Menu_KitesDrawPicture(s32 kite) {
+    KitePictureQuad quad;
+    RECT rect;
+    KitePictureFt4 *prim;
     u32 *ot;
 
-    s.unk_00 = 0xA8;
-    s.unk_02 = 0x1C;
-    s.unk_04 = 0;
-    s.unk_05 = 0;
-    s.unk_06 = 0x80;
-    s.unk_08 = 0x94;
-    s.unk_0A = 0;
-    r.unk_00 = 0x3C0;
-    r.unk_02 = 0;
-    r.unk_04 = 0x100;
-    r.unk_06 = 0xF1;
-    func_80014C98(*(s32 *)(D_80047E54 + arg0 * 8), &r);
-    r.unk_00 = 0x3C0;
-    r.unk_02 = 0;
-    r.unk_04 = 0x100;
-    r.unk_06 = 0xF1;
-    p = &D_80047E58[D_80025940];
-    ((u8 *)p)[3] = 9;
-    p->unk_07 = 0x2C;
-    p->unk_04 = 0x80;
-    p->unk_05 = 0x80;
-    p->unk_06 = 0x80;
-    p->unk_0C = s.unk_04;
-    p->unk_0D = s.unk_05;
-    p->unk_14 = s.unk_04 + s.unk_06;
-    p->unk_15 = s.unk_05;
-    p->unk_1C = s.unk_04;
-    p->unk_1D = s.unk_05 + s.unk_08;
-    p->unk_24 = s.unk_04 + s.unk_06;
-    p->unk_25 = s.unk_05 + s.unk_08;
-    p->unk_08 = s.unk_00;
-    p->unk_0A = s.unk_02;
-    p->unk_10 = s.unk_00 + s.unk_06;
-    p->unk_12 = s.unk_02;
-    p->unk_18 = s.unk_00;
-    p->unk_1A = s.unk_02 + s.unk_08;
-    p->unk_20 = s.unk_00 + s.unk_06;
-    p->unk_22 = s.unk_02 + s.unk_08;
-    p->unk_16 = (1 << 7) | ((r.unk_02 & 0x100) >> 4) | ((r.unk_00 & 0x3FF) >> 6) | ((r.unk_02 & 0x200) << 2);
-    p->unk_0E = ((r.unk_06 + s.unk_0A) << 6) | ((r.unk_04 >> 4) & 0x3F);
-    ot = (u32 *)D_8002593C;
-    p->unk_00 = (p->unk_00 & 0xFF000000) | (ot[5] & 0xFFFFFF);
-    ot[5] = (ot[5] & 0xFF000000) | ((u32)p & 0xFFFFFF);
+    quad.x = 0xA8;
+    quad.y = 0x1C;
+    quad.u = 0;
+    quad.v = 0;
+    quad.w = 0x80;
+    quad.h = 0x94;
+    quad.clutRow = 0;
+    rect.x = 0x3C0;
+    rect.y = 0;
+    rect.w = 0x100;
+    rect.h = 0xF1;
+    Tim_LoadAt(*(s32 *)(g_menuScreenPictures + kite * 8), &rect);
+    rect.x = 0x3C0;
+    rect.y = 0;
+    rect.w = 0x100;
+    rect.h = 0xF1;
+    prim = &g_kitePicturePrims[g_bufferIndex];
+    prim->len = 9;
+    prim->code = 0x2C;
+    prim->r0 = 0x80;
+    prim->g0 = 0x80;
+    prim->b0 = 0x80;
+    prim->u0 = quad.u;
+    prim->v0 = quad.v;
+    prim->u1 = quad.u + quad.w;
+    prim->v1 = quad.v;
+    prim->u2 = quad.u;
+    prim->v2 = quad.v + quad.h;
+    prim->u3 = quad.u + quad.w;
+    prim->v3 = quad.v + quad.h;
+    prim->x0 = quad.x;
+    prim->y0 = quad.y;
+    prim->x1 = quad.x + quad.w;
+    prim->y1 = quad.y;
+    prim->x2 = quad.x;
+    prim->y2 = quad.y + quad.h;
+    prim->x3 = quad.x + quad.w;
+    prim->y3 = quad.y + quad.h;
+    prim->tpage = (1 << 7) | ((rect.y & 0x100) >> 4) | ((rect.x & 0x3FF) >> 6) | ((rect.y & 0x200) << 2);
+    prim->clut = ((rect.h + quad.clutRow) << 6) | ((rect.w >> 4) & 0x3F);
+    ot = (u32 *)g_ot;
+    prim->next = ot[5];
+    ot[5] = (ot[5] & 0xFF000000) | ((u32)prim & 0xFFFFFF);
 }
 
-void func_80042380(void) {
-    u16 temp = D_8007276A;
-    s32 var_s1;
-    s32 var_s2;
-    s32 var_s3;
-    s32 temp_v0;
-    s32 temp_v1;
-    s32 temp_x;
-    s32 temp_y;
+void Menu_KitesInput(void) {
+    u16 pressed = g_pad1Repeat;
+    s32 cursorX;
+    s32 cursorY;
+    s32 onList;
+    s32 last;
+    s32 next;
+    s32 row;
+    s32 kite;
 
-    if (D_800459DC == 0) {
-        if (temp & 0x1000) {
-            if (D_80048014 != 0) {
-                func_8001CF94(0, 0, 1);
+    if (g_menuScreenState == 0) {
+        if (pressed & 0x1000) {
+            if (g_menuCursor != 0) {
+                Snd_PlaySe(0, 0, 1);
             }
-            temp_x = D_80048014 - 1;
-            if (temp_x < 0) {
-                temp_x = 0;
+            row = g_menuCursor - 1;
+            if (row < 0) {
+                row = 0;
             }
-            D_80048014 = temp_x;
-        } else if (temp & 0x4000) {
-            if (D_80047EB0 != 0) {
-                if (D_80048014 != D_80047EB0 - 1) {
-                    func_8001CF94(0, 0, 1);
+            g_menuCursor = row;
+        } else if (pressed & 0x4000) {
+            if (g_kiteMenuCount != 0) {
+                if (g_menuCursor != g_kiteMenuCount - 1) {
+                    Snd_PlaySe(0, 0, 1);
                 }
-                temp_v0 = D_80047EB0 - 1;
-                temp_v1 = D_80048014 + 1;
-                if (temp_v1 < temp_v0) {
-                    temp_v0 = temp_v1;
+                last = g_kiteMenuCount - 1;
+                next = g_menuCursor + 1;
+                if (next < last) {
+                    last = next;
                 }
-                D_80048014 = temp_v0;
+                g_menuCursor = last;
             }
-        } else if (temp & 0x2000) {
-            func_8001CF94(0, 0, 1);
-            D_800459DC = 1;
-        } else if (temp & 0x20) {
-            func_8001CF94(0, 0, 2);
-            temp_y = D_80047EA8[D_80048014];
-            D_80047EB4 = D_80048014;
-            D_8003DD18 = temp_y;
-        } else if (temp & 0x40) {
-            func_8001CF94(0, 0, 2);
-            D_800459DC = 1;
+        } else if (pressed & 0x2000) {
+            Snd_PlaySe(0, 0, 1);
+            g_menuScreenState = 1;
+        } else if (pressed & 0x20) {
+            Snd_PlaySe(0, 0, 2);
+            kite = g_kiteMenuList[g_menuCursor];
+            g_kiteMenuSelectedRow = g_menuCursor;
+            g_selectedKite = kite;
+        } else if (pressed & 0x40) {
+            Snd_PlaySe(0, 0, 2);
+            g_menuScreenState = 1;
         }
-        var_s3 = 1;
-        var_s1 = 8;
-        var_s2 = D_80048014 * 16 + 0x50;
+        onList = 1;
+        cursorX = 8;
+        cursorY = g_menuCursor * 16 + 0x50;
     } else {
-        var_s3 = 0;
-        var_s1 = 0x108;
-        var_s2 = 0xAC;
-        if (temp & 0x20) {
-            func_8001CF94(0, 0, 2);
-            D_80047750 = 1;
-        } else if (temp & 0x8000) {
-            if (D_80035E6A == 1) {
-                func_8001CF94(0, 0, 1);
-                D_800459DC = 0;
+        onList = 0;
+        cursorX = 0x108;
+        cursorY = 0xAC;
+        if (pressed & 0x20) {
+            Snd_PlaySe(0, 0, 2);
+            g_menuScreenResult = 1;
+        } else if (pressed & 0x8000) {
+            if (g_eventVar22 == 1) {
+                Snd_PlaySe(0, 0, 1);
+                g_menuScreenState = 0;
             }
         }
     }
-    func_80042C78(D_8002593C + 4, var_s1, var_s2, var_s3);
+    Menu_DrawCursorSlow(g_ot + 4, cursorX, cursorY, onList);
 }
 
-s32 func_8004258C(void) {
-    func_80042380();
-    if (D_80035E6A == 1) {
-        func_80042108(D_80047EA8[D_80048014]);
+s32 Menu_KitesUpdate(void) {
+    Menu_KitesInput();
+    if (g_eventVar22 == 1) {
+        Menu_KitesDrawPicture(g_kiteMenuList[g_menuCursor]);
     }
-    func_80041FE4();
-    func_80041464();
-    return D_80047750;
+    Menu_KitesDraw();
+    Menu_DrawBackdrop();
+    return g_menuScreenResult;
 }
 
-void func_800425F4(void) {
-    if (D_80035E6A == 1) {
-        D_800459DC = 0;
+void Menu_KitesInit(void) {
+    if (g_eventVar22 == 1) {
+        g_menuScreenState = 0;
     } else {
-        D_800459DC = 1;
+        g_menuScreenState = 1;
     }
-    D_80048014 = 0;
-    D_80047750 = 0;
-    func_80041E74();
-    func_8005DDE8(0, 0x18, 0xA);
+    g_menuCursor = 0;
+    g_menuScreenResult = 0;
+    Menu_KitesLoad();
+    Pad_SetRepeat(0, 0x18, 0xA);
 }
 
-s32 func_80042654(s32 arg0) {
+s32 Game_LoadSubBin(s32 data) {
     RECT rect;
-    func_80042654_t3 sp20;
-    s16 *temp_s3;
-    s32 temp;
-    func_80042654_t *temp_s2;
-    func_80042654_t4 *temp_s0;
+    SubTexParts texParts;
+    s16 *model;
+    s32 archive;
+    SubSpriteTable *sprites;
+    SubSpriteRec *texSprite;
 
-    temp = arg0;
-    temp_s3 = func_80033D54(temp, 1);
-    D_800258D8 = func_80033D54(temp, 2);
-    arg0 = (s32)func_80033D54(temp, 3);
-    rect.unk_00 = 0x340;
-    rect.unk_02 = 0;
-    rect.unk_04 = 0x100;
-    rect.unk_06 = 0xFB;
-    func_80014C98(arg0, &rect);
-    temp_s2 = D_800258D8;
-    temp_s0 = &temp_s2->unk_DC;
-    D_80047ED8.unk_2C = temp_s0->unk_08 | GetTPage(0, 0, temp_s2->unk_DC.unk_00 + 0x340, temp_s0->unk_02);
-    D_80047ED8.unk_2E = temp_s0->unk_0A + GetClut(0x100, 0xFB);
-    sp20.unk_00 = 1;
-    sp20.unk_04 = 0;
-    sp20.unk_08 = 0;
-    rect.unk_00 = temp_s2->unk_DC.unk_00 + 0x340;
-    rect.unk_02 = temp_s0->unk_02;
-    rect.unk_04 = 0;
-    rect.unk_06 = 0;
-    func_80014EB4(temp_s3, &sp20, &rect);
-    D_80047ED8.unk_38 = *temp_s3;
-    D_80047ED8.unk_24 = temp_s3;
-    D_80047ED8.unk_40 = temp;
-    D_80047ED8.unk_48 = 1;
-    D_80047ED8.unk_00 = 0;
-    D_80047ED8.unk_04 = 0;
-    D_80047ED8.unk_08 = 0;
-    D_80047ED8.unk_28 = D_800258C4;
-    func_8001521C(&D_80047ED8, 0);
-    func_8002A500(D_800258D8, 0x340, 0, 0x100, 0xFB);
-    return arg0;
+    archive = data;
+    model = Archive_GetEntry(archive, 1);
+    g_subSprites = Archive_GetEntry(archive, 2);
+    data = (s32)Archive_GetEntry(archive, 3);
+    rect.x = 0x340;
+    rect.y = 0;
+    rect.w = 0x100;
+    rect.h = 0xFB;
+    Tim_LoadAt(data, &rect);
+    sprites = g_subSprites;
+    texSprite = &sprites->modelTexture;
+    g_subModel.tpage = texSprite->tpage | GetTPage(0, 0, sprites->modelTexture.u + 0x340, texSprite->v);
+    g_subModel.clut = texSprite->clut + GetClut(0x100, 0xFB);
+    texParts.count = 1;
+    texParts.part0Uv = 0;
+    texParts.part0Rest = 0;
+    rect.x = sprites->modelTexture.u + 0x340;
+    rect.y = texSprite->v;
+    rect.w = 0;
+    rect.h = 0;
+    Model_OffsetUvs(model, &texParts, &rect);
+    g_subModel.groupCount = *model;
+    g_subModel.model = model;
+    g_subModel.animData = archive;
+    g_subModel.animCount = 1;
+    g_subModel.x = 0;
+    g_subModel.y = 0;
+    g_subModel.z = 0;
+    g_subModel.vertexBuf = g_scratch2k;
+    Actor_StartAnim(&g_subModel, 0);
+    Sprite_PlaceTable(g_subSprites, 0x340, 0, 0x100, 0xFB);
+    return data;
 }
 
-void func_800427F0(void) {
-    D_80026B80_t *p;
+void Menu_SetDeskCamera(void) {
+    Camera *p;
 
-    D_80047EE8 = 0;
-    p = (D_80026B80_t *)&D_80026B80;
-    p->unk_28 = -0x1A88;
-    p->unk_30 = 0x1F0;
-    p->unk_32 = -0x18;
-    p->unk_34 = 0x38;
-    p->unk_38 = 0x400;
-    p->unk_3A = 0x11C;
-    p->unk_20 = 0;
-    p->unk_24 = 0;
-    p->unk_3C = 0xD;
-    func_80015A24();
+    g_subModelFacing = 0;
+    p = (Camera *)&g_camera;
+    p->posZ = -0x1A88;
+    p->angleX = 0x1F0;
+    p->angleY = -0x18;
+    p->angleZ = 0x38;
+    p->screenDist = 0x400;
+    p->offsetX = 0x11C;
+    p->posX = 0;
+    p->posY = 0;
+    p->offsetY = 0xD;
+    Camera_BuildMatrix();
 }
 
-void func_8004285C(void) {
-    D_80047EC8 = 0x1E;
-    D_80047F4C = 0;
-    D_80047ED0 = D_80045DD9 = D_80045DDA;
-    func_8002EB30();
-    func_800427F0();
-    D_80047ECC = 0;
-    D_80045DD8 = 0;
-    func_8005DDE8(0, 0x18, 0xA);
+void Menu_FieldMenuInit(void) {
+    g_deskLabelDelay = 0x1E;
+    g_cursorBobPhase = 0;
+    g_deskPrevRow = g_deskRow = g_deskSavedRow;
+    Text_ResetBand();
+    Menu_SetDeskCamera();
+    g_fieldMenuScreen = 0;
+    g_fieldMenuPendingInit = 0;
+    Pad_SetRepeat(0, 0x18, 0xA);
 }
 
-void func_800428CC(s32 arg0, u8 *arg1, s16 *arg2, s32 arg3, s32 arg4) {
-    func_800428CC_t *p;
-    func_800428CC_e_t *e;
+void Sprite_DrawEntryEx(s32 ot, u8 *table, s16 *place, s32 semiTrans, s32 abr) {
+    EntrySprt *p;
+    SpriteRec *e;
     s32 x;
     s32 y;
 
-    e = (func_800428CC_e_t *)(arg1 + 4);
-    p = (func_800428CC_t *)D_800258F0;
-    x = arg2[1];
-    y = arg2[2];
-    e += arg2[0];
+    e = (SpriteRec *)(table + 4);
+    p = (EntrySprt *)g_primNext;
+    x = place[1];
+    y = place[2];
+    e += place[0];
     SetSprt(p);
-    if (arg3 != 0) {
+    if (semiTrans != 0) {
         SetSemiTrans(p, 1);
     }
-    p->unk_04 = D_80046150.unk_00;
-    p->unk_05 = D_80046150.unk_00;
-    p->unk_06 = D_80046150.unk_00;
-    p->unk_08 = x;
-    p->unk_0A = y;
-    p->unk_10 = e->unk_04;
-    p->unk_12 = e->unk_06;
-    p->unk_0C = e->unk_00;
-    p->unk_0D = e->unk_02;
-    p->unk_0E = e->unk_0A;
-    AddPrim(arg0, p);
-    p = (func_800428CC_t *)((u8 *)p + 0x14);
-    SetDrawTPage(p, 0, 1, (s16)(e->unk_08 | ((arg4 & 3) << 5)));
-    AddPrim(arg0, p);
-    D_800258F0 = (s32)((u8 *)p + 8);
+    p->r0 = g_spriteShade.r;
+    p->g0 = g_spriteShade.r;
+    p->b0 = g_spriteShade.r;
+    p->x0 = x;
+    p->y0 = y;
+    p->w = e->w;
+    p->h = e->h;
+    p->u0 = e->u;
+    p->v0 = e->v;
+    p->clut = e->clut;
+    AddPrim(ot, p);
+    p = (EntrySprt *)((u8 *)p + 0x14);
+    SetDrawTPage(p, 0, 1, (s16)(e->tpage | ((abr & 3) << 5)));
+    AddPrim(ot, p);
+    g_primNext = (s32)((u8 *)p + 8);
 }
 
-void func_80042A10(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    D_80046150.unk_00 = 0x80;
-    D_80046150.unk_01 = 0x80;
-    D_80046150.unk_02 = 0x80;
-    func_800428CC(arg0, arg1, arg2, arg3, 3);
+void Sprite_DrawEntryPlace(s32 ot, s32 table, s32 place, s32 semiTrans) {
+    g_spriteShade.r = 0x80;
+    g_spriteShade.g = 0x80;
+    g_spriteShade.b = 0x80;
+    Sprite_DrawEntryEx(ot, table, place, semiTrans, 3);
 }
 
-void func_80042A4C(s32 arg0, Struct_80042A4C *arg1, s32 arg2, s32 arg3) {
-    Struct_80042A4C temp;
+void Sprite_DrawEntryPlaceMoved(s32 table, MenuSpritePlace *place, s32 dx, s32 dy) {
+    MenuSpritePlace temp;
 
-    temp = *arg1;
-    temp.unk_02 += arg2;
-    temp.unk_04 += arg3;
-    func_80042A10(D_8002593C + 0x14, arg0, (s32)&temp, 0);
+    temp = *place;
+    temp.x += dx;
+    temp.y += dy;
+    Sprite_DrawEntryPlace(g_ot + 0x14, table, (s32)&temp, 0);
 }
 
-void func_80042ABC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    func_80042ABC_t sp10;
+void Sprite_DrawEntry(s32 ot, s32 table, s32 index, s32 x, s32 y) {
+    EntryPlace place;
 
-    sp10.unk_00 = arg2;
-    sp10.unk_02 = arg3;
-    sp10.unk_04 = arg4;
-    func_80042A10(arg0, arg1, &sp10, 0);
+    place.index = index;
+    place.x = x;
+    place.y = y;
+    Sprite_DrawEntryPlace(ot, table, &place, 0);
 }
 
-void func_80042AF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    Struct_80042AF0 temp;
+void Sprite_DrawEntryBlend(s32 ot, s32 table, s32 index, s32 x, s32 y, s32 semiTrans) {
+    EntryPlaceBlend temp;
 
-    temp.unk_00 = arg2;
-    temp.unk_02 = arg3;
-    temp.unk_04 = arg4;
-    func_800428CC(arg0, arg1, &temp, arg5, 0);
+    temp.index = index;
+    temp.x = x;
+    temp.y = y;
+    Sprite_DrawEntryEx(ot, table, &temp, semiTrans, 0);
 }
 
-void func_80042B28(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    func_80042B28_t sp18;
+void Sprite_DrawEntryShaded(s32 ot, s32 table, s32 index, s32 x, s32 y) {
+    EntryPlaceShaded place;
 
-    sp18.unk_00 = arg2;
-    sp18.unk_02 = arg3;
-    sp18.unk_04 = arg4;
-    func_800428CC(arg0, arg1, &sp18, 0, 3);
+    place.index = index;
+    place.x = x;
+    place.y = y;
+    Sprite_DrawEntryEx(ot, table, &place, 0, 3);
 }
 
-void func_80042B64(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    D_80045D24_t sp10;
+void Menu_DrawCursor(s32 ot, s32 x, s32 y, s32 pointRight, s32 speedShift) {
+    MenuCursorPlace place;
     s32 temp;
     s32 lo;
     s32 a;
     s32 b;
 
-    sp10 = D_80045D24;
-    if (arg3 != 0) {
-        sp10.unk_00 = 0;
+    place = g_deskCursorPlaces;
+    if (pointRight != 0) {
+        place.index = 0;
     }
-    sp10.unk_02 = arg1;
-    sp10.unk_04 = arg2;
-    temp = *(D_8006B080 + D_80047F4C);
+    place.x = x;
+    place.y = y;
+    temp = *(g_sinCosTable + g_cursorBobPhase);
     lo = temp;
     temp >>= 16;
-    sp10.unk_02 = arg1 + (-((s16)lo * 4) >> 12);
-    sp10.unk_04 = arg2 + (temp >> 10);
-    func_80042A10(arg0, D_80025900, (s32)&sp10, 0);
-    b = 0x100 << arg4;
-    a = 0x30 << arg4;
-    D_80047F4C = (D_80047F4C + ((((-temp * (b - a)) >> 13) + (b - a) / 2) + a)) & 0xFFF;
+    place.x = x + (-((s16)lo * 4) >> 12);
+    place.y = y + (temp >> 10);
+    Sprite_DrawEntryPlace(ot, g_sysSprites, (s32)&place, 0);
+    b = 0x100 << speedShift;
+    a = 0x30 << speedShift;
+    g_cursorBobPhase = (g_cursorBobPhase + ((((-temp * (b - a)) >> 13) + (b - a) / 2) + a)) & 0xFFF;
 }
 
-void func_80042C78(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    func_80042B64(arg0, arg1, arg2, arg3, 0);
+void Menu_DrawCursorSlow(s32 ot, s32 x, s32 y, s32 pointRight) {
+    Menu_DrawCursor(ot, x, y, pointRight, 0);
 }
 
-void func_80042C98(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    func_80042B64(arg0, arg1, arg2, arg3, 1);
+void Menu_DrawCursorFast(s32 ot, s32 x, s32 y, s32 pointRight) {
+    Menu_DrawCursor(ot, x, y, pointRight, 1);
 }
 
-void func_80042CBC(void) {
-    func_80042CBC_t *p;
+void Menu_DrawCalendarCrosses(void) {
+    CalendarLine *p;
     s32 i;
     s32 n;
     s32 ot;
@@ -2782,351 +2715,353 @@ void func_80042CBC(void) {
     s32 x1;
     s32 y1;
 
-    p = (func_80042CBC_t *)D_800258F0;
-    ot = D_8002593C + 8;
-    n = D_80028FA0 - 1;
+    p = (CalendarLine *)g_primNext;
+    ot = g_ot + 8;
+    n = g_clock - 1;
     for (i = 0; i < n; i++) {
         SetLineF2(p);
-        p->unk_04 = 0xFF;
-        p->unk_05 = 0;
-        p->unk_06 = 0;
-        x0 = D_80045D5C[i * 4];
-        y0 = D_80045D5C[i * 4 + 1];
-        x1 = D_80045D5C[i * 4 + 2];
-        y1 = D_80045D5C[i * 4 + 3];
-        p->unk_08 = x0;
-        p->unk_0A = y0;
-        p->unk_0C = x1;
-        p->unk_0E = y1;
+        p->r0 = 0xFF;
+        p->g0 = 0;
+        p->b0 = 0;
+        x0 = g_calendarCrossLines[i * 4];
+        y0 = g_calendarCrossLines[i * 4 + 1];
+        x1 = g_calendarCrossLines[i * 4 + 2];
+        y1 = g_calendarCrossLines[i * 4 + 3];
+        p->x0 = x0;
+        p->y0 = y0;
+        p->x1 = x1;
+        p->y1 = y1;
         AddPrim(ot, p);
         p++;
     }
-    D_800258F0 = (s32)p;
+    g_primNext = (s32)p;
 }
 
-INCLUDE_RODATA("asm/main/nonmatchings/m4", D_8003E518);
-INCLUDE_RODATA("asm/main/nonmatchings/m4", D_8003E52C);
-INCLUDE_RODATA("asm/main/nonmatchings/m4", D_8003E540);
-INCLUDE_RODATA("asm/main/nonmatchings/m4", D_8003E550);
+INCLUDE_RODATA("asm/main/nonmatchings/m4", g_cageStartMemFormat);
+INCLUDE_RODATA("asm/main/nonmatchings/m4", g_cageModelFileFormat);
+INCLUDE_RODATA("asm/main/nonmatchings/m4", g_cageModelEndFormat);
+INCLUDE_RODATA("asm/main/nonmatchings/m4", g_pkItmAddrFormat);
 
-void func_80042DDC(void) {
-    s16 *var_s0;
+void Menu_DeskUpdate(void) {
+    s16 *place;
     s32 temp;
     s32 temp2;
     s32 temp3;
     s32 temp4;
 
-    if (D_80047EC8 != 0) {
-        D_80047EC8 -= 1;
+    if (g_deskLabelDelay != 0) {
+        g_deskLabelDelay -= 1;
     }
-    if (D_80072760.unk_06 & 0x40) {
-        D_80046108 = 1;
-        func_80011A98(3);
-        func_8001CF94(0, 0, 2);
+    if (g_pads.pressed & 0x40) {
+        g_menuClosing = 1;
+        Game_SetMode(3);
+        Snd_PlaySe(0, 0, 2);
         return;
     }
-    if (D_80072760.unk_06 & 0x20) {
-        func_80017A80();
-        switch (D_80045DD9) {
+    if (g_pads.pressed & 0x20) {
+        Map_ResetState();
+        switch (g_deskRow) {
         case 0:
-            func_8001CF94(0, 0, 2);
-            func_80043608();
-            D_80045DD8 = 1;
-            D_80047ECC = 1;
-            D_80045DDA = D_80045DD9;
+            Snd_PlaySe(0, 0, 2);
+            Menu_SaveAreaMap();
+            g_fieldMenuPendingInit = 1;
+            g_fieldMenuScreen = 1;
+            g_deskSavedRow = g_deskRow;
             break;
         case 3:
-            func_8001CF94(0, 0, 2);
-            func_8003F260();
-            D_80047ECC = 4;
-            D_80045DDA = D_80045DD9;
+            Snd_PlaySe(0, 0, 2);
+            Cage_Init();
+            g_fieldMenuScreen = 4;
+            g_deskSavedRow = g_deskRow;
             return;
         case 1:
-            if (D_80047EC0[0] == 1) {
-                func_8001CF94(0, 0, 2);
-                func_80043608();
-                D_80045DD8 = 2;
-                D_80047ECC = 2;
-                D_80045DDA = D_80045DD9;
+            if (g_kitesOwned[0] == 1) {
+                Snd_PlaySe(0, 0, 2);
+                Menu_SaveAreaMap();
+                g_fieldMenuPendingInit = 2;
+                g_fieldMenuScreen = 2;
+                g_deskSavedRow = g_deskRow;
             } else {
-                func_8001CF94(0, 0x13, 0xB);
+                Snd_PlaySe(0, 0x13, 0xB);
             }
             break;
         case 2:
-            if (D_80035E52 != 0) {
-                func_8001CF94(0, 0, 2);
-                func_80043608();
-                D_80045DD8 = 3;
-                D_80047ECC = 3;
-                D_80045DDA = D_80045DD9;
+            if (g_eventVar0A != 0) {
+                Snd_PlaySe(0, 0, 2);
+                Menu_SaveAreaMap();
+                g_fieldMenuPendingInit = 3;
+                g_fieldMenuScreen = 3;
+                g_deskSavedRow = g_deskRow;
             } else {
-                func_8001CF94(0, 0x13, 0xB);
+                Snd_PlaySe(0, 0x13, 0xB);
             }
             break;
         case 4:
-            if (func_8001FC24() != 0) {
+            if (Player_PutAwayNet() != 0) {
                 goto block_20;
             }
-            func_8001CF94(0, 0x13, 0xE);
+            Snd_PlaySe(0, 0x13, 0xE);
             break;
         case 5:
-            if (func_8001FBB0() != 0) {
+            if (Player_TakeOutNet() != 0) {
                 goto block_20;
             }
-            func_8001CF94(0, 0x13, 0xB);
+            Snd_PlaySe(0, 0x13, 0xB);
             break;
         case 6:
         block_20:
-            func_8001CF94(0, 0, 2);
-            D_80046108 = 1;
-            func_80011A98(3);
+            Snd_PlaySe(0, 0, 2);
+            g_menuClosing = 1;
+            Game_SetMode(3);
             return;
         default:
             return;
         }
     } else {
-        if (D_80072760.unk_0A & 0x8000) {
-            D_80045DD9 = (s32)((u8)D_80045C44[D_80045DD9] << 28) >> 28;
-            D_80047EC8 = 0x1E;
-        } else if (D_80072760.unk_0A & 0x2000) {
-            D_80045DD9 = (s32)(D_80045C44[D_80045DD9] << 24) >> 28;
-            D_80047EC8 = 0x1E;
-        } else if (D_80072760.unk_0A & 0x1000) {
-            D_80045DD9 = (s32)(D_80045C44[D_80045DD9] << 20) >> 28;
-            D_80047EC8 = 0x1E;
-        } else if (D_80072760.unk_0A & 0x4000) {
-            D_80045DD9 = (s32)(D_80045C44[D_80045DD9] << 16) >> 28;
-            D_80047EC8 = 0x1E;
+        if (g_pads.repeat & 0x8000) {
+            g_deskRow = (s32)((u8)g_deskNeighbours[g_deskRow] << 28) >> 28;
+            g_deskLabelDelay = 0x1E;
+        } else if (g_pads.repeat & 0x2000) {
+            g_deskRow = (s32)(g_deskNeighbours[g_deskRow] << 24) >> 28;
+            g_deskLabelDelay = 0x1E;
+        } else if (g_pads.repeat & 0x1000) {
+            g_deskRow = (s32)(g_deskNeighbours[g_deskRow] << 20) >> 28;
+            g_deskLabelDelay = 0x1E;
+        } else if (g_pads.repeat & 0x4000) {
+            g_deskRow = (s32)(g_deskNeighbours[g_deskRow] << 16) >> 28;
+            g_deskLabelDelay = 0x1E;
         }
-        if (D_80045DD9 != D_80047ED0) {
-            func_8001CF94(0, 0, 1);
-            D_80047ED0 = D_80045DD9;
+        if (g_deskRow != g_deskPrevRow) {
+            Snd_PlaySe(0, 0, 1);
+            g_deskPrevRow = g_deskRow;
         }
     }
-    func_80042CBC();
+    Menu_DrawCalendarCrosses();
     temp3 = 0xD0;
-    if (D_80047EC8 == 0) {
-        temp = (s32)(D_80045CEC + D_80045DD9);
-        func_80042A10(D_8002593C + 0x48, (s32)D_800258D8, temp, 0);
+    if (g_deskLabelDelay == 0) {
+        temp = (s32)(g_deskLabels + g_deskRow);
+        Sprite_DrawEntryPlace(g_ot + 0x48, (s32)g_subSprites, temp, 0);
     }
-    temp2 = *(D_8006B080 + D_80047F4C);
+    temp2 = *(g_sinCosTable + g_cursorBobPhase);
     temp = temp2;
     temp2 >>= 16;
-    func_80042A4C(D_80025900, (Struct_80042A4C *)&(&D_80045D24)[D_80045DD9], -((s16)temp * 4) >> 12, (temp2 >> 10) - 4);
+    Sprite_DrawEntryPlaceMoved(g_sysSprites, (MenuSpritePlace *)&(&g_deskCursorPlaces)[g_deskRow], -((s16)temp * 4) >> 12, (temp2 >> 10) - 4);
     temp4 = ((-temp2 * temp3) >> 13) + 0x98;
-    D_80047F4C = (D_80047F4C + temp4) & 0xFFF;
-    func_80042A10(D_8002593C + 0x4000, (s32)D_800258D8, (s32)&D_80045CB4[D_80045DD9], 1);
-    func_80045870();
-    func_80042ABC(D_8002593C + 0x50, (s32)D_800258D8, 0x14, D_80026BE0.unk_3C, D_80026BE0.unk_3E);
-    for (var_s0 = D_80045C54; *var_s0 >= 0; var_s0 += 4) {
-        if (*var_s0 == 0x10) {
-            func_80042A10(D_8002593C + 0x377C, (s32)D_800258D8, (s32)var_s0, 0);
+    g_cursorBobPhase = (g_cursorBobPhase + temp4) & 0xFFF;
+    Sprite_DrawEntryPlace(g_ot + 0x4000, (s32)g_subSprites, (s32)&g_deskHighlights[g_deskRow], 1);
+    Menu_DrawDeskFieldShot();
+    Sprite_DrawEntry(g_ot + 0x50, (s32)g_subSprites, 0x14, g_mapLayout.markerX, g_mapLayout.markerY);
+    for (place = g_deskSprites; *place >= 0; place += 4) {
+        if (*place == 0x10) {
+            Sprite_DrawEntryPlace(g_ot + 0x377C, (s32)g_subSprites, (s32)place, 0);
         } else {
-            func_80042A10(D_8002593C + 0x4000, (s32)D_800258D8, (s32)var_s0, 0);
+            Sprite_DrawEntryPlace(g_ot + 0x4000, (s32)g_subSprites, (s32)place, 0);
         }
     }
-    D_800258F0 = func_80015DE4(&D_80047ED8, D_800258F0);
-    *(s16 *)((u8 *)&D_80047ED8 + 0x10) -= 0x14;
+    g_primNext = Model_Draw(&g_subModel, g_primNext);
+    g_subModel.dir -= 0x14;
 }
 
-void func_8004330C(void) {
-    if (D_80045DD8 != 0) {
-        switch (D_80045DD8) {
+void Menu_FieldMenuUpdate(void) {
+    if (g_fieldMenuPendingInit != 0) {
+        switch (g_fieldMenuPendingInit) {
         case 1:
-            func_800415A0();
+            Menu_BelongingsInit();
             break;
         case 2:
-            func_800425F4();
+            Menu_KitesInit();
             break;
         case 3:
-            func_80043BE8();
+            Menu_FishingInit();
             break;
         case 4:
-            func_80014E60(D_800258E0);
-            func_800436EC();
+            Tim_LoadSubTim(g_modeBuffer);
+            Menu_RestoreAreaMap();
             break;
         }
-        D_80045DD8 = 0;
+        g_fieldMenuPendingInit = 0;
     }
-    switch (D_80047ECC) {
+    switch (g_fieldMenuScreen) {
     case 0:
-        func_80042DDC();
+        Menu_DeskUpdate();
         break;
     case 2:
-        if (func_8004258C()) {
-            D_80045DD8 = 4;
-            D_80047ECC = 0;
+        if (Menu_KitesUpdate()) {
+            g_fieldMenuPendingInit = 4;
+            g_fieldMenuScreen = 0;
         }
         break;
     case 3:
-        if (func_800444C8()) {
-            D_80045DD8 = 4;
-            D_80047ECC = 0;
+        if (Menu_FishingUpdate()) {
+            g_fieldMenuPendingInit = 4;
+            g_fieldMenuScreen = 0;
         }
         break;
     case 4:
-        if (func_8003F724()) {
-            func_800427F0();
-            D_80047ECC = 0;
+        if (Cage_Update()) {
+            Menu_SetDeskCamera();
+            g_fieldMenuScreen = 0;
         }
         break;
     case 1:
-        if (func_80041DE0()) {
-            D_80045DD8 = 4;
-            D_80047ECC = 0;
+        if (Menu_BelongingsUpdate()) {
+            g_fieldMenuPendingInit = 4;
+            g_fieldMenuScreen = 0;
         }
         break;
     }
 }
 
-u8 *func_80043468(u8 *arg0) {
+u8 *Game_LoadKagoData(u8 *buf) {
     s32 i;
 
-    D_80048018 = D_8002469C->unk_254;
+    g_nikkiLba = g_fileLbas->nikkiLba;
+    /* i is not used: the same byte is cleared ten times. */
     for (i = 0; i < 10; i++) {
-        D_80047758.unk_0A = 0;
+        g_kagoUnusedRecords.unused0A = 0;
     }
-    func_800129E0(0x98, arg0);
-    func_8003E6B4(arg0, 0x250, 0x1F0, 0x250, 0x1FD);
-    func_800129E0(0x73, arg0);
-    func_8003E6B4(arg0, 0x250, 0x100, 0x270, 0x1E0);
-    D_800477E0 = (s32)arg0;
-    func_800129E0(0x34, arg0);
-    func_8002A500(D_800477E0, 0x250, 0x100, 0x270, 0x1E0);
-    arg0 += (func_80012D64(0x34) >> 2) << 2;
-    arg0 = (u8 *)((((s32)arg0 + 3) >> 2) << 2);
-    D_800478B0 = (s32)arg0;
-    arg0 += 0x3840;
-    D_800478B8[0] = (s32)arg0;
-    arg0 += 0x28A0;
-    D_800478B8[1] = (s32)arg0;
-    arg0 += 0x28A0;
-    D_800477DC = (s32)arg0;
-    func_800129E0(0x32, arg0);
-    arg0 += (func_80012D64(0x32) >> 2) << 2;
-    D_80047948.unk_00 = D_80047640;
-    D_80047948.unk_08 = 0x250;
-    D_80047948.unk_0A = 0x1A8;
-    D_80047948.unk_0C = 0x270;
-    D_80047948.unk_0E = 0x1EC;
-    D_80047948.unk_10 = 0;
-    D_80047948.unk_04 = D_800478B0;
-    func_800150D4(D_800477DC, &D_80047948);
-    func_8001521C(D_80047640, 0);
-    return arg0;
+    File_Load(0x98, buf);
+    Tim_LoadTo(buf, 0x250, 0x1F0, 0x250, 0x1FD);
+    File_Load(0x73, buf);
+    Tim_LoadTo(buf, 0x250, 0x100, 0x270, 0x1E0);
+    g_cageSprites = (s32)buf;
+    File_Load(0x34, buf);
+    Sprite_PlaceTable(g_cageSprites, 0x250, 0x100, 0x270, 0x1E0);
+    buf += (File_GetSize(0x34) >> 2) << 2;
+    buf = (u8 *)((((s32)buf + 3) >> 2) << 2);
+    g_kagoVertexBuf = (s32)buf;
+    buf += 0x3840;
+    g_kagoUnusedBuffers[0] = (s32)buf;
+    buf += 0x28A0;
+    g_kagoUnusedBuffers[1] = (s32)buf;
+    buf += 0x28A0;
+    g_kagoModelFile = (s32)buf;
+    File_Load(0x32, buf);
+    buf += (File_GetSize(0x32) >> 2) << 2;
+    g_kagoModelArgs.actor = g_cageModel;
+    g_kagoModelArgs.x = 0x250;
+    g_kagoModelArgs.y = 0x1A8;
+    g_kagoModelArgs.clutX = 0x270;
+    g_kagoModelArgs.clutY = 0x1EC;
+    g_kagoModelArgs.uvsDone = 0;
+    g_kagoModelArgs.vertexBuf = g_kagoVertexBuf;
+    Model_Setup(g_kagoModelFile, &g_kagoModelArgs);
+    Actor_StartAnim(g_cageModel, 0);
+    return buf;
 }
 
-void func_80043608(void) {
-    Struct_80043608 sp10;
-    u32 sp18[3872];
+void Menu_SaveAreaMap(void) {
+    VramSaveRect rect;
+    u32 pixels[3872];
 
-    sp10.unk_00 = 0x38E;
-    sp10.unk_02 = 0x84;
-    sp10.unk_04 = 0x31;
-    sp10.unk_06 = 0x4F;
-    StoreImage(&sp10, sp18);
+    rect.x = 0x38E;
+    rect.y = 0x84;
+    rect.w = 0x31;
+    rect.h = 0x4F;
+    StoreImage(&rect, pixels);
     DrawSync(0);
-    sp10.unk_00 = 0x1C8;
-    sp10.unk_02 = 0;
-    sp10.unk_04 = 0x31;
-    sp10.unk_06 = 0x4F;
-    LoadImage(&sp10, sp18);
+    rect.x = 0x1C8;
+    rect.y = 0;
+    rect.w = 0x31;
+    rect.h = 0x4F;
+    LoadImage(&rect, pixels);
     DrawSync(0);
-    sp10.unk_00 = 0x100;
-    sp10.unk_02 = 0xFF;
-    sp10.unk_04 = 0x100;
-    sp10.unk_06 = 1;
-    StoreImage(&sp10, sp18);
+    rect.x = 0x100;
+    rect.y = 0xFF;
+    rect.w = 0x100;
+    rect.h = 1;
+    StoreImage(&rect, pixels);
     DrawSync(0);
-    sp10.unk_00 = 0x100;
-    sp10.unk_02 = 0x101;
-    sp10.unk_04 = 0x100;
-    sp10.unk_06 = 1;
-    LoadImage(&sp10, sp18);
-    DrawSync(0);
-}
-
-void func_800436EC(void) {
-    func_800436EC_t sp10;
-    u32 sp18[0x31 * 0x4F];
-
-    sp10.unk_00 = 0x1C8;
-    sp10.unk_02 = 0;
-    sp10.unk_04 = 0x31;
-    sp10.unk_06 = 0x4F;
-    StoreImage(&sp10, sp18);
-    DrawSync(0);
-    sp10.unk_00 = 0x38E;
-    sp10.unk_02 = 0x84;
-    sp10.unk_04 = 0x31;
-    sp10.unk_06 = 0x4F;
-    LoadImage(&sp10, sp18);
-    DrawSync(0);
-    sp10.unk_00 = 0x100;
-    sp10.unk_02 = 0x100;
-    sp10.unk_04 = 0x101;
-    sp10.unk_06 = 1;
-    StoreImage(&sp10, sp18);
-    DrawSync(0);
-    sp10.unk_00 = 0x100;
-    sp10.unk_02 = 0xFF;
-    sp10.unk_04 = 0x100;
-    sp10.unk_06 = 1;
-    LoadImage(&sp10, sp18);
-    DrawSync(0);
-    sp10.unk_00 = 0x100;
-    sp10.unk_02 = 0x100;
-    sp10.unk_04 = 0x100;
-    sp10.unk_06 = 1;
-    LoadImage(&sp10, sp18);
+    rect.x = 0x100;
+    rect.y = 0x101;
+    rect.w = 0x100;
+    rect.h = 1;
+    LoadImage(&rect, pixels);
     DrawSync(0);
 }
 
-void func_800437F4(u16 *arg0, s32 *arg1, s32 arg2) {
+void Menu_RestoreAreaMap(void) {
+    VramRestoreRect rect;
+    u32 pixels[0x31 * 0x4F];
+
+    rect.x = 0x1C8;
+    rect.y = 0;
+    rect.w = 0x31;
+    rect.h = 0x4F;
+    StoreImage(&rect, pixels);
+    DrawSync(0);
+    rect.x = 0x38E;
+    rect.y = 0x84;
+    rect.w = 0x31;
+    rect.h = 0x4F;
+    LoadImage(&rect, pixels);
+    DrawSync(0);
+    /* Reads row 0x100, not row 0x101 where the save put CLUT row 0xFF. */
+    rect.x = 0x100;
+    rect.y = 0x100;
+    rect.w = 0x101;
+    rect.h = 1;
+    StoreImage(&rect, pixels);
+    DrawSync(0);
+    rect.x = 0x100;
+    rect.y = 0xFF;
+    rect.w = 0x100;
+    rect.h = 1;
+    LoadImage(&rect, pixels);
+    DrawSync(0);
+    rect.x = 0x100;
+    rect.y = 0x100;
+    rect.w = 0x100;
+    rect.h = 1;
+    LoadImage(&rect, pixels);
+    DrawSync(0);
+}
+
+void Text_DrawGlyphLine(u16 *glyphs, s32 *x, s32 y) {
     s32 *temp;
 
-    if (!(*arg0 & 0x8000)) {
-        temp = arg1;
+    if (!(*glyphs & 0x8000)) {
+        temp = x;
         do {
-            func_8002BA2C((s16)*arg0, temp, arg2);
-            arg0++;
+            Text_DrawGlyph((s16)*glyphs, temp, y);
+            glyphs++;
             temp += 3;
-        } while (!(*arg0 & 0x8000));
+        } while (!(*glyphs & 0x8000));
     }
 }
 
-void func_80043864(s16 *arg0, s32 arg1, s32 arg2) {
-    s32 temp_s1;
-    s32 temp_s2;
+void Text_DrawGlyphLines(s16 *glyphs, s32 x, s32 y) {
+    s32 glyphX;
+    s32 glyphY;
     u16 temp;
 
-    temp_s1 = arg1;
-    temp_s2 = arg2;
+    glyphX = x;
+    glyphY = y;
     while (1) {
         do {
-            func_8002BA2C(*arg0, temp_s1, temp_s2);
-            arg0++;
-            temp = *arg0;
-            temp_s1 += 12;
+            Text_DrawGlyph(*glyphs, glyphX, glyphY);
+            glyphs++;
+            temp = *glyphs;
+            glyphX += 12;
         } while (!(temp & 0x8000));
-        arg0++;
+        glyphs++;
         if (temp == 0x8000) {
             break;
         }
-        temp_s2 += 16;
-        temp_s1 = arg1;
+        glyphY += 16;
+        glyphX = x;
     }
 }
 
-u16 *func_800438F0(u16 *arg0, s32 arg1) {
+u16 *Text_GetListEntry(u16 *list, s32 index) {
     s32 i;
     u16 temp;
     u16 *p;
 
     i = 0;
-    p = arg0;
+    p = list;
     temp = *p;
-    while (i != arg1) {
+    while (i != index) {
         if (temp == 0x8000) {
             i++;
         }
@@ -3135,748 +3070,754 @@ u16 *func_800438F0(u16 *arg0, s32 arg1) {
     return p;
 }
 
-void func_80043928(s32 *arg0, s32 arg1, s32 arg2) {
-    func_80043928_t *p;
+void Sprite_UnusedPlaceTable(s32 *table, s32 vramX, s32 vramY) {
+    UnusedSpriteRec *p;
     s32 n;
     s32 i;
     s32 temp;
 
-    n = *arg0++;
-    p = (func_80043928_t *)arg0;
+    n = *table++;
+    p = (UnusedSpriteRec *)table;
     for (i = 0; i < n; i++, p++) {
-        p->unk_00 += arg1;
-        p->unk_02 += arg2;
-        p->unk_0A += temp;
-        if (p->unk_08) {
-            p->unk_08 = GetTPage(1, 0, p->unk_00, p->unk_02);
-            p->unk_00 = (p->unk_00 & 0x3F) * 2;
-            p->unk_04 *= 2;
+        p->u += vramX;
+        p->v += vramY;
+        p->clut += temp; /* temp is never set */
+        if (p->tpage) {
+            p->tpage = GetTPage(1, 0, p->u, p->v);
+            p->u = (p->u & 0x3F) * 2;
+            p->w *= 2;
         } else {
-            p->unk_08 = GetTPage(0, 0, p->unk_00, p->unk_02);
-            p->unk_00 = (p->unk_00 & 0x3F) * 4;
-            p->unk_04 *= 4;
+            p->tpage = GetTPage(0, 0, p->u, p->v);
+            p->u = (p->u & 0x3F) * 4;
+            p->w *= 4;
         }
     }
 }
 
-s32 func_80043A50(u32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    if (arg1 == 0) {
-        if (arg3 < 0) {
+s32 Fish_NextCaughtKind(u32 caughtMask, s32 kind, s32 unused, s32 dir) {
+    if (kind == 0) {
+        if (dir < 0) {
             return 0;
         }
-        if ((arg0 >> 1) & 1) {
+        if ((caughtMask >> 1) & 1) {
             return 1;
         }
-        return ((arg0 >> 2) & 1) * 2;
+        return ((caughtMask >> 2) & 1) * 2;
     }
-    if (arg1 == 1) {
-        if (arg3 < 0) {
-            return (arg0 & 1) ^ 1;
+    if (kind == 1) {
+        if (dir < 0) {
+            return (caughtMask & 1) ^ 1;
         }
-        if ((arg0 >> 2) & 1) {
+        if ((caughtMask >> 2) & 1) {
             return 2;
         }
         return 1;
     }
-    if (arg1 == 2) {
-        if (arg3 < 0) {
-            if ((arg0 >> 1) & 1) {
+    if (kind == 2) {
+        if (dir < 0) {
+            if ((caughtMask >> 1) & 1) {
                 return 1;
             }
-            return ((arg0 & 1) == 0) * 2;
+            return ((caughtMask & 1) == 0) * 2;
         }
     }
     return 2;
 }
 
-void func_80043AE8(void) {
+void Insect_ClearSpecimens(void) {
     s32 i;
 
-    memset(D_80045A10, 0, 0x78);
-    memset(D_80046F28, 0, 0x708);
-    memset(&D_80046F18, 0, 0xC);
-    memset(&D_80047C08, 0, 0xC);
-    memset(D_800476C0, 0, 0x3C);
-    memset(D_80047EC0, 0, 8);
+    memset(g_insectCage, 0, 0x78);
+    memset(g_specimens, 0, 0x708);
+    memset(&g_newCageInsect, 0, 0xC);
+    memset(&g_pendingCatch, 0, 0xC);
+    memset(g_insectKeptCounts, 0, 0x3C);
+    memset(g_kitesOwned, 0, 8);
     for (i = 0; i < 10; i++) {
-        D_80045A10[i].unk_00 = 0x63;
+        g_insectCage[i].species = 0x63;
     }
     for (i = 0; i < 150; i++) {
-        D_80046F28[i].unk_00 = 0x63;
+        g_specimens[i].species = 0x63;
     }
-    D_80046F18 = 0x63;
-    D_80047C08.unk_00 = 0x63;
-    D_80046154 = 0;
-    D_80047ED0 = 0x63;
+    g_newCageInsect = 0x63;
+    g_pendingCatch.species = 0x63;
+    g_specimenSlot = 0;
+    g_deskPrevRow = 0x63;
 }
 
-void func_80043BE8(void) {
+void Menu_FishingInit(void) {
     RECT rect;
     s32 *p;
     s32 i;
 
-    p = (s32 *)D_800258E0;
-    D_80047FA8 = (s32)p;
-    func_800129E0(0x29, p);
-    func_8003FA20(p);
+    p = (s32 *)g_modeBuffer;
+    g_fishingSavedBuffer = (s32)p;
+    File_Load(0x29, p);
+    Archive_MakeAbsolute(p);
     p++;
-    D_80047EB8 = *p;
-    rect.unk_00 = 0x340;
-    rect.unk_02 = 0;
-    rect.unk_04 = 0x100;
-    rect.unk_06 = 0xF2;
-    func_8002A500(D_80047EB8, rect.unk_00, rect.unk_02, rect.unk_04, rect.unk_06);
+    g_menuScreenSprites = *p;
+    rect.x = 0x340;
+    rect.y = 0;
+    rect.w = 0x100;
+    rect.h = 0xF2;
+    Sprite_PlaceTable(g_menuScreenSprites, rect.x, rect.y, rect.w, rect.h);
     p += 2;
-    rect.unk_00 = 0x340;
-    rect.unk_02 = 0;
-    rect.unk_04 = 0x100;
-    rect.unk_06 = 0xF2;
-    func_80014C98(*p, &rect);
+    rect.x = 0x340;
+    rect.y = 0;
+    rect.w = 0x100;
+    rect.h = 0xF2;
+    Tim_LoadAt(*p, &rect);
     DrawSync(0);
     p = (s32 *)*p;
-    func_800129E0(0x20, p);
-    func_8003FA20(p);
+    File_Load(0x20, p);
+    Archive_MakeAbsolute(p);
     p++;
-    D_80047E54 = (s32)p;
-    if (D_80035E52 == 0) {
-        D_800459DC = 0x63;
+    g_menuScreenPictures = (s32)p;
+    if (g_eventVar0A == 0) {
+        g_menuScreenState = 0x63;
     } else {
-        D_800459DC = 1;
+        g_menuScreenState = 1;
     }
-    D_80048014 = 0;
-    func_8004448C();
+    g_menuCursor = 0;
+    Fish_GetCaughtMask();
     for (i = 0; i < 3; i++) {
-        if (((u32)D_80047FA4 >> i) & 1) {
-            D_80047FA0 = i;
+        if (((u32)g_fishCaughtMask >> i) & 1) {
+            g_fishingKind = i;
             return;
         }
-        D_80047FA0 = 0;
+        g_fishingKind = 0;
     }
 }
 
-void func_80043D34(s32 arg0) {
+void Menu_DrawFishPicture(s32 picture) {
     RECT rect;
-    func_80043D34_t *p;
+    FishPictureFt4 *p;
 
-    rect.unk_00 = 0x1C0;
-    rect.unk_02 = 0x50;
-    rect.unk_04 = 0x100;
-    rect.unk_06 = 0xF1;
-    func_80014C98(((s32 *)D_80047E54)[arg0 * 2], &rect);
-    rect.unk_00 = 0x1C0;
-    rect.unk_02 = 0;
-    rect.unk_04 = 0x100;
-    rect.unk_06 = 0xF1;
-    p = &D_80047F50[D_80025940];
-    ((u8 *)p)[3] = 9;
-    p->unk_07 = 0x2C;
-    p->unk_04 = 0x80;
-    p->unk_05 = 0x80;
-    p->unk_06 = 0x80;
-    p->unk_0C = 0;
-    p->unk_0D = 0x50;
-    p->unk_14 = 0x80;
-    p->unk_15 = 0x50;
-    p->unk_1C = 0;
-    p->unk_1D = 0xA8;
-    p->unk_24 = 0x80;
-    p->unk_25 = 0xA8;
-    p->unk_08 = 0xA8;
-    p->unk_0A = 0x1C;
-    p->unk_10 = 0x128;
-    p->unk_12 = 0x1C;
-    p->unk_18 = 0xA8;
-    p->unk_1A = 0x74;
-    p->unk_20 = 0x128;
-    p->unk_22 = 0x74;
-    p->unk_16 = (1 << 7) | (0 << 5) | ((rect.unk_02 & 0x100) >> 4) | ((rect.unk_00 & 0x3FF) >> 6) | ((rect.unk_02 & 0x200) << 2);
-    p->unk_0E = (rect.unk_06 << 6) | ((rect.unk_04 >> 4) & 0x3F);
-    p->unk_00 = (p->unk_00 & 0xFF000000) | (((u32 *)D_8002593C)[5] & 0xFFFFFF);
-    ((u32 *)D_8002593C)[5] = (((u32 *)D_8002593C)[5] & 0xFF000000) | ((u32)p & 0xFFFFFF);
+    rect.x = 0x1C0;
+    rect.y = 0x50;
+    rect.w = 0x100;
+    rect.h = 0xF1;
+    Tim_LoadAt(((s32 *)g_menuScreenPictures)[picture * 2], &rect);
+    rect.x = 0x1C0;
+    rect.y = 0;
+    rect.w = 0x100;
+    rect.h = 0xF1;
+    p = &g_fishPicturePrims[g_bufferIndex];
+    p->len = 9;
+    p->code = 0x2C;
+    p->r0 = 0x80;
+    p->g0 = 0x80;
+    p->b0 = 0x80;
+    p->u0 = 0;
+    p->v0 = 0x50;
+    p->u1 = 0x80;
+    p->v1 = 0x50;
+    p->u2 = 0;
+    p->v2 = 0xA8;
+    p->u3 = 0x80;
+    p->v3 = 0xA8;
+    p->x0 = 0xA8;
+    p->y0 = 0x1C;
+    p->x1 = 0x128;
+    p->y1 = 0x1C;
+    p->x2 = 0xA8;
+    p->y2 = 0x74;
+    p->x3 = 0x128;
+    p->y3 = 0x74;
+    p->tpage = (1 << 7) | (0 << 5) | ((rect.y & 0x100) >> 4) | ((rect.x & 0x3FF) >> 6) | ((rect.y & 0x200) << 2);
+    p->clut = (rect.h << 6) | ((rect.w >> 4) & 0x3F);
+    p->next = ((u32 *)g_ot)[5];
+    ((u32 *)g_ot)[5] = (((u32 *)g_ot)[5] & 0xFF000000) | ((u32)p & 0xFFFFFF);
 }
 
-void func_80043ED8(void) {
+void Menu_DrawLureText(void) {
     char *temp;
 
-    if (D_80048014 == 0) {
-        temp = D_800462C8;
-    } else if (D_80048014 == 1) {
-        temp = D_800462E4;
-    } else if (D_80048014 == 2) {
-        temp = D_80046314;
-    } else if (D_80048014 == 3) {
-        temp = D_80046334;
+    if (g_menuCursor == 0) {
+        temp = g_textLureBait;
+    } else if (g_menuCursor == 1) {
+        temp = g_textLureFloat;
+    } else if (g_menuCursor == 2) {
+        temp = g_textLureFly;
+    } else if (g_menuCursor == 3) {
+        temp = g_textLureSpecialFly;
     }
-    func_8002BCAC(0);
-    func_80043864(temp, 0xB8, 0x7E);
+    Text_SetLight(0);
+    Text_DrawGlyphLines(temp, 0xB8, 0x7E);
 }
 
-void func_80043F5C(void) {
-    func_800437F4(D_80046364, 0x28, 0x52);
-    if (D_80047FA4 != 0) {
-        func_800437F4(D_8004636C, 0x28, 0xAA);
+void Menu_DrawFishingHeaders(void) {
+    Text_DrawGlyphLine(g_textTackle, 0x28, 0x52);
+    if (g_fishCaughtMask != 0) {
+        Text_DrawGlyphLine(g_textSummerCatch, 0x28, 0xAA);
     }
 }
 
-void func_80043FAC(s32 arg0) {
+void Menu_DrawFishName(s32 kind) {
     char *temp;
 
-    if (arg0 == 0) {
-        temp = D_8004637C;
+    if (kind == 0) {
+        temp = g_textIwana;
     }
-    if (arg0 == 1) {
-        temp = D_80046384;
+    if (kind == 1) {
+        temp = g_textRainbowTrout;
     }
-    if (arg0 == 2) {
-        temp = D_80046390;
+    if (kind == 2) {
+        temp = g_textYamame;
     }
-    func_800437F4(temp, 0xB2, 0x7E);
+    Text_DrawGlyphLine(temp, 0xB2, 0x7E);
 }
 
-void func_80044008(void) {
-    Struct_8003E0B0 *p;
+void Menu_DrawFishRecord(void) {
+    FishRecord *p;
 
-    p = (Struct_8003E0B0 *)D_8003E0B0;
-    func_800402D8(p[D_80047FA0].unk_01, 0x104, 0x7F, 2, 1);
-    func_800402D8((s16)(p[D_80047FA0].unk_02 / 10), 0xFA, 0x90, 2, 1);
-    func_800402D8((s16)(p[D_80047FA0].unk_02 % 10), 0x10C, 0x90, 1, 1);
-    func_800402D8((s16)(p[D_80047FA0].unk_04 / 10), 0xFA, 0xA0, 2, 1);
-    func_800402D8((s16)(p[D_80047FA0].unk_04 % 10), 0x10C, 0xA0, 1, 1);
+    p = (FishRecord *)g_fishRecords;
+    Text_DrawNumber(p[g_fishingKind].count, 0x104, 0x7F, 2, 1);
+    Text_DrawNumber((s16)(p[g_fishingKind].averageSize / 10), 0xFA, 0x90, 2, 1);
+    Text_DrawNumber((s16)(p[g_fishingKind].averageSize % 10), 0x10C, 0x90, 1, 1);
+    Text_DrawNumber((s16)(p[g_fishingKind].maxSize / 10), 0xFA, 0xA0, 2, 1);
+    Text_DrawNumber((s16)(p[g_fishingKind].maxSize % 10), 0x10C, 0xA0, 1, 1);
 }
 
-void func_800441F8(void) {
+void Menu_DrawFishing(void) {
     s32 i;
     s32 temp;
 
-    func_80042ABC(D_8002593C + 0x20, D_80047EB8, 0, D_80045DDC[0].unk_00, D_80045DDC[0].unk_02);
-    func_80042ABC(D_8002593C + 0x20, D_80047EB8, 2, D_80045DDC[2].unk_00, D_80045DDC[2].unk_02);
-    if (D_8004763C == 1) {
-        func_80042ABC(D_8002593C + 0x20, D_80047EB8, 6, D_80045DDC[6].unk_00, D_80045DDC[6].unk_02);
+    Sprite_DrawEntry(g_ot + 0x20, g_menuScreenSprites, 0, g_fishingSpritePos[0].x, g_fishingSpritePos[0].y);
+    Sprite_DrawEntry(g_ot + 0x20, g_menuScreenSprites, 2, g_fishingSpritePos[2].x, g_fishingSpritePos[2].y);
+    if (g_menuNextState == 1) {
+        Sprite_DrawEntry(g_ot + 0x20, g_menuScreenSprites, 6, g_fishingSpritePos[6].x, g_fishingSpritePos[6].y);
     }
     for (i = 0; i < 8; i++) {
-        func_80042ABC(D_8002593C + 0x28, D_80047EB8, i + 8, D_80045DDC[i + 8].unk_00, D_80045DDC[i + 8].unk_02);
+        Sprite_DrawEntry(g_ot + 0x28, g_menuScreenSprites, i + 8, g_fishingSpritePos[i + 8].x, g_fishingSpritePos[i + 8].y);
     }
-    func_80042ABC(D_8002593C + 0x20, D_80047EB8, 7, D_80045DDC[7].unk_00, D_80045DDC[7].unk_02);
-    if (D_80035E52 != 0) {
-        if (D_8004763C == 0) {
-            func_80043D34(D_80048014);
+    Sprite_DrawEntry(g_ot + 0x20, g_menuScreenSprites, 7, g_fishingSpritePos[7].x, g_fishingSpritePos[7].y);
+    if (g_eventVar0A != 0) {
+        if (g_menuNextState == 0) {
+            Menu_DrawFishPicture(g_menuCursor);
         } else {
-            s32 temp2 = D_80047FA0 * 3;
-            temp = D_8003E0B0[temp2 * 2] + 4;
-            func_80043D34(temp2 + temp);
+            s32 temp2 = g_fishingKind * 3;
+            temp = g_fishRecords[temp2 * 2] + 4;
+            Menu_DrawFishPicture(temp2 + temp);
         }
 
-        if (D_8004763C == 0) {
-            func_80043ED8();
+        if (g_menuNextState == 0) {
+            Menu_DrawLureText();
         } else {
-            func_80042ABC(D_8002593C + 0x20, D_80047EB8, 5, D_80045DDC[5].unk_00, D_80045DDC[5].unk_02);
-            func_80043FAC(D_80047FA0);
+            Sprite_DrawEntry(g_ot + 0x20, g_menuScreenSprites, 5, g_fishingSpritePos[5].x, g_fishingSpritePos[5].y);
+            Menu_DrawFishName(g_fishingKind);
         }
-        func_80043F5C();
-        func_8002B95C();
-        if (D_8004763C == 1) {
-            func_80044008();
+        Menu_DrawFishingHeaders();
+        Text_AddFontTPage();
+        if (g_menuNextState == 1) {
+            Menu_DrawFishRecord();
         }
-        if (D_80035E7D == 0) {
-            func_80042ABC(D_8002593C + 0x20, D_80047EB8, 3, D_80045DDC[3].unk_00, D_80045DDC[3].unk_02);
+        if (g_eventVar35 == 0) {
+            Sprite_DrawEntry(g_ot + 0x20, g_menuScreenSprites, 3, g_fishingSpritePos[3].x, g_fishingSpritePos[3].y);
         } else {
-            func_80042ABC(D_8002593C + 0x20, D_80047EB8, 4, D_80045DDC[4].unk_00, D_80045DDC[4].unk_02);
+            Sprite_DrawEntry(g_ot + 0x20, g_menuScreenSprites, 4, g_fishingSpritePos[4].x, g_fishingSpritePos[4].y);
         }
     }
 }
 
-void func_8004448C(void) {
+void Fish_GetCaughtMask(void) {
     s32 temp;
 
-    temp = D_8003E0B0[1] != 0;
-    if (D_8003E0B0[7] != 0) {
+    temp = g_fishRecords[1] != 0;
+    if (g_fishRecords[7] != 0) {
         temp |= 2;
     }
-    if (D_8003E0B0[13] != 0) {
+    if (g_fishRecords[13] != 0) {
         temp |= 4;
     }
-    D_80047FA4 = temp;
+    g_fishCaughtMask = temp;
 }
 
-s32 func_800444C8(void) {
-    u16 temp_s1;
-    s32 var_s2;
-    s32 var_s3;
-    s32 var_s5;
-    s32 var_fp;
+s32 Menu_FishingUpdate(void) {
+    u16 pressed;
+    s32 cursorY;
+    s32 cursorX;
+    s32 pointRight;
+    s32 closed;
     s32 temp;
 
-    temp_s1 = D_80072766;
-    var_fp = 0;
-    switch (D_800459DC) {
+    pressed = g_pad1Pressed;
+    closed = 0;
+    switch (g_menuScreenState) {
     case 1:
-        D_8004763C = 0;
-        if (temp_s1 & 0x1000) {
-            if (D_80048014 != 0) {
-                func_8001CF94(0, 0, 1);
+        g_menuNextState = 0;
+        if (pressed & 0x1000) {
+            if (g_menuCursor != 0) {
+                Snd_PlaySe(0, 0, 1);
             }
-            temp = D_80048014 - 1;
+            temp = g_menuCursor - 1;
             if (temp < 0) {
                 temp = 0;
             }
-            D_80048014 = temp;
-        } else if (temp_s1 & 0x4000) {
-            if (D_80048014 + 1 > D_80035E7D + 2) {
-                if (D_80047FA4 != 0) {
-                    func_8001CF94(0, 0, 1);
-                    D_800459DC = 2;
+            g_menuCursor = temp;
+        } else if (pressed & 0x4000) {
+            if (g_menuCursor + 1 > g_eventVar35 + 2) {
+                if (g_fishCaughtMask != 0) {
+                    Snd_PlaySe(0, 0, 1);
+                    g_menuScreenState = 2;
                 }
             } else {
-                func_8001CF94(0, 0, 1);
-                D_80048014 = D_80048014 + 1;
+                Snd_PlaySe(0, 0, 1);
+                g_menuCursor = g_menuCursor + 1;
             }
-        } else if (temp_s1 & 0x20) {
-            func_8001CF94(0, 0, 2);
-            D_8003E104 = D_80048014;
-        } else if (temp_s1 & 0x2000) {
-            func_8001CF94(0, 0, 1);
-            D_800459DC = 0x63;
+        } else if (pressed & 0x20) {
+            Snd_PlaySe(0, 0, 2);
+            g_fishLure = g_menuCursor;
+        } else if (pressed & 0x2000) {
+            Snd_PlaySe(0, 0, 1);
+            g_menuScreenState = 0x63;
         }
-        var_s5 = 1;
-        var_s3 = 0x18;
-        var_s2 = D_80048014 * 16 + 0x60;
+        pointRight = 1;
+        cursorX = 0x18;
+        cursorY = g_menuCursor * 16 + 0x60;
         break;
     case 2:
-        D_8004763C = 1;
-        if (temp_s1 & 0x1000) {
-            func_8001CF94(0, 0, 1);
-            D_800459DC = 1;
-        } else if (temp_s1 & 0x2000) {
-            func_8001CF94(0, 0, 1);
-            D_800459DC = 3;
+        g_menuNextState = 1;
+        if (pressed & 0x1000) {
+            Snd_PlaySe(0, 0, 1);
+            g_menuScreenState = 1;
+        } else if (pressed & 0x2000) {
+            Snd_PlaySe(0, 0, 1);
+            g_menuScreenState = 3;
         }
-        var_s3 = 8;
-        var_s2 = 0xA8;
-        var_s5 = 1;
+        cursorX = 8;
+        cursorY = 0xA8;
+        pointRight = 1;
         break;
     case 3:
-        D_8004763C = 1;
-        if (temp_s1 & 0x2000) {
-            func_8001CF94(0, 0, 1);
-            D_800459DC = 4;
-        } else if (temp_s1 & 0x8000) {
-            func_8001CF94(0, 0, 1);
-            D_800459DC = 2;
-        } else if (temp_s1 & 0x20) {
-            func_8001CF94(0, 0, 2);
-            D_80047FA0 = func_80043A50(D_80047FA4, D_80047FA0, 3, 1);
+        g_menuNextState = 1;
+        if (pressed & 0x2000) {
+            Snd_PlaySe(0, 0, 1);
+            g_menuScreenState = 4;
+        } else if (pressed & 0x8000) {
+            Snd_PlaySe(0, 0, 1);
+            g_menuScreenState = 2;
+        } else if (pressed & 0x20) {
+            Snd_PlaySe(0, 0, 2);
+            g_fishingKind = Fish_NextCaughtKind(g_fishCaughtMask, g_fishingKind, 3, 1);
         }
-        var_s3 = 0xB8;
-        var_s2 = 0xB0;
-        var_s5 = 0;
+        cursorX = 0xB8;
+        cursorY = 0xB0;
+        pointRight = 0;
         break;
     case 4:
-        D_8004763C = 1;
-        if (temp_s1 & 0x8000) {
-            func_8001CF94(0, 0, 1);
-            D_800459DC = 3;
-        } else if (temp_s1 & 0x2000) {
-            func_8001CF94(0, 0, 1);
-            D_800459DC = 0x63;
-        } else if (temp_s1 & 0x20) {
-            func_8001CF94(0, 0, 2);
-            D_80047FA0 = func_80043A50(D_80047FA4, D_80047FA0, 3, -1);
+        g_menuNextState = 1;
+        if (pressed & 0x8000) {
+            Snd_PlaySe(0, 0, 1);
+            g_menuScreenState = 3;
+        } else if (pressed & 0x2000) {
+            Snd_PlaySe(0, 0, 1);
+            g_menuScreenState = 0x63;
+        } else if (pressed & 0x20) {
+            Snd_PlaySe(0, 0, 2);
+            g_fishingKind = Fish_NextCaughtKind(g_fishCaughtMask, g_fishingKind, 3, -1);
         }
-        var_s3 = 0xD0;
-        var_s2 = 0xB0;
-        var_s5 = 0;
+        cursorX = 0xD0;
+        cursorY = 0xB0;
+        pointRight = 0;
         break;
     case 0x63:
-        var_s5 = 0;
-        if (temp_s1 & 0x20) {
-            func_8001CF94(0, 0, 2);
-            var_fp = 1;
-        } else if (temp_s1 & 0x8000) {
-            if (D_80035E52 == 1) {
-                func_8001CF94(0, 0, 1);
-                if (D_8004763C == 0) {
-                    D_800459DC = 1;
+        pointRight = 0;
+        if (pressed & 0x20) {
+            Snd_PlaySe(0, 0, 2);
+            closed = 1;
+        } else if (pressed & 0x8000) {
+            if (g_eventVar0A == 1) {
+                Snd_PlaySe(0, 0, 1);
+                if (g_menuNextState == 0) {
+                    g_menuScreenState = 1;
                 } else {
-                    D_800459DC = 4;
+                    g_menuScreenState = 4;
                 }
             }
         }
-        var_s3 = D_80045E1C.unk_14;
-        var_s2 = D_80045E1C.unk_16;
+        cursorX = g_fishingCursorPlaces.backX;
+        cursorY = g_fishingCursorPlaces.backY;
         break;
     }
-    if (temp_s1 & 0x40) {
-        func_8001CF94(0, 0, 1);
-        D_800459DC = 0x63;
+    if (pressed & 0x40) {
+        Snd_PlaySe(0, 0, 1);
+        g_menuScreenState = 0x63;
     }
-    if (D_80035E52 == 1) {
-        func_80042ABC(D_8002593C + 0x20, D_800477E0, 0x11, 0x18, D_8003E104 * 16 + 0x60);
+    if (g_eventVar0A == 1) {
+        Sprite_DrawEntry(g_ot + 0x20, g_cageSprites, 0x11, 0x18, g_fishLure * 16 + 0x60);
     }
-    func_80042C78(D_8002593C + 4, var_s3, var_s2, var_s5);
-    func_800441F8();
-    func_80041464();
-    if (var_fp != 0) {
-        D_800258E0 = D_80047FA8;
+    Menu_DrawCursorSlow(g_ot + 4, cursorX, cursorY, pointRight);
+    Menu_DrawFishing();
+    Menu_DrawBackdrop();
+    if (closed != 0) {
+        g_modeBuffer = g_fishingSavedBuffer;
     }
-    return var_fp;
+    return closed;
 }
 
-void func_80044940(func_80044940_t *arg0) {
-    func_80044940_t *ptr;
+void Cage_StepTurn(CageTurn *turn) {
+    CageTurn *ptr;
 
-    ptr = arg0;
-    if (arg0->unk_54 != 0) {
-                arg0->unk_40 = (arg0->unk_50 * arg0->unk_30) / arg0->unk_52 * (&D_80047FB0)[0];
-        arg0->unk_44 = (arg0->unk_50 * arg0->unk_34) / arg0->unk_52 * (&D_80047FB0)[1];
-        arg0->unk_48 = (arg0->unk_50 * arg0->unk_38) / arg0->unk_52 * (&D_80047FB0)[2];
-        if (arg0->unk_50 >= arg0->unk_52) {
-            arg0->unk_54 = 0;
-            arg0->unk_10 = arg0->unk_20;
-            arg0->unk_14 = arg0->unk_24;
-            arg0->unk_18 = arg0->unk_28;
+    ptr = turn;
+    if (turn->active != 0) {
+                turn->offsetX = (turn->frame * turn->deltaX) / turn->frames * (&g_cageTurnSignX)[0];
+        turn->offsetY = (turn->frame * turn->deltaY) / turn->frames * (&g_cageTurnSignX)[1];
+        turn->offsetZ = (turn->frame * turn->deltaZ) / turn->frames * (&g_cageTurnSignX)[2];
+        if (turn->frame >= turn->frames) {
+            turn->active = 0;
+            turn->nowX = turn->targetX;
+            turn->nowY = turn->targetY;
+            turn->nowZ = turn->targetZ;
             return;
         }
-        ptr->unk_10 = ptr->unk_00 + ptr->unk_40;
-        ptr->unk_14 = ptr->unk_04 + ptr->unk_44;
-        ptr->unk_18 = ptr->unk_08 + ptr->unk_48;
-        ptr->unk_50++;
+        ptr->nowX = ptr->startX + ptr->offsetX;
+        ptr->nowY = ptr->startY + ptr->offsetY;
+        ptr->nowZ = ptr->startZ + ptr->offsetZ;
+        ptr->frame++;
     }
 }
 
-void func_80044AE0(func_80044AE0_t *arg0) {
-    s32 sp0[3];
-    s32 sp10[3];
-    s32 sp20[3];
+void Cage_SetTurnDelta(CageTurnDelta *turn) {
+    s32 delta[3];
+    s32 forward[3];
+    s32 backward[3];
 
-    sp10[0] = (arg0->unk_20[0] - arg0->unk_00[0]) & 0xFFF;
-    sp10[1] = (arg0->unk_20[1] - arg0->unk_00[1]) & 0xFFF;
-    sp10[2] = (arg0->unk_20[2] - arg0->unk_00[2]) & 0xFFF;
-    sp20[0] = (0xFFF - sp10[0]) < 0 ? -(0xFFF - sp10[0]) : (0xFFF - sp10[0]);
-    sp20[1] = (0xFFF - sp10[1]) < 0 ? -(0xFFF - sp10[1]) : (0xFFF - sp10[1]);
-    sp20[2] = (0xFFF - sp10[2]) < 0 ? -(0xFFF - sp10[2]) : (0xFFF - sp10[2]);
-    if (sp10[0] < sp20[0]) {
-        sp0[0] = sp10[0];
-        D_80047FB0 = 1;
+    forward[0] = (turn->target[0] - turn->start[0]) & 0xFFF;
+    forward[1] = (turn->target[1] - turn->start[1]) & 0xFFF;
+    forward[2] = (turn->target[2] - turn->start[2]) & 0xFFF;
+    backward[0] = (0xFFF - forward[0]) < 0 ? -(0xFFF - forward[0]) : (0xFFF - forward[0]);
+    backward[1] = (0xFFF - forward[1]) < 0 ? -(0xFFF - forward[1]) : (0xFFF - forward[1]);
+    backward[2] = (0xFFF - forward[2]) < 0 ? -(0xFFF - forward[2]) : (0xFFF - forward[2]);
+    if (forward[0] < backward[0]) {
+        delta[0] = forward[0];
+        g_cageTurnSignX = 1;
     } else {
-        sp0[0] = sp20[0];
-        D_80047FB0 = -1;
+        delta[0] = backward[0];
+        g_cageTurnSignX = -1;
     }
-    if (sp10[1] < sp20[1]) {
-        sp0[1] = sp10[1];
-        D_80047FB4 = 1;
+    if (forward[1] < backward[1]) {
+        delta[1] = forward[1];
+        g_cageTurnSignY = 1;
     } else {
-        sp0[1] = sp20[1];
-        D_80047FB4 = -1;
+        delta[1] = backward[1];
+        g_cageTurnSignY = -1;
     }
-    if (sp10[2] < sp20[2]) {
-        sp0[2] = sp10[2];
-        D_80047FB8 = 1;
+    if (forward[2] < backward[2]) {
+        delta[2] = forward[2];
+        g_cageTurnSignZ = 1;
     } else {
-        sp0[2] = sp20[2];
-        D_80047FB8 = -1;
+        delta[2] = backward[2];
+        g_cageTurnSignZ = -1;
     }
-    arg0->unk_30[0] = sp0[0];
-    arg0->unk_30[1] = sp0[1];
-    arg0->unk_30[2] = sp0[2];
-    arg0->unk_54 = 1;
-    arg0->unk_50 = 0;
+    turn->delta[0] = delta[0];
+    turn->delta[1] = delta[1];
+    turn->delta[2] = delta[2];
+    turn->active = 1;
+    turn->frame = 0;
 }
 
-void func_80044C1C(Struct_80044C1C_V *arg0, Struct_80044C1C *arg1, s16 arg2) {
-    arg1->unk_00.unk_00 = arg1->unk_10.unk_00;
-    arg1->unk_00.unk_04 = arg1->unk_10.unk_04;
-    arg1->unk_00.unk_08 = arg1->unk_10.unk_08;
-    arg1->unk_20 = arg0->unk_00;
-    arg1->unk_24 = arg0->unk_04;
-    arg1->unk_28 = arg0->unk_08;
-    arg1->unk_52 = arg2;
-    func_80044AE0(arg1);
+void Cage_StartTurn(Angles3 *target, CageTurnSetup *turn, s16 frames) {
+    turn->start.x = turn->now.x;
+    turn->start.y = turn->now.y;
+    turn->start.z = turn->now.z;
+    turn->targetX = target->x;
+    turn->targetY = target->y;
+    turn->targetZ = target->z;
+    turn->frames = frames;
+    Cage_SetTurnDelta(turn);
 }
 
-void func_80044C78(func_80044C78_t *arg0) {
-    func_80044C78_t *p = arg0;
+void Cage_UnusedStepMove(UnusedMove *move) {
+    UnusedMove *p = move;
 
-    if (arg0->unk_54 != 0) {
-        arg0->unk_40 = arg0->unk_50 * arg0->unk_30 / arg0->unk_52;
-        arg0->unk_44 = arg0->unk_50 * arg0->unk_34 / arg0->unk_52;
-        arg0->unk_48 = arg0->unk_50 * arg0->unk_38 / arg0->unk_52;
-        if (arg0->unk_50 >= arg0->unk_52) {
-            arg0->unk_54 = 0;
-            arg0->unk_10 = arg0->unk_20;
-            arg0->unk_14 = arg0->unk_24;
-            arg0->unk_18 = arg0->unk_28;
+    if (move->active != 0) {
+        move->offsetX = move->frame * move->deltaX / move->frames;
+        move->offsetY = move->frame * move->deltaY / move->frames;
+        move->offsetZ = move->frame * move->deltaZ / move->frames;
+        if (move->frame >= move->frames) {
+            move->active = 0;
+            move->nowX = move->targetX;
+            move->nowY = move->targetY;
+            move->nowZ = move->targetZ;
             return;
         }
-        p->unk_10 = p->unk_00 + p->unk_40;
-        p->unk_14 = p->unk_04 + p->unk_44;
-        p->unk_18 = p->unk_08 + p->unk_48;
-        p->unk_50++;
+        p->nowX = p->startX + p->offsetX;
+        p->nowY = p->startY + p->offsetY;
+        p->nowZ = p->startZ + p->offsetZ;
+        p->frame++;
     }
 }
 
-void func_80044DE0(Struct_80044DE0 *arg0) {
-    arg0->unk_54 = 1;
-    arg0->unk_50 = 0;
-    arg0->unk_30 = arg0->unk_20 - arg0->unk_00;
-    arg0->unk_34 = arg0->unk_24 - arg0->unk_04;
-    arg0->unk_38 = arg0->unk_28 - arg0->unk_08;
+void Cage_UnusedStartMove(UnusedMoveSetup *move) {
+    move->active = 1;
+    move->frame = 0;
+    move->deltaX = move->targetX - move->startX;
+    move->deltaY = move->targetY - move->startY;
+    move->deltaZ = move->targetZ - move->startZ;
 }
 
-void func_80044E20(s32 arg0) {
-    s32 temp_s0;
-    s32 temp_s1;
+void Cage_GetSlotAngles(s32 slot) {
+    s32 posX;
+    s32 posZ;
     s32 temp;
     s32 temp2;
 
-    temp_s1 = D_80045EC0[arg0].unk_08;
-    temp_s0 = D_80045EC0[arg0].unk_00;
-    temp2 = ratan2(D_80045EC0[arg0].unk_04, temp_s1);
-    temp = ratan2(temp_s0, temp_s1);
-    D_80046000[0] = temp2;
-    if (temp_s1 < 0) {
-        D_80046000[1] = -temp - 0x800;
+    posZ = g_cageSlotPositions[slot].z;
+    posX = g_cageSlotPositions[slot].x;
+    temp2 = ratan2(g_cageSlotPositions[slot].y, posZ);
+    temp = ratan2(posX, posZ);
+    g_cageSlotAngles[0] = temp2;
+    if (posZ < 0) {
+        g_cageSlotAngles[1] = -temp - 0x800;
     } else {
-        D_80046000[1] = -temp;
+        g_cageSlotAngles[1] = -temp;
     }
-    D_80046000[0] = D_8004601C[arg0].unk_00;
-    D_80046000[1] = D_8004601C[arg0].unk_04;
-    D_80046000[2] = D_8004601C[arg0].unk_08;
-    D_80046000[0] &= 0xFFF;
-    D_80046000[1] &= 0xFFF;
-    D_80046000[2] &= 0xFFF;
+    g_cageSlotAngles[0] = g_cageSlotViewAngles[slot].x;
+    g_cageSlotAngles[1] = g_cageSlotViewAngles[slot].y;
+    g_cageSlotAngles[2] = g_cageSlotViewAngles[slot].z;
+    g_cageSlotAngles[0] &= 0xFFF;
+    g_cageSlotAngles[1] &= 0xFFF;
+    g_cageSlotAngles[2] &= 0xFFF;
 }
 
-void func_80044EF0(void) {
-    D_80045E58[0] = D_800478F0[8] & 0xFFF;
-    D_80045E58[1] = D_800478F0[10] & 0xFFF;
-    D_80045E58[2] = D_800478F0[12] & 0xFFF;
+void Cage_GetCameraAngles(void) {
+    g_cageCameraAngles[0] = g_cageTurn[8] & 0xFFF;
+    g_cageCameraAngles[1] = g_cageTurn[10] & 0xFFF;
+    g_cageCameraAngles[2] = g_cageTurn[12] & 0xFFF;
 }
 
-void func_80044F28(s32 arg0) {
-    D_80045E70_t sp10;
-    D_80045EC0_t sp18;
-    D_80047FC8_t sp28;
-    D_80047FC8_t sp48;
-    D_80047FC8_t sp68;
+void Cage_SetSlotMatrix(s32 slot) {
+    SlotRotation unusedRot;
+    SlotPosition unusedPos;
+    MATRIX rot;
+    MATRIX base;
+    MATRIX out;
 
-    func_80045158();
-    sp48 = *D_80047FC0;
-    RotMatrixZYX(&D_80045E70[arg0], &sp28);
-    sp28.unk_14[0] = D_80045EC0[arg0].unk_00;
-    sp28.unk_14[1] = D_80045EC0[arg0].unk_04;
-    sp28.unk_14[2] = D_80045EC0[arg0].unk_08;
-    CompMatrix(&sp48, &sp28, &sp68);
-    SetRotMatrix(&sp68);
-    SetTransMatrix(&sp68);
-    *(D_80047FC8_t *)&D_80026B80 = sp68;
-}
-
-void func_80045050(void) {
-    D_80047FC8_t rot;
-    D_80047FC8_t base;
-    D_80047FC8_t out;
-
-    func_80045158();
-    base = *D_80047FC0;
-    RotMatrixZYX(D_800460BC, &rot);
-    rot.unk_14[0] = D_800460C4.unk_00[0];
-    rot.unk_14[1] = D_800460C4.unk_00[1];
-    rot.unk_14[2] = D_800460C4.unk_00[2];
+    Cage_SetBaseMatrix();
+    base = *g_cageBaseMatrixPtr;
+    RotMatrixZYX(&g_cageSlotRotations[slot], &rot);
+    rot.t[0] = g_cageSlotPositions[slot].x;
+    rot.t[1] = g_cageSlotPositions[slot].y;
+    rot.t[2] = g_cageSlotPositions[slot].z;
     CompMatrix(&base, &rot, &out);
     SetRotMatrix(&out);
     SetTransMatrix(&out);
-    *(D_80047FC8_t *)&D_80026B80 = out;
+    *(MATRIX *)&g_camera = out;
 }
 
-void func_80045158(void) {
-    D_80047FC8_t m;
+void Cage_SetCageMatrix(void) {
+    MATRIX rot;
+    MATRIX base;
+    MATRIX out;
 
-    D_80045E58[0] &= 0xFFF;
-    D_80045E58[1] &= 0xFFF;
-    D_80045E58[2] &= 0xFFF;
-    func_80044EF0();
-    D_80047FC0 = &D_80047FC8;
-    RotMatrixZXY(D_80045E58, &m);
-    m.unk_14[0] = D_80045E60.unk_00[0];
-    m.unk_14[1] = D_80045E60.unk_00[1];
-    m.unk_14[2] = D_80045E60.unk_00[2];
-    *D_80047FC0 = m;
+    Cage_SetBaseMatrix();
+    base = *g_cageBaseMatrixPtr;
+    RotMatrixZYX(g_cageModelRotation, &rot);
+    rot.t[0] = g_cageModelPos.xyz[0];
+    rot.t[1] = g_cageModelPos.xyz[1];
+    rot.t[2] = g_cageModelPos.xyz[2];
+    CompMatrix(&base, &rot, &out);
+    SetRotMatrix(&out);
+    SetTransMatrix(&out);
+    *(MATRIX *)&g_camera = out;
 }
 
-void func_8004522C(s16 arg0) {
+void Cage_SetBaseMatrix(void) {
+    MATRIX m;
+
+    g_cageCameraAngles[0] &= 0xFFF;
+    g_cageCameraAngles[1] &= 0xFFF;
+    g_cageCameraAngles[2] &= 0xFFF;
+    Cage_GetCameraAngles();
+    g_cageBaseMatrixPtr = &g_cageBaseMatrix;
+    RotMatrixZXY(g_cageCameraAngles, &m);
+    m.t[0] = g_cageCameraPos.xyz[0];
+    m.t[1] = g_cageCameraPos.xyz[1];
+    m.t[2] = g_cageCameraPos.xyz[2];
+    *g_cageBaseMatrixPtr = m;
+}
+
+void Insect_ScaleBySize(s16 size) {
     VECTOR v;
 
-    v.unk_00 = (arg0 << 12) / 40;
-    v.unk_04 = v.unk_00;
-    v.unk_08 = v.unk_00;
-    ScaleMatrix(&D_80026B80, &v);
+    v.vx = (size << 12) / 40;
+    v.vy = v.vx;
+    v.vz = v.vx;
+    ScaleMatrix(&g_camera, &v);
 }
 
-void func_80045284(s16 arg0) {
-    Struct_80045284 temp;
+void Insect_ScaleShadowBySize(s16 size) {
+    ShadowScale temp;
 
-    temp.unk_00 = (arg0 << 12) / 40;
-    temp.unk_04 = 0;
-    temp.unk_08 = temp.unk_00;
-    ScaleMatrix(&D_80026B80, &temp);
+    temp.x = (size << 12) / 40;
+    temp.y = 0;
+    temp.z = temp.x;
+    ScaleMatrix(&g_camera, &temp);
 }
 
-void func_800452DC(s16 arg0) {
+void Cage_ScaleBySize(s16 size) {
     VECTOR v;
 
-    v.unk_00 = (arg0 << 12) / D_800460D4;
-    v.unk_04 = v.unk_00;
-    v.unk_08 = v.unk_00;
-    ScaleMatrix(&D_80026B80, &v);
+    v.vx = (size << 12) / g_cageSizeDivisor;
+    v.vy = v.vx;
+    v.vz = v.vx;
+    ScaleMatrix(&g_camera, &v);
 }
 
-void func_8004534C(s16 arg0) {
-    s32 sp10[4];
+void Insect_ScaleDropBySize(s16 size) {
+    s32 scale[4];
     s32 temp;
 
-    temp = (arg0 << 12) / 40;
-    sp10[0] = temp;
-    sp10[1] = temp;
-    sp10[2] = temp;
-    ScaleMatrix(&D_80026B80, sp10);
+    temp = (size << 12) / 40;
+    scale[0] = temp;
+    scale[1] = temp;
+    scale[2] = temp;
+    ScaleMatrix(&g_camera, scale);
 }
 
-void func_800453A4(void) {
-    func_800453A4_t temp;
+void Menu_TransitionInit(void) {
+    ScreenRect temp;
     s32 temp2;
 
-    if (D_80046108 != 0) {
-        D_80047FE8 = 0x14;
+    if (g_menuClosing != 0) {
+        g_transitionStep = 0x14;
         return;
     }
-    D_80047FE8 = 0;
-    temp.unk_04 = 0x81;
-    temp.unk_06 = 0xF0;
-    temp2 = D_800258F0;
-    temp.unk_00 = 0;
-    temp.unk_02 = (D_80025940 ^ 1) * 0x110;
+    g_transitionStep = 0;
+    temp.w = 0x81;
+    temp.h = 0xF0;
+    temp2 = g_primNext;
+    temp.x = 0;
+    temp.y = (g_bufferIndex ^ 1) * 0x110;
     SetDrawMove(temp2, &temp, 0x140, 0);
-    AddPrim(D_8002593C + 0x7FFC, temp2);
+    AddPrim(g_ot + 0x7FFC, temp2);
     temp2 += 0x18;
-    temp.unk_00 = 0x80;
-    temp.unk_04 = 0xC0;
+    temp.x = 0x80;
+    temp.w = 0xC0;
     SetDrawMove(temp2, &temp, 0x140, 0x110);
-    AddPrim(D_8002593C + 0x7FFC, temp2);
+    AddPrim(g_ot + 0x7FFC, temp2);
     temp2 += 0x18;
-    D_800258F0 = temp2;
+    g_primNext = temp2;
 }
 
-s32 func_80045494(s32 arg0, s32 arg1, func_80045494_t *arg2, func_80045494_t *arg3) {
-    func_80045494_t temp;
+s32 Menu_LerpPoint(s32 step, s32 steps, ScreenPoint *from, ScreenPoint *to) {
+    ScreenPoint temp;
 
-    temp.unk_00 = arg2->unk_00 + (arg3->unk_00 - arg2->unk_00) * arg0 / arg1;
-    temp.unk_02 = arg2->unk_02 + (arg3->unk_02 - arg2->unk_02) * arg0 / arg1;
+    temp.x = from->x + (to->x - from->x) * step / steps;
+    temp.y = from->y + (to->y - from->y) * step / steps;
     return *(s32 *)&temp;
 }
 
-void func_80045558(s32 arg0, s32 arg1) {
-    func_80045558_t *temp;
-    func_80045558_t *temp2;
-    s32 sp10[2];
+void Menu_DrawFieldShot(s32 step, s32 steps) {
+    FieldShotFt4 *temp;
+    FieldShotFt4 *temp2;
+    s32 unused[2];
 
-    temp = (func_80045558_t *)D_800258F0;
-    D_800258F0 = (s32)(temp + 2);
+    temp = (FieldShotFt4 *)g_primNext;
+    g_primNext = (s32)(temp + 2);
     SetPolyFT4(temp);
     temp2 = temp + 1;
     SetPolyFT4(temp2);
-    *(s32 *)&temp->unk_08 = func_80045494(arg0, arg1, &D_800460F8[0], &D_800460D8[0]);
-    *(s32 *)&temp->unk_18 = func_80045494(arg0, arg1, &D_800460F8[2], &D_800460D8[2]);
-    *(s32 *)&temp2->unk_10 = func_80045494(arg0, arg1, &D_800460F8[1], &D_800460D8[1]);
-    *(s32 *)&temp2->unk_20 = func_80045494(arg0, arg1, &D_800460F8[3], &D_800460D8[3]);
-    temp->unk_10 = (temp->unk_08 * 0xC0 + (temp2->unk_10 << 7)) / 320;
-    temp->unk_12 = (temp->unk_0A * 0xC0 + (temp2->unk_12 << 7)) / 320;
-    *(s32 *)&temp2->unk_08 = *(s32 *)&temp->unk_10;
-    temp->unk_20 = (temp->unk_18 * 0xC0 + (temp2->unk_20 << 7)) / 320;
-    temp->unk_22 = (temp->unk_1A * 0xC0 + (temp2->unk_22 << 7)) / 320;
-    *(s32 *)&temp2->unk_18 = *(s32 *)&temp->unk_20;
-    temp->unk_0C = 0;
-    temp->unk_0D = 0;
-    temp->unk_14 = 0x80;
-    temp->unk_15 = 0;
-    temp->unk_1C = 0;
-    temp->unk_1D = 0xEF;
-    temp->unk_24 = 0x80;
-    temp->unk_25 = 0xEF;
-    temp2->unk_0C = 0;
-    temp2->unk_0D = 0x10;
-    temp2->unk_14 = 0xC0;
-    temp2->unk_15 = 0x10;
-    temp2->unk_1C = 0;
-    temp2->unk_1D = 0xFF;
-    temp2->unk_24 = 0xC0;
-    temp2->unk_25 = 0xFF;
-    temp->unk_04 = 0x80;
-    temp->unk_05 = 0x80;
-    temp->unk_06 = 0x80;
-    temp2->unk_04 = 0x80;
-    temp2->unk_05 = 0x80;
-    temp2->unk_06 = 0x80;
-    temp->unk_16 = 0x105;
-    temp2->unk_16 = 0x115;
-    AddPrim(D_8002593C + 0x7FF8, temp);
-    AddPrim(D_8002593C + 0x7FF8, temp2);
+    *(s32 *)&temp->x0 = Menu_LerpPoint(step, steps, &g_fieldShotScreenCorners[0], &g_fieldShotDeskCorners[0]);
+    *(s32 *)&temp->x2 = Menu_LerpPoint(step, steps, &g_fieldShotScreenCorners[2], &g_fieldShotDeskCorners[2]);
+    *(s32 *)&temp2->x1 = Menu_LerpPoint(step, steps, &g_fieldShotScreenCorners[1], &g_fieldShotDeskCorners[1]);
+    *(s32 *)&temp2->x3 = Menu_LerpPoint(step, steps, &g_fieldShotScreenCorners[3], &g_fieldShotDeskCorners[3]);
+    temp->x1 = (temp->x0 * 0xC0 + (temp2->x1 << 7)) / 320;
+    temp->y1 = (temp->y0 * 0xC0 + (temp2->y1 << 7)) / 320;
+    *(s32 *)&temp2->x0 = *(s32 *)&temp->x1;
+    temp->x3 = (temp->x2 * 0xC0 + (temp2->x3 << 7)) / 320;
+    temp->y3 = (temp->y2 * 0xC0 + (temp2->y3 << 7)) / 320;
+    *(s32 *)&temp2->x2 = *(s32 *)&temp->x3;
+    temp->u0 = 0;
+    temp->v0 = 0;
+    temp->u1 = 0x80;
+    temp->v1 = 0;
+    temp->u2 = 0;
+    temp->v2 = 0xEF;
+    temp->u3 = 0x80;
+    temp->v3 = 0xEF;
+    temp2->u0 = 0;
+    temp2->v0 = 0x10;
+    temp2->u1 = 0xC0;
+    temp2->v1 = 0x10;
+    temp2->u2 = 0;
+    temp2->v2 = 0xFF;
+    temp2->u3 = 0xC0;
+    temp2->v3 = 0xFF;
+    temp->r0 = 0x80;
+    temp->g0 = 0x80;
+    temp->b0 = 0x80;
+    temp2->r0 = 0x80;
+    temp2->g0 = 0x80;
+    temp2->b0 = 0x80;
+    temp->tpage = 0x105;
+    temp2->tpage = 0x115;
+    AddPrim(g_ot + 0x7FF8, temp);
+    AddPrim(g_ot + 0x7FF8, temp2);
 }
 
-void func_800457C8(void) {
+void Menu_TransitionUpdate(void) {
     s32 temp;
 
-    temp = D_80047FE8;
+    temp = g_transitionStep;
     temp = temp < 0 ? 0 : temp;
-    func_80045558(temp > 20 ? 20 : temp, 20);
-    if (D_80046108 != 0) {
-        D_80047FE8--;
-        if (D_80047FE8 < -1) {
-            func_80011A98(5);
+    Menu_DrawFieldShot(temp > 20 ? 20 : temp, 20);
+    if (g_menuClosing != 0) {
+        g_transitionStep--;
+        if (g_transitionStep < -1) {
+            Game_SetMode(5);
         }
     } else {
-        D_80047FE8++;
-        if (D_80047FE8 > 21) {
-            func_80011A98(4);
+        g_transitionStep++;
+        if (g_transitionStep > 21) {
+            Game_SetMode(4);
         }
     }
 }
 
-void func_80045870(void) {
-    func_80045558(0x14, 0x14);
+void Menu_DrawDeskFieldShot(void) {
+    Menu_DrawFieldShot(0x14, 0x14);
 }
 
-void func_80045894(void) {
+void Debug_DrawKagoList(void) {
     s32 i;
     s32 temp;
     s32 temp2;
 
     for (i = 0; i < 7; i++) {
-        if (i == D_80046128) {
-            sprintf(D_80047FF0, D_8003E5DC, D_8004610C[i]);
+        if (i == g_debugKagoListRow) {
+            sprintf(g_debugLineBuf, g_debugSelectedFormat, g_debugKagoListNames[i]);
         } else {
-            sprintf(D_80047FF0, D_8004610C[i]);
+            sprintf(g_debugLineBuf, g_debugKagoListNames[i]);
         }
-        func_8003E634(D_80047FF0, i + 4);
+        Debug_PrintCentered(g_debugLineBuf, i + 4);
     }
-    if (D_80072766 & 0x1000) {
-        temp = D_80046128 - 1;
+    if (g_pad1Pressed & 0x1000) {
+        temp = g_debugKagoListRow - 1;
         if (temp < 0) {
             temp = 0;
         }
-        D_80046128 = temp;
+        g_debugKagoListRow = temp;
     }
-    if (D_80072766 & 0x4000) {
-        temp2 = D_80046128 + 1;
+    if (g_pad1Pressed & 0x4000) {
+        temp2 = g_debugKagoListRow + 1;
         if (temp2 >= 7) {
             temp2 = 6;
         }
-        D_80046128 = temp2;
+        g_debugKagoListRow = temp2;
     }
 }
 
-void func_80045990(void) {
-    func_8002BCAC(1);
+void Debug_StartKagoList(void) {
+    Text_SetLight(1);
 }
 
-INCLUDE_RODATA("asm/main/nonmatchings/m4", D_8003E59C);
-INCLUDE_RODATA("asm/main/nonmatchings/m4", D_8003E5DC);
+INCLUDE_RODATA("asm/main/nonmatchings/m4", g_debugKagoListStrings);
+INCLUDE_RODATA("asm/main/nonmatchings/m4", g_debugKagoListNames_5);
+INCLUDE_RODATA("asm/main/nonmatchings/m4", g_debugKagoListNames_4);
+INCLUDE_RODATA("asm/main/nonmatchings/m4", g_debugKagoListNames_3);
+INCLUDE_RODATA("asm/main/nonmatchings/m4", g_debugKagoListNames_2);
+INCLUDE_RODATA("asm/main/nonmatchings/m4", g_debugKagoListNames_1);
+INCLUDE_RODATA("asm/main/nonmatchings/m4", g_debugKagoListNames_0);
+INCLUDE_RODATA("asm/main/nonmatchings/m4", g_debugSelectedFormat);

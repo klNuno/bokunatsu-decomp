@@ -18,6 +18,11 @@ What it does, per line:
 - an overlay symbol is rewritten in src/ovl/<ovl>/ only, and in docs/ only where it is written
   `<ovl>/NAME` or where no other overlay has a symbol of that name; its line goes in
   config/ovl/<ovl>.syms.txt;
+- a loose rodata label (the NAME of an `INCLUDE_RODATA("asm/.../nonmatchings/UNIT", NAME);` line:
+  strings, small tables) is renamed the same way: that line, every use in src/ and its symbol file
+  line. An overlay's label must be written `<ovl>/NAME`. The next `make split` writes its asm label
+  and its file as asm/.../nonmatchings/UNIT/NEW.s, which the renamed line includes, and
+  tools/rodata.py places it by its symbol file address (it refuses the unit until that split);
 - config/name_levels.tsv gets (or updates) the row NEW, KIND, FILE, LEVEL, evidence. FILE is the C
   unit under src/ that defines the symbol (its C definition, or the INCLUDE_ASM or INCLUDE_RODATA
   line of its generated asm), else the one that declares it extern (data defined in generated
@@ -275,6 +280,10 @@ def main():
             code = list(files_under("src", "include"))
             sym_paths = [SYMS] + [OVL_SYMS / f"{o}.syms.txt" for o in ovls]
         users = [p for p in code if wo.search(text(p))]
+        inc_ro = re.compile(r"^INCLUDE_RODATA\([^)]*\b" + re.escape(old) + r"\s*\);", re.M)
+        ovl_ro = [p for p in users if not ovl and "ovl" in p.relative_to(ROOT).parts and inc_ro.search(text(p))]
+        if ovl_ro:
+            sys.exit(f"{where}: {old} is rodata of {ovl_ro[0].relative_to(ROOT)}: write it <ovl>/{old}")
         has_sym = any(sym_line_re(old).search(text(p)) for p in sym_paths if p.exists())
         if not users and not has_sym:
             sys.exit(f"{where}: {old} appears in no source and no symbol file of its scope")

@@ -1,112 +1,107 @@
 #include "common.h"
+#include "gfx.h"
+#include "event.h"
 
-s32 func_800526EC(s32, s32, void *);
+s32 DsControl(s32, s32, void *);
 s32 rand(void);
-s32 func_800351AC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 Math_AngleXZ(s32 x0, s32 z0, s32 x1, s32 z1);
 s32 ratan2(s32, s32);
-s32 func_800351AC();
-void func_8002B95C(void);
-s32 func_800352DC(s32 arg0);
-s16 *func_8003532C(s16 *arg0, s32 arg1);
-extern u8 D_80029B20[];
-void func_8002BA2C();
+s32 Math_AngleXZ();
+void Text_AddFontTPage(void);
+s32 Math_RandBelow(s32 n);
+s16 *Text_GetString(s16 *list, s32 n);
+extern u8 g_pauseText[];
+void Text_DrawGlyph();
 typedef struct {
-    s32 unk_00;
-    s32 unk_04;
-    s32 unk_08;
-} func_8003526C_s;
-s32 func_80035248();
+    s32 x;
+    s32 y;
+    s32 z;
+} VecL;
+s32 Math_DistSqXZ();
 typedef struct {
-    s32 unk_00;
-    s32 unk_04;
-    s32 unk_08;
-} func_800352A4_arg0_t;
+    s32 x;
+    s32 y;
+    s32 z;
+} ObjPos;
 typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-} func_800352A4_arg1_t;
+    s16 x;
+    s16 y;
+    s16 z;
+} VecS;
 void DecDCToutCallback();
-void func_8002C150();
-s16 func_800351D0(s32 *arg0, s32 *arg1);
+void Text_DrawShadeBox();
+s16 Math_VecAngleXZ(s32 *a, s32 *b);
 typedef struct {
-    s32 unk_00;
-    s32 unk_04;
-    s32 unk_08;
-} func_80035360_t;
-void func_80035360();
-void func_8002BCAC(s32 arg0);
-void func_800344E4(s32 arg0);
-typedef struct {
-    u8 pad_00[0x18];
-} D_80029604_t;
+    s32 pad_00;
+    s32 pad_04;
+    s32 pad_08;
+} GlyphCell;
+void Text_DrawString();
+void Text_SetLight(s32 arg0);
+void Movie_SetBuffers(s32 arg0);
 void DrawSync();
 void ResetGraph();
 void StUnSetRing();
-s32 func_80034594(u8 *arg0);
-extern D_80029604_t D_80029604[];
-extern s16 D_8002988C;
-void func_800353F8(s32 arg0, s32 arg1, s32 arg2);
-void func_80035448(s32 arg0, s32 arg1, s32 arg2);
-void func_800354C4(s32 arg0);
-extern u8 D_80025917;
-extern u8 D_800298F8;
-extern u8 D_80029904[][2];
-void func_800344D8(s16 arg0);
+s32 Movie_Play(MovieEntry *record);
+extern MovieEntry g_movieTable[];
+extern s16 g_moviesOn;
+void Pause_DrawText(s32 i, s32 x, s32 y);
+void Pause_DrawTextNarrow(s32 i, s32 x, s32 y);
+void Pause_AddDrawArea(s32 window);
+extern u8 g_buttonConfig;
+extern u8 g_pauseDrawOn;
+extern u8 g_pauseTextPos[][2];
+void Movie_SetSkipButtons(s16 arg0);
+extern s32 g_textOtIndex;
+extern s32 g_primNext;
+extern PrimTag *g_ot;
 typedef struct {
-    u32 unk_00 : 24;
-    u32 unk_03 : 8;
-} D_800258F0_t;
-extern s32 D_80028E3C;
-extern s32 D_800258F0;
-extern D_800258F0_t *D_8002593C;
-typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-} Struct_800298FC;
-extern Struct_800298FC D_800298FC;
-extern u8 D_80025940;
-extern u8 D_800366F8;
-extern u8 D_800366F9;
+    s16 x;
+    s16 y;
+    s16 w;
+    s16 h;
+} Rect;
+extern Rect g_pauseWindow;
+extern u8 g_bufferIndex;
+extern u8 g_pauseWindowState;
+extern u8 g_pauseWindowStep;
 void SetDrawArea();
 void AddPrim();
-extern u8 D_800366F0;
-extern u16 D_800366F2;
-extern s32 D_800366F4;
-void func_800656C0();
+extern u8 g_movieFadeCount;
+extern u16 g_movieVolume;
+extern s32 g_movieFadeFrame;
+void Snd_SetCdVolume();
 
-INCLUDE_RODATA("asm/main/nonmatchings/m2_4", D_8002A14C);
-INCLUDE_RODATA("asm/main/nonmatchings/m2_4", D_8002A160);
-INCLUDE_RODATA("asm/main/nonmatchings/m2_4", D_8002A174);
-INCLUDE_RODATA("asm/main/nonmatchings/m2_4", D_8002A188);
-INCLUDE_RODATA("asm/main/nonmatchings/m2_4", D_8002A19C);
-INCLUDE_RODATA("asm/main/nonmatchings/m2_4", D_8002A1B0);
-INCLUDE_RODATA("asm/main/nonmatchings/m2_4", D_8002A1C4);
-INCLUDE_RODATA("asm/main/nonmatchings/m2_4", D_8002A1D8);
-INCLUDE_RODATA("asm/main/nonmatchings/m2_4", D_8002A1EC);
-INCLUDE_RODATA("asm/main/nonmatchings/m2_4", D_8002A200);
-INCLUDE_RODATA("asm/main/nonmatchings/m2_4", D_8002A214);
-INCLUDE_RODATA("asm/main/nonmatchings/m2_4", D_8002A228);
-INCLUDE_RODATA("asm/main/nonmatchings/m2_4", D_8002A23C);
-INCLUDE_RODATA("asm/main/nonmatchings/m2_4", D_8002A250);
-INCLUDE_RODATA("asm/main/nonmatchings/m2_4", D_8002A264);
-INCLUDE_RODATA("asm/main/nonmatchings/m2_4", D_8002A278);
-INCLUDE_RODATA("asm/main/nonmatchings/m2_4", D_8002A28C);
-INCLUDE_RODATA("asm/main/nonmatchings/m2_4", D_8002A2A0);
-INCLUDE_RODATA("asm/main/nonmatchings/m2_4", D_8002A2B4);
-INCLUDE_RODATA("asm/main/nonmatchings/m2_4", D_8002A2C8);
-INCLUDE_RODATA("asm/main/nonmatchings/m2_4", D_8002A2DC);
-INCLUDE_RODATA("asm/main/nonmatchings/m2_4", D_8002A2F0);
-INCLUDE_RODATA("asm/main/nonmatchings/m2_4", D_8002A304);
-INCLUDE_RODATA("asm/main/nonmatchings/m2_4", D_8002A318);
-INCLUDE_RODATA("asm/main/nonmatchings/m2_4", D_8002A32C);
+INCLUDE_RODATA("asm/main/nonmatchings/m2_4", g_movieNameM230);
+INCLUDE_RODATA("asm/main/nonmatchings/m2_4", g_movieNameM160);
+INCLUDE_RODATA("asm/main/nonmatchings/m2_4", g_movieNameM28);
+INCLUDE_RODATA("asm/main/nonmatchings/m2_4", g_movieNameM70);
+INCLUDE_RODATA("asm/main/nonmatchings/m2_4", g_movieNameM60);
+INCLUDE_RODATA("asm/main/nonmatchings/m2_4", g_movieNameM40);
+INCLUDE_RODATA("asm/main/nonmatchings/m2_4", g_movieNameM260);
+INCLUDE_RODATA("asm/main/nonmatchings/m2_4", g_movieNameM250);
+INCLUDE_RODATA("asm/main/nonmatchings/m2_4", g_movieNameM22);
+INCLUDE_RODATA("asm/main/nonmatchings/m2_4", g_movieNameM21);
+INCLUDE_RODATA("asm/main/nonmatchings/m2_4", g_movieNameM190);
+INCLUDE_RODATA("asm/main/nonmatchings/m2_4", g_movieNameM180);
+INCLUDE_RODATA("asm/main/nonmatchings/m2_4", g_movieNameM140);
+INCLUDE_RODATA("asm/main/nonmatchings/m2_4", g_movieNameM130);
+INCLUDE_RODATA("asm/main/nonmatchings/m2_4", g_movieNameM120);
+INCLUDE_RODATA("asm/main/nonmatchings/m2_4", g_movieNameM110);
+INCLUDE_RODATA("asm/main/nonmatchings/m2_4", g_movieNameM100);
+INCLUDE_RODATA("asm/main/nonmatchings/m2_4", g_movieNameM080);
+INCLUDE_RODATA("asm/main/nonmatchings/m2_4", g_movieNameM050);
+INCLUDE_RODATA("asm/main/nonmatchings/m2_4", g_movieNameM034);
+INCLUDE_RODATA("asm/main/nonmatchings/m2_4", g_movieNameM033);
+INCLUDE_RODATA("asm/main/nonmatchings/m2_4", g_movieNameM032);
+INCLUDE_RODATA("asm/main/nonmatchings/m2_4", g_movieNameM031);
+INCLUDE_RODATA("asm/main/nonmatchings/m2_4", g_movieNameM010);
+INCLUDE_RODATA("asm/main/nonmatchings/m2_4", g_movieNameM27);
 
-void func_80034FA4(s32 arg0) {
+void Movie_SelectSkipButtons(s32 movie) {
     s16 v;
 
-    switch (arg0) {
+    switch (movie) {
     case 1:
     case 2:
     case 3:
@@ -124,138 +119,138 @@ void func_80034FA4(s32 arg0) {
         v = 0x800;
         break;
     }
-    func_800344D8(v);
+    Movie_SetSkipButtons(v);
 }
 
-s32 func_80035004(s32 arg0, s32 arg1, s32 *arg2) {
+s32 Movie_PlayList(s32 buf, s32 count, s32 *ids) {
     s32 i;
     s32 temp;
 
     DrawSync(0);
     ResetGraph(1);
-    if (D_8002988C == 0) {
+    if (g_moviesOn == 0) {
         return 0;
     }
-    func_800344E4(arg0);
-    for (i = 0; i < arg1; i++) {
-        temp = *arg2;
+    Movie_SetBuffers(buf);
+    for (i = 0; i < count; i++) {
+        temp = *ids;
         ResetGraph(1);
-        temp = func_80034594(&D_80029604[temp]);
+        temp = Movie_Play(&g_movieTable[temp]);
         DecDCToutCallback(0);
         StUnSetRing();
-        func_800526EC(9, 0, 0);
+        DsControl(9, 0, 0);
         if (temp == 2) {
             return -1;
         }
-        arg2++;
+        ids++;
     }
     return 0;
 }
 
-void func_800350F8(s32 arg0) {
+void Movie_UpdateVolume(s32 frame) {
     s32 temp;
     u16 *p;
 
-    if (D_800366F0 == 0xFF || (p = &D_800366F2, D_800366F4 < arg0)) {
-        if (arg0 < D_800366F4) {
+    if (g_movieFadeCount == 0xFF || (p = &g_movieVolume, g_movieFadeFrame < frame)) {
+        if (frame < g_movieFadeFrame) {
             return;
         }
-        arg0 -= D_800366F4;
-        if (arg0 > 3) {
-            arg0 = 3;
+        frame -= g_movieFadeFrame;
+        if (frame > 3) {
+            frame = 3;
         }
-        arg0 = 3 - arg0;
-        arg0 = arg0 * D_800366F2 / 3;
+        frame = 3 - frame;
+        frame = frame * g_movieVolume / 3;
     } else {
         do {
             temp = *p;
-            D_800366F0--;
+            g_movieFadeCount--;
         } while (0);
-        arg0 = D_800366F0 * temp / 3;
+        frame = g_movieFadeCount * temp / 3;
     }
-    func_800656C0(arg0, arg0);
+    Snd_SetCdVolume(frame, frame);
 }
 
-s32 func_800351AC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    return ratan2(arg0 - arg2, arg1 - arg3) & 0xFFF;
+s32 Math_AngleXZ(s32 x0, s32 z0, s32 x1, s32 z1) {
+    return ratan2(x0 - x1, z0 - z1) & 0xFFF;
 }
 
-s16 func_800351D0(s32 *arg0, s32 *arg1) {
-    return func_800351AC(arg0[0], arg0[2], arg1[0], arg1[2]);
+s16 Math_VecAngleXZ(s32 *a, s32 *b) {
+    return Math_AngleXZ(a[0], a[2], b[0], b[2]);
 }
 
-s16 func_8003520C(s32 *arg0, s16 *arg1) {
-    return func_800351AC(arg0[0], arg0[2], arg1[0] << 4, arg1[2] << 4);
+s16 Math_VecSvecAngleXZ(s32 *a, s16 *b) {
+    return Math_AngleXZ(a[0], a[2], b[0] << 4, b[2] << 4);
 }
 
-s32 func_80035248(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 Math_DistSqXZ(s32 x0, s32 z0, s32 x1, s32 z1) {
     s32 temp;
     s32 temp2;
-    temp = arg2 - arg0;
-    temp2 = arg3 - arg1;
+    temp = x1 - x0;
+    temp2 = z1 - z0;
     temp = temp * temp;
     temp2 = temp2 * temp2;
     return temp + temp2;
 }
 
-void func_8003526C(func_8003526C_s *arg0, func_8003526C_s *arg1) {
-    func_80035248(arg0->unk_00, arg0->unk_08, arg1->unk_00, arg1->unk_08);
+void Math_VecDistSqXZ(VecL *a, VecL *b) {
+    Math_DistSqXZ(a->x, a->z, b->x, b->z);
 }
 
-void func_800352A4(func_800352A4_arg0_t *arg0, func_800352A4_arg1_t *arg1) {
-    func_80035248(arg0->unk_00, arg0->unk_08, arg1->unk_00 * 16, arg1->unk_04 * 16);
+void Math_VecSvecDistSqXZ(ObjPos *pos, VecS *point) {
+    Math_DistSqXZ(pos->x, pos->z, point->x * 16, point->z * 16);
 }
 
-s32 func_800352DC(s32 arg0) {
-    return rand() % arg0;
+s32 Math_RandBelow(s32 n) {
+    return rand() % n;
 }
 
-s16 *func_8003532C(s16 *arg0, s32 arg1) {
-    while (arg1 != 0) {
-        while (!(*arg0 & 0x8000)) {
-            arg0++;
+s16 *Text_GetString(s16 *list, s32 n) {
+    while (n != 0) {
+        while (!(*list & 0x8000)) {
+            list++;
         }
-        arg0++;
-        arg1--;
+        list++;
+        n--;
     }
-    return arg0;
+    return list;
 }
 
-void func_80035360(s16 *arg0, func_80035360_t *arg1, s32 arg2) {
+void Text_DrawString(s16 *str, GlyphCell *x, s32 y) {
     s32 temp = 0;
 
-    while (!(*arg0 & 0x8000)) {
-        arg0++;
+    while (!(*str & 0x8000)) {
+        str++;
         temp++;
-        arg1++;
+        x++;
     }
     while (temp != 0) {
-        arg0--;
+        str--;
         temp--;
-        arg1--;
-        func_8002BA2C(*arg0, arg1, arg2);
+        x--;
+        Text_DrawGlyph(*str, x, y);
     }
 }
 
-void func_800353F8(s32 arg0, s32 arg1, s32 arg2) {
-    func_80035360(func_8003532C(D_80029B20, arg0), arg1, arg2);
+void Pause_DrawText(s32 i, s32 x, s32 y) {
+    Text_DrawString(Text_GetString(g_pauseText, i), x, y);
 }
 
-void func_80035448(s32 arg0, s32 arg1, s32 arg2) {
+void Pause_DrawTextNarrow(s32 i, s32 x, s32 y) {
     s16 *temp;
 
-    temp = func_8003532C((s16 *)D_80029B20, arg0);
+    temp = Text_GetString((s16 *)g_pauseText, i);
     while (!(*temp & 0x8000)) {
-        func_8002BA2C(*temp, arg1, arg2);
-        arg1 += 10;
+        Text_DrawGlyph(*temp, x, y);
+        x += 10;
         temp++;
     }
 }
 
-void func_800354C4(s32 arg0) {
-    Struct_800298FC sp10;
-    s32 temp_s0;
-    D_800258F0_t *temp_s1;
+void Pause_AddDrawArea(s32 window) {
+    Rect area;
+    s32 prim;
+    PrimTag *ot;
     s32 w;
     s32 h;
     s32 ws;
@@ -264,67 +259,67 @@ void func_800354C4(s32 arg0) {
     s32 y;
 
 
-    temp_s0 = D_800258F0;
-    temp_s1 = D_8002593C + D_80028E3C;
-    if (arg0 != 0) {
-        w = D_800298FC.unk_04 / 2;
-        h = D_800298FC.unk_06 / 2;
-        y = D_800298FC.unk_02 + h;
-        ws = w * D_800366F9 / 15;
-        hs = h * D_800366F9 / 15;
-        x = D_800298FC.unk_00;
+    prim = g_primNext;
+    ot = g_ot + g_textOtIndex;
+    if (window != 0) {
+        w = g_pauseWindow.w / 2;
+        h = g_pauseWindow.h / 2;
+        y = g_pauseWindow.y + h;
+        ws = w * g_pauseWindowStep / 15;
+        hs = h * g_pauseWindowStep / 15;
+        x = g_pauseWindow.x;
         x += w;
         x -= ws;
-        sp10.unk_00 = x;
-        sp10.unk_02 = y - hs + D_80025940 * 0x110;
-        sp10.unk_04 = ws * 2;
-        sp10.unk_06 = hs * 2;
-        if (D_800366F8 == 0) {
-            if (D_800366F9 < 15) {
-                D_800366F9++;
+        area.x = x;
+        area.y = y - hs + g_bufferIndex * 0x110;
+        area.w = ws * 2;
+        area.h = hs * 2;
+        if (g_pauseWindowState == 0) {
+            if (g_pauseWindowStep < 15) {
+                g_pauseWindowStep++;
             }
-        } else if (D_800366F9 != 0) {
-            D_800366F9--;
+        } else if (g_pauseWindowStep != 0) {
+            g_pauseWindowStep--;
         } else {
-            D_800366F8 = 2;
+            g_pauseWindowState = 2;
         }
     } else {
-        sp10.unk_04 = 0x140;
-        sp10.unk_00 = 0;
-        sp10.unk_06 = 0xF0;
-        sp10.unk_02 = D_80025940 * 0x110;
+        area.w = 0x140;
+        area.x = 0;
+        area.h = 0xF0;
+        area.y = g_bufferIndex * 0x110;
     }
-    SetDrawArea(temp_s0, &sp10);
-    AddPrim(temp_s1, temp_s0);
-    temp_s0 += 0xC;
-    D_800258F0 = temp_s0;
+    SetDrawArea(prim, &area);
+    AddPrim(ot, prim);
+    prim += 0xC;
+    g_primNext = prim;
 }
 
-void func_80035674(void) {
+void Pause_Draw(void) {
     s32 i;
 
-    if (D_800298F8 != 0) {
-        func_8002BCAC(1);
-        func_800354C4(0);
+    if (g_pauseDrawOn != 0) {
+        Text_SetLight(1);
+        Pause_AddDrawArea(0);
         for (i = 0; i < 13; i++) {
-            func_800353F8(i, D_80029904[i][0], D_80029904[i][1]);
+            Pause_DrawText(i, g_pauseTextPos[i][0], g_pauseTextPos[i][1]);
         }
-        i = D_80025917;
+        i = g_buttonConfig;
         switch (i) {
         case 0:
         case 1:
-            func_800353F8(i * 3 + 0xD, 0xA0, 0x2C);
-            func_800353F8(i * 3 + 0xE, 0xA0, 0x64);
-            func_800353F8(i * 3 + 0xF, 0x88, 0x80);
+            Pause_DrawText(i * 3 + 0xD, 0xA0, 0x2C);
+            Pause_DrawText(i * 3 + 0xE, 0xA0, 0x64);
+            Pause_DrawText(i * 3 + 0xF, 0x88, 0x80);
             break;
         case 2:
-            func_80035448(0x13, 0x96, 0x2C);
-            func_80035448(0x14, 0x96, 0x64);
-            func_800353F8(0x15, 0x94, 0x80);
+            Pause_DrawTextNarrow(0x13, 0x96, 0x2C);
+            Pause_DrawTextNarrow(0x14, 0x96, 0x64);
+            Pause_DrawText(0x15, 0x94, 0x80);
             break;
         }
-        func_8002B95C();
-        func_8002C150(7);
-        func_800354C4(1);
+        Text_AddFontTPage();
+        Text_DrawShadeBox(7);
+        Pause_AddDrawArea(1);
     }
 }

@@ -47,9 +47,12 @@ options:
   data_string_guesser_level: 2
 
 segments:
+  # The PS-X EXE header, split as data at a link-only address (never loaded) so that its pc0 word is
+  # `.word __SN_ENTRY_POINT` and its t_addr word the first symbol of the image: both follow the link.
   - name: header
-    type: header
+    type: data
     start: 0x0
+    vram: 0x8000F800
 
   - name: main
     type: code
@@ -83,7 +86,9 @@ segments:
       - { start: 0x39690, type: .rodata, name: repeat, linker_section_order: .text } # 0x80048E90 repeat .rodata (one jump table)
       - { start: 0x396EC, type: .rodata, name: snd, linker_section_order: .text }    # 0x80048EEC snd .rodata
       - { start: 0x398DC, type: data, name: psyq4, linker_section_order: .text }     # 0x800490DC PSY-Q rdata after snd's
-      - [0x3994C, asm, psyq]                 # 0x8004914C __main, __SN_ENTRY_POINT, SCE anti-modchip check, PSY-Q 4.6/4.7
+      - [0x3994C, asm, psyq]                 # 0x8004914C __main, __SN_ENTRY_POINT
+      - { start: 0x39A00, type: data, name: psyq1, linker_section_order: .text }   # 0x80049200 4 words 0x00200000 the startup reads (RAM size): data, else the entry point is disassembled as .word
+      - [0x39A10, asm, psyq1]                # 0x80049210 SCE anti-modchip check, PSY-Q 4.6/4.7
       - [0x4C3BC, c, repeat]   # 0x8005BBBC REPEAT.C pad helpers (rcsid 98/01/29), not PSY-Q
       - [0x4C7DC, c, cont]     # 0x8005BFDC CONT.C pad helpers (same author and date)
       - [0x4C944, asm, psyq2]  # 0x8005C144 LIBPAD PadStartCom onward
@@ -96,4 +101,16 @@ segments:
       - [0x592F0, data, psyq]                # 0x80068AF0 PSY-Q data
       - [0x62A0C, sdata, main]               # 0x8007220C .sdata (gp), shared by every part
       - { type: bss, vram: 0x80072670, name: main }
+  # The overlay area: every \_DATA\*.OVL loads at its start, right after the bss (g_ovlArea, the bss clear
+  # limit and the InitHeap base of the startup), and the game heap starts at its end (g_heapStart, the
+  # image's value of g_heap). Not in the file (NOLOAD). Its labels are the overlay symbols the executable
+  # names (entry points, g_hhonSlotState), at their offset in the overlay, so they follow the link too.
+  - name: ovl
+    type: code
+    start: 0x62E70
+    vram: 0x80079A08
+    vram_symbol: main_VRAM_END
+    bss_size: 0x159A0
+    subsegments:
+      - { type: bss, vram: 0x80079A08, name: ovl }
   - [0x62E70]

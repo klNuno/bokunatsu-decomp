@@ -1,5 +1,31 @@
 // Symbols of ENDOTI.OVL.
 // Names with evidence (tools/rename.py).
+g_pad1Pressed = 0x80072766; // // D_80072760[0] +6, written by func_8005BD9C as now & (now ^ before) from pad port 1, controller bytes 3 and 4 inverted - 0x800 START, 0x20 circle, 0x1000 0x2000 0x4000 0x8000 the analog stick's up right down left
+g_endingIndex = 0x80035F42; // // written only by func_8002E848 from the ★ count (13+ 3, 10+ 1, 7+ 0, 4+ 2, else 4), ENDOTI adds it to file 0x9A (OTI00.BIN) and stream 0x29
+g_xaFlags = 0x800359D8; // // bit 1 playing (Xa_Play), 4 seeking (Xa_Seek), 2 stopped by an open lid (Xa_Update), Ending_Update waits for bit 1 to clear before leaving
+g_mapAnimList = 0x80026BE4; // // word +4 of D_80026BE0 set by Map_ParseLayout to the counted list after the placements, both callers pass it to Bg_SetAnims. Missing - as for Bg_SetAnims
+g_fadeFlags = 0x80025B54; // // Fade_Start sets bit 1 (fade in running) or 2 (fade out running), func_80014014 swaps them for 4 (fade in done) and 8 (fade out done)
+g_ot = 0x8002593C; // // the current ordering table - ClearOTagR(D_8002593C, 0x2000) each frame, DrawOTag of its last entry by the frame flip, which swaps it with D_80025948[buffer], AddPrim targets are D_8002593C + depth * 4
+g_primNext = 0x800258F0; // // next free byte of the frame's primitive buffer - the frame flip resets it to D_800258E8[buffer], every draw routine takes primitives from it and stores the advanced pointer back
+g_modeBuffer = 0x800258E0; // // Game_SetMode sets it from the mode table entry's buffer pointer, BUMPER and ENDOTI load their data file there
+g_prevMode = 0x800237E5; // // byte +5 of the mode record D_800237E0 - Game_SetMode stores the previously requested mode there, Ending_Update returns to the title when it is 2
+Archive_GetEntry = 0x80033D54; // type:func // archive = count then (offset, size) pairs, returns the archive start + offset of entry i, or 0 when i is out of range or the offset is 0
+Xa_Update = 0x8002B598; // type:func // per frame - voice level for D_80028E38, lid-open stop, CdlReadS retries, the end-of-track check against the track's end position, and the fade-out steps of D_800357AA
+Xa_FadeOut = 0x8002B560; // type:func // sets D_800357AA = 1 when a stream is active, func_8002B598 then lowers the volume by 0x20 per frame, pauses the CD and clears the playing flag
+Xa_Play = 0x8002B4E4; // type:func // func_8002B3E4 on track n - CdlPause, CdlSetfilter (file, channel), DsPacket CdlReadS, flag 1 (playing), volume 0x7F
+Xa_IsReady = 0x8002B2CC; // type:func // returns 1 when no stream is seeking or DsSync reports the seek done (clears flags 1 and 4), retries the seek on a CD error, else 0
+Xa_Seek = 0x8002B150; // type:func // DsPacket CdlSeekL (0x15) to the position of track n of D_80035798, with its file and channel kept, sets flag 4 of D_800359D8
+Xa_Reset = 0x8002AF98; // type:func // clears the stream flags D_800359D8 and the pending CD command ids D_8003579C, D_800357A0
+Bg_DrawPieces = 0x8002AAB0; // type:func // for every piece of the table, drawn unless hidden (placement flag 1, unless the second argument), adds a SPRT and DR_TPAGE through func_8002A830 at the placement's OT depth, returns the next free primitive
+Bg_SetAnims = 0x8002A434; // type:func // builds D_80035788 entries at the given buffer from a counted variable-length list (flags in byte 1, size from bytes 0 and 1), returns the buffer end. Missing - what the entries animate
+Bg_SetPieces = 0x8002A3A4; // type:func // optionally loads the picture TIM to (0x280, 0x100) / CLUT (0, 0xF0), keeps the piece table (count + 12-byte rects in that VRAM area) and the placement list for func_8002A830, which draws piece i as a SPRT, returns its first argument. Missing - that every map uses it for its background
+Map_ParseLayout = 0x8001727C; // type:func // walks a layout block (count + 0x14-byte records, camera-like halfwords into D_80026B80, then seven counted tables) and keeps pointers in D_80026BE0, returns the piece placement list, the field map load and Ending_LoadPicture call it on entry 0 of a map or scene archive. Missing - the meaning of most tables
+Tim_LoadAt = 0x80014C98; // type:func // LoadImage of a TIM's CLUT block to (place[2], place[3]) and its pixel block to (place[0], place[1]), then writes both sizes back into place
+Fade_Start = 0x80013EA4; // type:func // sets up the full-screen tile D_80025B20 - kind 1 from black (colour 0xFF, subtractive), 2 to black, 17 and 18 the same in additive blending (white), func_80014014 steps it by the second argument each frame and sets the done bits in D_80025B54
+Title_SetScreen = 0x80013D34; // type:func // sets D_80025AF0 (+0 = n, +1 = D_800246E0[n], the rest 0), which the TITLE overlay reads to pick its screen, callers then enter mode 15 (TITLE overlay) or 14. Missing - what screens 0 to 3 show
+File_GetSize = 0x80012D64; // type:func // returns D_800246A0[n] or, on the PC host, the size of the named file, callers add it to the load address to find the end of the file
+File_Load = 0x800129E0; // type:func // loads file number n to the address given - from the CD (func_800127C8) or, when D_80023830, from the PC host by the name D_800241D4[n], numbers checked - 8 BUMPER.OVL, 0x1C ENDOTI.OVL, 0x9A OTI00.BIN, 0x105 T_BUMPER.BIN
+Game_SetMode = 0x80011A98; // type:func // writes the mode into D_800237E0 (+0 current, +4 requested, +5 the previous one), sets D_800258E0 from entry 'mode' of the mode table D_800236BC and the change flag D_80024728, the main loop runs that entry's init and update
 SetSprt = 0x80066530; // type:func // PSY-Q library function - the executable already uses this name from the signature match in config/symbol_addrs.psyq.txt, the overlay calls it by address
 SetDrawTPage = 0x8005620C; // type:func // PSY-Q library function - the executable already uses this name from the signature match in config/symbol_addrs.psyq.txt, the overlay calls it by address
 AddPrim = 0x800560FC; // type:func // PSY-Q library function - the executable already uses this name from the signature match in config/symbol_addrs.psyq.txt, the overlay calls it by address
@@ -21,3 +47,6 @@ Ending_Update = 0x80079DAC; // type:func // update of game mode 16 - func_80013E
 Ending_DrawCopyrightCard = 0x80079C64; // type:func // adds two SPRT of the entry-2 TIM at OT entry 2, that TIM is the 276x33 production and copyright card in all five OTI files (decoded offline)
 Ending_Init = 0x80079AF8; // type:func // init of game mode 16 - func_80013E74 loads ENDOTI.OVL (file 0x1C) then calls it, loads OTI file 0x9A + ending index and starts music stream 0x29 + index
 Ending_LoadPicture = 0x80079A20; // type:func // loads entry i of the OTI file - for i < 2 scene i (layout, piece placements, TIM of entry 6, animations), else entry i as a TIM to (0x280, 0x100), callers pass 0, 1 and 2
+main_SDATA_START = 0x8007220C; // // link symbol of the executable, the start of its .sdata and its $gp (ld_gp_expression)
+main_BSS_START = 0x80072670; // // link symbol of the executable, the start of its bss
+main_BSS_SIZE = 0x7398; // // link symbol of the executable, the size of its bss (a size, not an address) - main_BSS_START + main_BSS_SIZE is the overlay load address

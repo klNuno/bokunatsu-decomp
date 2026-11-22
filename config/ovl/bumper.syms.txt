@@ -1,5 +1,19 @@
 // Symbols of BUMPER.OVL.
 // Names with evidence (tools/rename.py).
+g_pad1Pressed = 0x80072766; // // D_80072760[0] +6, written by func_8005BD9C as now & (now ^ before) from pad port 1, controller bytes 3 and 4 inverted - 0x800 START, 0x20 circle, 0x1000 0x2000 0x4000 0x8000 the analog stick's up right down left
+g_ovlScreen = 0x8003DE10; // // index of the current screen inside an overlay - Bumper_Update and MUSI call their own function tables with it, BUMPER, MUSI and TITLE set it
+g_ot = 0x8002593C; // // the current ordering table - ClearOTagR(D_8002593C, 0x2000) each frame, DrawOTag of its last entry by the frame flip, which swaps it with D_80025948[buffer], AddPrim targets are D_8002593C + depth * 4
+g_debugKeys = 0x80025938; // // cleared at boot (m1.c) and written nowhere else, every reader gates a developer pad action - logo skip (BUMPER), screen jumps and toggles (MUSI, TAKO, TITLE), pad 2 START step mode (m2.c)
+g_primNext = 0x800258F0; // // next free byte of the frame's primitive buffer - the frame flip resets it to D_800258E8[buffer], every draw routine takes primitives from it and stores the advanced pointer back
+g_modeBuffer = 0x800258E0; // // Game_SetMode sets it from the mode table entry's buffer pointer, BUMPER and ENDOTI load their data file there
+g_vsyncWait = 0x800237EC; // // copied from word 2 of the mode table entry when a mode starts (func_80011C94), passed to VSync by the frame flip func_800126C4
+Sprite_DrawDesc = 0x80036A3C; // type:func // draws a 0x16-byte sprite descriptor (semi-transparency, x, y, u, v, w, h, tpage x, tpage row, CLUT x, y, colour mode, blend) as SPRT + DR_TPAGE into D_800258F0 at the given OT entry, colour 0x80 - level (or level - 0x80 when the last argument is set)
+Tim_LoadAt = 0x80014C98; // type:func // LoadImage of a TIM's CLUT block to (place[2], place[3]) and its pixel block to (place[0], place[1]), then writes both sizes back into place
+Fade_Start = 0x80013EA4; // type:func // sets up the full-screen tile D_80025B20 - kind 1 from black (colour 0xFF, subtractive), 2 to black, 17 and 18 the same in additive blending (white), func_80014014 steps it by the second argument each frame and sets the done bits in D_80025B54
+File_Load = 0x800129E0; // type:func // loads file number n to the address given - from the CD (func_800127C8) or, when D_80023830, from the PC host by the name D_800241D4[n], numbers checked - 8 BUMPER.OVL, 0x1C ENDOTI.OVL, 0x9A OTI00.BIN, 0x105 T_BUMPER.BIN
+Gfx_SetScreenMode = 0x800124EC; // type:func // reads width and height from D_80023810[mode] (1 = 320x240 double buffered, 7 = 640x480), sets the geometry offset and screen distance (arg 2), the draw and display environments, clears VRAM and puts them
+Game_LoadResidentData = 0x8001218C; // type:func // loads files 6, 0x99, 0x1F, 0xE0, 0x1E, 0x90, 0x2C, 0x82, 0x22, 0x80, 0x35 into fixed buffers, carves the work areas, then mode 2, only Bumper_Update calls it, once, before the title. Missing - what each file holds
+Game_SetMode = 0x80011A98; // type:func // writes the mode into D_800237E0 (+0 current, +4 requested, +5 the previous one), sets D_800258E0 from entry 'mode' of the mode table D_800236BC and the change flag D_80024728, the main loop runs that entry's init and update
 rand = 0x8004A56C; // type:func // PSY-Q library function - the executable already uses this name from the signature match in config/symbol_addrs.psyq.txt, the overlay calls it by address
 ClearImage = 0x8005355C; // type:func // PSY-Q library function - the executable already uses this name from the signature match in config/symbol_addrs.psyq.txt, the overlay calls it by address
 SetDispMask = 0x80053340; // type:func // PSY-Q library function - the executable already uses this name from the signature match in config/symbol_addrs.psyq.txt, the overlay calls it by address
@@ -25,3 +39,6 @@ Bumper_LoadLogoPicture = 0x80079E88; // type:func // uploads the TIM of archive 
 Bumper_ShowKitchenLogo = 0x80079D20; // type:func // logo screen 2 of g_bumperScreens, the last - same fade and hold, then sets g_bumperDone, its sprites cut the Millennium Kitchen logo out of T_BUMPER.BIN (decoded offline)
 Bumper_ShowContrailLogo = 0x80079B94; // type:func // logo screen 1 of g_bumperScreens - same fade and hold, then screen 2, its sprites cut the contrail logo out of T_BUMPER.BIN (decoded offline)
 Bumper_ShowSceLogo = 0x80079A0C; // type:func // logo screen 0 of g_bumperScreens - fades its two sprites in, holds 120 frames, fades out, then screen 1, its sprites cut the Sony Computer Entertainment Presents logo out of T_BUMPER.BIN (decoded offline)
+main_SDATA_START = 0x8007220C; // // link symbol of the executable, the start of its .sdata and its $gp (ld_gp_expression)
+main_BSS_START = 0x80072670; // // link symbol of the executable, the start of its bss
+main_BSS_SIZE = 0x7398; // // link symbol of the executable, the size of its bss (a size, not an address) - main_BSS_START + main_BSS_SIZE is the overlay load address

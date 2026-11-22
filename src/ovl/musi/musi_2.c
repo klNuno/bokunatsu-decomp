@@ -1,1692 +1,896 @@
 #include "common.h"
+#include "insect.h"
+#include "gfx.h"
+#include "actor.h"
+#include "musi.h"
 
-typedef struct { u8 pad_00[0x4E]; s16 unk_4E; } M81;
-void func_8001521C(void *, s32);
-extern M81 D_8008F138;
-extern M81 D_8008F1D8;
-typedef struct { s32 unk_00, unk_04, unk_08; s32 pad_0C; } VECTOR;
-void func_80068280(void *, VECTOR *);
-extern s32 D_80026B80;
-extern VECTOR D_8008F008;
-typedef struct { s32 pad_00[2]; s32 unk_08; s32 pad_0C[3]; s32 unk_18; s16 pad_1C; u8 unk_1E; u8 pad_1F[3]; u8 unk_22; } M83;
-extern s32 D_8003DE10;
-extern u8 D_8008F089;
-extern s32 D_8008F0E8[];
-typedef struct {
-    u8 pad_00[0x24];
-    u8 unk_24;
-} Struct_8008AFD0;
-extern void (*D_8007A320[])();
-typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-} func_80081358_t;
-typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-    u8 pad_02[2];
-    s16 unk_04;
-    u8 pad_06[0x12];
-    u16 unk_18;
-    u8 pad_1A[4];
-    u8 unk_1E;
-    u8 pad_1F[5];
-    u8 unk_24;
-    u8 unk_25;
-    u8 unk_26;
-} D_8008F088_t;
-extern D_8008F088_t D_8008F088;
-typedef struct {
-    u8 pad_00[0x14];
-    u8 unk_14;
-    u8 pad_15[0x23];
-    s32 unk_38;
-    u8 pad_3C[0x11];
-    u8 unk_4D;
-} func_800835D8_t;
-typedef struct {
-    u8 pad_00[0x38];
-    s32 unk_38;
-    u8 pad_3C[0x11];
-    u8 unk_4D;
-} Struct_8008B044;
-extern u8 D_8008F018[];
-extern u8 D_8008F03B;
-typedef struct {
-    u8 pad_00;
-    u8 unk_01;
-    u8 pad_02[0xE];
-    u8 unk_10;
-    u8 pad_11[7];
-    s32 unk_18;
-    u8 pad_1C[2];
-    u8 unk_1E;
-    u8 pad_1F[3];
-    u8 unk_22;
-    u8 pad_23;
-    u8 unk_24;
-    u8 pad_25;
-    u8 unk_26;
-    u8 pad_27[0x11];
-    s32 unk_38;
-    u8 pad_3C[0x11];
-    u8 unk_4D;
-    u8 pad_4E[6];
-    u8 unk_54;
-} func_8008B010_s;
-typedef struct {
-    u8 pad_00[0x1E];
-    u8 unk_1E;
-    u8 pad_1F[3];
-    u8 unk_22;
-    u8 pad_23[0x21];
-    s16 *unk_44;
-} Struct_80087C28;
-typedef struct {
-    u8 pad_00[1];
-    u8 unk_01;
-    s16 unk_02;
-} func_80081300_t;
-typedef struct {
-    u8 pad_00;
-    u8 unk_01;
-    u8 pad_02[6];
-    s32 unk_08;
-    s32 unk_0C;
-    u8 unk_10;
-    u8 unk_11;
-    u8 unk_12;
-    u8 unk_13;
-    u8 unk_14;
-    u8 unk_15;
-    u8 unk_16;
-    u8 unk_17;
-    s32 unk_18;
-    u8 unk_1C;
-    u8 unk_1D;
-    u8 unk_1E;
-    u8 unk_1F;
-    u8 unk_20;
-    u8 unk_21;
-    u8 pad_22[0x2C];
-    u8 unk_4E;
-    u8 unk_4F;
-} func_80081380_t;
-void func_80081380(func_80081380_t *arg0, s32 arg1, s32 arg2);
-extern u8 D_80079EA4[];
-typedef struct {
-    u8 pad_00[0x1E];
-    u8 unk_1E;
-    u8 pad_1F[3];
-    u8 unk_22;
-} func_800846F8_s;
-extern s32 D_8008F188;
-extern s32 D_8008F228;
-void func_800129E0();
-s32 func_80037524();
-void func_80081608(s16 arg0);
-extern s32 D_8008F1CC;
-typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-} D_8003E098_t;
-void func_80081358();
-void func_80081300();
-extern D_8003E098_t D_8003E098;
-extern u16 D_8003DB36;
-typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-} D_8008EFFC_t;
-void func_8001CF94();
-s32 func_8004A56C();
-extern D_8008EFFC_t D_8008EFFC;
-typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-    u8 pad_02[4];
-    u8 unk_06;
-    u8 unk_07;
-    u8 pad_08[4];
-} D_8003DB38_t;
-extern D_8003DB38_t D_8003DB38[];
-extern D_8003DB38_t D_8003DC28[];
-extern D_8003DB38_t D_8003DD20[];
-extern D_8003DB38_t *D_8008F328;
-typedef struct {
-    u8 pad_00[4];
-    u8 unk_04;
-    u8 pad_05;
-    s16 unk_06;
-    u8 pad_08[2];
-    u8 unk_0A;
-    u8 unk_0B;
-    u8 unk_0C;
-    u8 unk_0D;
-    u8 unk_0E;
-    u8 unk_0F;
-    s16 unk_10;
-    s16 unk_12;
-    u8 pad_14[0xE];
-    s16 unk_22;
-    s16 unk_24;
-} D_8008EF78_t;
-extern u8 *D_8002593C;
-extern D_8008EF78_t D_8008EF78;
-extern u8 D_80025940;
-extern s16 D_8008F186;
-extern s16 D_8008F226;
-extern u8 D_8008F279;
-extern u8 *D_8008F270;
-extern u8 D_8003E099;
-extern s32 D_8008F04C;
-extern s32 D_8008F0BC;
-typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-} func_8008070C_t;
-extern s32 D_8008EFF4;
-void func_800804A4(void);
-typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-    s16 unk_08;
-    s16 unk_0A;
-    s16 unk_0C;
-    s16 unk_0E;
-    s16 unk_10;
-    s16 unk_12;
-    s16 unk_14;
-    s16 unk_16;
-    s32 unk_18;
-} D_8008F2D8_t;
-extern D_8008F2D8_t D_8008F2D8;
-extern u8 *D_8008F26C;
-extern u8 *D_8008F274;
-extern s32 D_8008EFF0;
-typedef struct {
-    u8 pad_00[0x10];
-    u8 unk_10;
-    u8 pad_11;
-    u8 unk_12;
-    u8 unk_13;
-    u8 pad_14[0xA];
-    u8 unk_1E;
-    u8 pad_1F[0x19];
-    s32 unk_38;
-    u8 pad_3C[0x11];
-    u8 unk_4D;
-} func_80083A94_t;
-void func_80083540();
-void func_80081C64(s16 arg0);
-void func_80015900();
-void func_80015A24();
-s32 func_80015DE4();
-extern s32 D_800258F0;
-extern u8 D_8007A2B0[];
-extern u8 D_8007A2C0[];
-void func_8002BCF8();
-void func_80084F64(s32 arg0, s32 arg1);
-void func_8002B95C();
-extern u8 D_8008F06C;
-extern u8 D_8008F0D5;
-extern u8 D_8008F0DC;
-typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-    u8 unk_02;
-    u8 pad_03[2];
-    u8 unk_05;
-    u8 unk_06;
-    u8 unk_07;
-    u8 unk_08;
-} D_80047C08_t;
-extern D_80047C08_t D_80047C08;
-void func_8003EE84();
-extern s32 D_800258E0;
-typedef struct {
-    u8 pad_00[0x1E];
-    u8 unk_1E;
-    u8 pad_1F[3];
-    u8 unk_22;
-} func_80084688_arg;
-void func_80081018();
-extern s32 D_8008F2F0;
-extern s32 D_8008F310;
-extern u8 D_8008F31A;
-extern u8 D_8008F31B;
-extern s16 D_8008F31C;
-extern u8 D_8008F31E;
-extern s16 D_8008F320;
+void Actor_StartAnim(void *, s32);
+extern Actor g_sumoPlayerActor;
+extern Actor g_sumoOpponentActor;
+void ScaleMatrix(void *, VECTOR *);
+extern s32 g_camera;
+extern VECTOR g_sumoScaleVector;
+extern s32 g_ovlScreen;
+extern u8 g_sumoOpponentKind;
+extern s32 g_sumoOpponentViewOffset[];
+extern void (*g_sumoMoveFuncs[])();
+extern SumoFighter g_sumoOpponentFighter;
+extern SumoFighter g_sumoPlayerFighter;
+extern u8 g_sumoPlayerAnim;
+void Sumo_SetupStats(SumoFighter *fighter, s32 sizeDiff, s32 smaller);
+extern u8 g_sumoKindBaseSize[];
+extern s32 g_sumoPlayerAnimLoops;
+extern s32 g_sumoOpponentAnimLoops;
+void File_Load();
+s32 Insect_GetPose();
+void Sumo_SetupFighterModel(s16 side);
+extern s32 g_sumoPlayerModelFile;
+void Sumo_SetKindFromSpecies();
+void Sumo_ScaleStatsBySize();
+extern InsectRecord g_sumoPlayerInsect;
+extern u16 g_sumoGiantStamina;
+void Snd_PlaySe();
+s32 rand();
+extern SumoAttackHold g_sumoOpponentAttackHold;
+extern InsectRecord g_sumoMiddleTier[];
+extern InsectRecord g_sumoWeakTier[];
+extern InsectRecord g_sumoKingTier[];
+extern InsectRecord *g_sumoOpponentRecord;
+extern u8 *g_ot;
+extern SumoState g_sumo;
+extern u8 g_bufferIndex;
+extern s16 g_sumoPlayerActorFrame;
+extern s16 g_sumoOpponentActorFrame;
+extern u8 g_sumoBoutOutcome;
+extern u8 *g_sumoPlayerAnimFile;
+extern s32 g_sumoPlayerRoll;
+extern s32 g_sumoOpponentRoll;
+extern s32 g_sumoPlayerShrinkFrames;
+void Sumo_PushLoser(void);
+extern PulseSprite g_sumoKimariteHeader;
+extern u8 *g_sumoOpponentModelFile;
+extern u8 *g_sumoOpponentAnimFile;
+extern s32 g_sumoOpponentShrinkFrames;
+void Sumo_ApplyPush();
+void Sumo_ScaleModel(s16 scale);
+void Model_StepAnim();
+void Camera_BuildMatrix();
+s32 Model_Draw();
+extern s32 g_primNext;
+extern u8 g_sumoPlayerActionLabel[];
+extern u8 g_sumoOpponentActionLabel[];
+void Text_SetColor();
+void Sumo_DebugDrawLabel(s32 label, s32 side);
+void Text_AddFontTPage();
+extern u8 g_sumoPlayerSideSwap;
+extern u8 g_sumoOpponentSwapped;
+extern u8 g_sumoOpponentSideSwap;
+extern CatchRecord g_pendingCatch;
+void Cage_StoreCatch();
+extern s32 g_modeBuffer;
+void Sumo_InitBout();
+extern s32 g_sumoKimariteHeaderLevel;
+extern s32 g_sumoKimariteNameLevel;
+extern u8 g_sumoResultShadeLevel;
+extern u8 g_sumoResultVoicePlayed;
+extern s16 g_sumoKimariteFrames;
+extern u8 g_sumoEndPhase;
+extern s16 g_sumoEndSlideFrames;
 typedef struct {
     u8 pad_00[3];
-    u8 unk_03;
-    u8 unk_04;
-    u8 unk_05;
-    u8 unk_06;
-    u8 unk_07;
-    s16 unk_08;
-    s16 unk_0A;
-    s16 unk_0C;
-    s16 unk_0E;
-} func_80082048_t;
-void func_800560FC();
+    u8 len;
+    u8 r0;
+    u8 g0;
+    u8 b0;
+    u8 code;
+    s16 x0;
+    s16 y0;
+    s16 w;
+    s16 h;
+} TilePrim;
+void AddPrim();
 typedef struct {
-    M81 *unk_00;
-    s32 unk_04;
-    s16 unk_08;
-    s16 unk_0A;
-    s16 unk_0C;
-    s16 unk_0E;
-    s32 unk_10;
-} D_8008F1B8_t;
-extern D_8008F1B8_t D_8008F1B8;
-extern D_8008F1B8_t D_8008F258;
-extern s32 D_800258C4;
-void func_800150D4();
+    Actor *actor;
+    s32 vertexBuf;
+    s16 x;
+    s16 y;
+    s16 clutX;
+    s16 clutY;
+    s32 uvsDone;
+} SumoModelArgs;
+extern SumoModelArgs g_sumoPlayerModelArgs;
+extern SumoModelArgs g_sumoOpponentModelArgs;
+extern s32 g_scratch2k;
+void Model_Setup();
+extern u8 g_sumoBoutResult;
+s32 File_GetSize();
+s32 Actor_SetPoseBuffers();
+void Camera_Reset();
+extern s32 g_sumoGrowFrames;
+extern u8 g_sumoPlayerAction;
+extern u8 g_sumoOpponentAction;
+extern s16 g_sumoClinchSlideFrames;
+extern s16 g_sumoKiaiFrames[];
+extern s16 g_sumoKiaiStrengthPct[];
+extern s16 g_sumoKiaiCount;
+void Sumo_CheckMoveEnd(SumoFighter *attacker, SumoFighter *defender);
+extern u8 g_sumoPlayerKind;
+void Actor_BlendAnim();
 typedef struct {
-    u8 pad_00[0x18];
-    s32 unk_18;
-    u8 pad_1C;
-    u8 unk_1D;
-    u8 unk_1E;
-    u8 pad_1F[5];
-    u8 unk_24;
-    u8 unk_25;
-    u8 pad_26[0x12];
-    s32 unk_38;
-    u8 pad_3C[0x11];
-    u8 unk_4D;
-    u8 pad_4E;
-    u8 unk_4F;
-    u8 pad_50[3];
-    u8 unk_53;
-} Struct_8008A7EC;
-extern u8 D_8008EF82;
-s32 func_80012D64();
-s32 func_800159F8();
-void func_80015DA4();
-extern s32 D_8008EFEC;
-extern u8 D_8008F036;
-extern u8 D_8008F0A6;
-extern s16 D_8008F288;
-typedef struct {
-    u8 pad_00[1];
-    u8 unk_01;
-    u8 pad_02[0xE];
-    s8 unk_10;
-    u8 unk_11;
-    u8 pad_12[6];
-    s32 unk_18;
-    u8 pad_1C[2];
-    u8 unk_1E;
-    u8 pad_1F[3];
-    u8 unk_22;
-    u8 pad_23[3];
-    u8 unk_26;
-    u8 unk_27;
-    u8 unk_28;
-    u8 pad_29[0x2B];
-    u8 unk_54;
-} func_8008B898_t;
-extern s16 D_8007A3EC[];
-extern s16 D_8007A404[];
-extern s16 D_8008F33E;
-typedef struct {
-    u8 pad_00[0x18];
-    s32 unk_18;
-    u8 pad_1C[3];
-    u8 unk_1F;
-    u8 unk_20;
-    u8 pad_21[3];
-    u8 unk_24;
-    u8 pad_25;
-    u8 unk_26;
-    u8 pad_27[5];
-    s32 unk_2C;
-    s32 unk_30;
-    s32 unk_34;
-    u8 pad_38[4];
-    s32 unk_3C;
-    s32 unk_40;
-    s16 *unk_44;
-    u8 pad_48[4];
-    u8 unk_4C;
-    u8 unk_4D;
-    u8 pad_4E[2];
-    u8 unk_50;
-    u8 pad_51[3];
-    u8 unk_54;
-    u8 pad_55[3];
-    s32 unk_58;
-} func_8008DF80_t;
-void func_8008DF80(func_8008DF80_t *arg0, func_8008DF80_t *arg1);
-extern u8 D_8008F019;
-void func_8001526C();
-typedef struct {
-    u8 unk_00;
-    u8 unk_01;
+    u8 species;
+    u8 kind;
     u8 pad_02[6];
-    s16 unk_08;
+    s16 hpMax;
     u8 pad_0A[0xE];
-    s32 unk_18;
+    s32 hp;
     u8 pad_1C[6];
-    u8 unk_22;
+    u8 animStart;
     u8 pad_23;
-    u8 unk_24;
-} func_800890B4_t;
-extern u8 D_8007A3A0[][4];
-s32 func_80036890();
-void func_800885F4(Struct_80087C28 *arg0);
-void func_800886F0(Struct_80087C28 *arg0);
-void func_8008885C(Struct_80087C28 *arg0);
-void func_80088AB8(Struct_80087C28 *arg0);
-void func_80088D14(Struct_80087C28 *arg0);
-typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-    s16 unk_08;
-    s16 unk_0A;
-    s16 unk_0C;
-    s16 unk_0E;
-    s16 unk_10;
-    s16 unk_12;
-    s16 unk_14;
-    s16 unk_16;
-    s32 unk_18;
-} D_8008F2F8_t;
-extern u8 D_8007A2F0[];
-extern D_8008F2F8_t D_8008F2F8;
-typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-} func_80083418_t2;
+    u8 move;
+} SumoContactFighter; /* A view of SumoFighter (musi.h): hpMax read as an s16, the code differs with the s32. */
+extern u8 g_sumoContactHpBands[][4];
+s32 Math_PercentOf();
+void Sumo_PickContactActionHpBand0(SumoFighter *fighter);
+void Sumo_PickContactActionHpBand1(SumoFighter *fighter);
+void Sumo_PickContactActionHpBand2(SumoFighter *fighter);
+void Sumo_PickContactActionHpBand3(SumoFighter *fighter);
+void Sumo_PickContactActionHpBand4(SumoFighter *fighter);
+extern u8 g_sumoKimariteColumns[];
+extern PulseSprite g_sumoKimariteName;
 typedef struct {
     u8 pad_00[0x14];
-    u8 unk_14;
+    u8 speed;
     u8 pad_15[9];
-    u8 unk_1E;
+    u8 action;
     u8 pad_1F[3];
-    u8 unk_22;
+    u8 animStart;
     u8 pad_23[0x15];
-    s32 unk_38;
+    s32 x;
     u8 pad_3C[8];
-    func_80083418_t2 *unk_44;
+    SumoHitBox *bodyBox;
     u8 pad_48[4];
-    u8 unk_4C;
-    u8 unk_4D;
-} func_80083418_t;
-typedef struct {
-    u8 unk_00[4];
-} D_8007A36C_t;
+    u8 facing;
+    u8 swapped;
+} SumoRetreatFighter; /* A view of SumoFighter (musi.h): bodyBox typed as SumoHitBox *. */
 typedef struct {
     u8 pad_00;
-    u8 unk_01;
+    u8 kind;
     u8 pad_02[6];
-    s16 unk_08;
+    s16 hpMax;
     u8 pad_0A[0xE];
-    s32 unk_18;
+    s32 hp;
     u8 pad_1C[6];
-    u8 unk_22;
+    u8 animStart;
     u8 pad_23;
-    u8 unk_24;
-} func_80088F70_t;
-extern D_8007A36C_t D_8007A36C[];
-void func_80087C78(Struct_80087C28 *arg0);
-void func_80087D74(Struct_80087C28 *arg0);
-void func_80087EE0(Struct_80087C28 *arg0);
-void func_8008813C(Struct_80087C28 *arg0);
-void func_80088398(Struct_80087C28 *arg0);
+    u8 move;
+} SumoApartFighter; /* A view of SumoFighter (musi.h): hpMax read as an s16, the code differs with the s32. */
+extern SumoHpBands g_sumoApartHpBands[];
+void Sumo_PickApartActionHpBand0(SumoFighter *fighter);
+void Sumo_PickApartActionHpBand1(SumoFighter *fighter);
+void Sumo_PickApartActionHpBand2(SumoFighter *fighter);
+void Sumo_PickApartActionHpBand3(SumoFighter *fighter);
+void Sumo_PickApartActionHpBand4(SumoFighter *fighter);
 typedef struct {
     u8 pad_00[4];
-    u8 unk_04;
-    u8 unk_05;
-    u8 unk_06;
+    u8 r0;
+    u8 g0;
+    u8 b0;
     u8 pad_07[1];
-    u16 unk_08;
-    u16 unk_0A;
-    u16 unk_0C;
-    u16 unk_0E;
-} func_800866BC_t;
-extern u16 D_8007A308[];
-void func_800561CC();
-void func_8005617C();
-void func_8005620C();
-void func_80022C38();
-void func_800850D8();
-extern char D_8007A8C0[];
-extern char D_8007A8C4[];
-extern char D_8007A8C8[];
-extern char D_8007A8D8[];
-extern char D_8007A8E8[];
-typedef struct {
-    u8 pad_00[0x4A];
-    s16 unk_4A;
-    u8 pad_4C[2];
-    s16 unk_4E;
-} D_8008F1D8_t;
-typedef struct {
-    u8 pad_00[0x24];
-    u8 unk_24;
-    u8 pad_25[1];
-    u8 unk_26;
-} D_8008F088_t_2;
-void func_80085580(void);
-void func_80085F88(void);
-void func_8008563C(void);
-extern void (*D_80079B80[])();
-void func_80081300(func_80081300_t *arg0);
-void func_80081358(func_80081358_t *arg0);
-void func_8008B010(func_8008B010_s *arg0);
-void func_8008B044(Struct_8008B044 *arg0, Struct_8008B044 *arg1, s32 arg2);
+    u16 x0;
+    u16 y0;
+    u16 w;
+    u16 h;
+} SumoShadeTile;
+extern u16 g_sumoResultShadeRect[];
+void SetTile();
+void SetSemiTrans();
+void SetDrawTPage();
+void Debug_PrintCell();
+void Sumo_DebugDrawLabelTop();
+extern char g_sumoDebugOffText[];
+extern char g_sumoDebugOnText[];
+extern char g_sumoDebugAnimFormat[];
+extern char g_sumoDebugFrameFormat[];
+extern char g_sumoDebugSkillFormat[];
+void Sumo_DebugDrawActions(void);
+void Sumo_UpdateRing(void);
+void Sumo_DebugDrawParams(void);
+extern void (*g_sumoScreens[])();
+void Sumo_ScaleStatsBySize(SumoFighter *fighter);
+void Sumo_SetKindFromSpecies(SumoFighter *fighter);
+void Sumo_CancelAttack(SumoFighter *fighter);
+void Sumo_SetPairGap(SumoFighter *attacker, SumoFighter *defender, s32 gap);
+extern u8 g_sumoDebugFighterLoaded;
 typedef struct {
     u8 pad_00[0x18];
-    s32 unk_18;
+    s32 hp;
     u8 pad_1C[2];
-    u8 unk_1E;
+    u8 action;
     u8 pad_1F[3];
-    u8 unk_22;
+    u8 animStart;
     u8 pad_23[3];
-    u8 unk_26;
-    u8 pad_27[0x2D];
-    u8 unk_54;
-} func_8008DC24_t;
-typedef struct {
-    u8 pad_00[0x4C];
-    s16 unk_4C;
-    s16 unk_4E;
-} func_8008DC24_t_2;
-extern u8 D_8008EF68;
-typedef struct {
-    u8 pad_00[0x40];
-    u8 *unk_40;
-    u8 pad_44[4];
-    s16 unk_48;
-} func_80085D00_t;
-typedef struct {
-    u8 pad_00[0x18];
-    s32 unk_18;
-    u8 pad_1C[2];
-    u8 unk_1E;
-    u8 pad_1F[3];
-    u8 unk_22;
-    u8 pad_23[3];
-    u8 unk_26;
+    u8 attacking;
     u8 pad_27[0x11];
-    s32 unk_38;
+    s32 x;
     u8 pad_3C[0x11];
-    u8 unk_4D;
-    s16 unk_4E;
+    u8 swapped;
+    s16 frame;
     u8 pad_50[4];
-    u8 unk_54;
-} func_8008D690_t;
-extern u8 D_8007A3D4[];
-extern s16 D_8008F338;
-void func_80020D80();
-typedef struct { u8 pad_00[0x18]; s32 unk_18; u8 pad_1C[2]; u8 unk_1E; u8 pad_1F[3]; u8 unk_22; u8 pad_23[3]; u8 unk_26; u8 pad_27[0x11]; s32 unk_38; u8 pad_3C[0x11]; u8 unk_4D; s16 unk_4E; u8 pad_50[4]; u8 unk_54; } func_8008DAD8_s;
-typedef struct { u8 pad_00[0x4E]; s16 unk_4E; } func_8008DAD8_t;
-extern s16 D_8008F368;
-extern s16 D_8008F36A;
-void func_80081CC0(s16 arg0, s16 arg1);
-extern s16 D_8007A3DA;
-extern u8 D_8008F332;
-extern u8 D_8008F333;
-extern s16 D_8008F334;
-extern s16 D_8008F336;
-extern s16 D_8008F33A;
-extern s16 D_8008F33C;
-extern s16 D_8008F340;
-extern s16 D_8008F342;
-extern s16 D_8008F344;
-extern s16 D_8008F346;
-extern s16 D_8008F348;
-extern s16 D_8008F34A;
-extern s16 D_8008F34C;
-extern s16 D_8008F34E;
-extern s16 D_8008F350;
-extern s16 D_8008F352;
-extern s16 D_8008F354;
-extern s16 D_8008F356;
-extern s16 D_8008F358;
-extern s16 D_8008F35A;
-extern s16 D_8008F35C;
-extern s16 D_8008F35E;
-extern s16 D_8008F360;
-extern s16 D_8008F362;
-extern s16 D_8008F364;
-extern s16 D_8008F366;
-extern s16 D_8008F36C;
-extern s16 D_8008F36E;
-extern s16 D_8008F370;
-extern s16 D_8008F372;
-extern s16 D_8008F374;
-extern s32 D_8008F378;
-extern s16 D_8008F37C;
-extern s16 D_8008F37E;
-extern s16 D_8008F380;
-extern s16 D_8008F382;
-extern s16 D_8008F384;
+    u8 sideSwap;
+} SumoTsukidashiView; /* A view of SumoFighter (musi.h) that reads +0x4E as an s16 frame. */
+extern u8 g_sumoHitVibSequence[];
+extern s16 g_sumoTsukidashiFrames;
+void Pad_StartVibSequence();
+typedef struct { u8 pad_00[0x18]; s32 hp; u8 pad_1C[2]; u8 action; u8 pad_1F[3]; u8 animStart; u8 pad_23[3]; u8 attacking; u8 pad_27[0x11]; s32 x; u8 pad_3C[0x11]; u8 swapped; s16 frame; u8 pad_50[4]; u8 sideSwap; } SumoHariteFighter;
+extern s16 g_sumoHariteSide;
+extern s16 g_sumoHariteHits;
+void Sumo_DrawPlayerModelAt(s16 offsetX, s16 offsetY);
+extern s16 g_sumoBrainBusterStarted;
+extern u8 g_sumoAbisetaoshiPhase;
+extern u8 g_sumoSabaoriPhase;
+extern s16 g_sumoTsuppariFrames;
+extern s16 g_sumoTsuppariSide;
+extern s16 g_sumoUtchariStep;
+extern s16 g_sumoGaburiyoriFrames;
+extern s16 g_sumoUwatenageUnused;
+extern s16 g_sumoBrainBusterStep;
+extern s16 g_sumoBrainBusterSlamFrames;
+extern s16 g_sumoBrainBusterPhase;
+extern s16 g_sumoHikiotoshiFrames;
+extern s16 g_sumoHikiotoshiSteps;
+extern s16 g_sumoSusoharaiTurn;
+extern s16 g_sumoSukuinageSpin;
+extern s16 g_sumoTsuridashiFrames;
+extern s16 g_sumoTsuridashiSavedY;
+extern s16 g_sumoAshibikiInFrames;
+extern s16 g_sumoAshibikiTipFrames;
+extern s16 g_sumoAshibikiTipSteps;
+extern s16 g_sumoAshibikiSteps;
+extern s16 g_sumoAshibikiPhase;
+extern s16 g_sumoHikkurikaeshiFrames;
+extern s16 g_sumoHikkurikaeshiAngle;
+extern s16 g_sumoAbisetaoshiRollSteps;
+extern s16 g_sumoAbisetaoshiBackFrames;
+extern s16 g_sumoSabaoriUnused;
+extern s16 g_sumoKamabusterSide;
+extern s16 g_sumoKamabusterHits;
+extern s16 g_sumoKamabusterRiseFrames;
+extern s16 g_sumoKamabusterFallFrames;
+extern s16 g_sumoKamabusterUnused;
+extern s32 g_sumoMoveSavedPos;
+extern s16 g_sumoThrowSpeedY;
+extern s16 g_sumoUwatenageAngle;
+extern s16 g_sumoBrainBusterHoldFrames;
+extern s16 g_sumoHikiotoshiSavedX;
+extern s16 g_sumoAbisetaoshiSteps;
+extern u8 g_sumoBuchikamashiImpactFrames[];
+void Sumo_SetPlayerFighter(void);
+void Sumo_SetOpponentFighter(u8 tier, u8 index);
+void Sumo_AllocPlayerModel();
+void Sumo_AllocOpponentModel(void);
+extern u16 g_pad2Pressed;
+void Sumo_CancelRetreatAtEdge(SumoFighter *fighter);
+void memset();
 typedef struct {
-    u8 pad_00;
-    u8 unk_01;
-    u8 pad_02[0x16];
-    s32 unk_18;
-    u8 pad_1C[2];
-    u8 unk_1E;
-    u8 pad_1F[3];
-    u8 unk_22;
-    u8 pad_23[3];
-    u8 unk_26;
-    u8 pad_27[0x11];
-    s32 unk_38;
-    u8 pad_3C[0x11];
-    u8 unk_4D;
-    u8 pad_4E[6];
-    u8 unk_54;
-} func_8008B070_t;
-typedef struct {
-    u8 pad_00[0x4C];
-    s16 unk_4C;
-    s16 unk_4E;
-} func_8008B070_arg0_t;
-extern u8 D_8007A3DC[];
-typedef struct {
-    u8 pad_00[0x18];
-    s32 unk_18;
-    u8 pad_1C[2];
-    u8 unk_1E;
-    u8 pad_1F[3];
-    u8 unk_22;
-    u8 pad_23[3];
-    u8 unk_26;
-    u8 pad_27[9];
-    s32 unk_30;
-    u8 pad_34[8];
-    s32 unk_3C;
-    u8 pad_40[0xD];
-    u8 unk_4D;
-    u8 pad_4E[6];
-    u8 unk_54;
-} func_8008C558_t;
-typedef struct {
-    u8 pad_00[0x4C];
-    s16 unk_4C;
-    s16 unk_4E;
-} func_8008C558_t_2;
-void func_800811DC(void);
-void func_80081238(u8 arg0, u8 arg1);
-void func_800819E0();
-void func_80081AA8(void);
-extern u16 D_8007277E;
-void func_80087C28(Struct_80087C28 *arg0);
-void func_80066500();
-typedef struct {
-    s16 unk_00[2];
-} func_80082D48_pair_t;
-typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-} func_80082D48_sub_t;
+    s16 v[2];
+} SumoEdgePair;
 typedef struct {
     u8 pad_00[0x1D];
-    u8 unk_1D;
-    u8 unk_1E;
+    u8 inContact;
+    u8 action;
     u8 pad_1F[0x29];
-    func_80082D48_sub_t *unk_48;
-    u8 unk_4C;
-} func_80082D48_t;
-extern s16 D_8008F27A;
+    SumoHitBox *frontBox;
+    u8 facing;
+} SumoCheckContactFighter; /* A view of SumoFighter (musi.h): bodyBox typed as SumoHitBox *. */
+extern s16 g_sumoBoutFrames;
 typedef struct {
     u8 pad_00[8];
-    s16 unk_08;
+    s16 hpMax;
     u8 pad_0A[0xE];
-    s32 unk_18;
+    s32 hp;
     u8 pad_1C;
-    u8 unk_1D;
-    u8 unk_1E;
+    u8 inContact;
+    u8 action;
     u8 pad_1F[5];
-    u8 unk_24;
-    u8 unk_25;
+    u8 move;
+    u8 moveVariant;
     u8 pad_26[0x29];
-    u8 unk_4F;
+    u8 rouseLevel;
     u8 pad_50[3];
-    u8 unk_53;
-} func_80089BC0_t;
+    u8 lastMove;
+} SumoMoveFighterKind4; /* A view of SumoFighter (musi.h): hpMax read as an s16, the code differs with the s32. */
 typedef struct {
     u8 pad_00[8];
-    s16 unk_08;
+    s16 hpMax;
     u8 pad_0A[0xE];
-    s32 unk_18;
+    s32 hp;
     u8 pad_1C;
-    u8 unk_1D;
-    u8 unk_1E;
+    u8 inContact;
+    u8 action;
     u8 pad_1F[5];
-    u8 unk_24;
-    u8 unk_25;
+    u8 move;
+    u8 moveVariant;
     u8 pad_26[0x29];
-    u8 unk_4F;
+    u8 rouseLevel;
     u8 pad_50[3];
-    u8 unk_53;
-} func_800891FC_t;
+    u8 lastMove;
+} SumoMoveFighterKind0; /* A view of SumoFighter (musi.h): hpMax read as an s16, the code differs with the s32. */
 typedef struct {
     u8 pad_00[8];
-    s16 unk_08;
+    s16 hpMax;
     u8 pad_0A[0xE];
-    s32 unk_18;
+    s32 hp;
     u8 pad_1C;
-    u8 unk_1D;
-    u8 unk_1E;
+    u8 inContact;
+    u8 action;
     u8 pad_1F[5];
-    u8 unk_24;
-    u8 unk_25;
+    u8 move;
+    u8 moveVariant;
     u8 pad_26[0x12];
-    s32 unk_38;
+    s32 x;
     u8 pad_3C[0x11];
-    u8 unk_4D;
+    u8 swapped;
     u8 pad_4E;
-    u8 unk_4F;
+    u8 rouseLevel;
     u8 pad_50[3];
-    u8 unk_53;
-} func_80089A20_t;
+    u8 lastMove;
+} SumoMoveFighterKind3; /* A view of SumoFighter (musi.h): hpMax read as an s16, the code differs with the s32. */
 typedef struct {
     u8 pad_00[8];
-    s16 unk_08;
+    s16 hpMax;
     u8 pad_0A[0xE];
-    s32 unk_18;
+    s32 hp;
     u8 pad_1C[1];
-    u8 unk_1D;
-    u8 unk_1E;
+    u8 inContact;
+    u8 action;
     u8 pad_1F[5];
-    u8 unk_24;
-    u8 unk_25;
+    u8 move;
+    u8 moveVariant;
     u8 pad_26[0x12];
-    s32 unk_38;
+    s32 x;
     u8 pad_3C[0x11];
-    u8 unk_4D;
+    u8 swapped;
     u8 pad_4E[1];
-    u8 unk_4F;
+    u8 rouseLevel;
     u8 pad_50[3];
-    u8 unk_53;
-} Struct_8008A03C;
+    u8 lastMove;
+} SumoMoveFighterKind6; /* A view of SumoFighter (musi.h): hpMax read as an s16, the code differs with the s32. */
 typedef struct {
     u8 pad_00[8];
-    s16 unk_08;
+    s16 hpMax;
     u8 pad_0A[0xE];
-    s32 unk_18;
+    s32 hp;
     u8 pad_1C;
-    u8 unk_1D;
-    u8 unk_1E;
+    u8 inContact;
+    u8 action;
     u8 pad_1F[5];
-    u8 unk_24;
-    u8 unk_25;
+    u8 move;
+    u8 moveVariant;
     u8 pad_26[0x12];
-    s32 unk_38;
+    s32 x;
     u8 pad_3C[0x11];
-    u8 unk_4D;
+    u8 swapped;
     u8 pad_4E;
-    u8 unk_4F;
+    u8 rouseLevel;
     u8 pad_50[3];
-    u8 unk_53;
-} func_8008A900_t;
+    u8 lastMove;
+} SumoMoveFighterKind10; /* A view of SumoFighter (musi.h): hpMax read as an s16, the code differs with the s32. */
 typedef struct {
     u8 pad_00[8];
-    s16 unk_08;
+    s16 hpMax;
     u8 pad_0A[0xE];
-    s32 unk_18;
+    s32 hp;
     u8 pad_1C;
-    u8 unk_1D;
-    u8 unk_1E;
+    u8 inContact;
+    u8 action;
     u8 pad_1F[5];
-    u8 unk_24;
-    u8 unk_25;
+    u8 move;
+    u8 moveVariant;
     u8 pad_26[0x29];
-    u8 unk_4F;
+    u8 rouseLevel;
     u8 pad_50[3];
-    u8 unk_53;
-} Struct_8008AD60;
+    u8 lastMove;
+} SumoMoveFighterKind12; /* A view of SumoFighter (musi.h): hpMax read as an s16, the code differs with the s32. */
 typedef struct {
     u8 pad_00[8];
-    s16 unk_08;
+    s16 hpMax;
     u8 pad_0A[0xE];
-    s32 unk_18;
+    s32 hp;
     u8 pad_1C;
-    u8 unk_1D;
-    u8 unk_1E;
+    u8 inContact;
+    u8 action;
     u8 pad_1F[5];
-    u8 unk_24;
-    u8 unk_25;
+    u8 move;
+    u8 moveVariant;
     u8 pad_26[0x12];
-    s32 unk_38;
+    s32 x;
     u8 pad_3C[0x13];
-    u8 unk_4F;
+    u8 rouseLevel;
     u8 pad_50[3];
-    u8 unk_53;
-} func_8008AB08_t;
+    u8 lastMove;
+} SumoMoveFighterKind11; /* A view of SumoFighter (musi.h): hpMax read as an s16, the code differs with the s32. */
 typedef struct {
     u8 pad_00[8];
-    s16 unk_08;
+    s16 hpMax;
     u8 pad_0A[0xE];
-    s32 unk_18;
+    s32 hp;
     u8 pad_1C;
-    u8 unk_1D;
-    u8 unk_1E;
+    u8 inContact;
+    u8 action;
     u8 pad_1F[5];
-    u8 unk_24;
-    u8 unk_25;
+    u8 move;
+    u8 moveVariant;
     u8 pad_26[0x12];
-    s32 unk_38;
+    s32 x;
     u8 pad_3C[0x13];
-    u8 unk_4F;
+    u8 rouseLevel;
     u8 pad_50[3];
-    u8 unk_53;
-} func_8008A590_t;
-typedef struct {
-    u8 pad_00[0x10];
-    u8 unk_10;
-    u8 pad_11;
-    u8 unk_12;
-    u8 pad_13[0x25];
-    s32 unk_38;
-    u8 pad_3C[8];
-    s16 *unk_44;
-    u8 pad_48[4];
-    u8 unk_4C;
-    u8 unk_4D;
-} Struct_800837F4;
-extern s16 D_8008F28C;
-extern s16 D_8008F28E;
-extern s16 D_8008F290;
-typedef struct {
-    u8 pad_00[0x18];
-    s32 unk_18;
-    u8 pad_1C;
-    u8 unk_1D;
-    u8 unk_1E;
-    u8 pad_1F[5];
-    u8 unk_24;
-    u8 unk_25;
-    u8 pad_26[0x12];
-    s32 unk_38;
-    u8 pad_3C[0x11];
-    u8 unk_4D;
-    u8 pad_4E;
-    u8 unk_4F;
-    u8 pad_50[3];
-    u8 unk_53;
-} func_80089D68_t;
-typedef struct {
-    u8 pad_00[0x4C];
-    s16 unk_4C;
-    s16 unk_4E;
-} func_8008D7DC_a0_t;
-typedef struct {
-    u8 pad_00[0x18];
-    s32 unk_18;
-    u8 pad_1C[2];
-    u8 unk_1E;
-    u8 pad_1F[3];
-    u8 unk_22;
-    u8 unk_23;
-    u8 pad_24[2];
-    u8 unk_26;
-    u8 pad_27[0xD];
-    s32 unk_34;
-    s32 unk_38;
-    u8 pad_3C[4];
-    s32 unk_40;
-    s16 *unk_44;
-    u8 pad_48[5];
-    u8 unk_4D;
-    u8 pad_4E[6];
-    u8 unk_54;
-    u8 pad_55[3];
-    s32 unk_58;
-} func_8008D7DC_t;
-extern u16 D_8008F330;
-void func_8007AE24();
-extern u8 D_8008EF87;
-extern u8 D_8003DE14;
-extern D_8003DB38_t D_8003DF80;
-void func_8008E290(void);
-typedef struct {
-    u8 pad_00[8];
-    s32 unk_08;
-    u8 pad_0C[4];
-    u8 unk_10;
-    u8 unk_11;
-    u8 unk_12;
-    u8 pad_13[5];
-    s32 unk_18;
-    u8 unk_1C;
-    u8 unk_1D;
-    u8 unk_1E;
-    u8 unk_1F;
-    u8 pad_20;
-    u8 unk_21;
-    u8 pad_22;
-    u8 unk_23;
-    u8 unk_24;
-    u8 unk_25;
-    u8 unk_26;
-    u8 unk_27;
-    u8 pad_28[4];
-    s32 unk_2C;
-    s32 unk_30;
-    s32 unk_34;
-    s32 unk_38;
-    s32 unk_3C;
-    s32 unk_40;
-    s16 *unk_44;
-    s16 *unk_48;
-    u8 unk_4C;
-    u8 unk_4D;
-    u8 unk_4E;
-    u8 unk_4F;
-    u8 unk_50;
-    u8 unk_51;
-    u8 unk_52;
-    u8 unk_53;
-    u8 unk_54;
-    u8 pad_55[3];
-    s32 unk_58;
-} func_80080F28_arg0_t;
-void func_80080F28();
-extern u8 D_8003DD19;
-extern s32 D_8008F078[];
-extern u8 D_8008F278;
-extern s16 D_8008F27C;
-extern s16 D_8008F27E;
-extern s16 D_8008F280;
-extern s16 D_8008F282;
-extern s16 D_8008F284;
-extern s16 D_8008F286;
-extern s16 D_8008F28A;
+    u8 lastMove;
+} SumoMoveFighterKind8; /* A view of SumoFighter (musi.h): hpMax read as an s16, the code differs with the s32. */
+extern s16 g_sumoEdgeHoldFrames;
+extern s16 g_sumoEdgeHoldLength;
+extern s16 g_sumoEdgeHolding;
+extern u16 g_sumoSabaoriSteps;
+void Sumo_RotateTiers();
+extern u8 g_sumoOpponentIndex;
+extern u8 g_sumoGiantOut;
+extern InsectRecord g_sumoGiantSavedRecord;
+void Sumo_ClearBoutVars(void);
+void Sumo_ResetFighter();
+extern u8 g_sumoGiantStaminaKept;
+extern s32 g_sumoPlayerViewOffset[];
+extern u8 g_sumoGaugeState;
+extern s16 g_sumoXaTimer;
+extern s16 g_sumoXaReady;
+extern s16 g_sumoUnused280;
+extern s16 g_sumoGaugeFillFrames;
+extern s16 g_sumoGaugeSlide;
+extern s16 g_sumoGaugeCentreWidth;
+extern s16 g_sumoClinchFrames;
 typedef struct {
     u8 pad_00[0x8];
-    s16 unk_08;
+    s16 hpMax;
     u8 pad_0A[0xE];
-    s32 unk_18;
+    s32 hp;
     u8 pad_1C[1];
-    u8 unk_1D;
-    u8 unk_1E;
+    u8 inContact;
+    u8 action;
     u8 pad_1F[5];
-    u8 unk_24;
-    u8 unk_25;
+    u8 move;
+    u8 moveVariant;
     u8 pad_26[0x12];
-    s32 unk_38;
+    s32 x;
     u8 pad_3C[0x11];
-    u8 unk_4D;
+    u8 swapped;
     u8 pad_4E[1];
-    u8 unk_4F;
+    u8 rouseLevel;
     u8 pad_50[3];
-    u8 unk_53;
-} Struct_800893A4;
+    u8 lastMove;
+} SumoMoveFighterKind1; /* A view of SumoFighter (musi.h): hpMax read as an s16, the code differs with the s32. */
 typedef struct {
     u8 pad_00[8];
-    s16 unk_08;
+    s16 hpMax;
     u8 pad_0A[14];
-    s32 unk_18;
+    s32 hp;
     u8 pad_1C[1];
-    u8 unk_1D;
-    u8 unk_1E;
+    u8 inContact;
+    u8 action;
     u8 pad_1F[5];
-    u8 unk_24;
-    u8 unk_25;
+    u8 move;
+    u8 moveVariant;
     u8 pad_26[18];
-    s32 unk_38;
+    s32 x;
     u8 pad_3C[17];
-    u8 unk_4D;
+    u8 swapped;
     u8 pad_4E[1];
-    u8 unk_4F;
+    u8 rouseLevel;
     u8 pad_50[3];
-    u8 unk_53;
-} Struct_800896F8;
-void func_80085EDC(s16 arg0, s16 arg1);
-extern D_8003DB38_t D_8003DE18[];
-extern u8 D_8003DB18[];
-extern u8 D_8003DB35;
-extern u8 D_8008EF86;
-extern s16 D_8008F2C8;
-extern s16 D_8008F2CA;
+    u8 lastMove;
+} SumoMoveFighterKind2; /* A view of SumoFighter (musi.h): hpMax read as an s16, the code differs with the s32. */
+void Sumo_SelectOpponentRecord(s16 tier, s16 index);
+extern InsectRecord g_sumoStock[];
+extern u8 g_sumoStockIds[];
+extern u8 g_sumoTier;
+extern s16 g_sumoStockStored;
+extern s16 g_sumoUnusedStockFlag;
 typedef struct {
     u8 pad_00[0x8];
-    s16 unk_08;
+    s16 hpMax;
     u8 pad_0A[0xE];
-    s32 unk_18;
+    s32 hp;
     u8 pad_1C[1];
-    u8 unk_1D;
-    u8 unk_1E;
+    u8 inContact;
+    u8 action;
     u8 pad_1F[5];
-    u8 unk_24;
-    u8 unk_25;
+    u8 move;
+    u8 moveVariant;
     u8 pad_26[0x12];
-    s32 unk_38;
+    s32 x;
     u8 pad_3C[0x11];
-    u8 unk_4D;
+    u8 swapped;
     u8 pad_4E[1];
-    u8 unk_4F;
+    u8 rouseLevel;
     u8 pad_50[3];
-    u8 unk_53;
-} Struct_8008A1E4;
-void func_80084688(func_80084688_arg *arg0, func_80084688_arg *arg1);
-void func_800846F8(func_800846F8_s *arg0, func_800846F8_s *arg1);
-void func_8008AFD0();
-void func_80084750(void);
+    u8 lastMove;
+} SumoMoveFighterKind7; /* A view of SumoFighter (musi.h): hpMax read as an s16, the code differs with the s32. */
+void Sumo_UpdateDamage(SumoFighter *player, SumoFighter *opponent);
+void Sumo_UpdateThrownWait(SumoFighter *player, SumoFighter *opponent);
+void Sumo_RunMove();
+void Sumo_UpdateClinch(void);
 typedef struct {
-    u8 unk_00;
-    u8 unk_01;
+    u8 species;
+    u8 kind;
     u8 pad_02[0x13];
-    u8 unk_15;
-    u8 unk_16;
+    u8 actCycle;
+    u8 specialCycle;
     u8 pad_17[6];
-    u8 unk_1D;
-    u8 unk_1E;
-    u8 unk_1F;
-    u8 unk_20;
+    u8 inContact;
+    u8 action;
+    u8 actTimer;
+    u8 specialTimer;
     u8 pad_21[2];
-    u8 unk_23;
-    s32 unk_24;
-} func_80084D64_t;
-void func_80084D64(func_80084D64_t *arg0, func_80084D64_t *arg1);
-extern u8 D_8003E0A0;
+    u8 anim;
+    union {
+        s32 word;
+        struct {
+            u8 move;
+            u8 moveVariant;
+            u8 attacking;
+            u8 kiaiUsed;
+        } byte;
+    } moveSet;
+} SumoTimerFighter; /* A view of SumoFighter (musi.h): bytes 0x24 to 0x27 also read as one s32 (moveSet). */
+void Sumo_UpdateActionTimers(SumoTimerFighter *fighter, SumoTimerFighter *other);
+extern char g_sumoSeCuesKind0Move1[];
+extern char g_sumoSeCuesKind0Move2[];
+extern char g_sumoSeCuesKind0Move3[];
+extern char g_sumoSeCuesKind1Move1[];
+extern char g_sumoSeCuesKind1Move2[];
+extern char g_sumoSeCuesKind1Move3[];
+extern char g_sumoSeCuesKind2Move1[];
+extern char g_sumoSeCuesKind2Move2[];
+extern char g_sumoSeCuesKind2Move3[];
+extern char g_sumoSeCuesKind3Move1[];
+extern char g_sumoSeCuesKind3Move2[];
+extern char g_sumoSeCuesKind4Move1[];
+extern char g_sumoSeCuesKind4Move2[];
+extern char g_sumoSeCuesKind4Move3[];
+extern char g_sumoSeCuesKind5Move1[];
+extern char g_sumoSeCuesKind5Move2[];
+extern char g_sumoSeCuesKind5Move3[];
+extern char g_sumoSeCuesKind6Move1[];
+extern char g_sumoSeCuesKind6Move2[];
+extern char g_sumoSeCuesKind7Move1[];
+extern char g_sumoSeCuesKind7Move2[];
+extern char g_sumoSeCuesKind7Move3[];
+extern char g_sumoSeCuesKind8Move1[];
+extern char g_sumoSeCuesKind8Move2[];
+extern char g_sumoSeCuesKind8Move3[];
+extern char g_sumoSeCuesKind9Move1[];
+extern char g_sumoSeCuesKind9Move2[];
+extern char g_sumoSeCuesKind9Move3[];
+extern char g_sumoSeCuesKind10Move1[];
+extern char g_sumoSeCuesKind10Move2[];
+extern char g_sumoSeCuesKind10Move3[];
+extern char g_sumoSeCuesKind11Move1[];
+extern char g_sumoSeCuesKind11Move2[];
+extern char g_sumoSeCuesKind11Move3[];
+extern char g_sumoSeCuesKind12Move1[];
+extern char g_sumoSeCuesKind12Move2[];
+extern char g_sumoSeCuesKind12Move3[];
+extern char g_sumoSeCuesKind12Special[];
+extern char *g_sumoPlayerSeCues;
+extern char *g_sumoOpponentSeCues;
+void Sumo_LoadOpponentModel(void);
+void Sumo_SetupGiant(void);
+void Sumo_RestartAnims(void);
+void Xa_Reset();
+void Xa_Seek();
+void Xa_WaitReady();
+void Xa_Play();
+void Insect_UpdateRecords();
+extern u8 g_clock;
+extern u8 g_eventVars[];
+extern u8 g_sumoLevel;
+extern u8 g_sumoKingState;
+extern u8 g_sumoKingClosed;
+extern u8 g_sumoTierEmpty;
+extern u8 g_sumoMiddleClosed;
+extern u8 g_sumoNoOpponent;
+extern s16 g_sumoNoOpponentVoice[];
+extern u8 g_sumoFaceFadeLevel;
+extern u8 g_sumoRingVoicePlayed;
 typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-    u8 pad_02[0x1C];
-    u8 unk_1E;
-    u8 pad_1F[3];
-    u8 unk_22;
-    u8 unk_23;
-    u8 unk_24;
-    u8 unk_25;
-} func_80082E64_t;
-typedef struct {
-    u8 pad_00[0x4E];
-    s16 unk_4E;
-} func_8008CA78_a_t;
-typedef struct {
-    u8 pad_00;
-    u8 unk_01;
-    s16 unk_02;
-    u8 pad_04[0x10];
-    u8 unk_14;
-    u8 pad_15[3];
-    s32 unk_18;
-    u8 pad_1C[2];
-    u8 unk_1E;
-    u8 pad_1F[3];
-    u8 unk_22;
-    u8 pad_23[3];
-    u8 unk_26;
-    u8 pad_27[0x11];
-    s32 unk_38;
-    s32 unk_3C;
-    u8 pad_40[0xD];
-    u8 unk_4D;
-    u8 pad_4E[6];
-    u8 unk_54;
-    u8 pad_55[3];
-    s32 unk_58;
-} func_8008CA78_b_t;
-extern char D_80079EB4[];
-extern char D_80079EC4[];
-extern char D_80079EF4[];
-extern char D_80079EFC[];
-extern char D_80079F14[];
-extern char D_80079F44[];
-extern char D_80079F50[];
-extern char D_80079F54[];
-extern char D_80079F58[];
-extern char D_80079F64[];
-extern char D_80079F68[];
-extern char D_80079F74[];
-extern char D_80079F80[];
-extern char D_80079FB0[];
-extern char D_80079FC0[];
-extern char D_80079FF0[];
-extern char D_80079FF4[];
-extern char D_8007A010[];
-extern char D_8007A014[];
-extern char D_8007A01C[];
-extern char D_8007A030[];
-extern char D_8007A03C[];
-extern char D_8007A044[];
-extern char D_8007A050[];
-extern char D_8007A054[];
-extern char D_8007A05C[];
-extern char D_8007A060[];
-extern char D_8007A090[];
-extern char D_8007A0AC[];
-extern char D_8007A0DC[];
-extern char D_8007A0E0[];
-extern char D_8007A0EC[];
-extern char D_8007A11C[];
-extern char D_8007A128[];
-extern char D_8007A130[];
-extern char D_8007A140[];
-extern char D_8007A14C[];
-extern char D_8007A160[];
-extern char *D_8008F2BC;
-extern char *D_8008F2C0;
-typedef struct {
-    u8 pad_00[9];
-    u8 unk_09;
-    u8 pad_0A[0xA];
-    s16 unk_14;
-    u8 unk_16;
-    u8 unk_17;
-    u8 unk_18;
-} func_80086D48_t;
-void func_800817B8(void);
-void func_80081898(void);
-void func_80081998(void);
-void func_8002AF98();
-void func_8002B150();
-void func_8002B294();
-void func_8002B4E4();
-void func_80037F70();
-extern u8 D_80028FA0;
-extern u8 D_80035E48[];
-extern u8 D_8003D278;
-extern u8 D_8003D27A;
-extern u8 D_8003DD1B;
-extern u8 D_8003DE15;
-extern u8 D_8003DF8C;
-extern u8 D_8003E050;
-extern s16 D_8007A310[];
-extern u8 D_8008EF6D;
-extern u8 D_8008F318;
-typedef struct {
-    s16 unk_00[4];
-} Struct_80084F64;
-void func_8002BA2C();
-extern u16 D_80079A34[];
-extern Struct_80084F64 D_8007A8B8;
-extern s16 D_8007A2D8[][2];
-extern s16 D_8007A2E4[][2];
+    s16 codes[4];
+} SumoSmallKana;
+void Text_DrawGlyph();
+extern u16 g_textSumoLabels[];
+extern SumoSmallKana g_sumoSmallKana;
+extern s16 g_sumoPlayerLostVoices[][2];
+extern s16 g_sumoPlayerWonVoices[][2];
 typedef struct {
     u8 pad_00[0x18];
-    s32 unk_18;
+    s32 hp;
     u8 pad_1C[2];
-    u8 unk_1E;
+    u8 action;
     u8 pad_1F[3];
-    u8 unk_22;
+    u8 animStart;
     u8 pad_23[3];
-    u8 unk_26;
+    u8 attacking;
     u8 pad_27[0xD];
-    s32 unk_34;
-    s32 unk_38;
-    s32 unk_3C;
+    s32 roll;
+    s32 x;
+    s32 y;
     u8 pad_40[0xC];
-    u8 unk_4C;
-    u8 unk_4D;
-    s16 unk_4E;
+    u8 facing;
+    u8 swapped;
+    s16 frame;
     u8 pad_50[4];
-    u8 unk_54;
-} func_8008D0DC_t;
-void func_8008DF80();
-s32 func_800527CC();
+    u8 sideSwap;
+} SumoHikkurikaeshiView; /* A view of SumoFighter (musi.h) that reads +0x4E as an s16 frame. */
+void Sumo_CheckMoveEnd();
+s32 rsin();
 typedef struct {
-    u8 pad_00[0x4E];
-    s16 unk_4E;
-} Struct_8008B640_0;
+    u8 byKind[13];
+} SumoKindTable;
+extern SumoKindTable g_sumoApart4AdvancePct;
+extern SumoKindTable g_sumoApart4FirstPct;
+extern SumoKindTable g_sumoApart4SecondPct;
+extern SumoKindTable g_sumoApart4FirstActions;
+extern SumoKindTable g_sumoApart4SecondActions;
 typedef struct {
-    u8 pad_00;
-    u8 unk_01;
-    u8 pad_02[0xE];
-    u8 unk_10;
-    u8 pad_11;
-    u8 unk_12;
-    u8 pad_13;
-    u8 unk_14;
-    u8 pad_15[3];
-    s32 unk_18;
-    u8 pad_1C[2];
-    u8 unk_1E;
-    u8 pad_1F[3];
-    u8 unk_22;
-    u8 pad_23[3];
-    u8 unk_26;
-    u8 pad_27[0x11];
-    s32 unk_38;
-    u8 pad_3C[0x11];
-    u8 unk_4D;
-    u8 pad_4E[6];
-    u8 unk_54;
-} Struct_8008B640;
+    u8 byKind[13];
+} SumoKindTable2;
+extern SumoKindTable2 g_sumoContact3ClinchPct;
+extern SumoKindTable2 g_sumoContact3FirstPct;
+extern SumoKindTable2 g_sumoContact3SecondPct;
+extern SumoKindTable2 g_sumoContact2FirstActions;
+extern SumoKindTable2 g_sumoApart3SecondActions;
+extern SumoKindTable g_sumoApart3AdvancePct;
+extern SumoKindTable g_sumoApart3FirstPct;
+extern SumoKindTable g_sumoApart3SecondPct;
+extern SumoKindTable g_sumoApart3FirstActions;
+extern SumoKindTable g_sumoContact1ClinchPct;
+extern SumoKindTable g_sumoContact1OtherPct;
+extern SumoKindTable g_sumoContact2ClinchPct;
+extern SumoKindTable g_sumoContact2FirstPct;
+extern SumoKindTable g_sumoContact2SecondPct;
+extern SumoKindTable g_sumoContact2SecondActions;
 typedef struct {
-    u8 unk_00[13];
-} func_80088398_t;
-extern func_80088398_t D_8007AB28;
-extern func_80088398_t D_8007AB38;
-extern func_80088398_t D_8007AB48;
-extern func_80088398_t D_8007AB58;
-extern func_80088398_t D_8007AB68;
-typedef struct {
-    u8 unk_00[13];
-} Struct_80088AB8;
-extern Struct_80088AB8 D_8007ABF8;
-extern Struct_80088AB8 D_8007AC08;
-extern Struct_80088AB8 D_8007AC18;
-extern Struct_80088AB8 D_8007ABD8;
-extern Struct_80088AB8 D_8007AB18;
-extern func_80088398_t D_8007AAD8;
-extern func_80088398_t D_8007AAE8;
-extern func_80088398_t D_8007AAF8;
-extern func_80088398_t D_8007AB08;
-extern func_80088398_t D_8007AB88;
-extern func_80088398_t D_8007AB98;
-extern func_80088398_t D_8007ABA8;
-extern func_80088398_t D_8007ABB8;
-extern func_80088398_t D_8007ABC8;
-extern func_80088398_t D_8007ABE8;
-typedef struct {
-    u8 unk_00[13];
-} D_8007AC28_t;
-extern D_8007AC28_t D_8007AC28;
-extern D_8007AC28_t D_8007AC38;
-extern D_8007AC28_t D_8007AC48;
-extern D_8007AC28_t D_8007AC58;
-extern D_8007AC28_t D_8007AC68;
-void func_80088F70(func_80088F70_t *arg0);
-void func_800890B4(func_800890B4_t *arg0);
-extern void (*D_80079D7C[])();
-typedef struct {
-    u8 pad_00[0x4E];
-    s16 unk_4E;
-} func_8008B1A8_t;
+    u8 byKind[13];
+} SumoKindTable3;
+extern SumoKindTable3 g_sumoContact4ClinchPct;
+extern SumoKindTable3 g_sumoContact4FirstPct;
+extern SumoKindTable3 g_sumoContact4SecondPct;
+extern SumoKindTable3 g_sumoContact4FirstActions;
+extern SumoKindTable3 g_sumoContact4SecondActions;
+void Sumo_PickApartAction(SumoApartFighter *fighter);
+void Sumo_PickContactAction(SumoContactFighter *fighter);
+extern void (*g_sumoKindPickMoveFuncs[])();
 typedef struct {
     u8 pad_00[0x18];
-    s32 unk_18;
+    s32 hp;
     u8 pad_1C[2];
-    u8 unk_1E;
+    u8 action;
     u8 pad_1F[3];
-    u8 unk_22;
+    u8 animStart;
     u8 pad_23[3];
-    u8 unk_26;
+    u8 attacking;
     u8 pad_27[0xD];
-    s32 unk_34;
-    s32 unk_38;
-    s32 unk_3C;
-    s32 unk_40;
-    s16 *unk_44;
+    s32 roll;
+    s32 x;
+    s32 y;
+    s32 z;
+    s16 *bodyBox;
     u8 pad_48[4];
-    u8 unk_4C;
-    u8 unk_4D;
-    s16 unk_4E;
+    u8 facing;
+    u8 swapped;
+    s16 frame;
     u8 pad_50[4];
-    u8 unk_54;
-} func_8008CDF0_t;
-void func_8001D024();
-typedef struct {
-    u8 pad_00[0x4E];
-    s16 unk_4E;
-} func_8008C1DC_t0;
-typedef struct {
-    u8 pad_00;
-    u8 unk_01;
-    u8 pad_02[0x16];
-    s32 unk_18;
-    u8 pad_1C[2];
-    u8 unk_1E;
-    u8 pad_1F[3];
-    u8 unk_22;
-    u8 pad_23[3];
-    u8 unk_26;
-    u8 pad_27[0x11];
-    s32 unk_38;
-    u8 pad_3C[8];
-    s16 *unk_44;
-    u8 pad_48[4];
-    u8 unk_4C;
-    u8 unk_4D;
-    u8 pad_4E[6];
-    u8 unk_54;
-} func_8008C1DC_t2;
-typedef struct {
-    u8 pad_00[0x18];
-    s32 unk_18;
-    u8 pad_1C[2];
-    u8 unk_1E;
-    u8 pad_1F[3];
-    u8 unk_22;
-    u8 pad_23[0x11];
-    s32 unk_34;
-    s32 unk_38;
-} func_8008C1DC_t3;
-typedef struct {
-    u8 pad_00[0x4C];
-    s16 unk_4C;
-    s16 unk_4E;
-} func_8008D2D8_t0;
-typedef struct {
-    u8 pad_00[0x18];
-    s32 unk_18;
-    u8 pad_1C[2];
-    u8 unk_1E;
-    u8 pad_1F[3];
-    u8 unk_22;
-    u8 pad_23[3];
-    u8 unk_26;
-    u8 pad_27[0x11];
-    s32 unk_38;
-    u8 pad_3C[0x10];
-    u8 unk_4C;
-    u8 unk_4D;
-    u8 pad_4E[6];
-    u8 unk_54;
-} func_8008D2D8_t2;
+    u8 sideSwap;
+} SumoAshibikiView; /* A view of SumoFighter (musi.h) that reads +0x4E as an s16 frame. */
+void Snd_PlaySeAtVolume();
+void Debug_SetTextColor();
+extern char g_sumoDebugGutsFormat[];
+extern char g_sumoDebugFatFormat[];
+extern char g_sumoDebugMeganeFormat[];
+extern char g_sumoDebugHpFormat[];
+extern char g_sumoDebugStrFormat[];
+extern char g_sumoDebugDef0Format[];
+extern char g_sumoDebugDef1Format[];
+extern char g_sumoDebugSpdFormat[];
+extern char g_sumoDebugSiclFormat[];
 typedef struct {
     u8 pad_00[2];
-    s16 unk_02;
-    u8 pad_04[0x14];
-    s32 unk_18;
-    u8 pad_1C[2];
-    u8 unk_1E;
-    u8 pad_1F[3];
-    u8 unk_22;
-    u8 pad_23[0x11];
-    s32 unk_34;
-} func_8008D2D8_t3;
-void func_800221AC();
-extern char D_8007A944[];
-extern char D_8007A950[];
-extern char D_8007A95C[];
-extern char D_8007A968[];
-extern char D_8007A974[];
-extern char D_8007A980[];
-extern char D_8007A98C[];
-extern char D_8007A998[];
-extern char D_8007A9A4[];
-typedef struct {
-    u8 pad_00[8];
-    s32 unk_08;
-    u8 pad_0C[0xC];
-    s32 unk_18;
-} func_800828C0_t;
-typedef struct {
-    u8 pad_00[2];
-    s16 unk_02;
+    s16 x;
     u8 pad_04[2];
-    u8 unk_06;
+    u8 u;
     u8 pad_07;
-    s16 unk_08;
+    s16 w;
     u8 pad_0A[2];
-    s16 unk_0C;
-} func_800828C0_spr_t;
-extern func_800828C0_spr_t D_80079DB0;
-extern func_800828C0_spr_t D_80079DCC;
-extern func_800828C0_spr_t D_80079DE8;
-extern func_800828C0_spr_t D_80079E04;
-extern func_800828C0_spr_t D_80079E20;
-void func_80036BEC();
-s32 func_80082D48(func_80082D48_t *arg0, func_80082D48_t *arg1);
+    s16 texW;
+} SumoGaugeQuad;
+extern SumoGaugeQuad g_sumoPlayerHpFill;
+extern SumoGaugeQuad g_sumoOpponentHpFill;
+extern SumoGaugeQuad g_sumoGaugeCentre;
+extern SumoGaugeQuad g_sumoPlayerGaugeFrame;
+extern SumoGaugeQuad g_sumoOpponentGaugeFrame;
+void Sprite_DrawQuad();
+s32 Sumo_CheckContact(SumoCheckContactFighter *fighter, SumoCheckContactFighter *other);
+extern u16 g_sumoKindBoxX[][2];
+extern s16 g_sumoKindDepth[];
+extern s16 g_sumoBodyBoxX[];
+extern s16 g_sumoFrontBoxX[];
+extern s16 g_sumoGiantBoxX[];
+extern u16 g_sumoBoxY[];
+extern s16 g_sumoBodyBoxes[][8];
+extern s16 g_sumoFrontBoxes[][8];
+void Sumo_GrowInOpponent(void);
+void Sumo_ScaleBySize(s16 size);
+extern s32 g_sumoOpponentViewOffsetY;
 typedef struct {
-    u8 pad_00[0x8];
-    s32 unk_08;
-    u8 pad_0C[0x14];
-    u16 unk_20;
-    u16 unk_22;
-} Struct_800820DC;
+    s16 tracks[3][2];
+} SumoCheerTracks;
 typedef struct {
-    u8 pad_00[0x2];
-    s16 unk_02;
-} Struct_800820DC_2;
-extern u16 D_8007A260[][2];
-extern s16 D_8007A22C[];
-extern s16 D_8007A248[];
-extern s16 D_8007A250[];
-extern s16 D_8007A258[];
-extern u16 D_8007A294[];
-extern s16 D_8008F0F8[][8];
-extern s16 D_8008F118[][8];
-void func_80080590(void);
-void func_80081BC8(s16 arg0);
-extern s32 D_8008F0EC;
-typedef struct {
-    s16 unk_00[3][2];
-} func_80084B34_t;
-typedef struct {
-    s16 unk_00[3];
-} func_80084B34_t2;
-extern func_80084B34_t D_8007A8A4;
-extern func_80084B34_t2 D_8007A8B0;
-extern s32 D_800359D8;
+    s16 tracks[3];
+} SumoWorryTracks;
+extern SumoCheerTracks g_sumoCheerTracks;
+extern SumoWorryTracks g_sumoWorryTracks;
+extern s32 g_xaFlags;
 typedef struct {
     u8 pad_00;
-    u8 unk_01;
-    s16 unk_02;
+    u8 kind;
+    s16 drawSize;
     u8 pad_04[0x14];
-    s32 unk_18;
+    s32 hp;
     u8 pad_1C[2];
-    u8 unk_1E;
+    u8 action;
     u8 pad_1F[3];
-    u8 unk_22;
+    u8 animStart;
     u8 pad_23[3];
-    u8 unk_26;
+    u8 attacking;
     u8 pad_27[0x11];
-    s32 unk_38;
-    s32 unk_3C;
+    s32 x;
+    s32 y;
     u8 pad_40[0xC];
-    u8 unk_4C;
-    u8 unk_4D;
-    s16 unk_4E;
+    u8 facing;
+    u8 swapped;
+    s16 frame;
     u8 pad_50[4];
-    u8 unk_54;
+    u8 sideSwap;
     u8 pad_55[3];
-    s32 unk_58;
-} func_8008B404_s;
-extern func_80088398_t D_8007AB78;
+    s32 moveFrame;
+} SumoUtchariView; /* A view of SumoFighter (musi.h) that reads +0x4E as an s16 frame. */
+extern SumoKindTable g_sumoContact0ClinchPct;
 s32 abs(s32);
+void Sumo_DrawResultShade(s16 fadeOut);
+extern u16 g_pad1Pressed;
+extern u8 g_sumoResultDone;
+void Sprite_DrawPulse();
+void Xa_FadeOut();
+extern s16 g_sumoBrainBusterPush[];
+extern s16 g_sumoBrainBusterLift[];
+extern s16 g_sumoBrainBusterRoll[];
 typedef struct {
-    u8 pad_00[0x10];
-    u8 unk_10;
-    u8 pad_11[3];
-    u8 unk_14;
-    u8 pad_15[0x23];
-    s32 unk_38;
-    u8 pad_3C[0x11];
-    u8 unk_4D;
-} func_80083540_t;
-void func_800866BC(s16 arg0);
-extern u16 D_80072766;
-extern u8 D_8008EF83;
-void func_80036DE0();
-void func_8002B560();
+    u16 hp;
+    u8 strength;
+    u8 defense0;
+    u8 defense1;
+    u8 speed;
+    u8 actCycle;
+    u8 attackChance;
+} SumoKindStats;
+extern SumoKindStats g_sumoKindStats[];
+void Sumo_PickSeCues(s32 side);
 typedef struct {
-    u8 pad_00[0x18];
-    s32 unk_18;
-    u8 pad_1C[2];
-    u8 unk_1E;
-    u8 pad_1F[3];
-    u8 unk_22;
-    u8 pad_23[2];
-    u8 unk_25;
-    u8 unk_26;
-    u8 pad_27[0x11];
-    s32 unk_38;
-    s32 unk_3C;
-    s32 unk_40;
-    u8 pad_44[0x10];
-    u8 unk_54;
-} func_8008DD20_t;
+    s32 anim : 8;
+    s32 frame : 8;
+    s32 seSlot : 4;
+    s32 seGroup : 8;
+    s32 seIndex : 4;
+} SumoSeCue;
+extern s32 g_sumoSeCueIndex;
+extern u8 g_sumoOpponentAttacking;
+extern u16 g_pad1Repeat;
+extern u16 g_sumoDebugParamRow;
+s32 Sumo_IsOpponentKingRhino(void);
+s32 Sumo_IsOpponentGiant(void);
+extern SumoTierTracks g_sumoRingFirstVoice;
+extern SumoTierTracks g_sumoRingAgainVoice;
+extern s16 g_sumoTierVoice[];
+extern u8 g_sumoDrawnToday;
+extern SumoRingSearch g_sumoRingSearch;
+extern u8 g_sumoTierChanged;
+extern u8 g_sumoRingVoiceKind;
+void Diary_OfferPage();
+void Sumo_DrawPlayerFighter(s32 offsetX);
+void Sumo_DrawOpponentFighter();
+void Sumo_UpdateHitBoxes();
+s32 Sumo_NextOpponent(void);
+void Sumo_Retreat(SumoRetreatFighter *fighter);
+void Sumo_Rest(SumoFighter *fighter);
+void Sumo_Advance(SumoFighter *fighter);
+void Sumo_ResolveClinch(void);
+void Sumo_PlayStruggleSe(void);
+void Sumo_DrainPushHp(s16 which);
+void Sumo_UpdateMutualPush(SumoFighter *pusher, SumoFighter *pushed);
+void Sumo_UpdatePush(SumoFighter *pusher, SumoFighter *pushed);
+extern s16 g_sumoPushDrainToggle;
+extern s16 g_sumoPlayerAttackHold;
+extern s32 g_sumoPlayerViewOffsetY;
+void Sumo_ShrinkOutOpponent(void);
+void Sumo_ShrinkOutPlayer(void);
+void Sumo_KeepGiantHp(void);
+void Sumo_ReturnFighterToCage(void);
+void Sumo_StockBeatenOpponent(void);
+void Sumo_AddOpponentWin(void);
+void Sumo_AddOpponentLoss(void);
+extern s16 g_sumoTierVoiceAfterBout[];
+extern u8 g_sumoDivision;
+extern s8 g_sumoPlayerOnRing;
+extern s16 g_sumoEndNextResult;
+extern s16 g_sumoEndListPending;
+extern s16 g_sumoEndTier;
+void Snd_FadeTrack();
+void Sumo_PutBackInsect();
 typedef struct {
-    u8 pad_00[0x4E];
-    s16 unk_4E;
-} func_8008DD20_arg0_t;
-extern s16 D_8007A420[];
-extern s16 D_8007A43C[];
-extern s16 D_8007A458[];
+    u8 level;
+    u8 levelWins;
+    u8 kingState;
+} SumoLevelState;
+void Text_DrawNumber();
+extern InsectData *g_musiData;
+extern s16 g_insectScoreBase[];
+extern u8 g_insectIsSumoFighter[];
+extern u16 g_sumoPlayerScore;
+extern u16 g_sumoStockScore;
+extern u16 g_sumoPlayerDrawSize;
+extern u8 g_sumoPlayerAttackChance;
+extern s16 g_sumoScoreInt;
+extern s16 g_sumoScoreTenth;
+extern s16 g_sumoScoreBoostFactor;
+extern s16 g_sumoScoreBase;
+extern s16 g_sumoScoreSizeFactor;
+extern s16 g_sumoScoreMarkFactor;
+extern s16 g_sumoScoreMinSize;
+extern s16 g_sumoScoreMaxSize;
+extern s16 g_sumoScoreSizeOffset;
+extern s16 g_sumoScoreSizeRange;
+extern u16 g_sumoScoreSize;
+extern s16 g_sumoScore;
 typedef struct {
-    u8 pad_00[0x4E];
-    s16 unk_4E;
-} func_8008BE08_t0;
+    s16 dy[25];
+} SumoUwatenageLift;
+extern SumoUwatenageLift g_sumoUwatenageLift1;
+extern SumoUwatenageLift g_sumoUwatenageLift0;
+extern s16 g_sumoUwatenageThrowFrames[];
 typedef struct {
-    u8 pad_00[2];
-    s16 unk_02;
-    u8 pad_04[0x14];
-    s32 unk_18;
-    u8 pad_1C[2];
-    u8 unk_1E;
-    u8 pad_1F[3];
-    u8 unk_22;
-    u8 pad_23[3];
-    u8 unk_26;
-    u8 pad_27[0xD];
-    s32 unk_34;
-    s32 unk_38;
-    s32 unk_3C;
-    s32 unk_40;
-    u8 pad_44[8];
-    u8 unk_4C;
-    u8 unk_4D;
-    u8 pad_4E[2];
-    u8 unk_50;
-    u8 pad_51[3];
-    u8 unk_54;
-    u8 pad_55[3];
-    s32 unk_58;
-} func_8008BE08_t;
-typedef struct {
-    u16 unk_00;
-    u8 unk_02;
-    u8 unk_03;
-    u8 unk_04;
-    u8 unk_05;
-    u8 unk_06;
-    u8 unk_07;
-} func_80081380_e;
-extern func_80081380_e D_80079E3C[];
-void func_8007FF00(s32 arg0);
-typedef struct {
-    s32 unk_00 : 8;
-    s32 unk_01 : 8;
-    s32 unk_02 : 4;
-    s32 unk_03 : 8;
-    s32 unk_04 : 4;
-} func_80080398_t;
-extern s32 D_8008EFE8;
-extern u8 D_8008F0AE;
-typedef struct {
-    u8 pad_00[0x4A];
-    s16 unk_4A;
-    u8 pad_4C[2];
-    s16 unk_4E;
-} func_80080398_t2;
-typedef struct {
-    u8 pad_00[0x10];
-    u8 unk_10;
-    u8 pad_11;
-    u8 unk_12;
-    u8 unk_13;
-    u8 unk_14;
-    u8 unk_15;
-    u8 pad_16[2];
-    s32 unk_18;
-} func_800858C4_t;
-extern u16 D_8007276A;
-extern u16 D_8008F004;
-s32 func_8008083C(void);
-s32 func_80080870(void);
-typedef struct {
-    s16 unk_00[3];
-} func_80085F88_t;
-typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    u8 unk_04;
-} D_8008EFA4_t;
-extern func_80085F88_t D_8007AA48;
-extern func_80085F88_t D_8007AA50;
-extern s16 D_8007A2D0[];
-extern u8 D_8003E048;
-extern D_8008EFA4_t D_8008EFA4;
-extern u8 D_8008EFA8;
-extern u8 D_8008F319;
-void func_80031CB0();
-void func_80081D50(s32 arg0);
-void func_80081ECC();
-void func_800820DC();
-s32 func_80086D48(void);
-void func_80083418(func_80083418_t *arg0);
-void func_80083500(M83 *arg0);
-void func_800835D8(func_800835D8_t *arg0);
-void func_80083618(void);
-void func_800836E4(void);
-void func_80083798(s16 arg0);
-void func_800837F4(Struct_800837F4 *arg0, Struct_800837F4 *arg1);
-void func_80083A94(func_80083A94_t *arg0, func_80083A94_t *arg1);
-extern s16 D_8008F000;
-extern s16 D_8008EFF8;
-extern s32 D_8008F07C;
-void func_80080658(void);
-void func_8008070C(void);
-void func_800811B0(void);
-void func_800816A8(void);
-void func_800868FC(void);
-void func_80086C28(void);
-void func_80086CBC(void);
-typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-    u8 unk_02;
-    u8 pad_03[3];
-    u8 unk_06;
-    u8 unk_07;
-    u8 unk_08;
-} Struct_8003E098;
-typedef struct {
-    u8 pad_00[9];
-    u8 unk_09;
-} Struct_8008EF78;
-extern s8 D_80035E88;
-extern s16 D_8007A318[];
-extern u8 D_8008EF81;
-extern s8 D_8008EF84;
-extern s16 D_8008F322;
-extern s16 D_8008F324;
-extern s16 D_8008F326;
-void func_8001D200();
-void func_8007C424();
-typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-    u8 unk_02;
-} func_800872A0_278_t;
-typedef struct {
-    u8 pad_00[8];
-    u8 unk_08;
-    u8 unk_09;
-} func_80080888_t;
-void func_800402D8();
-extern func_80080888_t *D_800278F0;
-extern u8 D_8003E09B;
-extern s16 D_8007A178[];
-extern u8 D_8007A1F0[];
-extern u16 D_8008EF96;
-extern u16 D_8008EF98;
-extern u16 D_8008F01A;
-extern u8 D_8008F02F;
-extern s16 D_8008F2A4;
-extern s16 D_8008F2A6;
-extern s16 D_8008F2A8;
-extern s16 D_8008F2AA;
-extern s16 D_8008F2AC;
-extern s16 D_8008F2AE;
-extern s16 D_8008F2B0;
-extern s16 D_8008F2B2;
-extern s16 D_8008F2B4;
-extern s16 D_8008F2B6;
-extern u16 D_8008F2B8;
-extern s16 D_8008F2BA;
-typedef struct {
-    u8 pad_00[0x2];
-    s16 unk_02;
-    u8 pad_04[0x14];
-    s32 unk_18;
-    u8 pad_1C[2];
-    u8 unk_1E;
-    u8 unk_1F;
-    u8 unk_20;
-    u8 pad_21;
-    u8 unk_22;
-    u8 pad_23[3];
-    u8 unk_26;
-    u8 pad_27[0x11];
-    s32 unk_38;
-    s32 unk_3C;
-    u8 pad_40[0xC];
-    u8 unk_4C;
-    u8 unk_4D;
-    u8 pad_4E[6];
-    u8 unk_54;
-    u8 pad_55[3];
-    s32 unk_58;
-} Struct_8008B980;
-typedef struct {
-    u8 pad_00[0x4E];
-    s16 unk_4E;
-} Struct_8008B980_0;
-typedef struct {
-    s16 unk_00[25];
-} Struct_8008B980_T;
-extern Struct_8008B980_T D_8007AC78;
-extern Struct_8008B980_T D_8007ACAC;
-extern s16 D_8007A41C[];
-typedef struct {
-    s16 unk_00[20];
-} D_8007ACE0_t;
-typedef struct {
-    u8 pad_00[0x4C];
-    s16 unk_4C;
-    s16 unk_4E;
-} func_8008C6A0_a0;
-typedef struct {
-    u8 pad_00[0x18];
-    s32 unk_18;
-    u8 pad_1C[2];
-    u8 unk_1E;
-    u8 pad_1F[3];
-    u8 unk_22;
-    u8 pad_23[3];
-    u8 unk_26;
-    u8 pad_27[5];
-    s32 unk_2C;
-    u8 pad_30[8];
-    s32 unk_38;
-    s32 unk_3C;
-    u8 pad_40[0xC];
-    u8 unk_4C;
-    u8 pad_4D[7];
-    u8 unk_54;
-} func_8008C6A0_a2;
-extern D_8007ACE0_t D_8007ACE0;
-extern D_8007ACE0_t D_8007AD08;
-void func_80083FF8(void);
-typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-} func_8008408C_t2;
-typedef struct {
-    u8 pad_00[0x18];
-    s32 unk_18;
-    u8 pad_1C[8];
-    u8 unk_24;
-    u8 unk_25;
-    u8 unk_26;
-    u8 pad_27[0x1D];
-    func_8008408C_t2 *unk_44;
-    u8 pad_48[9];
-    u8 unk_51;
-    u8 unk_52;
-    u8 unk_53;
-} func_8008408C_t;
-extern u8 D_8007A29C[];
-extern u8 D_8008F002;
-extern u8 D_8008F003;
-extern u8 D_8008F006;
-extern func_8008408C_t2 *D_8008F05C;
-extern u8 D_8008F06B;
-extern s32 D_8008F0A0;
-extern u8 D_8008F0DB;
+    s16 dy[20];
+} SumoSukuinageLift;
+extern SumoSukuinageLift g_sumoSukuinageLift1;
+extern SumoSukuinageLift g_sumoSukuinageLift0;
+void Sumo_ApplySideSwap(void);
+extern u8 g_sumoMoveCheckDuring[];
+extern u8 g_sumoPlayerFinishMove;
+extern u8 g_sumoOpponentFinishMove;
+extern u8 g_sumoBoutFinishMove;
+extern SumoHitBox *g_sumoPlayerBodyBox;
+extern u8 g_sumoPlayerLastMove;
+extern s32 g_sumoOpponentHp;
+extern u8 g_sumoOpponentLastMove;
 
-void func_8007FF00(s32 arg0) {
+void Sumo_PickSeCues(s32 side) {
     char *str;
     s32 idx;
     s32 state;
 
-    if (arg0 == 0) {
-        state = D_8008F018[1];
-        idx = D_8008F018[0x25] - 1;
+    if (side == 0) {
+        state = g_sumoPlayerFighter.kind;
+        idx = g_sumoPlayerFighter.moveVariant - 1;
     } else {
-        state = D_8008F088.unk_01;
-        idx = D_8008F088.unk_25 - 1;
-        if (state == 12 && D_8008F088.unk_24 == 0x13) {
+        state = g_sumoOpponentFighter.kind;
+        idx = g_sumoOpponentFighter.moveVariant - 1;
+        if (state == 12 && g_sumoOpponentFighter.move == 0x13) {
             idx = 3;
         }
     }
@@ -1694,613 +898,613 @@ void func_8007FF00(s32 arg0) {
     case 0:
         switch (idx) {
         case 0:
-            str = D_80079EB4;
+            str = g_sumoSeCuesKind0Move1;
             break;
         case 1:
-            str = D_80079EC4;
+            str = g_sumoSeCuesKind0Move2;
             break;
         case 2:
-            str = D_80079EF4;
+            str = g_sumoSeCuesKind0Move3;
             break;
         }
         break;
     case 1:
         switch (idx) {
         case 0:
-            str = D_80079EFC;
+            str = g_sumoSeCuesKind1Move1;
             break;
         case 1:
-            str = D_80079F14;
+            str = g_sumoSeCuesKind1Move2;
             break;
         case 2:
-            str = D_80079F44;
+            str = g_sumoSeCuesKind1Move3;
             break;
         }
         break;
     case 2:
         switch (idx) {
         case 0:
-            str = D_80079F50;
+            str = g_sumoSeCuesKind2Move1;
             break;
         case 1:
-            str = D_80079F54;
+            str = g_sumoSeCuesKind2Move2;
             break;
         case 2:
-            str = D_80079F58;
+            str = g_sumoSeCuesKind2Move3;
             break;
         }
         break;
     case 3:
         switch (idx) {
         case 0:
-            str = D_80079F64;
+            str = g_sumoSeCuesKind3Move1;
             break;
         case 1:
-            str = D_80079F68;
+            str = g_sumoSeCuesKind3Move2;
             break;
         }
         break;
     case 4:
         switch (idx) {
         case 0:
-            str = D_80079F74;
+            str = g_sumoSeCuesKind4Move1;
             break;
         case 1:
-            str = D_80079F80;
+            str = g_sumoSeCuesKind4Move2;
             break;
         case 2:
-            str = D_80079FB0;
+            str = g_sumoSeCuesKind4Move3;
             break;
         }
         break;
     case 5:
         switch (idx) {
         case 0:
-            str = D_80079FC0;
+            str = g_sumoSeCuesKind5Move1;
             break;
         case 1:
-            str = D_80079FF0;
+            str = g_sumoSeCuesKind5Move2;
             break;
         case 2:
-            str = D_80079FF4;
+            str = g_sumoSeCuesKind5Move3;
             break;
         }
         break;
     case 6:
         switch (idx) {
         case 0:
-            str = D_8007A010;
+            str = g_sumoSeCuesKind6Move1;
             break;
         case 1:
-            str = D_8007A014;
+            str = g_sumoSeCuesKind6Move2;
             break;
         }
         break;
     case 7:
         switch (idx) {
         case 0:
-            str = D_8007A01C;
+            str = g_sumoSeCuesKind7Move1;
             break;
         case 1:
-            str = D_8007A030;
+            str = g_sumoSeCuesKind7Move2;
             break;
         case 2:
-            str = D_8007A03C;
+            str = g_sumoSeCuesKind7Move3;
             break;
         }
         break;
     case 8:
         switch (idx) {
         case 0:
-            str = D_8007A044;
+            str = g_sumoSeCuesKind8Move1;
             break;
         case 1:
-            str = D_8007A050;
+            str = g_sumoSeCuesKind8Move2;
             break;
         case 2:
-            str = D_8007A054;
+            str = g_sumoSeCuesKind8Move3;
             break;
         }
         break;
     case 9:
         switch (idx) {
         case 0:
-            str = D_8007A05C;
+            str = g_sumoSeCuesKind9Move1;
             break;
         case 1:
-            str = D_8007A060;
+            str = g_sumoSeCuesKind9Move2;
             break;
         case 2:
-            str = D_8007A090;
+            str = g_sumoSeCuesKind9Move3;
             break;
         }
         break;
     case 10:
         switch (idx) {
         case 0:
-            str = D_8007A0AC;
+            str = g_sumoSeCuesKind10Move1;
             break;
         case 1:
-            str = D_8007A0DC;
+            str = g_sumoSeCuesKind10Move2;
             break;
         case 2:
-            str = D_8007A0E0;
+            str = g_sumoSeCuesKind10Move3;
             break;
         }
         break;
     case 11:
         switch (idx) {
         case 0:
-            str = D_8007A0EC;
+            str = g_sumoSeCuesKind11Move1;
             break;
         case 1:
-            str = D_8007A11C;
+            str = g_sumoSeCuesKind11Move2;
             break;
         case 2:
-            str = D_8007A128;
+            str = g_sumoSeCuesKind11Move3;
             break;
         }
         break;
     case 12:
         switch (idx) {
         case 0:
-            str = D_8007A130;
+            str = g_sumoSeCuesKind12Move1;
             break;
         case 1:
-            str = D_8007A140;
+            str = g_sumoSeCuesKind12Move2;
             break;
         case 2:
-            str = D_8007A14C;
+            str = g_sumoSeCuesKind12Move3;
             break;
         case 3:
-            str = D_8007A160;
+            str = g_sumoSeCuesKind12Special;
             break;
         }
         break;
     }
-    if (arg0 == 0) {
-        D_8008F2BC = str;
+    if (side == 0) {
+        g_sumoPlayerSeCues = str;
     } else {
-        D_8008F2C0 = str;
+        g_sumoOpponentSeCues = str;
     }
 }
 
-void func_80080398(void) {
-    func_80080398_t *temp;
+void Sumo_PlaySeCues(void) {
+    SumoSeCue *temp;
 
-    if (D_80025940 == 0) {
-        if (D_8008F018[0x26] + D_8008F0AE != 0) {
-            func_8007FF00(0);
-            func_8007FF00(1);
-            if (D_8008F018[0x26] == 1) {
-                temp = (func_80080398_t *)D_8008F2BC + D_8008EFE8;
-                if (temp->unk_00 == ((func_80080398_t2 *)&D_8008F138)->unk_4A && temp->unk_01 == ((func_80080398_t2 *)&D_8008F138)->unk_4E) {
-                    func_8001D024(temp->unk_02, temp->unk_03, temp->unk_04, 0x1000);
-                    D_8008EFE8++;
+    if (g_bufferIndex == 0) {
+        if (g_sumoPlayerFighter.attacking + g_sumoOpponentAttacking != 0) {
+            Sumo_PickSeCues(0);
+            Sumo_PickSeCues(1);
+            if (g_sumoPlayerFighter.attacking == 1) {
+                temp = (SumoSeCue *)g_sumoPlayerSeCues + g_sumoSeCueIndex;
+                if (temp->anim == ((Actor *)&g_sumoPlayerActor)->animIndex && temp->frame == ((Actor *)&g_sumoPlayerActor)->frame) {
+                    Snd_PlaySeAtVolume(temp->seSlot, temp->seGroup, temp->seIndex, 0x1000);
+                    g_sumoSeCueIndex++;
                 }
             } else {
-                temp = (func_80080398_t *)D_8008F2C0 + D_8008EFE8;
-                if (temp->unk_00 == ((func_80080398_t2 *)&D_8008F1D8)->unk_4A && temp->unk_01 == ((func_80080398_t2 *)&D_8008F1D8)->unk_4E) {
-                    func_8001D024(temp->unk_02, temp->unk_03, temp->unk_04, 0x1000);
-                    D_8008EFE8++;
+                temp = (SumoSeCue *)g_sumoOpponentSeCues + g_sumoSeCueIndex;
+                if (temp->anim == ((Actor *)&g_sumoOpponentActor)->animIndex && temp->frame == ((Actor *)&g_sumoOpponentActor)->frame) {
+                    Snd_PlaySeAtVolume(temp->seSlot, temp->seGroup, temp->seIndex, 0x1000);
+                    g_sumoSeCueIndex++;
                 }
             }
         } else {
-            D_8008EFE8 = 0;
+            g_sumoSeCueIndex = 0;
         }
     }
 }
 
-void func_800804A4(void) {
-    u8 *p;
+void Sumo_PushLoser(void) {
+    SumoFighter *p;
     s32 temp;
 
-    if (D_8008EF82 == 4) {
-        p = D_8008F018;
-        temp = (*(s16 *)(p + 4) - 0x28) / 2 + 0x28;
-        if (p[0x4C] == 0) {
-            *(s32 *)(p + 0x38) += (temp * 0x3C) / 40;
+    if (g_sumoBoutResult == 4) {
+        p = &g_sumoPlayerFighter;
+        temp = (p->size - 0x28) / 2 + 0x28;
+        if (p->facing == 0) {
+            p->x += (temp * 0x3C) / 40;
         } else {
-            *(s32 *)(p + 0x38) -= (temp * 0x3C) / 40;
+            p->x -= (temp * 0x3C) / 40;
         }
-    } else if (D_8008EF82 == 3) {
-        p = (u8 *)&D_8008F088;
-        temp = (*(s16 *)(p + 4) - 0x28) / 2 + 0x28;
-        if (p[0x4C] != 0) {
-            *(s32 *)(p + 0x38) += (temp * 0x3C) / 40;
+    } else if (g_sumoBoutResult == 3) {
+        p = &g_sumoOpponentFighter;
+        temp = (p->size - 0x28) / 2 + 0x28;
+        if (p->facing != 0) {
+            p->x += (temp * 0x3C) / 40;
         } else {
-            *(s32 *)(p + 0x38) -= (temp * 0x3C) / 40;
+            p->x -= (temp * 0x3C) / 40;
         }
     }
 }
 
-void func_80080590(void) {
-    if (D_8008F088.pad_06[0] == 0) {
-        *(s16 *)D_8008F088.pad_02 = -0x28;
-        D_8008F088.pad_06[0] = 1;
-        D_8008EFEC = 0;
+void Sumo_GrowInOpponent(void) {
+    if (g_sumoOpponentFighter.growState == 0) {
+        g_sumoOpponentFighter.drawSize = -0x28;
+        g_sumoOpponentFighter.growState = 1;
+        g_sumoGrowFrames = 0;
         return;
     }
-    if (D_8008F088.pad_06[0] == 1) {
-        if (D_8008EFEC < 0x1E) {
-            if (*(s16 *)D_8008F088.pad_02 < D_8008F088.unk_04) {
-                *(s16 *)D_8008F088.pad_02 = *(s16 *)D_8008F088.pad_02 + (D_8008F088.unk_04 + 0x28) / 30;
+    if (g_sumoOpponentFighter.growState == 1) {
+        if (g_sumoGrowFrames < 0x1E) {
+            if (g_sumoOpponentFighter.drawSize < g_sumoOpponentFighter.size) {
+                g_sumoOpponentFighter.drawSize = g_sumoOpponentFighter.drawSize + (g_sumoOpponentFighter.size + 0x28) / 30;
             } else {
-                *(s16 *)D_8008F088.pad_02 = D_8008F088.unk_04;
+                g_sumoOpponentFighter.drawSize = g_sumoOpponentFighter.size;
             }
-            D_8008EFEC++;
+            g_sumoGrowFrames++;
             return;
         }
-        D_8008F088.pad_06[0] = 2;
-        *(s16 *)D_8008F088.pad_02 = D_8008F088.unk_04;
+        g_sumoOpponentFighter.growState = 2;
+        g_sumoOpponentFighter.drawSize = g_sumoOpponentFighter.size;
     }
 }
 
-void func_80080658(void) {
-    D_8008F088_t *temp = &D_8008F088;
+void Sumo_ShrinkOutOpponent(void) {
+    SumoFighter *temp = &g_sumoOpponentFighter;
 
-    if (*(s16 *)temp->pad_02 == temp->unk_04) {
-        D_8008EFF0 = 0;
+    if (temp->drawSize == temp->size) {
+        g_sumoOpponentShrinkFrames = 0;
     }
-    if (D_8008EFF0 < 30) {
-        if (*(s16 *)temp->pad_02 >= -39) {
-            *(s16 *)temp->pad_02 = (s16)(*(s16 *)temp->pad_02 - 1) - (temp->unk_04 + 40) / 25;
+    if (g_sumoOpponentShrinkFrames < 30) {
+        if (temp->drawSize >= -39) {
+            temp->drawSize = (s16)(temp->drawSize - 1) - (temp->size + 40) / 25;
         } else {
-            *(s16 *)temp->pad_02 = -40;
+            temp->drawSize = -40;
         }
-        D_8008EFF0++;
+        g_sumoOpponentShrinkFrames++;
     } else {
-        *(s16 *)temp->pad_02 = -40;
+        temp->drawSize = -40;
     }
-    func_800804A4();
+    Sumo_PushLoser();
 }
 
-void func_8008070C(void) {
-    func_8008070C_t *temp;
+void Sumo_ShrinkOutPlayer(void) {
+    SumoFighter *temp;
 
-    temp = (func_8008070C_t *)D_8008F018;
-    if (temp->unk_02 == temp->unk_04) {
-        D_8008EFF4 = 0;
+    temp = (SumoFighter *)&g_sumoPlayerFighter;
+    if (temp->drawSize == temp->size) {
+        g_sumoPlayerShrinkFrames = 0;
     }
-    if (D_8008EFF4 < 30) {
-        if (temp->unk_02 >= -39) {
-            temp->unk_02 += -1 - (temp->unk_04 + 40) / 25;
+    if (g_sumoPlayerShrinkFrames < 30) {
+        if (temp->drawSize >= -39) {
+            temp->drawSize += -1 - (temp->size + 40) / 25;
         } else {
-            temp->unk_02 = -40;
+            temp->drawSize = -40;
         }
-        D_8008EFF4++;
+        g_sumoPlayerShrinkFrames++;
     } else {
-        temp->unk_02 = -40;
+        temp->drawSize = -40;
     }
-    func_800804A4();
+    Sumo_PushLoser();
 }
 
-void func_800807C0(void) {
-    if (D_80025940 == 0) {
-        if (D_8008F279 == 3) {
-            if (D_8008F226 == 0xC) {
-                func_8001CF94(2, 1, 2);
-                func_8001CF94(0, 5, 1);
+void Sumo_PlayLoserFallSe(void) {
+    if (g_bufferIndex == 0) {
+        if (g_sumoBoutOutcome == 3) {
+            if (g_sumoOpponentActorFrame == 0xC) {
+                Snd_PlaySe(2, 1, 2);
+                Snd_PlaySe(0, 5, 1);
             }
-        } else if (D_8008F279 == 4) {
-            if (D_8008F186 == 0xC) {
-                func_8001CF94(2, 1, 2);
-                func_8001CF94(0, 5, 1);
+        } else if (g_sumoBoutOutcome == 4) {
+            if (g_sumoPlayerActorFrame == 0xC) {
+                Snd_PlaySe(2, 1, 2);
+                Snd_PlaySe(0, 5, 1);
             }
         }
     }
 }
 
-s32 func_8008083C(void) {
-    if (D_8008F088.unk_00 == 0x1E && D_8008F088.unk_04 == 0x37) {
+s32 Sumo_IsOpponentKingRhino(void) {
+    if (g_sumoOpponentFighter.species == 0x1E && g_sumoOpponentFighter.size == 0x37) {
         return 1;
     }
     return 0;
 }
 
-s32 func_80080870(void) {
-    return D_8008F089 == 0xC;
+s32 Sumo_IsOpponentGiant(void) {
+    return g_sumoOpponentKind == 0xC;
 }
 
-void func_80080888(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
+void Sumo_DrawInsectScore(s16 row, s16 species, s16 stockIndex, s16 useCached) {
     s16 temp;
     s32 temp2;
 
-    D_8008F2AA = D_8008F2B8 = 0;
-    D_8008F2A8 = 0;
-    D_8008F2A6 = 0;
-    D_8008F2A4 = 0;
-    D_8008F2AE = 10;
-    D_8008F2AC = 10;
-    if (arg3 == 0) {
-        if (arg0 == 1) {
-            func_80080888_t *p;
+    g_sumoScoreBase = g_sumoScoreSize = 0;
+    g_sumoScoreBoostFactor = 0;
+    g_sumoScoreTenth = 0;
+    g_sumoScoreInt = 0;
+    g_sumoScoreMarkFactor = 10;
+    g_sumoScoreSizeFactor = 10;
+    if (useCached == 0) {
+        if (row == 1) {
+            InsectData *p;
             s32 a;
             s32 b;
             u16 x;
-            func_80080888_t *base;
+            InsectData *base;
             s32 i;
 
-            i = arg1;
-            base = D_800278F0;
-            p = (func_80080888_t *)(i * 10 + (s32)base);
-            a = p->unk_08;
-            x = D_8008F01A;
-            D_8008F2B0 = a;
-            b = p->unk_09;
-            D_8008F2B2 = b;
-            D_8008F2B8 = x;
+            i = species;
+            base = g_musiData;
+            p = (InsectData *)(i * 10 + (s32)base);
+            a = p->sizeMin;
+            x = g_sumoPlayerDrawSize;
+            g_sumoScoreMinSize = a;
+            b = p->sizeMax;
+            g_sumoScoreMaxSize = b;
+            g_sumoScoreSize = x;
             temp = ((s16)x - a) * 10;
-            D_8008F2B4 = temp;
-            D_8008F2B6 = b - a;
-            D_8008F2AC = temp / (b - a) + 5;
-            if (D_8003E09B == 1) {
-                D_8008F2AE = 15;
-            } else if (D_8003E09B == 2) {
-                D_8008F2AE = 12;
+            g_sumoScoreSizeOffset = temp;
+            g_sumoScoreSizeRange = b - a;
+            g_sumoScoreSizeFactor = temp / (b - a) + 5;
+            if (g_sumoPlayerInsect.mark == 1) {
+                g_sumoScoreMarkFactor = 15;
+            } else if (g_sumoPlayerInsect.mark == 2) {
+                g_sumoScoreMarkFactor = 12;
             }
-            if (D_8007A1F0[arg1] == 0) {
-                D_8008F2AA = D_8007A178[arg1];
+            if (g_insectIsSumoFighter[species] == 0) {
+                g_sumoScoreBase = g_insectScoreBase[species];
             } else {
-                temp2 = (D_8008F02F + D_8003E0A0) * 10 / D_8008F02F;
-                D_8008F2A8 = temp2;
+                temp2 = (g_sumoPlayerAttackChance + g_sumoPlayerInsect.sumoBoost) * 10 / g_sumoPlayerAttackChance;
+                g_sumoScoreBoostFactor = temp2;
                 if (temp2 < 10) {
-                    D_8008F2A8 = 10;
+                    g_sumoScoreBoostFactor = 10;
                 }
-                D_8008F2AA = D_8008F2A8 * D_8007A178[arg1] / 10;
+                g_sumoScoreBase = g_sumoScoreBoostFactor * g_insectScoreBase[species] / 10;
             }
-            temp = D_8008F2AA * D_8008F2AC / 10;
-            D_8008F2BA = temp;
-            temp = temp * D_8008F2AE / 10;
-            D_8008F2BA = temp;
+            temp = g_sumoScoreBase * g_sumoScoreSizeFactor / 10;
+            g_sumoScore = temp;
+            temp = temp * g_sumoScoreMarkFactor / 10;
+            g_sumoScore = temp;
             if (temp == 0) {
-                D_8008F2BA = 1;
+                g_sumoScore = 1;
             }
-            D_8008EF96 = D_8008F2BA;
-            D_8008F2A4 = D_8008F2BA / 10;
-            D_8008F2A6 = D_8008F2BA % 10;
+            g_sumoPlayerScore = g_sumoScore;
+            g_sumoScoreInt = g_sumoScore / 10;
+            g_sumoScoreTenth = g_sumoScore % 10;
         } else {
-            func_80080888_t *p;
-            D_8003DB38_t *q;
+            InsectData *p;
+            InsectRecord *q;
             s32 a;
             s32 b;
             s32 c;
-            func_80080888_t *base;
+            InsectData *base;
             s32 i;
-            D_8003DB38_t *t;
+            InsectRecord *t;
 
-            i = arg1;
-            base = D_800278F0;
-            p = (func_80080888_t *)(i * 10 + (s32)base);
-            a = p->unk_08;
-            D_8008F2B0 = a;
-            b = p->unk_09;
-            D_8008F2B2 = b;
-            t = D_8003DE18;
-            q = &t[arg2];
-            c = q->unk_01;
-            D_8008F2B8 = c;
-            D_8008F2B4 = temp = (c - a) * 10;
-            D_8008F2B6 = b - a;
-            D_8008F2AC = temp / (s16)(b - a) + 5;
-            if (((u8 *)q)[3] == 1) {
-                D_8008F2AE = 15;
-            } else if (((u8 *)q)[3] == 2) {
-                D_8008F2AE = 12;
+            i = species;
+            base = g_musiData;
+            p = (InsectData *)(i * 10 + (s32)base);
+            a = p->sizeMin;
+            g_sumoScoreMinSize = a;
+            b = p->sizeMax;
+            g_sumoScoreMaxSize = b;
+            t = g_sumoStock;
+            q = &t[stockIndex];
+            c = q->size;
+            g_sumoScoreSize = c;
+            g_sumoScoreSizeOffset = temp = (c - a) * 10;
+            g_sumoScoreSizeRange = b - a;
+            g_sumoScoreSizeFactor = temp / (s16)(b - a) + 5;
+            if (q->mark == 1) {
+                g_sumoScoreMarkFactor = 15;
+            } else if (q->mark == 2) {
+                g_sumoScoreMarkFactor = 12;
             }
-            temp = D_8007A178[arg1] * D_8008F2AC / 10;
-            D_8008F2BA = temp;
-            temp = temp * D_8008F2AE / 10;
-            D_8008F2BA = temp;
+            temp = g_insectScoreBase[species] * g_sumoScoreSizeFactor / 10;
+            g_sumoScore = temp;
+            temp = temp * g_sumoScoreMarkFactor / 10;
+            g_sumoScore = temp;
             if (temp == 0) {
-                D_8008F2BA = 1;
+                g_sumoScore = 1;
             }
-            D_8008EF98 = D_8008F2BA;
-            D_8008F2A4 = D_8008F2BA / 10;
-            D_8008F2A6 = D_8008F2BA % 10;
+            g_sumoStockScore = g_sumoScore;
+            g_sumoScoreInt = g_sumoScore / 10;
+            g_sumoScoreTenth = g_sumoScore % 10;
         }
-        switch (arg0) {
+        switch (row) {
         case 0:
-            func_800402D8(D_8008F2A4, 0xCD, 0x5E, 3, 1);
-            func_800402D8(D_8008F2A6, 0xE5, 0x5E, 1, 1);
+            Text_DrawNumber(g_sumoScoreInt, 0xCD, 0x5E, 3, 1);
+            Text_DrawNumber(g_sumoScoreTenth, 0xE5, 0x5E, 1, 1);
             break;
         case 1:
-            func_800402D8(D_8008F2A4, 0xCD, 0xC8, 3, 1);
-            func_800402D8(D_8008F2A6, 0xE5, 0xC8, 1, 1);
+            Text_DrawNumber(g_sumoScoreInt, 0xCD, 0xC8, 3, 1);
+            Text_DrawNumber(g_sumoScoreTenth, 0xE5, 0xC8, 1, 1);
             break;
         case 2:
-            func_800402D8(D_8008F2A4, 0xCD, 0x7D, 3, 1);
-            func_800402D8(D_8008F2A6, 0xE5, 0x7D, 1, 1);
+            Text_DrawNumber(g_sumoScoreInt, 0xCD, 0x7D, 3, 1);
+            Text_DrawNumber(g_sumoScoreTenth, 0xE5, 0x7D, 1, 1);
             break;
         }
     } else {
-        if (arg0 == 1) {
+        if (row == 1) {
             u16 y;
 
-            y = D_8008EF98;
-            D_8008F2BA = y;
-            D_8008F2A4 = (s16)y / 10;
-            D_8008F2A6 = (s16)y % 10;
+            y = g_sumoStockScore;
+            g_sumoScore = y;
+            g_sumoScoreInt = (s16)y / 10;
+            g_sumoScoreTenth = (s16)y % 10;
         } else {
             u16 y;
 
-            y = D_8008EF96;
-            D_8008F2BA = y;
-            D_8008F2A4 = (s16)y / 10;
-            D_8008F2A6 = (s16)y % 10;
+            y = g_sumoPlayerScore;
+            g_sumoScore = y;
+            g_sumoScoreInt = (s16)y / 10;
+            g_sumoScoreTenth = (s16)y % 10;
         }
-        switch (arg0) {
+        switch (row) {
         case 0:
-            func_800402D8(D_8008F2A4, 0xCD, 0x5E, 3, 1);
-            func_800402D8(D_8008F2A6, 0xE5, 0x5E, 1, 1);
+            Text_DrawNumber(g_sumoScoreInt, 0xCD, 0x5E, 3, 1);
+            Text_DrawNumber(g_sumoScoreTenth, 0xE5, 0x5E, 1, 1);
             break;
         case 1:
-            func_800402D8(D_8008F2A4, 0xCD, 0xC8, 3, 1);
-            func_800402D8(D_8008F2A6, 0xE5, 0xC8, 1, 1);
+            Text_DrawNumber(g_sumoScoreInt, 0xCD, 0xC8, 3, 1);
+            Text_DrawNumber(g_sumoScoreTenth, 0xE5, 0xC8, 1, 1);
             break;
         case 2:
-            func_800402D8(D_8008F2A4, 0xCD, 0x7D, 3, 1);
-            func_800402D8(D_8008F2A6, 0xE5, 0x7D, 1, 1);
+            Text_DrawNumber(g_sumoScoreInt, 0xCD, 0x7D, 3, 1);
+            Text_DrawNumber(g_sumoScoreTenth, 0xE5, 0x7D, 1, 1);
             break;
         }
     }
 }
 
-void func_80080ED4(void) {
-    if (D_8008F018[0x4E] != 0) {
-        if (D_8008F018[1] != 3 && D_8008F018[1] != 6) {
-            D_8008F018[0x23] = 0xD;
+void Sumo_UnusedSetRouseAnim(void) {
+    if (g_sumoPlayerFighter.rouseCount != 0) {
+        if (g_sumoPlayerFighter.kind != 3 && g_sumoPlayerFighter.kind != 6) {
+            g_sumoPlayerFighter.anim = 0xD;
         } else {
-            D_8008F03B = 0xC;
+            g_sumoPlayerAnim = 0xC;
         }
     } else {
-        D_8008F018[0x23] = 0;
+        g_sumoPlayerFighter.anim = 0;
     }
 }
 
-void func_80080F28(arg0, arg1)
-    func_80080F28_arg0_t *arg0;
-    s16 arg1;
+void Sumo_ResetFighter(fighter, side)
+    SumoFighter *fighter;
+    s16 side;
 {
     s16 temp[2];
 
     temp[0] = -0x400;
     temp[1] = 0x400;
-    arg0->unk_1F = 0;
-    arg0->unk_1D = 0;
-    arg0->unk_1E = 0;
-    arg0->unk_21 = 0;
-    arg0->unk_24 = 0;
-    arg0->unk_25 = 0;
-    arg0->unk_26 = 0;
-    arg0->unk_2C = -0x1E;
-    arg0->unk_27 = 0;
-    arg0->unk_23 = 0;
-    arg0->unk_10 = arg0->unk_11;
-    arg0->unk_18 = arg0->unk_08;
-    arg0->unk_1C = ((arg0->unk_10 + arg0->unk_12) >> 1) + (arg0->unk_12 >> 2);
-    arg0->unk_30 = temp[arg1];
-    arg0->unk_38 = 0x900;
-    arg0->unk_3C = 0x15;
-    arg0->unk_44 = D_8008F0F8[arg1];
-    arg0->unk_34 = 0;
-    arg0->unk_40 = 0;
-    arg0->unk_48 = D_8008F118[arg1];
-    arg0->unk_4C = arg1;
-    arg0->unk_4D = 0;
-    arg0->unk_4E = 0;
-    arg0->unk_4F = 0;
-    arg0->unk_50 = 0;
+    fighter->actTimer = 0;
+    fighter->inContact = 0;
+    fighter->action = 0;
+    fighter->unused21 = 0;
+    fighter->move = 0;
+    fighter->moveVariant = 0;
+    fighter->attacking = 0;
+    fighter->pitch = -0x1E;
+    fighter->kiaiUsed = 0;
+    fighter->anim = 0;
+    fighter->strength = fighter->strengthBase;
+    fighter->hp = fighter->hpMax;
+    fighter->unusedStrDef = ((fighter->strength + fighter->defense0) >> 1) + (fighter->defense0 >> 2);
+    fighter->yaw = temp[side];
+    fighter->x = 0x900;
+    fighter->y = 0x15;
+    fighter->bodyBox = g_sumoBodyBoxes[side];
+    fighter->roll = 0;
+    fighter->z = 0;
+    fighter->frontBox = g_sumoFrontBoxes[side];
+    fighter->facing = side;
+    fighter->swapped = 0;
+    fighter->rouseCount = 0;
+    fighter->rouseLevel = 0;
+    fighter->animHold = 0;
     do {
-        arg0->unk_51 = 0;
-        arg0->unk_52 = 0;
-        arg0->unk_53 = 0;
-        arg0->unk_54 = 0;
+        fighter->lastMoveHeld = 0;
+        fighter->lastMoveFrames = 0;
+        fighter->lastMove = 0;
+        fighter->sideSwap = 0;
     } while (0);
-    arg0->unk_58 = 0;
+    fighter->moveFrame = 0;
 }
 
-void func_80081018() {
+void Sumo_InitBout() {
     s16 temp;
     u8 *p;
-    s32 *q;
+    SumoFighter *q;
     s32 v;
 
-    D_8008F286 = 0;
-    D_8008F284 = 0;
-    D_8008F282 = 0;
-    D_8008F280 = 0;
-    D_8008F279 = 0;
-    D_8008F278 = 0;
-    D_8008F27A = 1;
-    D_8008F078[0] = 0;
-    D_8008F078[1] = 0;
-    D_8008F0E8[0] = 0;
-    D_8008F0E8[1] = 0;
-    D_8008F27C = 0x50;
-    D_8008F27E = 0;
-    D_8008F28A = 0;
-    p = (u8 *)&D_8003E098;
+    g_sumoGaugeCentreWidth = 0;
+    g_sumoGaugeSlide = 0;
+    g_sumoGaugeFillFrames = 0;
+    g_sumoUnused280 = 0;
+    g_sumoBoutOutcome = 0;
+    g_sumoGaugeState = 0;
+    g_sumoBoutFrames = 1;
+    g_sumoPlayerViewOffset[0] = 0;
+    g_sumoPlayerViewOffset[1] = 0;
+    g_sumoOpponentViewOffset[0] = 0;
+    g_sumoOpponentViewOffset[1] = 0;
+    g_sumoXaTimer = 0x50;
+    g_sumoXaReady = 0;
+    g_sumoClinchFrames = 0;
+    p = (u8 *)&g_sumoPlayerInsect;
     if (p[8] != 0) {
         v = p[8];
         temp = v / 10;
         if (temp != 0) {
-            q = (s32 *)D_8008F018;
-            q[2] = (s16)(q[3] + q[3] * temp / 100);
+            q = &g_sumoPlayerFighter;
+            q->hpMax = (s16)(q->hpBase + q->hpBase * temp / 100);
         }
     }
-    func_80080F28(D_8008F018, 0);
-    func_80080F28(&D_8008F088, 1);
-    if (D_8008F088.unk_01 == 0xC && D_8003DD19 == 0) {
-        D_8003DD19 = 1;
-        D_8003DB36 = *(s32 *)((u8 *)&D_8008F088 + 0x18) = *(s32 *)((u8 *)&D_8008F088 + 8);
-    } else if (D_8008F088.unk_01 != 0xC) {
-        *(s32 *)((u8 *)&D_8008F088 + 0x18) = *(s32 *)((u8 *)&D_8008F088 + 8);
+    Sumo_ResetFighter(&g_sumoPlayerFighter, 0);
+    Sumo_ResetFighter(&g_sumoOpponentFighter, 1);
+    if (g_sumoOpponentFighter.kind == 0xC && g_sumoGiantStaminaKept == 0) {
+        g_sumoGiantStaminaKept = 1;
+        g_sumoGiantStamina = g_sumoOpponentFighter.hp = g_sumoOpponentFighter.hpMax;
+    } else if (g_sumoOpponentFighter.kind != 0xC) {
+        g_sumoOpponentFighter.hp = g_sumoOpponentFighter.hpMax;
     } else {
-        *(s32 *)((u8 *)&D_8008F088 + 0x18) = (s16)D_8003DB36;
+        g_sumoOpponentFighter.hp = (s16)g_sumoGiantStamina;
     }
-    func_8008E290();
+    Sumo_ClearBoutVars();
 }
 
-void func_800811B0(void) {
-    if (D_8008F088.unk_01 == 0xC) {
-        D_8003DB36 = D_8008F088.unk_18;
+void Sumo_KeepGiantHp(void) {
+    if (g_sumoOpponentFighter.kind == 0xC) {
+        g_sumoGiantStamina = g_sumoOpponentFighter.hp;
     }
 }
 
-void func_800811DC(void) {
-    D_8008F018[0] = D_8003E098.unk_00;
-    func_80081358(D_8008F018);
-    *(s16 *)(D_8008F018 + 2) = D_8003E098.unk_01;
-    *(s16 *)(D_8008F018 + 4) = D_8003E098.unk_01;
-    func_80081300(D_8008F018);
+void Sumo_SetPlayerFighter(void) {
+    g_sumoPlayerFighter.species = g_sumoPlayerInsect.species;
+    Sumo_SetKindFromSpecies((SumoFighter *)&g_sumoPlayerFighter);
+    g_sumoPlayerFighter.drawSize = g_sumoPlayerInsect.size;
+    g_sumoPlayerFighter.size = g_sumoPlayerInsect.size;
+    Sumo_ScaleStatsBySize((SumoFighter *)&g_sumoPlayerFighter);
 }
 
-void func_80081238(u8 arg0, u8 arg1) {
+void Sumo_SetOpponentFighter(u8 tier, u8 index) {
     u8 temp;
 
-    switch (arg0) {
+    switch (tier) {
     case 0:
-        D_8008F088.unk_00 = D_8003DC28[arg1].unk_00;
-        temp = D_8003DC28[arg1].unk_01;
+        g_sumoOpponentFighter.species = g_sumoWeakTier[index].species;
+        temp = g_sumoWeakTier[index].size;
         break;
     case 1:
-        D_8008F088.unk_00 = D_8003DB38[arg1].unk_00;
-        temp = D_8003DB38[arg1].unk_01;
+        g_sumoOpponentFighter.species = g_sumoMiddleTier[index].species;
+        temp = g_sumoMiddleTier[index].size;
         break;
     case 2:
-        D_8008F088.unk_00 = D_8003DD20[arg1].unk_00;
-        temp = D_8003DD20[arg1].unk_01;
+        g_sumoOpponentFighter.species = g_sumoKingTier[index].species;
+        temp = g_sumoKingTier[index].size;
         break;
     }
-    func_80081358((func_80081358_t *)&D_8008F088);
-    *(s16 *)((u8 *)&D_8008F088 + 2) = temp;
-    D_8008F088.unk_04 = temp;
-    *((u8 *)&D_8008F088 + 6) = 0;
-    func_80081300((func_80081300_t *)&D_8008F088);
+    Sumo_SetKindFromSpecies((SumoFighter *)&g_sumoOpponentFighter);
+    g_sumoOpponentFighter.drawSize = temp;
+    g_sumoOpponentFighter.size = temp;
+    g_sumoOpponentFighter.growState = 0;
+    Sumo_ScaleStatsBySize((SumoFighter *)&g_sumoOpponentFighter);
 }
 
-void func_80081300(func_80081300_t *arg0) {
+void Sumo_ScaleStatsBySize(SumoFighter *fighter) {
     s32 temp;
     s32 temp2;
 
-    temp = arg0->unk_02 - D_80079EA4[arg0->unk_01];
+    temp = fighter->drawSize - g_sumoKindBaseSize[fighter->kind];
     if (temp < 0) {
         temp = -temp;
     }
-    temp2 = D_80079EA4[arg0->unk_01] - arg0->unk_02 > 0;
-    func_80081380(arg0, (s16)temp, temp2);
+    temp2 = g_sumoKindBaseSize[fighter->kind] - fighter->drawSize > 0;
+    Sumo_SetupStats(fighter, (s16)temp, temp2);
 }
 
-void func_80081358(func_80081358_t *arg0) {
-    if (arg0->unk_00 < 0x1F) {
-        arg0->unk_01 = arg0->unk_00 - 0x17;
+void Sumo_SetKindFromSpecies(SumoFighter *fighter) {
+    if (fighter->species < 0x1F) {
+        fighter->kind = fighter->species - 0x17;
     } else {
-        arg0->unk_01 = arg0->unk_00 - 0x30;
+        fighter->kind = fighter->species - 0x30;
     }
 }
 
-void func_80081380(func_80081380_t *arg0, s32 arg1, s32 arg2) {
+void Sumo_SetupStats(SumoFighter *fighter, s32 sizeDiff, s32 smaller) {
     s32 idx;
     s32 c0;
     s32 c1;
@@ -2308,66 +1512,66 @@ void func_80081380(func_80081380_t *arg0, s32 arg1, s32 arg2) {
     s32 c3;
     s32 c4;
 
-    idx = arg0->unk_01;
-    c0 = D_80079E3C[idx].unk_00;
-    c1 = D_80079E3C[idx].unk_02;
-    c2 = D_80079E3C[idx].unk_03;
-    c3 = D_80079E3C[idx].unk_04;
-    if ((s16)arg2 == 0) {
-        arg0->unk_08 = (s16)(c0 * 16) + (s16)((s16)(c0 * 16) / 100) * (s16)arg1;
-        arg0->unk_10 = ((s16)(c1 * 16) + (s16)((s16)(c1 * 16) / 100) * (s16)arg1) >> 4;
-        arg0->unk_12 = ((s16)(c2 * 16) + (s16)((s16)(c2 * 16) / 100) * (s16)arg1) >> 4;
-        arg0->unk_13 = ((s16)(c3 * 16) + (s16)((s16)(c3 * 16) / 100) * (s16)arg1) >> 4;
+    idx = fighter->kind;
+    c0 = g_sumoKindStats[idx].hp;
+    c1 = g_sumoKindStats[idx].strength;
+    c2 = g_sumoKindStats[idx].defense0;
+    c3 = g_sumoKindStats[idx].defense1;
+    if ((s16)smaller == 0) {
+        fighter->hpMax = (s16)(c0 * 16) + (s16)((s16)(c0 * 16) / 100) * (s16)sizeDiff;
+        fighter->strength = ((s16)(c1 * 16) + (s16)((s16)(c1 * 16) / 100) * (s16)sizeDiff) >> 4;
+        fighter->defense0 = ((s16)(c2 * 16) + (s16)((s16)(c2 * 16) / 100) * (s16)sizeDiff) >> 4;
+        fighter->defense1 = ((s16)(c3 * 16) + (s16)((s16)(c3 * 16) / 100) * (s16)sizeDiff) >> 4;
     } else {
-        arg0->unk_08 = (s16)(c0 * 16) - (s16)((s16)(c0 * 16) / 100) * (s16)arg1;
-        arg0->unk_10 = ((s16)(c1 * 16) - (s16)((s16)(c1 * 16) / 100) * (s16)arg1) >> 4;
-        arg0->unk_12 = ((s16)(c2 * 16) - (s16)((s16)(c2 * 16) / 100) * (s16)arg1) >> 4;
-        arg0->unk_13 = ((s16)(c3 * 16) - (s16)((s16)(c3 * 16) / 100) * (s16)arg1) >> 4;
+        fighter->hpMax = (s16)(c0 * 16) - (s16)((s16)(c0 * 16) / 100) * (s16)sizeDiff;
+        fighter->strength = ((s16)(c1 * 16) - (s16)((s16)(c1 * 16) / 100) * (s16)sizeDiff) >> 4;
+        fighter->defense0 = ((s16)(c2 * 16) - (s16)((s16)(c2 * 16) / 100) * (s16)sizeDiff) >> 4;
+        fighter->defense1 = ((s16)(c3 * 16) - (s16)((s16)(c3 * 16) / 100) * (s16)sizeDiff) >> 4;
     }
-    arg0->unk_14 = D_80079E3C[idx].unk_05;
-    arg0->unk_15 = D_80079E3C[idx].unk_06;
-    c4 = D_80079E3C[idx].unk_07;
-    arg0->unk_0C = arg0->unk_08;
-    arg0->unk_11 = arg0->unk_10;
-    arg0->unk_18 = arg0->unk_08;
-    arg0->unk_1F = 0;
-    arg0->unk_20 = 0;
-    arg0->unk_1D = 0;
-    arg0->unk_1E = 0;
-    arg0->unk_21 = 0;
-    arg0->unk_4E = 0;
-    arg0->unk_4F = 0;
-    arg0->unk_1C = ((arg0->unk_10 + arg0->unk_12) >> 1) + (arg0->unk_12 >> 2);
-    arg0->unk_17 = c4;
-    arg0->unk_16 = arg0->unk_15;
+    fighter->speed = g_sumoKindStats[idx].speed;
+    fighter->actCycle = g_sumoKindStats[idx].actCycle;
+    c4 = g_sumoKindStats[idx].attackChance;
+    fighter->hpBase = fighter->hpMax;
+    fighter->strengthBase = fighter->strength;
+    fighter->hp = fighter->hpMax;
+    fighter->actTimer = 0;
+    fighter->specialTimer = 0;
+    fighter->inContact = 0;
+    fighter->action = 0;
+    fighter->unused21 = 0;
+    fighter->rouseCount = 0;
+    fighter->rouseLevel = 0;
+    fighter->unusedStrDef = ((fighter->strength + fighter->defense0) >> 1) + (fighter->defense0 >> 2);
+    fighter->attackChance = c4;
+    fighter->specialCycle = fighter->actCycle;
 }
 
-void func_80081608(s16 arg0) {
-    D_8008F1B8_t *p;
-    M81 *m;
+void Sumo_SetupFighterModel(s16 side) {
+    SumoModelArgs *p;
+    Actor *m;
     s32 temp;
 
-    if (arg0 == 0) {
-        p = &D_8008F1B8;
-        m = &D_8008F138;
-        temp = D_8008F1CC;
+    if (side == 0) {
+        p = &g_sumoPlayerModelArgs;
+        m = &g_sumoPlayerActor;
+        temp = g_sumoPlayerModelFile;
     } else {
-        p = &D_8008F258;
-        m = &D_8008F1D8;
-        temp = (s32)D_8008F26C;
+        p = &g_sumoOpponentModelArgs;
+        m = &g_sumoOpponentActor;
+        temp = (s32)g_sumoOpponentModelFile;
     }
-    p->unk_00 = m;
-    p->unk_04 = D_800258C4;
-    p->unk_08 = 0x3F0;
-    p->unk_0A = arg0 * 128;
-    p->unk_0C = 0x230;
-    p->unk_0E = arg0 * 4 + 0xC6;
-    p->unk_10 = 0;
-    func_800150D4(temp, p);
+    p->actor = m;
+    p->vertexBuf = g_scratch2k;
+    p->x = 0x3F0;
+    p->y = side * 128;
+    p->clutX = 0x230;
+    p->clutY = side * 4 + 0xC6;
+    p->uvsDone = 0;
+    Model_Setup(temp, p);
 }
 
-void func_800816A8(void) {
-    u8 *p = (u8 *)&D_8003E098;
+void Sumo_ReturnFighterToCage(void) {
+    u8 *p = (u8 *)&g_sumoPlayerInsect;
     u8 temp0 = p[0];
     u8 temp1 = p[1];
     u8 temp2 = p[2];
@@ -2384,420 +1588,420 @@ void func_800816A8(void) {
     p[6] = 0;
     p[7] = 0;
     p[8] = 0;
-    D_80047C08.unk_00 = temp0;
-    D_80047C08.unk_01 = temp1;
-    D_80047C08.unk_02 = temp2;
-    D_80047C08.unk_05 = temp5;
-    D_80047C08.unk_06 = temp6;
-    D_80047C08.unk_07 = temp7;
-    D_80047C08.unk_08 = temp8;
-    func_8003EE84();
+    g_pendingCatch.species = temp0;
+    g_pendingCatch.size = temp1;
+    g_pendingCatch.tired = temp2;
+    g_pendingCatch.day = temp5;
+    g_pendingCatch.wins = temp6;
+    g_pendingCatch.losses = temp7;
+    g_pendingCatch.sumoBoost = temp8;
+    Cage_StoreCatch();
 }
 
-void func_80081730(void) {
+void Sumo_LoadPlayerModel(void) {
     u16 *temp;
-    u8 *temp2;
+    Actor *temp2;
 
-    func_800129E0(D_8008F018[0] + 0x36, D_8008F1CC);
-    func_800129E0(D_8008F018[1] + 0xD3, D_8008F270);
-    func_80081608(0);
-    temp = (u16 *)(D_8008F270 + *(s32 *)(D_8008F270 + 4));
-    temp2 = (u8 *)&D_8008F138;
-    *(u16 **)(temp2 + 0x40) = temp;
-    *(u16 *)(temp2 + 0x48) = *temp;
+    File_Load(g_sumoPlayerFighter.species + 0x36, g_sumoPlayerModelFile);
+    File_Load(g_sumoPlayerFighter.kind + 0xD3, g_sumoPlayerAnimFile);
+    Sumo_SetupFighterModel(0);
+    temp = (u16 *)(g_sumoPlayerAnimFile + *(s32 *)(g_sumoPlayerAnimFile + 4));
+    temp2 = &g_sumoPlayerActor;
+    temp2->animData = temp;
+    temp2->animCount = *temp;
 }
 
-void func_800817B8(void) {
+void Sumo_LoadOpponentModel(void) {
     u8 *temp;
-    M81 *temp2;
+    Actor *temp2;
 
-    func_800129E0(D_8008F088.unk_00 + 0x36, D_8008F26C);
-    func_800129E0(D_8008F088.unk_01 + 0xD3, D_8008F274);
-    func_80081608(1);
-    temp = D_8008F274 + *(s32 *)(D_8008F274 + 4);
-    temp2 = &D_8008F1D8;
-    *(u8 **)(temp2->pad_00 + 0x40) = temp;
-    *(u16 *)(temp2->pad_00 + 0x48) = *(u16 *)temp;
+    File_Load(g_sumoOpponentFighter.species + 0x36, g_sumoOpponentModelFile);
+    File_Load(g_sumoOpponentFighter.kind + 0xD3, g_sumoOpponentAnimFile);
+    Sumo_SetupFighterModel(1);
+    temp = g_sumoOpponentAnimFile + *(s32 *)(g_sumoOpponentAnimFile + 4);
+    temp2 = &g_sumoOpponentActor;
+    temp2->animData = (u16 *)temp;
+    temp2->animCount = *(u16 *)temp;
 }
 
-void func_80081840(void) {
-    func_800129E0(D_8008F018[0] + 0x36, D_8008F1CC);
-    func_80081608(0);
-    func_8001521C(&D_8008F138, func_80037524(D_8008F018[0]));
+void Sumo_LoadPlayerPoseModel(void) {
+    File_Load(g_sumoPlayerFighter.species + 0x36, g_sumoPlayerModelFile);
+    Sumo_SetupFighterModel(0);
+    Actor_StartAnim(&g_sumoPlayerActor, Insect_GetPose(g_sumoPlayerFighter.species));
 }
 
-void func_80081898(void) {
-    func_8007AE24();
-    D_8003DE14 = 1;
-    D_8003DF80 = D_8003DC28[0];
-    D_8003DC28[0].unk_00 = 0x3C;
-    D_8003DC28[0].unk_01 = 0x50;
-    D_8003DC28[0].pad_02[0] = 8;
-    D_8003DC28[0].pad_02[1] = 1;
-    D_8003DC28[0].pad_02[2] = 1;
-    D_8003DC28[0].pad_02[3] = 1;
-    D_8003DC28[0].unk_06 = 0xFF;
-    D_8003DC28[0].unk_07 = 0;
-    D_8008F088.unk_00 = 0x3C;
-    *(s16 *)D_8008F088.pad_02 = 0x50;
-    D_8008F088.unk_04 = 0x50;
-    D_8008F088.pad_06[0] = 0;
-    D_8008EF87 = 0;
-    func_80081358((func_80081358_t *)&D_8008F088);
-    func_80081300((func_80081300_t *)&D_8008F088);
-    func_800129E0(0x72, D_8008F26C);
-    func_80081608(1);
-    func_8001521C(&D_8008F1D8, 0);
+void Sumo_SetupGiant(void) {
+    Sumo_RotateTiers();
+    g_sumoGiantOut = 1;
+    g_sumoGiantSavedRecord = g_sumoWeakTier[0];
+    g_sumoWeakTier[0].species = 0x3C;
+    g_sumoWeakTier[0].size = 0x50;
+    g_sumoWeakTier[0].rankOrTired = 8;
+    g_sumoWeakTier[0].mark = 1;
+    g_sumoWeakTier[0].serial = 1;
+    g_sumoWeakTier[0].day = 1;
+    g_sumoWeakTier[0].wins = 0xFF;
+    g_sumoWeakTier[0].losses = 0;
+    g_sumoOpponentFighter.species = 0x3C;
+    g_sumoOpponentFighter.drawSize = 0x50;
+    g_sumoOpponentFighter.size = 0x50;
+    g_sumoOpponentFighter.growState = 0;
+    g_sumoOpponentIndex = 0;
+    Sumo_SetKindFromSpecies((SumoFighter *)&g_sumoOpponentFighter);
+    Sumo_ScaleStatsBySize((SumoFighter *)&g_sumoOpponentFighter);
+    File_Load(0x72, g_sumoOpponentModelFile);
+    Sumo_SetupFighterModel(1);
+    Actor_StartAnim(&g_sumoOpponentActor, 0);
 }
 
-void func_80081998(void) {
-    func_8001521C(&D_8008F138, 0);
-    func_8001521C(&D_8008F1D8, 0);
-    D_8008F1D8.unk_4E = 5;
+void Sumo_RestartAnims(void) {
+    Actor_StartAnim(&g_sumoPlayerActor, 0);
+    Actor_StartAnim(&g_sumoOpponentActor, 0);
+    g_sumoOpponentActor.frame = 5;
 }
 
-void func_800819E0(void) {
+void Sumo_AllocPlayerModel(void) {
     s32 temp;
     u16 *temp2;
-    u8 *temp3;
+    Actor *temp3;
 
-    temp = D_800258E0;
-    D_8008F1CC = temp;
-    func_800129E0(0x4D, temp);
-    temp += func_80012D64(0x87);
-    D_8008F270 = (u8 *)temp;
-    func_800129E0(0xD3, temp);
-    temp += func_80012D64(0xDF);
-    func_80081608(0);
-    temp3 = (u8 *)&D_8008F138;
-    temp2 = (u16 *)(D_8008F270 + *(s32 *)(D_8008F270 + 4));
-    *(u16 **)(temp3 + 0x40) = temp2;
-    *(u16 *)(temp3 + 0x48) = *temp2;
-    func_8001521C(temp3, 0);
-    temp = func_800159F8(temp3, temp);
-    func_80015DA4();
-    D_800258E0 = temp;
+    temp = g_modeBuffer;
+    g_sumoPlayerModelFile = temp;
+    File_Load(0x4D, temp);
+    temp += File_GetSize(0x87);
+    g_sumoPlayerAnimFile = (u8 *)temp;
+    File_Load(0xD3, temp);
+    temp += File_GetSize(0xDF);
+    Sumo_SetupFighterModel(0);
+    temp3 = &g_sumoPlayerActor;
+    temp2 = (u16 *)(g_sumoPlayerAnimFile + *(s32 *)(g_sumoPlayerAnimFile + 4));
+    temp3->animData = temp2;
+    temp3->animCount = *temp2;
+    Actor_StartAnim(temp3, 0);
+    temp = Actor_SetPoseBuffers(temp3, temp);
+    Camera_Reset();
+    g_modeBuffer = temp;
 }
 
-void func_80081AA8(void) {
+void Sumo_AllocOpponentModel(void) {
     s32 temp;
     u8 temp2;
     u8 *temp3;
     u8 *temp4;
-    M81 *temp5;
+    Actor *temp5;
 
-    temp = D_8008F088.unk_00;
+    temp = g_sumoOpponentFighter.species;
     if (temp != 0x63) {
-        temp2 = D_8008F088.unk_01;
+        temp2 = g_sumoOpponentFighter.kind;
     } else {
         temp = 0x17;
         temp2 = 0;
     }
-    temp3 = (u8 *)D_800258E0;
-    D_8008F26C = temp3;
-    func_800129E0((u8)temp + 0x36, temp3);
-    temp = func_80012D64(0xDF);
+    temp3 = (u8 *)g_modeBuffer;
+    g_sumoOpponentModelFile = temp3;
+    File_Load((u8)temp + 0x36, temp3);
+    temp = File_GetSize(0xDF);
     temp3 += temp;
-    D_8008F274 = temp3;
-    func_800129E0(temp2 + 0xD3, temp3);
-    temp3 += func_80012D64(0xDF);
-    func_80081608(1);
-    temp5 = &D_8008F1D8;
-    temp4 = D_8008F274 + *(s32 *)(D_8008F274 + 4);
-    *(u8 **)&temp5->pad_00[0x40] = temp4;
-    *(u16 *)&temp5->pad_00[0x48] = *(u16 *)temp4;
-    func_8001521C(temp5, 0);
-    temp3 = (u8 *)func_800159F8(temp5, temp3);
-    func_80015DA4();
-    temp5->unk_4E = 5;
-    D_800258E0 = (s32)temp3;
+    g_sumoOpponentAnimFile = temp3;
+    File_Load(temp2 + 0xD3, temp3);
+    temp3 += File_GetSize(0xDF);
+    Sumo_SetupFighterModel(1);
+    temp5 = &g_sumoOpponentActor;
+    temp4 = g_sumoOpponentAnimFile + *(s32 *)(g_sumoOpponentAnimFile + 4);
+    temp5->animData = (u16 *)temp4;
+    temp5->animCount = *(u16 *)temp4;
+    Actor_StartAnim(temp5, 0);
+    temp3 = (u8 *)Actor_SetPoseBuffers(temp5, temp3);
+    Camera_Reset();
+    temp5->frame = 5;
+    g_modeBuffer = (s32)temp3;
 }
 
-void func_80081BA4(void) {
-    D_8008F0E8[0] += 0x32;
-    D_8008F0E8[1] += 0x32;
+void Sumo_UnusedMoveOpponentView(void) {
+    g_sumoOpponentViewOffset[0] += 0x32;
+    g_sumoOpponentViewOffset[1] += 0x32;
 }
 
-void func_80081BC8(s16 arg0) {
+void Sumo_ScaleBySize(s16 size) {
     s32 temp;
     s16 temp2;
     s32 temp3;
 
-    if (arg0 == 0x28) {
+    if (size == 0x28) {
         temp = 0x28;
     } else {
-        temp = (arg0 - 0x28) / 2 + 0x28;
+        temp = (size - 0x28) / 2 + 0x28;
     }
     temp2 = ((s16)temp << 4) / 10;
     temp3 = (temp2 << 12) / 40;
-    D_8008F008.unk_00 = temp3;
-    D_8008F008.unk_04 = temp3;
-    D_8008F008.unk_08 = temp3;
-    func_80068280(&D_80026B80, &D_8008F008);
+    g_sumoScaleVector.vx = temp3;
+    g_sumoScaleVector.vy = temp3;
+    g_sumoScaleVector.vz = temp3;
+    ScaleMatrix(&g_camera, &g_sumoScaleVector);
 }
 
-void func_80081C64(s16 arg0) {
-    D_8008F008.unk_00 = (arg0 << 12) / 40;
-    D_8008F008.unk_04 = D_8008F008.unk_00;
-    D_8008F008.unk_08 = D_8008F008.unk_00;
-    func_80068280(&D_80026B80, &D_8008F008);
+void Sumo_ScaleModel(s16 scale) {
+    g_sumoScaleVector.vx = (scale << 12) / 40;
+    g_sumoScaleVector.vy = g_sumoScaleVector.vx;
+    g_sumoScaleVector.vz = g_sumoScaleVector.vx;
+    ScaleMatrix(&g_camera, &g_sumoScaleVector);
 }
 
-void func_80081CC0(s16 arg0, s16 arg1) {
+void Sumo_DrawPlayerModelAt(s16 offsetX, s16 offsetY) {
     u8 *temp;
 
-    temp = (u8 *)&D_80026B80;
+    temp = (u8 *)&g_camera;
     *(s32 *)(temp + 0x28) = -0x1F40;
     *(s16 *)(temp + 0x30) = 0x3A4;
     *(s16 *)(temp + 0x32) = -0x800;
     *(s32 *)(temp + 0x20) = 0;
     *(s32 *)(temp + 0x24) = 0;
     *(s16 *)(temp + 0x34) = 0;
-    *(s16 *)(temp + 0x3A) = arg0;
-    *(s16 *)(temp + 0x3C) = arg1;
+    *(s16 *)(temp + 0x3A) = offsetX;
+    *(s16 *)(temp + 0x3C) = offsetY;
     *(s16 *)(temp + 0x38) = 0x400;
-    func_80015A24();
-    func_80081C64(0x1E);
-    D_800258F0 = func_80015DE4(&D_8008F138, D_800258F0);
-    func_80015900(&D_8008F138);
+    Camera_BuildMatrix();
+    Sumo_ScaleModel(0x1E);
+    g_primNext = Model_Draw(&g_sumoPlayerActor, g_primNext);
+    Model_StepAnim(&g_sumoPlayerActor);
 }
 
-void func_80081D50(s32 arg0) {
+void Sumo_DrawPlayerFighter(s32 offsetX) {
     u8 *temp;
     u8 *temp2;
     s32 temp3;
     s32 temp4;
-    u8 *temp5;
-    u8 *temp7;
+    SumoFighter *temp5;
+    SumoFighter *temp7;
 
-    temp5 = D_8008F018;
-    temp3 = *(s32 *)(temp5 + 0x38) / 8 + D_8008F078[0];
-    if (temp5[0x4C] == 0) {
-        temp4 = *(s32 *)(temp5 + 0x30);
+    temp5 = &g_sumoPlayerFighter;
+    temp3 = temp5->x / 8 + g_sumoPlayerViewOffset[0];
+    if (temp5->facing == 0) {
+        temp4 = temp5->yaw;
     } else {
-        temp4 = -*(s32 *)(temp5 + 0x30);
+        temp4 = -temp5->yaw;
     }
-    temp2 = (u8 *)&D_80026B80;
+    temp2 = (u8 *)&g_camera;
     *(s16 *)(temp2 + 0x32) = temp4;
-    *(s16 *)(temp2 + 0x3A) = arg0 + 0x1CC;
+    *(s16 *)(temp2 + 0x3A) = offsetX + 0x1CC;
     *(s16 *)(temp2 + 0x3C) = 0x78;
     *(s16 *)(temp2 + 0x38) = 0x400;
     *(s32 *)(temp2 + 0x20) = temp3;
-    temp = D_8008F018;
-    *(s32 *)(temp2 + 0x24) = D_8008F07C + 0x80 + *(s32 *)(temp + 0x3C);
+    temp = (u8 *)&g_sumoPlayerFighter;
+    *(s32 *)(temp2 + 0x24) = g_sumoPlayerViewOffsetY + 0x80 + *(s32 *)(temp + 0x3C);
     *(s32 *)(temp2 + 0x28) = *(s32 *)(temp + 0x40) - 0x1F40;
     *(s16 *)(temp2 + 0x30) = *(u16 *)(temp + 0x2C) + 0x340;
     *(s16 *)(temp2 + 0x34) = *(u16 *)(temp + 0x34);
-    func_80015A24();
-    func_80081BC8(*(s16 *)(temp + 2));
-    D_800258F0 = func_80015DE4(&D_8008F138, D_800258F0);
-    if (D_80025940 == 0) {
+    Camera_BuildMatrix();
+    Sumo_ScaleBySize(*(s16 *)(temp + 2));
+    g_primNext = Model_Draw(&g_sumoPlayerActor, g_primNext);
+    if (g_bufferIndex == 0) {
         if (temp[0x26] == 1) {
-            if (D_8008EFF8 < 5) {
-                D_8008EFF8++;
+            if (g_sumoPlayerAttackHold < 5) {
+                g_sumoPlayerAttackHold++;
                 return;
             }
         }
-        temp7 = D_8008F018;
-        if (temp7[0x50] == 0) {
-            func_80015900(&D_8008F138);
+        temp7 = &g_sumoPlayerFighter;
+        if (temp7->animHold == 0) {
+            Model_StepAnim(&g_sumoPlayerActor);
         }
-        if (temp7[0x26] == 0) {
-            D_8008EFF8 = 0;
+        if (temp7->attacking == 0) {
+            g_sumoPlayerAttackHold = 0;
         }
     }
 }
 
-void func_80081ECC(s32 arg0) {
+void Sumo_DrawOpponentFighter(s32 offsetX) {
     u8 *temp;
     u8 *temp2;
     s32 temp3;
     s32 temp4;
-    u8 *temp5;
+    SumoFighter *temp5;
     s32 temp6;
-    u8 *temp7;
+    SumoFighter *temp7;
 
-    func_80080590();
-    temp5 = (u8 *)&D_8008F088;
-    temp3 = -*(s32 *)(temp5 + 0x38) / 8;
-    temp3 += D_8008F0E8[0];
-    if (temp5[0x4C] == 0) {
-        temp4 = -*(s32 *)(temp5 + 0x30);
+    Sumo_GrowInOpponent();
+    temp5 = &g_sumoOpponentFighter;
+    temp3 = -temp5->x / 8;
+    temp3 += g_sumoOpponentViewOffset[0];
+    if (temp5->facing == 0) {
+        temp4 = -temp5->yaw;
     } else {
-        temp4 = *(s32 *)(temp5 + 0x30);
+        temp4 = temp5->yaw;
     }
-    temp2 = (u8 *)&D_80026B80;
+    temp2 = (u8 *)&g_camera;
     *(s16 *)(temp2 + 0x32) = temp4;
-    *(s16 *)(temp2 + 0x3A) = arg0 + 0x1CC;
+    *(s16 *)(temp2 + 0x3A) = offsetX + 0x1CC;
     *(s16 *)(temp2 + 0x3C) = 0x78;
     *(s16 *)(temp2 + 0x38) = 0x400;
     *(s32 *)(temp2 + 0x20) = temp3;
-    temp = (u8 *)&D_8008F088;
-    *(s32 *)(temp2 + 0x24) = D_8008F0EC + 0x80 + *(s32 *)(temp + 0x3C);
+    temp = (u8 *)&g_sumoOpponentFighter;
+    *(s32 *)(temp2 + 0x24) = g_sumoOpponentViewOffsetY + 0x80 + *(s32 *)(temp + 0x3C);
     *(s32 *)(temp2 + 0x28) = *(s32 *)(temp + 0x40) - 0x1F40;
     *(s16 *)(temp2 + 0x30) = *(u16 *)(temp + 0x2C) + 0x340;
     *(s16 *)(temp2 + 0x34) = *(u16 *)(temp + 0x34);
-    func_80015A24();
-    func_80081BC8(*(s16 *)(temp + 2));
-    D_800258F0 = func_80015DE4(&D_8008F1D8, D_800258F0);
-    if (D_80025940 == 0) {
+    Camera_BuildMatrix();
+    Sumo_ScaleBySize(*(s16 *)(temp + 2));
+    g_primNext = Model_Draw(&g_sumoOpponentActor, g_primNext);
+    if (g_bufferIndex == 0) {
         if (temp[0x26] == 1) {
-            if (D_8008EFFC.unk_00 < 5) {
-                D_8008EFFC.unk_00++;
+            if (g_sumoOpponentAttackHold.frames < 5) {
+                g_sumoOpponentAttackHold.frames++;
                 return;
             }
         }
-        temp7 = (u8 *)&D_8008F088;
-        if (temp7[0x50] == 0) {
-            func_80015900(&D_8008F1D8);
+        temp7 = &g_sumoOpponentFighter;
+        if (temp7->animHold == 0) {
+            Model_StepAnim(&g_sumoOpponentActor);
         }
-        if (temp7[0x26] == 0) {
-            D_8008EFFC.unk_00 = 0;
+        if (temp7->attacking == 0) {
+            g_sumoOpponentAttackHold.frames = 0;
         }
     }
 }
 
-void func_80082048(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
-    func_80082048_t *p;
+void Sumo_UnusedDrawBox(s16 x0, s16 y0, s16 x1, s16 y1, s16 green) {
+    TilePrim *p;
     s32 temp;
 
-    p = (func_80082048_t *)D_800258F0;
-    D_800258F0 = (s32)(p + 1);
-    temp = (s32)(D_8002593C + 0x7F88);
-    p->unk_03 = 3;
-    p->unk_07 = 0x60;
-    if (arg4 == 0) {
-        p->unk_04 = 0x80;
-        p->unk_05 = 0;
-        p->unk_06 = 0;
+    p = (TilePrim *)g_primNext;
+    g_primNext = (s32)(p + 1);
+    temp = (s32)(g_ot + 0x7F88);
+    p->len = 3;
+    p->code = 0x60;
+    if (green == 0) {
+        p->r0 = 0x80;
+        p->g0 = 0;
+        p->b0 = 0;
     } else {
-        p->unk_04 = 0;
-        p->unk_05 = 0x80;
-        p->unk_06 = 0;
+        p->r0 = 0;
+        p->g0 = 0x80;
+        p->b0 = 0;
     }
-    p->unk_08 = arg0;
-    p->unk_0A = arg1;
-    p->unk_0C = arg2 - arg0;
-    p->unk_0E = arg3 - arg1;
-    func_800560FC(temp, p);
+    p->x0 = x0;
+    p->y0 = y0;
+    p->w = x1 - x0;
+    p->h = y1 - y0;
+    AddPrim(temp, p);
 }
 
-void func_800820DC(void) {
-    u16 sp10[2];
-    u16 sp18[2];
-    s16 sp20[2];
+void Sumo_UpdateHitBoxes(void) {
+    u16 boxX[2];
+    u16 boxY[2];
+    s16 facing[2];
     s16 i;
     s16 temp;
     s32 ret;
 
-    sp10[0] = ((Struct_800820DC *)&D_8008F138)->unk_20 + D_8007A260[D_8008F018[1]][D_8008F018[0x4C]];
-    sp18[0] = ((Struct_800820DC *)&D_8008F138)->unk_22;
-    sp10[1] = ((Struct_800820DC *)&D_8008F1D8)->unk_20 + D_8007A260[D_8008F088.unk_01][((func_80082D48_t *)&D_8008F088)->unk_4C];
-    sp18[1] = ((Struct_800820DC *)&D_8008F1D8)->unk_22;
-    ((Struct_800820DC *)&D_8008F138)->unk_08 = D_8007A22C[D_8008F018[1]];
-    ((Struct_800820DC *)&D_8008F1D8)->unk_08 = D_8007A22C[D_8008F088.unk_01];
-    sp20[0] = D_8008F018[0x4C];
-    sp20[1] = ((func_80082D48_t *)&D_8008F088)->unk_4C;
+    boxX[0] = ((Actor *)&g_sumoPlayerActor)->screenX + g_sumoKindBoxX[g_sumoPlayerFighter.kind][g_sumoPlayerFighter.facing];
+    boxY[0] = ((Actor *)&g_sumoPlayerActor)->screenY;
+    boxX[1] = ((Actor *)&g_sumoOpponentActor)->screenX + g_sumoKindBoxX[g_sumoOpponentFighter.kind][((SumoCheckContactFighter *)&g_sumoOpponentFighter)->facing];
+    boxY[1] = ((Actor *)&g_sumoOpponentActor)->screenY;
+    ((Actor *)&g_sumoPlayerActor)->z = g_sumoKindDepth[g_sumoPlayerFighter.kind];
+    ((Actor *)&g_sumoOpponentActor)->z = g_sumoKindDepth[g_sumoOpponentFighter.kind];
+    facing[0] = g_sumoPlayerFighter.facing;
+    facing[1] = ((SumoCheckContactFighter *)&g_sumoOpponentFighter)->facing;
 
     for (i = 0; i < 2; i++) {
         if (i == 0) {
-            if (D_8003E098.unk_01 == 40) {
+            if (g_sumoPlayerInsect.size == 40) {
                 temp = 40;
             } else {
-                temp = (D_8003E098.unk_01 - 40) / 2 + 40;
+                temp = (g_sumoPlayerInsect.size - 40) / 2 + 40;
             }
         } else {
-            if (((Struct_800820DC_2 *)&D_8008F088)->unk_02 == 40) {
+            if (((SumoFighter *)&g_sumoOpponentFighter)->drawSize == 40) {
                 temp = 40;
             } else {
-                temp = (((Struct_800820DC_2 *)&D_8008F088)->unk_02 - 40) / 2 + 40;
+                temp = (((SumoFighter *)&g_sumoOpponentFighter)->drawSize - 40) / 2 + 40;
             }
         }
-        if (i == 0 || D_8008F088.unk_01 != 12) {
-            D_8008F0F8[i][0] = sp10[i] + D_8007A248[0] * temp / 40;
-            D_8008F0F8[i][1] = sp10[i] + D_8007A248[1] * temp / 40;
-            D_8008F0F8[i][2] = sp10[i] + D_8007A248[2] * temp / 40;
-            D_8008F0F8[i][3] = sp10[i] + D_8007A248[3] * temp / 40;
+        if (i == 0 || g_sumoOpponentFighter.kind != 12) {
+            g_sumoBodyBoxes[i][0] = boxX[i] + g_sumoBodyBoxX[0] * temp / 40;
+            g_sumoBodyBoxes[i][1] = boxX[i] + g_sumoBodyBoxX[1] * temp / 40;
+            g_sumoBodyBoxes[i][2] = boxX[i] + g_sumoBodyBoxX[2] * temp / 40;
+            g_sumoBodyBoxes[i][3] = boxX[i] + g_sumoBodyBoxX[3] * temp / 40;
         } else {
-            D_8008F0F8[i][0] = sp10[i] + D_8007A258[0] * temp / 40;
-            D_8008F0F8[i][1] = sp10[i] + D_8007A258[1] * temp / 40;
-            D_8008F0F8[i][2] = sp10[i] + D_8007A258[2] * temp / 40;
-            D_8008F0F8[i][3] = sp10[i] + D_8007A258[3] * temp / 40;
+            g_sumoBodyBoxes[i][0] = boxX[i] + g_sumoGiantBoxX[0] * temp / 40;
+            g_sumoBodyBoxes[i][1] = boxX[i] + g_sumoGiantBoxX[1] * temp / 40;
+            g_sumoBodyBoxes[i][2] = boxX[i] + g_sumoGiantBoxX[2] * temp / 40;
+            g_sumoBodyBoxes[i][3] = boxX[i] + g_sumoGiantBoxX[3] * temp / 40;
         }
-        if (sp20[i] == 0) {
-            if (i == 0 || D_8008F088.unk_01 != 12) {
-                D_8008F118[i][0] = sp10[i] + (D_8007A250[0] + 14) * temp / 40;
-                D_8008F118[i][1] = sp10[i] + (D_8007A250[1] + 14) * temp / 40;
-                D_8008F118[i][2] = sp10[i] + (D_8007A250[2] + 14) * temp / 40;
-                D_8008F118[i][3] = sp10[i] + (D_8007A250[3] + 14) * temp / 40;
+        if (facing[i] == 0) {
+            if (i == 0 || g_sumoOpponentFighter.kind != 12) {
+                g_sumoFrontBoxes[i][0] = boxX[i] + (g_sumoFrontBoxX[0] + 14) * temp / 40;
+                g_sumoFrontBoxes[i][1] = boxX[i] + (g_sumoFrontBoxX[1] + 14) * temp / 40;
+                g_sumoFrontBoxes[i][2] = boxX[i] + (g_sumoFrontBoxX[2] + 14) * temp / 40;
+                g_sumoFrontBoxes[i][3] = boxX[i] + (g_sumoFrontBoxX[3] + 14) * temp / 40;
             } else {
-                D_8008F118[i][0] = sp10[i] + (D_8007A258[0] + 14) * temp / 40;
-                D_8008F118[i][1] = sp10[i] + (D_8007A258[1] + 14) * temp / 40;
-                D_8008F118[i][2] = sp10[i] + (D_8007A258[2] + 14) * temp / 40;
-                D_8008F118[i][3] = sp10[i] + (D_8007A258[3] + 14) * temp / 40;
+                g_sumoFrontBoxes[i][0] = boxX[i] + (g_sumoGiantBoxX[0] + 14) * temp / 40;
+                g_sumoFrontBoxes[i][1] = boxX[i] + (g_sumoGiantBoxX[1] + 14) * temp / 40;
+                g_sumoFrontBoxes[i][2] = boxX[i] + (g_sumoGiantBoxX[2] + 14) * temp / 40;
+                g_sumoFrontBoxes[i][3] = boxX[i] + (g_sumoGiantBoxX[3] + 14) * temp / 40;
             }
         } else {
-            if (i == 0 || D_8008F088.unk_01 != 12) {
-                D_8008F118[i][0] = sp10[i] + (D_8007A250[0] - 14) * temp / 40;
-                D_8008F118[i][1] = sp10[i] + (D_8007A250[1] - 14) * temp / 40;
-                D_8008F118[i][2] = sp10[i] + (D_8007A250[2] - 14) * temp / 40;
-                D_8008F118[i][3] = sp10[i] + (D_8007A250[3] - 14) * temp / 40;
+            if (i == 0 || g_sumoOpponentFighter.kind != 12) {
+                g_sumoFrontBoxes[i][0] = boxX[i] + (g_sumoFrontBoxX[0] - 14) * temp / 40;
+                g_sumoFrontBoxes[i][1] = boxX[i] + (g_sumoFrontBoxX[1] - 14) * temp / 40;
+                g_sumoFrontBoxes[i][2] = boxX[i] + (g_sumoFrontBoxX[2] - 14) * temp / 40;
+                g_sumoFrontBoxes[i][3] = boxX[i] + (g_sumoFrontBoxX[3] - 14) * temp / 40;
             } else {
-                D_8008F118[i][0] = sp10[i] + (D_8007A258[0] - 14) * temp / 40;
-                D_8008F118[i][1] = sp10[i] + (D_8007A258[1] - 14) * temp / 40;
-                D_8008F118[i][2] = sp10[i] + (D_8007A258[2] - 14) * temp / 40;
-                D_8008F118[i][3] = sp10[i] + (D_8007A258[3] - 14) * temp / 40;
+                g_sumoFrontBoxes[i][0] = boxX[i] + (g_sumoGiantBoxX[0] - 14) * temp / 40;
+                g_sumoFrontBoxes[i][1] = boxX[i] + (g_sumoGiantBoxX[1] - 14) * temp / 40;
+                g_sumoFrontBoxes[i][2] = boxX[i] + (g_sumoGiantBoxX[2] - 14) * temp / 40;
+                g_sumoFrontBoxes[i][3] = boxX[i] + (g_sumoGiantBoxX[3] - 14) * temp / 40;
             }
         }
-        D_8008F0F8[i][4] = D_8008F118[i][4] = sp18[i] + D_8007A294[0];
-        D_8008F0F8[i][5] = D_8008F118[i][5] = sp18[i] + D_8007A294[1];
-        D_8008F0F8[i][6] = D_8008F118[i][6] = sp18[i] + D_8007A294[2];
-        D_8008F0F8[i][7] = D_8008F118[i][7] = sp18[i] + D_8007A294[3];
+        g_sumoBodyBoxes[i][4] = g_sumoFrontBoxes[i][4] = boxY[i] + g_sumoBoxY[0];
+        g_sumoBodyBoxes[i][5] = g_sumoFrontBoxes[i][5] = boxY[i] + g_sumoBoxY[1];
+        g_sumoBodyBoxes[i][6] = g_sumoFrontBoxes[i][6] = boxY[i] + g_sumoBoxY[2];
+        g_sumoBodyBoxes[i][7] = g_sumoFrontBoxes[i][7] = boxY[i] + g_sumoBoxY[3];
     }
-    ret = func_80082D48((func_80082D48_t *)D_8008F018, (func_80082D48_t *)&D_8008F088);
-    D_8008F088.pad_1A[3] = ret;
-    D_8008F018[0x1D] = ret;
+    ret = Sumo_CheckContact((SumoCheckContactFighter *)&g_sumoPlayerFighter, (SumoCheckContactFighter *)&g_sumoOpponentFighter);
+    g_sumoOpponentFighter.inContact = ret;
+    g_sumoPlayerFighter.inContact = ret;
 }
 
-void func_800828C0(void) {
+void Sumo_DrawHpGauges(void) {
     s16 s0 = 0;
     s16 t0 = s0;
     s16 a;
     s16 b;
     s16 s2;
     u8 *s1;
-    func_800828C0_spr_t *p;
+    SumoGaugeQuad *p;
 
-    switch (D_8008F278) {
+    switch (g_sumoGaugeState) {
     case 0:
-        if (D_8008F284 >= 160) {
-            D_8008F278 = 1;
+        if (g_sumoGaugeSlide >= 160) {
+            g_sumoGaugeState = 1;
         } else {
-            D_8008F284 += 5;
+            g_sumoGaugeSlide += 5;
         }
         break;
     case 1:
-        if (D_8008F284 >= 141) {
-            D_8008F284--;
-            D_8008F286 += 2;
+        if (g_sumoGaugeSlide >= 141) {
+            g_sumoGaugeSlide--;
+            g_sumoGaugeCentreWidth += 2;
         } else {
-            D_8008F278 = 2;
+            g_sumoGaugeState = 2;
         }
         break;
     case 2:
-        a = ((func_800828C0_t *)D_8008F018)->unk_18 / (((func_800828C0_t *)D_8008F018)->unk_08 / 100);
-        b = ((func_800828C0_t *)&D_8008F088)->unk_18 / (((func_800828C0_t *)&D_8008F088)->unk_08 / 100);
-        if (D_8008F282 < 60) {
-            t0 = s0 = D_8008F282 * 15 / 10;
+        a = ((SumoFighter *)&g_sumoPlayerFighter)->hp / (((SumoFighter *)&g_sumoPlayerFighter)->hpMax / 100);
+        b = ((SumoFighter *)&g_sumoOpponentFighter)->hp / (((SumoFighter *)&g_sumoOpponentFighter)->hpMax / 100);
+        if (g_sumoGaugeFillFrames < 60) {
+            t0 = s0 = g_sumoGaugeFillFrames * 15 / 10;
             if (a < t0) {
                 t0 = a;
             }
             if (b < s0) {
                 s0 = b;
             }
-            D_8008F282++;
+            g_sumoGaugeFillFrames++;
         } else {
-            D_8008F278 = 3;
+            g_sumoGaugeState = 3;
             s0 = 0x60;
             t0 = s0;
             if (a < 0x60) {
@@ -2809,8 +2013,8 @@ void func_800828C0(void) {
         }
         break;
     case 3:
-        a = ((func_800828C0_t *)D_8008F018)->unk_18 / (((func_800828C0_t *)D_8008F018)->unk_08 / 100);
-        b = ((func_800828C0_t *)&D_8008F088)->unk_18 / (((func_800828C0_t *)&D_8008F088)->unk_08 / 100);
+        a = ((SumoFighter *)&g_sumoPlayerFighter)->hp / (((SumoFighter *)&g_sumoPlayerFighter)->hpMax / 100);
+        b = ((SumoFighter *)&g_sumoOpponentFighter)->hp / (((SumoFighter *)&g_sumoOpponentFighter)->hpMax / 100);
         t0 = a;
         s0 = b;
         if (a > 0x60) {
@@ -2825,76 +2029,76 @@ void func_800828C0(void) {
         if (s0 < 0) {
             s0 = 0;
         }
-        if (D_8008F279 != 0 && D_8008F284 > 0) {
-            D_8008F284 -= 4;
+        if (g_sumoBoutOutcome != 0 && g_sumoGaugeSlide > 0) {
+            g_sumoGaugeSlide -= 4;
         }
         break;
     }
-    s2 = 0x8C - D_8008F284;
-    s1 = D_8002593C + 0x12A0;
-    if (D_8008F278 >= 2) {
-        p = &D_80079DB0;
-        p->unk_02 = 0x88 - s2 - t0;
-        p->unk_06 = -0x50 - t0;
-        p->unk_08 = t0;
-        p->unk_0C = t0;
-        func_80036BEC(s1, p, 0, 0);
-        p = &D_80079DCC;
-        p->unk_08 = s0;
-        p->unk_0C = s0;
-        func_80036BEC(s1, p, s2, 0);
+    s2 = 0x8C - g_sumoGaugeSlide;
+    s1 = g_ot + 0x12A0;
+    if (g_sumoGaugeState >= 2) {
+        p = &g_sumoPlayerHpFill;
+        p->x = 0x88 - s2 - t0;
+        p->u = -0x50 - t0;
+        p->w = t0;
+        p->texW = t0;
+        Sprite_DrawQuad(s1, p, 0, 0);
+        p = &g_sumoOpponentHpFill;
+        p->w = s0;
+        p->texW = s0;
+        Sprite_DrawQuad(s1, p, s2, 0);
     }
-    if (D_8008F278 != 0 && D_8008F279 == 0) {
-        p = &D_80079DE8;
-        p->unk_02 = 0x88 - s2;
-        p->unk_08 = D_8008F286;
-        func_80036BEC(s1, p, 0, 0);
+    if (g_sumoGaugeState != 0 && g_sumoBoutOutcome == 0) {
+        p = &g_sumoGaugeCentre;
+        p->x = 0x88 - s2;
+        p->w = g_sumoGaugeCentreWidth;
+        Sprite_DrawQuad(s1, p, 0, 0);
     }
-    p = &D_80079E04;
-    p->unk_02 = 0x28 - s2;
-    func_80036BEC(s1, p, 0, 0);
-    func_80036BEC(s1, &D_80079E20, s2, 0);
+    p = &g_sumoPlayerGaugeFrame;
+    p->x = 0x28 - s2;
+    Sprite_DrawQuad(s1, p, 0, 0);
+    Sprite_DrawQuad(s1, &g_sumoOpponentGaugeFrame, s2, 0);
 }
 
-s32 func_80082D48(func_80082D48_t *arg0, func_80082D48_t *arg1) {
-    func_80082D48_pair_t sp0 = { { arg0->unk_48->unk_02, arg1->unk_48->unk_02 } };
-    func_80082D48_pair_t sp8 = { { arg1->unk_48->unk_00, arg0->unk_48->unk_00 } };
+s32 Sumo_CheckContact(SumoCheckContactFighter *fighter, SumoCheckContactFighter *other) {
+    SumoEdgePair rightEdges = { { fighter->frontBox->x1, other->frontBox->x1 } };
+    SumoEdgePair leftEdges = { { other->frontBox->x0, fighter->frontBox->x0 } };
     s32 temp;
 
-    temp = arg0->unk_4C;
-    if (sp0.unk_00[temp] > sp8.unk_00[temp]) {
-        if (D_8008F27A >= 6 && arg0->unk_1D + arg1->unk_1D != 2 && arg0->unk_1E < 8 && arg1->unk_1E < 8) {
-            arg0->unk_1E = 4;
-            arg1->unk_1E = 4;
+    temp = fighter->facing;
+    if (rightEdges.v[temp] > leftEdges.v[temp]) {
+        if (g_sumoBoutFrames >= 6 && fighter->inContact + other->inContact != 2 && fighter->action < 8 && other->action < 8) {
+            fighter->action = 4;
+            other->action = 4;
         }
         return 1;
     }
     return 0;
 }
 
-void func_80082E64(void) {
+void Sumo_UpdateAnims(void) {
     s16 i;
-    func_80082E64_t *p;
-    func_80082E64_t *q;
+    SumoFighter *p;
+    SumoFighter *q;
 
     for (i = 0; i < 2; i++) {
         if (i == 0) {
-            p = (func_80082E64_t *)D_8008F018;
+            p = (SumoFighter *)&g_sumoPlayerFighter;
         } else {
-            p = (func_80082E64_t *)&D_8008F088;
+            p = (SumoFighter *)&g_sumoOpponentFighter;
         }
-        switch (p->unk_1E) {
+        switch (p->action) {
         case 0:
         case 1:
-            if (p->unk_23 != 0) {
-                p->unk_23 = 0;
+            if (p->anim != 0) {
+                p->anim = 0;
             }
             break;
         case 2:
         case 3:
-            if (p->unk_23 != 2) {
-                p->unk_23 = 2;
-                p->unk_22 = 2;
+            if (p->anim != 2) {
+                p->anim = 2;
+                p->animStart = 2;
             }
             break;
         case 4:
@@ -2902,481 +2106,482 @@ void func_80082E64(void) {
         case 5:
         case 6:
         case 7:
-            if (p->unk_23 != 4) {
-                p->unk_23 = 4;
-                p->unk_22 = 2;
+            if (p->anim != 4) {
+                p->anim = 4;
+                p->animStart = 2;
             }
             break;
         case 8:
-            if (p->unk_23 != 5) {
-                p->unk_23 = 5;
-                p->unk_22 = 2;
+            if (p->anim != 5) {
+                p->anim = 5;
+                p->animStart = 2;
             }
             break;
         case 9:
-            switch (p->unk_25) {
+            switch (p->moveVariant) {
             case 1:
-                if (p->unk_23 != 10) {
-                    p->unk_23 = 10;
-                    p->unk_22 = 1;
+                if (p->anim != 10) {
+                    p->anim = 10;
+                    p->animStart = 1;
                 }
                 break;
             case 2:
-                if (p->unk_23 != 11) {
-                    p->unk_23 = 11;
-                    p->unk_22 = 1;
+                if (p->anim != 11) {
+                    p->anim = 11;
+                    p->animStart = 1;
                 }
                 break;
             case 3:
-                if (p->unk_23 != 12) {
-                    p->unk_23 = 12;
-                    p->unk_22 = 1;
+                if (p->anim != 12) {
+                    p->anim = 12;
+                    p->animStart = 1;
                 }
                 break;
             }
             break;
         case 10:
-            if (p->unk_23 != 8) {
-                p->unk_23 = 8;
-                p->unk_22 = 2;
+            if (p->anim != 8) {
+                p->anim = 8;
+                p->animStart = 2;
             }
             break;
         case 11:
-            if (p->unk_23 != 7) {
-                p->unk_23 = 7;
-                p->unk_22 = 2;
+            if (p->anim != 7) {
+                p->anim = 7;
+                p->animStart = 2;
             }
             break;
         case 12:
-            if (p->unk_23 != 6) {
-                p->unk_23 = 6;
-                p->unk_22 = 2;
+            if (p->anim != 6) {
+                p->anim = 6;
+                p->animStart = 2;
             }
             break;
         case 13:
-            if (p->unk_01 != 3 && p->unk_01 != 6) {
-                if (p->unk_23 != 13) {
-                    p->unk_23 = 13;
-                    p->unk_22 = 2;
+            if (p->kind != 3 && p->kind != 6) {
+                if (p->anim != 13) {
+                    p->anim = 13;
+                    p->animStart = 2;
                 }
             } else {
-                if (p->unk_23 != 12) {
-                    p->unk_23 = 12;
-                    p->unk_22 = 2;
+                if (p->anim != 12) {
+                    p->anim = 12;
+                    p->animStart = 2;
                 }
             }
             break;
         }
     }
-    q = (func_80082E64_t *)D_8008F018;
-    if (q->unk_22 == 1) {
-        q->unk_22 = 0;
-        func_8001521C(&D_8008F138, q->unk_23);
-    } else if (q->unk_22 != 0) {
-        q->unk_22 = 0;
-        func_8001526C(&D_8008F138, q->unk_23, 6, q);
+    q = (SumoFighter *)&g_sumoPlayerFighter;
+    if (q->animStart == 1) {
+        q->animStart = 0;
+        Actor_StartAnim(&g_sumoPlayerActor, q->anim);
+    } else if (q->animStart != 0) {
+        q->animStart = 0;
+        Actor_BlendAnim(&g_sumoPlayerActor, q->anim, 6, q);
     }
-    q = (func_80082E64_t *)&D_8008F088;
-    if (q->unk_22 == 1) {
-        q->unk_22 = 0;
-        func_8001521C(&D_8008F1D8, q->unk_23);
-    } else if (q->unk_22 != 0) {
-        q->unk_22 = 0;
-        func_8001526C(&D_8008F1D8, q->unk_23, 6, q);
+    q = (SumoFighter *)&g_sumoOpponentFighter;
+    if (q->animStart == 1) {
+        q->animStart = 0;
+        Actor_StartAnim(&g_sumoOpponentActor, q->anim);
+    } else if (q->animStart != 0) {
+        q->animStart = 0;
+        Actor_BlendAnim(&g_sumoOpponentActor, q->anim, 6, q);
     }
 }
 
-void func_80083104(void) {
-    s16 temp;
+void Sumo_UpdateFight(void) {
+    s16 roll;
 
-    func_8004A56C();
-    if (D_8008F018[0x1E] == 10 || D_8008F0A6 == 10) {
-        func_80084688(D_8008F018, &D_8008F088);
+    rand();
+    if (g_sumoPlayerFighter.action == 10 || g_sumoOpponentAction == 10) {
+        Sumo_UpdateDamage(&g_sumoPlayerFighter, &g_sumoOpponentFighter);
     }
-    if (D_8008F018[0x1E] == 13 || D_8008F0A6 == 13) {
-        func_800846F8(D_8008F018, &D_8008F088);
+    if (g_sumoPlayerFighter.action == 13 || g_sumoOpponentAction == 13) {
+        Sumo_UpdateThrownWait(&g_sumoPlayerFighter, &g_sumoOpponentFighter);
     }
-    if (D_8008F018[0x26] + D_8008F088.unk_26 != 0) {
-        if (D_8008F018[0x26] == 1) {
-            func_8008AFD0(&D_8008F138, &D_8008F1D8, D_8008F018, (u8 *)&D_8008F088);
+    if (g_sumoPlayerFighter.attacking + g_sumoOpponentFighter.attacking != 0) {
+        if (g_sumoPlayerFighter.attacking == 1) {
+            Sumo_RunMove(&g_sumoPlayerActor, &g_sumoOpponentActor, (u8 *)&g_sumoPlayerFighter, (u8 *)&g_sumoOpponentFighter);
         } else {
-            func_8008AFD0(&D_8008F1D8, &D_8008F138, (u8 *)&D_8008F088, D_8008F018);
+            Sumo_RunMove(&g_sumoOpponentActor, &g_sumoPlayerActor, (u8 *)&g_sumoOpponentFighter, (u8 *)&g_sumoPlayerFighter);
         }
-    } else if (D_8008F018[0x1E] == 4 || D_8008F088.unk_1E == 4) {
-        if (D_8008F018[0x1E] == 9) {
-            D_8008F018[0x1E] = 0;
-            D_8008F018[0x22] = 1;
-            D_8008F018[0x23] = 0;
-            D_8008F018[0x26] = 0;
-            ((u8 *)&D_8008F088)[0x10] = ((u8 *)&D_8008F088)[0x11];
+    } else if (g_sumoPlayerFighter.action == 4 || g_sumoOpponentFighter.action == 4) {
+        if (g_sumoPlayerFighter.action == 9) {
+            g_sumoPlayerFighter.action = 0;
+            g_sumoPlayerFighter.animStart = 1;
+            g_sumoPlayerFighter.anim = 0;
+            g_sumoPlayerFighter.attacking = 0;
+            g_sumoOpponentFighter.strength = g_sumoOpponentFighter.strengthBase;
         }
-        if (D_8008F088.unk_1E == 9) {
-            D_8008F088.unk_1E = 0;
-            ((u8 *)&D_8008F088)[0x22] = 1;
-            ((u8 *)&D_8008F088)[0x23] = 0;
-            D_8008F088.unk_26 = 0;
-            D_8008F018[0x10] = D_8008F018[0x11];
+        if (g_sumoOpponentFighter.action == 9) {
+            g_sumoOpponentFighter.action = 0;
+            g_sumoOpponentFighter.animStart = 1;
+            g_sumoOpponentFighter.anim = 0;
+            g_sumoOpponentFighter.attacking = 0;
+            g_sumoPlayerFighter.strength = g_sumoPlayerFighter.strengthBase;
         }
-        if (D_8008F28A >= 0x1F) {
-            D_8008F28A++;
+        /* g_sumoClinchFrames is only ever cleared, so the clinch is always run here */
+        if (g_sumoClinchFrames >= 0x1F) {
+            g_sumoClinchFrames++;
         } else {
-            func_80084750();
+            Sumo_UpdateClinch();
         }
-    } else if (D_8008F018[0x1E] == 9 || D_8008F088.unk_1E == 9) {
-        temp = func_8004A56C() % 100;
-        if (D_8008F018[0x1E] == 9) {
-            if (temp < D_8008F018[0x17] + D_8003E0A0 + D_8008F018[0x4F] * 5) {
-                *(s32 *)(D_8008F018 + 0x58) = 0;
-                D_8008F018[0x26] = 1;
-                D_8008F088.unk_26 = 0;
-                ((u8 *)&D_8008F088)[0x22] = 1;
-                D_8008F088.unk_1E = 0;
+    } else if (g_sumoPlayerFighter.action == 9 || g_sumoOpponentFighter.action == 9) {
+        roll = rand() % 100;
+        if (g_sumoPlayerFighter.action == 9) {
+            if (roll < g_sumoPlayerFighter.attackChance + g_sumoPlayerInsect.sumoBoost + g_sumoPlayerFighter.rouseLevel * 5) {
+                g_sumoPlayerFighter.moveFrame = 0;
+                g_sumoPlayerFighter.attacking = 1;
+                g_sumoOpponentFighter.attacking = 0;
+                g_sumoOpponentFighter.animStart = 1;
+                g_sumoOpponentFighter.action = 0;
             } else {
-                D_8008F018[0x1E] = 0;
-                D_8008F018[0x22] = 2;
+                g_sumoPlayerFighter.action = 0;
+                g_sumoPlayerFighter.animStart = 2;
             }
-        } else if (temp < ((u8 *)&D_8008F088)[0x17] + ((u8 *)&D_8008F088)[0x4F] * 5) {
-            *(s32 *)((u8 *)&D_8008F088 + 0x58) = 0;
-            D_8008F088.unk_26 = 1;
-            D_8008F018[0x26] = 0;
-            D_8008F018[0x22] = 1;
-            D_8008F018[0x1E] = 0;
-        } else if (D_8008F088.unk_1E != 0) {
-            D_8008F088.unk_1E = 0;
-            ((u8 *)&D_8008F088)[0x22] = 2;
+        } else if (roll < g_sumoOpponentFighter.attackChance + g_sumoOpponentFighter.rouseLevel * 5) {
+            g_sumoOpponentFighter.moveFrame = 0;
+            g_sumoOpponentFighter.attacking = 1;
+            g_sumoPlayerFighter.attacking = 0;
+            g_sumoPlayerFighter.animStart = 1;
+            g_sumoPlayerFighter.action = 0;
+        } else if (g_sumoOpponentFighter.action != 0) {
+            g_sumoOpponentFighter.action = 0;
+            g_sumoOpponentFighter.animStart = 2;
         }
     }
-    func_80084D64(D_8008F018, (u8 *)&D_8008F088);
-    func_80084D64((u8 *)&D_8008F088, D_8008F018);
-    if ((u32)(D_8008F018[0x1E] - 5) < 2 && (u32)(D_8008F088.unk_1E - 5) < 2) {
-        D_8008F018[0x1E] = 5;
-        D_8008F088.unk_1E = 5;
+    Sumo_UpdateActionTimers((SumoTimerFighter *)&g_sumoPlayerFighter, (SumoTimerFighter *)&g_sumoOpponentFighter);
+    Sumo_UpdateActionTimers((SumoTimerFighter *)&g_sumoOpponentFighter, (SumoTimerFighter *)&g_sumoPlayerFighter);
+    if ((u32)(g_sumoPlayerFighter.action - 5) < 2 && (u32)(g_sumoOpponentFighter.action - 5) < 2) {
+        g_sumoPlayerFighter.action = 5;
+        g_sumoOpponentFighter.action = 5;
     }
 }
 
-void func_80083418(func_80083418_t *arg0) {
+void Sumo_Retreat(SumoRetreatFighter *fighter) {
     s32 add;
     s32 sub;
     s16 k;
     s32 b;
     s32 x;
 
-    b = arg0->unk_14;
-    x = (u16)arg0->unk_38;
+    b = fighter->speed;
+    x = (u16)fighter->x;
     add = x + b;
     sub = x - b;
-    k = arg0->unk_4C + arg0->unk_4D * 2;
+    k = fighter->facing + fighter->swapped * 2;
     switch (k) {
     case 0:
     case 2:
-        if (arg0->unk_44->unk_00 >= 0x5B) {
-            arg0->unk_38 = (s16)(k != 0 ? sub : add);
+        if (fighter->bodyBox->x0 >= 0x5B) {
+            fighter->x = (s16)(k != 0 ? sub : add);
             return;
         }
         break;
     case 1:
     case 3:
-        if (arg0->unk_44->unk_02 < 0xE6) {
-            arg0->unk_38 = (s16)(k != 1 ? sub : add);
+        if (fighter->bodyBox->x1 < 0xE6) {
+            fighter->x = (s16)(k != 1 ? sub : add);
             return;
         }
         break;
     default:
         return;
     }
-    if (arg0->unk_1E != 0) {
-        arg0->unk_1E = 0;
-        arg0->unk_22 = 2;
+    if (fighter->action != 0) {
+        fighter->action = 0;
+        fighter->animStart = 2;
     }
 }
 
-void func_80083500(M83 *arg0) {
-    arg0->unk_18++;
-    if (arg0->unk_18 > arg0->unk_08) {
-        arg0->unk_18 = arg0->unk_08;
-        if (arg0->unk_1E != 0) {
-            arg0->unk_1E = 0;
-            arg0->unk_22 = 2;
+void Sumo_Rest(SumoFighter *fighter) {
+    fighter->hp++;
+    if (fighter->hp > fighter->hpMax) {
+        fighter->hp = fighter->hpMax;
+        if (fighter->action != 0) {
+            fighter->action = 0;
+            fighter->animStart = 2;
         }
     }
 }
 
-void func_80083540(arg0, arg1)
-    func_80083540_t *arg0;
-    func_80083540_t *arg1;
+void Sumo_ApplyPush(pusher, pushed)
+    SumoFighter *pusher;
+    SumoFighter *pushed;
 {
-    s32 temp;
-    s32 temp3;
+    s32 step;
+    s32 halfSpeed;
 
-    temp = (s16)abs(arg0->unk_10 - arg1->unk_10);
-    if (temp >= arg0->unk_14) {
+    step = (s16)abs(pusher->strength - pushed->strength);
+    if (step >= pusher->speed) {
         goto block_x;
     }
 block_cont:
-    if (arg0->unk_4D != 0) {
+    if (pusher->swapped != 0) {
         goto block_b;
     }
-    arg0->unk_38 -= temp;
-    arg1->unk_38 += temp;
+    pusher->x -= step;
+    pushed->x += step;
     return;
 block_x:
-    temp3 = arg0->unk_14 >> 1;
-    temp = 5;
-    if (temp3 != 0) {
-        temp = (u8)temp3;
+    halfSpeed = pusher->speed >> 1;
+    step = 5;
+    if (halfSpeed != 0) {
+        step = (u8)halfSpeed;
     }
     goto block_cont;
 block_b:
-    arg0->unk_38 += temp;
-    arg1->unk_38 -= temp;
+    pusher->x += step;
+    pushed->x -= step;
 }
 
-void func_800835D8(func_800835D8_t *arg0) {
-    if (arg0->unk_4D == 0) {
-        arg0->unk_38 -= arg0->unk_14;
+void Sumo_Advance(SumoFighter *fighter) {
+    if (fighter->swapped == 0) {
+        fighter->x -= fighter->speed;
     } else {
-        arg0->unk_38 += arg0->unk_14;
+        fighter->x += fighter->speed;
     }
 }
 
-void func_80083618(void) {
-    u8 *temp;
-    u8 *temp2;
-    u8 *temp3;
+void Sumo_ResolveClinch(void) {
+    SumoFighter *temp;
+    SumoFighter *temp2;
+    SumoFighter *temp3;
 
-    if (D_8008F288 >= 0x28) {
-        temp = D_8008F018;
-        temp2 = (u8 *)&D_8008F088;
-        D_8008F288 = 0;
-        if (temp[0x26] + temp2[0x26] == 0) {
-            if ((temp[0x1E] == 4 && temp2[0x1E] == 4) ||
-                (temp[0x1E] == 6 && temp2[0x1E] == 6)) {
-                D_8008F036 = 5;
-                D_8008F0A6 = 5;
+    if (g_sumoClinchSlideFrames >= 0x28) {
+        temp = &g_sumoPlayerFighter;
+        temp2 = &g_sumoOpponentFighter;
+        g_sumoClinchSlideFrames = 0;
+        if (temp->attacking + temp2->attacking == 0) {
+            if ((temp->action == 4 && temp2->action == 4) ||
+                (temp->action == 6 && temp2->action == 6)) {
+                g_sumoPlayerAction = 5;
+                g_sumoOpponentAction = 5;
                 return;
             }
-            if (D_8008F018[0x1E] == 4) {
-                D_8008F018[0x1E] = 6;
+            if (g_sumoPlayerFighter.action == 4) {
+                g_sumoPlayerFighter.action = 6;
             }
-            temp3 = (u8 *)&D_8008F088;
-            if (temp3[0x1E] == 4) {
-                temp3[0x1E] = 6;
+            temp3 = &g_sumoOpponentFighter;
+            if (temp3->action == 4) {
+                temp3->action = 6;
             }
         }
     }
 }
 
-void func_800836E4(void) {
-    if (((s16 *)&D_8008EFFC)[1] < 0) {
-        ((s16 *)&D_8008EFFC)[1] = func_8004A56C() % 30 + 15;
-        func_8001CF94(2, 1, func_8004A56C() % 3 + 1);
+void Sumo_PlayStruggleSe(void) {
+    if (((s16 *)&g_sumoOpponentAttackHold)[1] < 0) {
+        ((s16 *)&g_sumoOpponentAttackHold)[1] = rand() % 30 + 15;
+        Snd_PlaySe(2, 1, rand() % 3 + 1);
     } else {
-        ((s16 *)&D_8008EFFC)[1]--;
+        ((s16 *)&g_sumoOpponentAttackHold)[1]--;
     }
 }
 
-void func_80083798(s16 arg0) {
-    s32 *p;
+void Sumo_DrainPushHp(s16 which) {
+    SumoFighter *p;
 
-    if ((u16)arg0 < 2) {
-        p = (s32 *)D_8008F018;
-        p[6] -= 2;
+    if ((u16)which < 2) {
+        p = &g_sumoPlayerFighter;
+        p->hp -= 2;
     }
-    if (arg0 == 0 || arg0 == 2) {
-        p = (s32 *)&D_8008F088;
-        p[6] -= 2;
+    if (which == 0 || which == 2) {
+        p = &g_sumoOpponentFighter;
+        p->hp -= 2;
     }
 }
 
-void func_800837F4(Struct_800837F4 *arg0, Struct_800837F4 *arg1) {
-    s16 d;
+void Sumo_UpdateMutualPush(SumoFighter *pusher, SumoFighter *pushed) {
+    s16 force;
 
-    if (arg1->unk_44[0] < 0x50 && arg1->unk_4C == 0) {
-        d = arg0->unk_10 * 2 - (arg1->unk_10 + arg1->unk_12);
-    } else if (arg1->unk_44[1] >= 0xF1 && arg1->unk_4C == 1) {
-        d = arg0->unk_10 * 2 - (arg1->unk_10 + arg1->unk_12);
+    if (pushed->bodyBox[0] < 0x50 && pushed->facing == 0) {
+        force = pusher->strength * 2 - (pushed->strength + pushed->defense0);
+    } else if (pushed->bodyBox[1] >= 0xF1 && pushed->facing == 1) {
+        force = pusher->strength * 2 - (pushed->strength + pushed->defense0);
     } else {
-        d = arg0->unk_10 * 2 - (arg1->unk_10 + (arg1->unk_12 >> 1));
-        D_8008F290 = 0;
-        D_8008F28C = 0;
-        D_8008F28E = 0;
+        force = pusher->strength * 2 - (pushed->strength + (pushed->defense0 >> 1));
+        g_sumoEdgeHolding = 0;
+        g_sumoEdgeHoldFrames = 0;
+        g_sumoEdgeHoldLength = 0;
     }
-    if (d > 0) {
-        if ((arg1->unk_44[0] < 0x50 && arg1->unk_4C == 0) || (arg1->unk_44[1] >= 0xF1 && arg1->unk_4C == 1)) {
-            if (arg0->unk_10 - arg1->unk_10 < 0x1E) {
-                if (D_8008F28E <= D_8008F28C) {
-                    if (func_8004A56C() % 100 < 0x32) {
-                        D_8008F28E = func_8004A56C() % 15;
+    if (force > 0) {
+        if ((pushed->bodyBox[0] < 0x50 && pushed->facing == 0) || (pushed->bodyBox[1] >= 0xF1 && pushed->facing == 1)) {
+            if (pusher->strength - pushed->strength < 0x1E) {
+                if (g_sumoEdgeHoldLength <= g_sumoEdgeHoldFrames) {
+                    if (rand() % 100 < 0x32) {
+                        g_sumoEdgeHoldLength = rand() % 15;
                     } else {
-                        D_8008F28E = 0;
+                        g_sumoEdgeHoldLength = 0;
                     }
                 } else {
-                    D_8008F28C++;
-                    D_8008F290 = 1;
+                    g_sumoEdgeHoldFrames++;
+                    g_sumoEdgeHolding = 1;
                     goto skip;
                 }
             }
-            D_8008F290 = 0;
-            D_8008F28C = 0;
+            g_sumoEdgeHolding = 0;
+            g_sumoEdgeHoldFrames = 0;
         }
     skip:
-        if (D_8008F290 == 0) {
-            func_80083540(arg0, arg1, d);
+        if (g_sumoEdgeHolding == 0) {
+            Sumo_ApplyPush(pusher, pushed, force);
         }
-    } else if (arg0->unk_4D == 0) {
-        arg0->unk_38 -= 2;
-        arg1->unk_38 += 2;
+    } else if (pusher->swapped == 0) {
+        pusher->x -= 2;
+        pushed->x += 2;
     } else {
-        arg0->unk_38 += 2;
-        arg1->unk_38 -= 2;
+        pusher->x += 2;
+        pushed->x -= 2;
     }
 }
 
-void func_80083A94(func_80083A94_t *arg0, func_80083A94_t *arg1) {
-    s16 temp;
+void Sumo_UpdatePush(SumoFighter *pusher, SumoFighter *pushed) {
+    s16 force;
 
-    if (arg1->unk_1E != 8 && arg1->unk_1E != 12) {
-        temp = arg0->unk_10 * 2 - arg1->unk_12;
+    if (pushed->action != 8 && pushed->action != 12) {
+        force = pusher->strength * 2 - pushed->defense0;
     } else {
-        temp = arg0->unk_10 * 2 - (arg1->unk_13 >> 1);
+        force = pusher->strength * 2 - (pushed->defense1 >> 1);
     }
-    if (temp > 0) {
-        func_80083540(arg0, arg1, temp);
-    } else if (arg0->unk_4D == 0) {
-        arg0->unk_38--;
-        arg1->unk_38++;
+    if (force > 0) {
+        Sumo_ApplyPush(pusher, pushed, force);
+    } else if (pusher->swapped == 0) {
+        pusher->x--;
+        pushed->x++;
     } else {
-        arg0->unk_38++;
-        arg1->unk_38--;
+        pusher->x++;
+        pushed->x--;
     }
 }
 
-void func_80083B54(void) {
-    s16 sp10[2];
+void Sumo_RunActions(void) {
+    s16 actions[2];
     s16 i;
 
-    sp10[0] = D_8008F018[0x1E];
-    sp10[1] = D_8008F088.unk_1E;
-    if (D_8008F018[0x26] + D_8008F088.unk_26 != 0) {
+    actions[0] = g_sumoPlayerFighter.action;
+    actions[1] = g_sumoOpponentFighter.action;
+    if (g_sumoPlayerFighter.attacking + g_sumoOpponentFighter.attacking != 0) {
         return;
     }
-    if (D_8008F018[0x1E] == 9) {
+    if (g_sumoPlayerFighter.action == 9) {
         return;
     }
-    if (D_8008F088.unk_1E == 9) {
+    if (g_sumoOpponentFighter.action == 9) {
         return;
     }
     for (i = 0; i < 2; i++) {
-        switch (sp10[i]) {
+        switch (actions[i]) {
         case 0:
             break;
         case 1:
             if (i == 0) {
-                func_80083500((M83 *)D_8008F018);
+                Sumo_Rest((SumoFighter *)&g_sumoPlayerFighter);
             } else {
-                func_80083500((M83 *)&D_8008F088);
+                Sumo_Rest((SumoFighter *)&g_sumoOpponentFighter);
             }
             break;
         case 2:
-            if ((s16)func_80082D48((func_80082D48_t *)D_8008F018, (func_80082D48_t *)&D_8008F088) == 0) {
+            if ((s16)Sumo_CheckContact((SumoCheckContactFighter *)&g_sumoPlayerFighter, (SumoCheckContactFighter *)&g_sumoOpponentFighter) == 0) {
                 if (i == 0) {
-                    func_800835D8((func_800835D8_t *)D_8008F018);
+                    Sumo_Advance((SumoFighter *)&g_sumoPlayerFighter);
                 } else {
-                    func_800835D8((func_800835D8_t *)&D_8008F088);
+                    Sumo_Advance((SumoFighter *)&g_sumoOpponentFighter);
                 }
             }
             break;
         case 3:
             if (i == 0) {
-                func_80083418((func_80083418_t *)D_8008F018);
+                Sumo_Retreat((SumoRetreatFighter *)&g_sumoPlayerFighter);
             } else {
-                func_80083418((func_80083418_t *)&D_8008F088);
+                Sumo_Retreat((SumoRetreatFighter *)&g_sumoOpponentFighter);
             }
             break;
         case 4:
-            func_80083618();
-            func_800836E4();
+            Sumo_ResolveClinch();
+            Sumo_PlayStruggleSe();
             break;
         case 5:
-            if (D_8008F018[0x1E] != 5 || D_8008F088.unk_1E != 5) {
-                if ((u8)(D_8008F018[0x1E] - 4) >= 3) {
-                    if (D_8008F018[0x1E] != 9) {
-                        D_8008F018[0x1E] = 0;
-                        D_8008F018[0x22] = 2;
+            if (g_sumoPlayerFighter.action != 5 || g_sumoOpponentFighter.action != 5) {
+                if ((u8)(g_sumoPlayerFighter.action - 4) >= 3) {
+                    if (g_sumoPlayerFighter.action != 9) {
+                        g_sumoPlayerFighter.action = 0;
+                        g_sumoPlayerFighter.animStart = 2;
                     }
-                    if (D_8008F088.unk_1E == 5) {
-                        D_8008F088.unk_1E = 6;
-                        D_8008F088.pad_1F[3] = 2;
+                    if (g_sumoOpponentFighter.action == 5) {
+                        g_sumoOpponentFighter.action = 6;
+                        g_sumoOpponentFighter.animStart = 2;
                     }
                     return;
                 }
-                if ((u8)(D_8008F088.unk_1E - 4) >= 3) {
-                    if (D_8008F088.unk_1E != 9) {
-                        D_8008F088.unk_1E = 0;
-                        D_8008F088.pad_1F[3] = 2;
+                if ((u8)(g_sumoOpponentFighter.action - 4) >= 3) {
+                    if (g_sumoOpponentFighter.action != 9) {
+                        g_sumoOpponentFighter.action = 0;
+                        g_sumoOpponentFighter.animStart = 2;
                     }
-                    if (D_8008F018[0x1E] == 5) {
-                        D_8008F018[0x1E] = 6;
-                        D_8008F018[0x22] = 2;
+                    if (g_sumoPlayerFighter.action == 5) {
+                        g_sumoPlayerFighter.action = 6;
+                        g_sumoPlayerFighter.animStart = 2;
                     }
                     return;
                 }
             }
-            func_800836E4();
-            if (D_8008F018[0x26] + D_8008F088.unk_26 == 0) {
+            Sumo_PlayStruggleSe();
+            if (g_sumoPlayerFighter.attacking + g_sumoOpponentFighter.attacking == 0) {
             block5:
-                if (D_8008F018[0x10] < D_8008F088.pad_06[10]) {
-                    func_800837F4((Struct_800837F4 *)&D_8008F088, (Struct_800837F4 *)D_8008F018);
-                } else if (D_8008F088.pad_06[10] < D_8008F018[0x10]) {
-                    func_800837F4((Struct_800837F4 *)D_8008F018, (Struct_800837F4 *)&D_8008F088);
+                if (g_sumoPlayerFighter.strength < g_sumoOpponentFighter.strength) {
+                    Sumo_UpdateMutualPush((SumoFighter *)&g_sumoOpponentFighter, (SumoFighter *)&g_sumoPlayerFighter);
+                } else if (g_sumoOpponentFighter.strength < g_sumoPlayerFighter.strength) {
+                    Sumo_UpdateMutualPush((SumoFighter *)&g_sumoPlayerFighter, (SumoFighter *)&g_sumoOpponentFighter);
                 }
-                if (D_8008F000 == 0) {
-                    func_80083798(0);
+                if (g_sumoPushDrainToggle == 0) {
+                    Sumo_DrainPushHp(0);
                 }
-                D_8008F000 ^= 1;
-            } else if ((i == 0 && D_8008F018[0x26] == 0 && D_8008F088.unk_24 == 5) ||
-                       (i == 1 && D_8008F088.unk_26 == 0 && D_8008F018[0x24] == 5)) {
+                g_sumoPushDrainToggle ^= 1;
+            } else if ((i == 0 && g_sumoPlayerFighter.attacking == 0 && g_sumoOpponentFighter.move == 5) ||
+                       (i == 1 && g_sumoOpponentFighter.attacking == 0 && g_sumoPlayerFighter.move == 5)) {
                 goto block5;
             }
             break;
         case 6:
-            func_800836E4();
-            if (D_8008F018[0x26] + D_8008F088.unk_26 == 0) {
+            Sumo_PlayStruggleSe();
+            if (g_sumoPlayerFighter.attacking + g_sumoOpponentFighter.attacking == 0) {
             block6:
-                if (D_8008F018[0x1E] == 6 && D_8008F088.unk_1E == 6) {
-                    D_8008F018[0x1E] = 5;
-                    D_8008F088.unk_1E = 5;
+                if (g_sumoPlayerFighter.action == 6 && g_sumoOpponentFighter.action == 6) {
+                    g_sumoPlayerFighter.action = 5;
+                    g_sumoOpponentFighter.action = 5;
                     break;
                 }
                 if (i == 0) {
-                    if ((s16)func_80082D48((func_80082D48_t *)D_8008F018, (func_80082D48_t *)&D_8008F088) == 0) {
-                        if (D_8008F018[0x26] == 0) {
-                            D_8008F018[0x1E] = 0;
-                            D_8008F018[0x22] = 2;
+                    if ((s16)Sumo_CheckContact((SumoCheckContactFighter *)&g_sumoPlayerFighter, (SumoCheckContactFighter *)&g_sumoOpponentFighter) == 0) {
+                        if (g_sumoPlayerFighter.attacking == 0) {
+                            g_sumoPlayerFighter.action = 0;
+                            g_sumoPlayerFighter.animStart = 2;
                         }
                         return;
                     }
-                    func_80083A94((func_80083A94_t *)D_8008F018, (func_80083A94_t *)&D_8008F088);
-                    if (D_8008F000 == 0) {
-                        func_80083798(1);
+                    Sumo_UpdatePush((SumoFighter *)&g_sumoPlayerFighter, (SumoFighter *)&g_sumoOpponentFighter);
+                    if (g_sumoPushDrainToggle == 0) {
+                        Sumo_DrainPushHp(1);
                     }
-                    D_8008F000 ^= 1;
+                    g_sumoPushDrainToggle ^= 1;
                 } else if (i == 1) {
-                    if ((s16)func_80082D48((func_80082D48_t *)D_8008F018, (func_80082D48_t *)&D_8008F088) == 0) {
-                        if (D_8008F088.unk_26 == 0) {
-                            D_8008F088.unk_1E = 0;
-                            D_8008F088.pad_1F[3] = 2;
+                    if ((s16)Sumo_CheckContact((SumoCheckContactFighter *)&g_sumoPlayerFighter, (SumoCheckContactFighter *)&g_sumoOpponentFighter) == 0) {
+                        if (g_sumoOpponentFighter.attacking == 0) {
+                            g_sumoOpponentFighter.action = 0;
+                            g_sumoOpponentFighter.animStart = 2;
                         }
                         return;
                     }
-                    func_80083A94((func_80083A94_t *)&D_8008F088, (func_80083A94_t *)D_8008F018);
-                    if (D_8008F000 == 0) {
-                        func_80083798(2);
+                    Sumo_UpdatePush((SumoFighter *)&g_sumoOpponentFighter, (SumoFighter *)&g_sumoPlayerFighter);
+                    if (g_sumoPushDrainToggle == 0) {
+                        Sumo_DrainPushHp(2);
                     }
-                    D_8008F000 ^= 1;
+                    g_sumoPushDrainToggle ^= 1;
                 }
-            } else if ((i == 0 && D_8008F018[0x26] == 0 && D_8008F088.unk_24 == 5) ||
-                       (i == 1 && D_8008F088.unk_26 == 0 && D_8008F018[0x24] == 5)) {
+            } else if ((i == 0 && g_sumoPlayerFighter.attacking == 0 && g_sumoOpponentFighter.move == 5) ||
+                       (i == 1 && g_sumoOpponentFighter.attacking == 0 && g_sumoPlayerFighter.move == 5)) {
                 goto block6;
             }
             break;
@@ -3384,349 +2589,350 @@ void func_80083B54(void) {
     }
 }
 
-void func_80083FF8(void) {
-    u8 *temp = D_8008F018;
-    u8 *temp2 = (u8 *)&D_8008F088;
+void Sumo_ApplySideSwap(void) {
+    SumoFighter *temp = &g_sumoPlayerFighter;
+    SumoFighter *temp2 = &g_sumoOpponentFighter;
 
-    if (temp[0x54] + temp2[0x54] != 0) {
-        if (temp[0x4C] == 0) {
-            temp[0x4C] = 1;
-            temp2[0x4C] = 0;
+    if (temp->sideSwap + temp2->sideSwap != 0) {
+        if (temp->facing == 0) {
+            temp->facing = 1;
+            temp2->facing = 0;
         } else {
-            temp[0x4C] = 0;
-            temp2[0x4C] = 1;
+            temp->facing = 0;
+            temp2->facing = 1;
         }
-        if (D_8008F018[0x4D] == 0) {
-            D_8008F018[0x4D] = 1;
-            D_8008F0D5 = 1;
+        if (g_sumoPlayerFighter.swapped == 0) {
+            g_sumoPlayerFighter.swapped = 1;
+            g_sumoOpponentSwapped = 1;
         } else {
-            D_8008F018[0x4D] = 0;
-            D_8008F0D5 = 0;
+            g_sumoPlayerFighter.swapped = 0;
+            g_sumoOpponentSwapped = 0;
         }
-        D_8008F0DC = 0;
-        D_8008F06C = 0;
+        g_sumoOpponentSideSwap = 0;
+        g_sumoPlayerSideSwap = 0;
     }
 }
 
-s32 func_8008408C(s16 *arg0) {
-    func_8008408C_t2 *temp_a;
-    func_8008408C_t2 *temp_b;
-    s32 var_t2;
+/* Returns 3 when the player wins, 4 when the player loses, 1 on time out, 0 while the bout runs */
+s32 Sumo_CheckBoutEnd(s16 *finishMove) {
+    SumoHitBox *playerBox;
+    SumoHitBox *opponentBox;
+    s32 timeLimit;
 
-    var_t2 = 0xE10;
-    if (D_8003DE14 == 0) {
-        var_t2 = 0x708;
+    timeLimit = 0xE10;
+    if (g_sumoGiantOut == 0) {
+        timeLimit = 0x708;
     }
-    if ((D_8007A29C[((func_8008408C_t *)D_8008F018)->unk_24 - 1] == 1 && ((func_8008408C_t *)D_8008F018)->unk_26 != 0) ||
-        (D_8007A29C[((func_8008408C_t *)&D_8008F088)->unk_24 - 1] == 1 && ((func_8008408C_t *)&D_8008F088)->unk_26 != 0) ||
-        D_8008F27A >= 0x709 || ((func_8008408C_t *)&D_8008F088)->unk_26 + ((func_8008408C_t *)D_8008F018)->unk_26 == 0) {
-        if (((func_8008408C_t *)D_8008F018)->unk_18 <= 0 && D_8008F0A0 <= 0) {
-            D_8008F279 = 3;
-            D_8008F006 = 0x15;
-            *arg0 = 0x15;
-            func_80083FF8();
+    if ((g_sumoMoveCheckDuring[((SumoFighter *)&g_sumoPlayerFighter)->move - 1] == 1 && ((SumoFighter *)&g_sumoPlayerFighter)->attacking != 0) ||
+        (g_sumoMoveCheckDuring[((SumoFighter *)&g_sumoOpponentFighter)->move - 1] == 1 && ((SumoFighter *)&g_sumoOpponentFighter)->attacking != 0) ||
+        g_sumoBoutFrames >= 0x709 || ((SumoFighter *)&g_sumoOpponentFighter)->attacking + ((SumoFighter *)&g_sumoPlayerFighter)->attacking == 0) {
+        if (((SumoFighter *)&g_sumoPlayerFighter)->hp <= 0 && g_sumoOpponentHp <= 0) {
+            g_sumoBoutOutcome = 3;
+            g_sumoBoutFinishMove = 0x15;
+            *finishMove = 0x15;
+            Sumo_ApplySideSwap();
             return 3;
-        } else if (((func_8008408C_t *)D_8008F018)->unk_18 <= 0 || ((func_8008408C_t *)&D_8008F088)->unk_18 <= 0) {
-            if (((func_8008408C_t *)D_8008F018)->unk_18 <= 0) {
-                D_8008F279 = 4;
-                if (D_8008F003 == 0) {
-                    D_8008F006 = 0x15;
-                    *arg0 = 0x15;
+        } else if (((SumoFighter *)&g_sumoPlayerFighter)->hp <= 0 || ((SumoFighter *)&g_sumoOpponentFighter)->hp <= 0) {
+            if (((SumoFighter *)&g_sumoPlayerFighter)->hp <= 0) {
+                g_sumoBoutOutcome = 4;
+                if (g_sumoOpponentFinishMove == 0) {
+                    g_sumoBoutFinishMove = 0x15;
+                    *finishMove = 0x15;
                 } else {
-                    *arg0 = D_8008F006 = D_8008F003;
+                    *finishMove = g_sumoBoutFinishMove = g_sumoOpponentFinishMove;
                 }
-                func_80083FF8();
+                Sumo_ApplySideSwap();
                 return 4;
             } else {
-                D_8008F279 = 3;
-                if (D_8008F002 == 0) {
-                    D_8008F006 = 0x15;
-                    *arg0 = 0x15;
+                g_sumoBoutOutcome = 3;
+                if (g_sumoPlayerFinishMove == 0) {
+                    g_sumoBoutFinishMove = 0x15;
+                    *finishMove = 0x15;
                 } else {
-                    *arg0 = D_8008F006 = D_8008F002;
+                    *finishMove = g_sumoBoutFinishMove = g_sumoPlayerFinishMove;
                 }
-                func_80083FF8();
+                Sumo_ApplySideSwap();
                 return 3;
             }
         }
-        temp_a = ((func_8008408C_t *)D_8008F018)->unk_44;
-        if (temp_a->unk_00 < 0x47) {
+        playerBox = ((SumoFighter *)&g_sumoPlayerFighter)->bodyBox;
+        if (playerBox->x0 < 0x47) {
             goto four;
         }
-        temp_b = ((func_8008408C_t *)&D_8008F088)->unk_44;
-        if (temp_b->unk_00 < 0x47 || temp_a->unk_02 >= 0xFA || temp_b->unk_02 >= 0xFA) {
-            if (D_8008F05C->unk_00 < 0x47 || D_8008F05C->unk_02 >= 0xFA) {
+        opponentBox = ((SumoFighter *)&g_sumoOpponentFighter)->bodyBox;
+        if (opponentBox->x0 < 0x47 || playerBox->x1 >= 0xFA || opponentBox->x1 >= 0xFA) {
+            if (g_sumoPlayerBodyBox->x0 < 0x47 || g_sumoPlayerBodyBox->x1 >= 0xFA) {
 four:
-                D_8008F279 = 4;
-                *arg0 = D_8008F006 = D_8008F003;
-                func_80083FF8();
+                g_sumoBoutOutcome = 4;
+                *finishMove = g_sumoBoutFinishMove = g_sumoOpponentFinishMove;
+                Sumo_ApplySideSwap();
                 return 4;
             }
-            D_8008F279 = 3;
-            *arg0 = D_8008F006 = D_8008F002;
-            func_80083FF8();
+            g_sumoBoutOutcome = 3;
+            *finishMove = g_sumoBoutFinishMove = g_sumoPlayerFinishMove;
+            Sumo_ApplySideSwap();
             return 3;
         }
-        if (var_t2 < D_8008F27A) {
-            D_8008F006 = 0x14;
-            *arg0 = 0x14;
-            D_8008F279 = 1;
-            func_80083FF8();
+        if (timeLimit < g_sumoBoutFrames) {
+            g_sumoBoutFinishMove = 0x14;
+            *finishMove = 0x14;
+            g_sumoBoutOutcome = 1;
+            Sumo_ApplySideSwap();
             return 1;
         }
-        if (((func_8008408C_t *)D_8008F018)->unk_26 == 1) {
-            ((func_8008408C_t *)D_8008F018)->unk_51 = 1;
-            ((func_8008408C_t *)D_8008F018)->unk_52 = 0;
-            ((func_8008408C_t *)&D_8008F088)->unk_51 = 0;
-            ((func_8008408C_t *)&D_8008F088)->unk_52 = 0;
-            ((func_8008408C_t *)D_8008F018)->unk_53 = ((func_8008408C_t *)D_8008F018)->unk_24;
-        } else if (((func_8008408C_t *)D_8008F018)->unk_51 == 1) {
-            if (((func_8008408C_t *)D_8008F018)->unk_52 < 3) {
-                ((func_8008408C_t *)D_8008F018)->unk_52++;
+        if (((SumoFighter *)&g_sumoPlayerFighter)->attacking == 1) {
+            ((SumoFighter *)&g_sumoPlayerFighter)->lastMoveHeld = 1;
+            ((SumoFighter *)&g_sumoPlayerFighter)->lastMoveFrames = 0;
+            ((SumoFighter *)&g_sumoOpponentFighter)->lastMoveHeld = 0;
+            ((SumoFighter *)&g_sumoOpponentFighter)->lastMoveFrames = 0;
+            ((SumoFighter *)&g_sumoPlayerFighter)->lastMove = ((SumoFighter *)&g_sumoPlayerFighter)->move;
+        } else if (((SumoFighter *)&g_sumoPlayerFighter)->lastMoveHeld == 1) {
+            if (((SumoFighter *)&g_sumoPlayerFighter)->lastMoveFrames < 3) {
+                ((SumoFighter *)&g_sumoPlayerFighter)->lastMoveFrames++;
             } else {
-                ((func_8008408C_t *)D_8008F018)->unk_51 = 0;
-                ((func_8008408C_t *)D_8008F018)->unk_52 = 0;
+                ((SumoFighter *)&g_sumoPlayerFighter)->lastMoveHeld = 0;
+                ((SumoFighter *)&g_sumoPlayerFighter)->lastMoveFrames = 0;
             }
         } else {
-            ((func_8008408C_t *)D_8008F018)->unk_53 = 0;
+            ((SumoFighter *)&g_sumoPlayerFighter)->lastMove = 0;
         }
-        if (((func_8008408C_t *)&D_8008F088)->unk_26 == 1) {
-            ((func_8008408C_t *)D_8008F018)->unk_51 = 0;
-            ((func_8008408C_t *)D_8008F018)->unk_52 = 0;
-            ((func_8008408C_t *)&D_8008F088)->unk_51 = 1;
-            ((func_8008408C_t *)&D_8008F088)->unk_52 = 0;
-            ((func_8008408C_t *)&D_8008F088)->unk_53 = ((func_8008408C_t *)&D_8008F088)->unk_24;
-        } else if (((func_8008408C_t *)&D_8008F088)->unk_51 == 1) {
-            if (((func_8008408C_t *)&D_8008F088)->unk_52 < 3) {
-                ((func_8008408C_t *)&D_8008F088)->unk_52++;
+        if (((SumoFighter *)&g_sumoOpponentFighter)->attacking == 1) {
+            ((SumoFighter *)&g_sumoPlayerFighter)->lastMoveHeld = 0;
+            ((SumoFighter *)&g_sumoPlayerFighter)->lastMoveFrames = 0;
+            ((SumoFighter *)&g_sumoOpponentFighter)->lastMoveHeld = 1;
+            ((SumoFighter *)&g_sumoOpponentFighter)->lastMoveFrames = 0;
+            ((SumoFighter *)&g_sumoOpponentFighter)->lastMove = ((SumoFighter *)&g_sumoOpponentFighter)->move;
+        } else if (((SumoFighter *)&g_sumoOpponentFighter)->lastMoveHeld == 1) {
+            if (((SumoFighter *)&g_sumoOpponentFighter)->lastMoveFrames < 3) {
+                ((SumoFighter *)&g_sumoOpponentFighter)->lastMoveFrames++;
             } else {
-                ((func_8008408C_t *)&D_8008F088)->unk_51 = 0;
-                ((func_8008408C_t *)&D_8008F088)->unk_52 = 0;
+                ((SumoFighter *)&g_sumoOpponentFighter)->lastMoveHeld = 0;
+                ((SumoFighter *)&g_sumoOpponentFighter)->lastMoveFrames = 0;
             }
         } else {
-            ((func_8008408C_t *)&D_8008F088)->unk_53 = 0;
+            ((SumoFighter *)&g_sumoOpponentFighter)->lastMove = 0;
         }
         goto end;
     }
-    if (((func_8008408C_t *)D_8008F018)->unk_26 == 1) {
-        ((func_8008408C_t *)D_8008F018)->unk_53 = ((func_8008408C_t *)D_8008F018)->unk_24;
-        ((func_8008408C_t *)D_8008F018)->unk_51 = 1;
-        ((func_8008408C_t *)D_8008F018)->unk_52 = 0;
-        ((func_8008408C_t *)&D_8008F088)->unk_51 = 0;
-        ((func_8008408C_t *)&D_8008F088)->unk_52 = 0;
+    if (((SumoFighter *)&g_sumoPlayerFighter)->attacking == 1) {
+        ((SumoFighter *)&g_sumoPlayerFighter)->lastMove = ((SumoFighter *)&g_sumoPlayerFighter)->move;
+        ((SumoFighter *)&g_sumoPlayerFighter)->lastMoveHeld = 1;
+        ((SumoFighter *)&g_sumoPlayerFighter)->lastMoveFrames = 0;
+        ((SumoFighter *)&g_sumoOpponentFighter)->lastMoveHeld = 0;
+        ((SumoFighter *)&g_sumoOpponentFighter)->lastMoveFrames = 0;
     } else {
-        ((func_8008408C_t *)&D_8008F088)->unk_53 = ((func_8008408C_t *)&D_8008F088)->unk_24;
-        ((func_8008408C_t *)D_8008F018)->unk_51 = 0;
-        ((func_8008408C_t *)D_8008F018)->unk_52 = 0;
-        ((func_8008408C_t *)&D_8008F088)->unk_51 = 1;
-        ((func_8008408C_t *)&D_8008F088)->unk_52 = 0;
+        ((SumoFighter *)&g_sumoOpponentFighter)->lastMove = ((SumoFighter *)&g_sumoOpponentFighter)->move;
+        ((SumoFighter *)&g_sumoPlayerFighter)->lastMoveHeld = 0;
+        ((SumoFighter *)&g_sumoPlayerFighter)->lastMoveFrames = 0;
+        ((SumoFighter *)&g_sumoOpponentFighter)->lastMoveHeld = 1;
+        ((SumoFighter *)&g_sumoOpponentFighter)->lastMoveFrames = 0;
     }
 end:
-    D_8008F002 = D_8008F06B;
-    D_8008F003 = D_8008F0DB;
-    D_8008F27A = (D_8008F27A + 1) & 0x7FFF;
+    g_sumoPlayerFinishMove = g_sumoPlayerLastMove;
+    g_sumoOpponentFinishMove = g_sumoOpponentLastMove;
+    g_sumoBoutFrames = (g_sumoBoutFrames + 1) & 0x7FFF;
     return 0;
 
 }
 
-void func_80084498(void) {
-    D_8008F04C = 0;
-    D_8008F0BC = 0;
-    if (D_8008F279 == 3) {
-        func_8001521C(&D_8008F1D8, 9);
-        func_8001521C(&D_8008F138, 0);
-    } else if (D_8008F279 == 4) {
-        func_8001521C(&D_8008F138, 9);
-        func_8001521C(&D_8008F1D8, 0);
+void Sumo_StartResultAnims(void) {
+    g_sumoPlayerRoll = 0;
+    g_sumoOpponentRoll = 0;
+    if (g_sumoBoutOutcome == 3) {
+        Actor_StartAnim(&g_sumoOpponentActor, 9);
+        Actor_StartAnim(&g_sumoPlayerActor, 0);
+    } else if (g_sumoBoutOutcome == 4) {
+        Actor_StartAnim(&g_sumoPlayerActor, 9);
+        Actor_StartAnim(&g_sumoOpponentActor, 0);
     } else {
-        func_8001521C(&D_8008F1D8, 0);
-        func_8001521C(&D_8008F138, 0);
+        Actor_StartAnim(&g_sumoOpponentActor, 0);
+        Actor_StartAnim(&g_sumoPlayerActor, 0);
     }
 }
 
-void func_80084528(s16 arg0) {
-    if (arg0 == 0) {
-        if (D_8008F019 != 3 && D_8008F019 != 6) {
-            func_8001521C(&D_8008F138, 0xD);
+void Sumo_RousePlayer(s16 release) {
+    if (release == 0) {
+        if (g_sumoPlayerKind != 3 && g_sumoPlayerKind != 6) {
+            Actor_StartAnim(&g_sumoPlayerActor, 0xD);
         } else {
-            func_8001521C(&D_8008F138, 0xC);
+            Actor_StartAnim(&g_sumoPlayerActor, 0xC);
         }
-        if (D_8008F018[0x4E] < 4) {
-            D_8008F018[0x4F] = 1;
-            *(s32 *)(D_8008F018 + 0x18) = *(s32 *)(D_8008F018 + 8) / 100 * 90;
-        } else if (D_8008F018[0x4E] < 9) {
-            D_8008F018[0x4F] = 2;
-            *(s32 *)(D_8008F018 + 0x18) = *(s32 *)(D_8008F018 + 8) / 100 * 80;
+        if (g_sumoPlayerFighter.rouseCount < 4) {
+            g_sumoPlayerFighter.rouseLevel = 1;
+            g_sumoPlayerFighter.hp = g_sumoPlayerFighter.hpMax / 100 * 90;
+        } else if (g_sumoPlayerFighter.rouseCount < 9) {
+            g_sumoPlayerFighter.rouseLevel = 2;
+            g_sumoPlayerFighter.hp = g_sumoPlayerFighter.hpMax / 100 * 80;
         } else {
-            D_8008F018[0x4F] = 3;
-            *(s32 *)(D_8008F018 + 0x18) = *(s32 *)(D_8008F018 + 8) / 100 * 70;
+            g_sumoPlayerFighter.rouseLevel = 3;
+            g_sumoPlayerFighter.hp = g_sumoPlayerFighter.hpMax / 100 * 70;
         }
-        if (D_8008F018[0x4E] < 0xF) {
-            D_8008F018[0x4E]++;
-        }
-    } else {
-        func_8001526C(&D_8008F138, 1, 8);
-    }
-}
-
-void func_80084688(func_80084688_arg *arg0, func_80084688_arg *arg1) {
-    if (arg0->unk_1E == 10) {
-        if (D_8008EF78.unk_22 >= 5) {
-            arg0->unk_1E = 0;
-            arg0->unk_22 = 2;
-        } else {
-            D_8008EF78.unk_22++;
+        if (g_sumoPlayerFighter.rouseCount < 0xF) {
+            g_sumoPlayerFighter.rouseCount++;
         }
     } else {
-        if (D_8008EF78.unk_24 >= 5) {
-            arg1->unk_1E = 0;
-            arg1->unk_22 = 2;
+        Actor_BlendAnim(&g_sumoPlayerActor, 1, 8);
+    }
+}
+
+void Sumo_UpdateDamage(SumoFighter *player, SumoFighter *opponent) {
+    if (player->action == 10) {
+        if (g_sumo.playerDamageFrames >= 5) {
+            player->action = 0;
+            player->animStart = 2;
         } else {
-            D_8008EF78.unk_24++;
+            g_sumo.playerDamageFrames++;
+        }
+    } else {
+        if (g_sumo.opponentDamageFrames >= 5) {
+            opponent->action = 0;
+            opponent->animStart = 2;
+        } else {
+            g_sumo.opponentDamageFrames++;
         }
     }
 }
 
-void func_800846F8(func_800846F8_s *arg0, func_800846F8_s *arg1) {
-    if (arg0->unk_1E == 0xD) {
-        if (D_8008F188 >= 2) {
-            arg0->unk_1E = 0;
-            arg0->unk_22 = 2;
+void Sumo_UpdateThrownWait(SumoFighter *player, SumoFighter *opponent) {
+    if (player->action == 0xD) {
+        if (g_sumoPlayerAnimLoops >= 2) {
+            player->action = 0;
+            player->animStart = 2;
         }
-    } else if (D_8008F228 >= 2) {
-        arg1->unk_1E = 0;
-        arg1->unk_22 = 2;
+    } else if (g_sumoOpponentAnimLoops >= 2) {
+        opponent->action = 0;
+        opponent->animStart = 2;
     }
 }
 
-void func_80084750(void) {
+void Sumo_UpdateClinch(void) {
     s32 temp;
     s32 temp2;
     s32 temp5;
-    u8 *temp3;
-    u8 *temp4;
+    SumoFighter *temp3;
+    SumoFighter *temp4;
 
-    if (D_8008F018[0x26] + D_8008F088.unk_26 != 0) {
+    if (g_sumoPlayerFighter.attacking + g_sumoOpponentFighter.attacking != 0) {
         return;
     }
-    if (D_8008F018[0x1E] == 9) {
+    if (g_sumoPlayerFighter.action == 9) {
         return;
     }
-    if (D_8008F088.unk_1E == 9) {
+    if (g_sumoOpponentFighter.action == 9) {
         return;
     }
-    if (D_8008F018[0x4C] == 0) {
-        temp = (*(s16 **)(D_8008F018 + 0x48))[1];
-        if ((*(s16 **)((u8 *)&D_8008F088 + 0x48))[0] < temp) {
-            temp5 = temp - **(s16 **)((u8 *)&D_8008F088 + 0x44);
+    if (g_sumoPlayerFighter.facing == 0) {
+        temp = (g_sumoPlayerFighter.frontBox)[1];
+        if ((g_sumoOpponentFighter.frontBox)[0] < temp) {
+            temp5 = temp - *g_sumoOpponentFighter.bodyBox;
             if (temp5 < 0) {
                 temp5 = -temp5;
             }
-            if (temp5 < 0x10 && D_8008F288 < 0x28) {
-                if (D_8008F018[0x23] != 3 && ((u8 *)&D_8008F088)[0x23] != 3) {
-                    D_8008F018[0x23] = 3;
-                    ((u8 *)&D_8008F088)[0x23] = 3;
-                    D_8008F018[0x22] = 1;
-                    ((u8 *)&D_8008F088)[0x22] = 1;
+            if (temp5 < 0x10 && g_sumoClinchSlideFrames < 0x28) {
+                if (g_sumoPlayerFighter.anim != 3 && g_sumoOpponentFighter.anim != 3) {
+                    g_sumoPlayerFighter.anim = 3;
+                    g_sumoOpponentFighter.anim = 3;
+                    g_sumoPlayerFighter.animStart = 1;
+                    g_sumoOpponentFighter.animStart = 1;
                 }
-                temp3 = D_8008F018;
-                temp4 = (u8 *)&D_8008F088;
-                if ((*(s16 **)(temp3 + 0x48))[1] < **(s16 **)(temp4 + 0x44)) {
-                    *(s32 *)(temp3 + 0x38) -= 0x10;
-                    *(s32 *)(temp4 + 0x38) -= 0x10;
+                temp3 = &g_sumoPlayerFighter;
+                temp4 = &g_sumoOpponentFighter;
+                if ((temp3->frontBox)[1] < *temp4->bodyBox) {
+                    temp3->x -= 0x10;
+                    temp4->x -= 0x10;
                 } else {
-                    *(s32 *)(temp4 + 0x38) += 0x10;
-                    *(s32 *)(temp3 + 0x38) += 0x10;
+                    temp4->x += 0x10;
+                    temp3->x += 0x10;
                 }
-                D_8008F288++;
+                g_sumoClinchSlideFrames++;
                 return;
             }
         } else {
             goto block_sw;
         }
     block18:
-        if (D_8008F018[0x1E] != 4 && D_8008F088.unk_1E != 4) {
-            D_8008F018[0x1E] = 4;
-            D_8008F088.unk_1E = 4;
-            D_8008F018[0x23] = 4;
-            ((u8 *)&D_8008F088)[0x23] = 4;
-            D_8008F018[0x22] = 1;
-            ((u8 *)&D_8008F088)[0x22] = 1;
-            if ((*(s16 **)(D_8008F018 + 0x48))[1] < **(s16 **)((u8 *)&D_8008F088 + 0x44)) {
-                *(s32 *)(D_8008F018 + 0x38) -= 8;
-                *(s32 *)((u8 *)&D_8008F088 + 0x38) -= 8;
+        if (g_sumoPlayerFighter.action != 4 && g_sumoOpponentFighter.action != 4) {
+            g_sumoPlayerFighter.action = 4;
+            g_sumoOpponentFighter.action = 4;
+            g_sumoPlayerFighter.anim = 4;
+            g_sumoOpponentFighter.anim = 4;
+            g_sumoPlayerFighter.animStart = 1;
+            g_sumoOpponentFighter.animStart = 1;
+            if ((g_sumoPlayerFighter.frontBox)[1] < *g_sumoOpponentFighter.bodyBox) {
+                g_sumoPlayerFighter.x -= 8;
+                g_sumoOpponentFighter.x -= 8;
             } else {
-                *(s32 *)((u8 *)&D_8008F088 + 0x38) += 8;
-                *(s32 *)(D_8008F018 + 0x38) += 8;
+                g_sumoOpponentFighter.x += 8;
+                g_sumoPlayerFighter.x += 8;
             }
         }
-        D_8008F288 = 0x28;
-        D_8008F28A = 0;
+        g_sumoClinchSlideFrames = 0x28;
+        g_sumoClinchFrames = 0;
         return;
     block_sw:
-        switch (D_8008F018[0x1E]) {
+        switch (g_sumoPlayerFighter.action) {
         case 0:
         case 1:
             goto block18;
         }
-        switch (D_8008F088.unk_1E) {
+        switch (g_sumoOpponentFighter.action) {
         case 0:
         case 1:
             goto block18;
         }
     } else {
-        temp2 = (*(s16 **)((u8 *)&D_8008F088 + 0x48))[1];
-        if ((*(s16 **)(D_8008F018 + 0x48))[0] < temp2) {
-            temp5 = temp2 - **(s16 **)(D_8008F018 + 0x44);
+        temp2 = (g_sumoOpponentFighter.frontBox)[1];
+        if ((g_sumoPlayerFighter.frontBox)[0] < temp2) {
+            temp5 = temp2 - *g_sumoPlayerFighter.bodyBox;
             if (temp5 < 0) {
                 temp5 = -temp5;
             }
-            if (temp5 < 5 && D_8008F288 < 0x28) {
-                if (((u8 *)&D_8008F088)[0x23] != 3) {
-                    ((u8 *)&D_8008F088)[0x23] = 3;
-                    D_8008F018[0x23] = 3;
-                    ((u8 *)&D_8008F088)[0x22] = 1;
-                    D_8008F018[0x22] = 1;
+            if (temp5 < 5 && g_sumoClinchSlideFrames < 0x28) {
+                if (g_sumoOpponentFighter.anim != 3) {
+                    g_sumoOpponentFighter.anim = 3;
+                    g_sumoPlayerFighter.anim = 3;
+                    g_sumoOpponentFighter.animStart = 1;
+                    g_sumoPlayerFighter.animStart = 1;
                 }
-                if ((*(s16 **)((u8 *)&D_8008F088 + 0x48))[1] < **(s16 **)(D_8008F018 + 0x44)) {
-                    *(s32 *)((u8 *)&D_8008F088 + 0x38) += 0x10;
-                    *(s32 *)(D_8008F018 + 0x38) += 0x10;
+                if ((g_sumoOpponentFighter.frontBox)[1] < *g_sumoPlayerFighter.bodyBox) {
+                    g_sumoOpponentFighter.x += 0x10;
+                    g_sumoPlayerFighter.x += 0x10;
                 } else {
-                    *(s32 *)(D_8008F018 + 0x38) -= 0x10;
-                    *(s32 *)((u8 *)&D_8008F088 + 0x38) -= 0x10;
+                    g_sumoPlayerFighter.x -= 0x10;
+                    g_sumoOpponentFighter.x -= 0x10;
                 }
-                D_8008F288++;
+                g_sumoClinchSlideFrames++;
                 return;
             }
         } else {
             goto block_sw2;
         }
     block43:
-        if (D_8008F088.unk_1E != 4) {
-            D_8008F018[0x1E] = 4;
-            D_8008F088.unk_1E = 4;
-            ((u8 *)&D_8008F088)[0x23] = 4;
-            D_8008F018[0x23] = 4;
-            ((u8 *)&D_8008F088)[0x22] = 1;
-            D_8008F018[0x22] = 1;
-            if ((*(s16 **)((u8 *)&D_8008F088 + 0x48))[1] < **(s16 **)(D_8008F018 + 0x44)) {
-                *(s32 *)((u8 *)&D_8008F088 + 0x38) += 8;
-                *(s32 *)(D_8008F018 + 0x38) += 8;
+        if (g_sumoOpponentFighter.action != 4) {
+            g_sumoPlayerFighter.action = 4;
+            g_sumoOpponentFighter.action = 4;
+            g_sumoOpponentFighter.anim = 4;
+            g_sumoPlayerFighter.anim = 4;
+            g_sumoOpponentFighter.animStart = 1;
+            g_sumoPlayerFighter.animStart = 1;
+            if ((g_sumoOpponentFighter.frontBox)[1] < *g_sumoPlayerFighter.bodyBox) {
+                g_sumoOpponentFighter.x += 8;
+                g_sumoPlayerFighter.x += 8;
             } else {
-                *(s32 *)(D_8008F018 + 0x38) -= 8;
-                *(s32 *)((u8 *)&D_8008F088 + 0x38) -= 8;
+                g_sumoPlayerFighter.x -= 8;
+                g_sumoOpponentFighter.x -= 8;
             }
         }
-        D_8008F288 = 0x28;
-        D_8008F28A = 0;
+        g_sumoClinchSlideFrames = 0x28;
+        g_sumoClinchFrames = 0;
         return;
     block_sw2:
-        switch (D_8008F018[0x1E]) {
+        switch (g_sumoPlayerFighter.action) {
         case 0:
         case 1:
             goto block43;
         }
-        switch (D_8008F088.unk_1E) {
+        switch (g_sumoOpponentFighter.action) {
         case 0:
         case 1:
             goto block43;
@@ -3734,232 +2940,233 @@ void func_80084750(void) {
     }
 }
 
-void func_80084B34(s16 arg0) {
-    func_80084B34_t sp10;
-    func_80084B34_t2 sp20;
-    s16 r;
+void Sumo_PlayOpponentVoice(s16 tier) {
+    SumoCheerTracks cheerTracks;
+    SumoWorryTracks worryTracks;
+    s16 pick;
     u8 *p;
 
-    sp10 = D_8007A8A4;
-    sp20 = D_8007A8B0;
-    if (!(D_800359D8 & 1)) {
-        if (D_8008F27C < 90) {
-            D_8008F27C++;
+    cheerTracks = g_sumoCheerTracks;
+    worryTracks = g_sumoWorryTracks;
+    if (!(g_xaFlags & 1)) {
+        if (g_sumoXaTimer < 90) {
+            g_sumoXaTimer++;
             return;
         }
-        if (D_8008F27E == 0) {
-            D_8008F27E = 1;
-            D_8008F27C = 0;
+        if (g_sumoXaReady == 0) {
+            g_sumoXaReady = 1;
+            g_sumoXaTimer = 0;
             return;
         }
-        r = func_8004A56C() % 2;
-        p = (u8 *)&D_8008F088;
+        pick = rand() % 2;
+        p = (u8 *)&g_sumoOpponentFighter;
         if (p[0x4D] == 0) {
             if (p[0x26] == 1) {
-                func_8002B4E4(sp10.unk_00[arg0][r]);
-                D_8008F27C = 0;
-                D_8008F27E = 0;
+                Xa_Play(cheerTracks.tracks[tier][pick]);
+                g_sumoXaTimer = 0;
+                g_sumoXaReady = 0;
             } else if (*(s32 *)(p + 0x38) < 100) {
-                func_8002B4E4(sp10.unk_00[arg0][r]);
-                D_8008F27C = 0;
-                D_8008F27E = 0;
+                Xa_Play(cheerTracks.tracks[tier][pick]);
+                g_sumoXaTimer = 0;
+                g_sumoXaReady = 0;
             } else if (*(s32 *)(p + 0x38) <= 3000) {
-                if (*(s32 *)(p + 0x18) < func_80036890(*(s16 *)(p + 8), 40)) {
-                    func_8002B4E4(sp20.unk_00[arg0]);
-                    D_8008F27C = 0;
-                    D_8008F27E = 0;
+                if (*(s32 *)(p + 0x18) < Math_PercentOf(*(s16 *)(p + 8), 40)) {
+                    Xa_Play(worryTracks.tracks[tier]);
+                    g_sumoXaTimer = 0;
+                    g_sumoXaReady = 0;
                 }
             } else {
-                func_8002B4E4(sp20.unk_00[arg0]);
-                D_8008F27C = 0;
-                D_8008F27E = 0;
+                Xa_Play(worryTracks.tracks[tier]);
+                g_sumoXaTimer = 0;
+                g_sumoXaReady = 0;
             }
         } else {
             if (p[0x26] == 1) {
-                func_8002B4E4(sp10.unk_00[arg0][r]);
-                D_8008F27C = 0;
-                D_8008F27E = 0;
+                Xa_Play(cheerTracks.tracks[tier][pick]);
+                g_sumoXaTimer = 0;
+                g_sumoXaReady = 0;
             } else if (*(s32 *)(p + 0x38) >= -99) {
-                func_8002B4E4(sp10.unk_00[arg0][r]);
-                D_8008F27C = 0;
-                D_8008F27E = 0;
+                Xa_Play(cheerTracks.tracks[tier][pick]);
+                g_sumoXaTimer = 0;
+                g_sumoXaReady = 0;
             } else if (*(s32 *)(p + 0x38) >= -3000) {
-                if (*(s32 *)(p + 0x18) < func_80036890(*(s16 *)(p + 8), 40)) {
-                    func_8002B4E4(sp20.unk_00[arg0]);
-                    D_8008F27C = 0;
-                    D_8008F27E = 0;
+                if (*(s32 *)(p + 0x18) < Math_PercentOf(*(s16 *)(p + 8), 40)) {
+                    Xa_Play(worryTracks.tracks[tier]);
+                    g_sumoXaTimer = 0;
+                    g_sumoXaReady = 0;
                 }
             } else {
-                func_8002B4E4(sp20.unk_00[arg0]);
-                D_8008F27C = 0;
-                D_8008F27E = 0;
+                Xa_Play(worryTracks.tracks[tier]);
+                g_sumoXaTimer = 0;
+                g_sumoXaReady = 0;
             }
         }
     }
 }
 
-void func_80084D64(func_80084D64_t *arg0, func_80084D64_t *arg1) {
-    if (arg0->unk_1F >= arg0->unk_15) {
-        if (((u8 *)arg0)[0x26] + ((u8 *)arg1)[0x26] == 0 && arg0->unk_1E != 9 && arg1->unk_1E != 9 &&
-            arg0->unk_1E != 4 && arg0->unk_1E != 0xA && arg0->unk_1E != 0xD) {
+void Sumo_UpdateActionTimers(SumoTimerFighter *fighter, SumoTimerFighter *other) {
+    if (fighter->actTimer >= fighter->actCycle) {
+        if (fighter->moveSet.byte.attacking + other->moveSet.byte.attacking == 0 && fighter->action != 9 && other->action != 9 &&
+            fighter->action != 4 && fighter->action != 0xA && fighter->action != 0xD) {
         block_act:
-            if (arg0->unk_1D == 0) {
-                if (arg0->unk_1E != 8) {
-                    func_80088F70((func_80088F70_t *)arg0);
+            if (fighter->inContact == 0) {
+                if (fighter->action != 8) {
+                    Sumo_PickApartAction((SumoApartFighter *)fighter);
                 }
-            } else if (arg0->unk_1E != 8 && (u32)(arg0->unk_23 - 3) >= 2) {
-                func_800890B4((func_800890B4_t *)arg0);
+            } else if (fighter->action != 8 && (u32)(fighter->anim - 3) >= 2) {
+                Sumo_PickContactAction((SumoContactFighter *)fighter);
             }
-            arg0->unk_1F = 0;
-        } else if ((arg1->unk_24 & 0xFF00FF) == 0x10005 && ((u8 *)arg0)[0x26] == 0 && arg0->unk_1E != 9) {
+            fighter->actTimer = 0;
+        } else if ((other->moveSet.word & 0xFF00FF) == 0x10005 && fighter->moveSet.byte.attacking == 0 && fighter->action != 9) {
             goto block_act;
         }
     } else {
-        arg0->unk_1F++;
+        fighter->actTimer++;
     }
-    if (arg0->unk_20 >= arg0->unk_16) {
-        if (arg0->unk_1E != 4 && arg0->unk_1E != 0xA && arg0->unk_1E != 0xD && ((u8 *)arg0)[0x26] + ((u8 *)arg1)[0x26] == 0) {
+    if (fighter->specialTimer >= fighter->specialCycle) {
+        if (fighter->action != 4 && fighter->action != 0xA && fighter->action != 0xD && fighter->moveSet.byte.attacking + other->moveSet.byte.attacking == 0) {
         block_call:
-            D_80079D7C[arg0->unk_01](arg0);
-            arg0->unk_20 = 0;
+            g_sumoKindPickMoveFuncs[fighter->kind](fighter);
+            fighter->specialTimer = 0;
         } else {
-            if ((arg1->unk_24 & 0xFF00FF) == 0x10005 && ((u8 *)arg0)[0x26] == 0) {
+            if ((other->moveSet.word & 0xFF00FF) == 0x10005 && fighter->moveSet.byte.attacking == 0) {
                 goto block_call;
             }
-            arg0->unk_20 = 0;
+            fighter->specialTimer = 0;
         }
     } else {
-        arg0->unk_20++;
+        fighter->specialTimer++;
     }
 }
 
-void func_80084F64(s32 arg0, s32 arg1) {
-    Struct_80084F64 sp10;
-    u16 *p;
+void Sumo_DebugDrawLabel(s32 label, s32 side) {
+    SumoSmallKana smallKana;
+    u16 *text;
     s16 y;
     s16 x;
-    s16 n;
+    s16 skipped;
     s16 dx;
     s16 dy;
-    s32 c;
+    s32 glyph;
     s16 i;
 
-    sp10 = D_8007A8B8;
-    p = D_80079A34;
+    smallKana = g_sumoSmallKana;
+    text = g_textSumoLabels;
     y = 0xB4;
-    if ((s16)arg1 == 0) {
+    if ((s16)side == 0) {
         y = 0xA0;
     }
     x = 0x8C;
-    dx = dy = n = 0;
-    c = *p++;
-    if ((s16)arg0 != 0) {
+    dx = dy = skipped = 0;
+    glyph = *text++;
+    if ((s16)label != 0) {
         do {
-            while (!(c & 0x8000)) {
-                c = *p++;
+            while (!(glyph & 0x8000)) {
+                glyph = *text++;
             }
-            n++;
-            c = *p++;
-        } while ((s16)arg0 != n);
+            skipped++;
+            glyph = *text++;
+        } while ((s16)label != skipped);
     }
-    while (!(c & 0x8000)) {
+    /* The font is laid out for vertical text: small kana and the full stop move down-left, ー turns */
+    while (!(glyph & 0x8000)) {
         for (i = 0; i < 4; i++) {
-            if (sp10.unk_00[i] == c) {
+            if (smallKana.codes[i] == glyph) {
                 dx = -2;
                 dy = 2;
             }
         }
-        if (c == 0xD) {
-            c = 0xE;
+        if (glyph == 0xD) {
+            glyph = 0xE;
         }
-        if (c == 2) {
+        if (glyph == 2) {
             dx = -4;
             dy = 4;
         }
-        func_8002BA2C(c, x + dx, dy + y);
+        Text_DrawGlyph(glyph, x + dx, dy + y);
         x += 0xC;
-        c = *p++;
+        glyph = *text++;
         dy = dx = 0;
     }
 }
 
-void func_800850D8(arg0)
-    s16 arg0;
+void Sumo_DebugDrawLabelTop(label)
+    s16 label;
 {
-    Struct_80084F64 sp10;
-    u16 *var_s0;
-    s32 var_a3;
-    s16 var_v1;
-    s16 var_v1_2;
-    s16 var_s1;
-    s16 var_a1;
-    u16 var_a2;
-    s16 temp;
+    SumoSmallKana smallKana;
+    u16 *text;
+    s32 glyph;
+    s16 skipped;
+    s16 i;
+    s16 x;
+    s16 dx;
+    u16 dy;
+    s16 y;
 
-    var_s0 = D_80079A34;
-    temp = 0x68;
-    var_s1 = 8;
-    var_a1 = var_a2 = var_v1 = 0;
-    var_a3 = *var_s0;
-    sp10 = D_8007A8B8;
-    var_s0++;
-    if (arg0 != 0) {
+    text = g_textSumoLabels;
+    y = 0x68;
+    x = 8;
+    dx = dy = skipped = 0;
+    glyph = *text;
+    smallKana = g_sumoSmallKana;
+    text++;
+    if (label != 0) {
         do {
-            while (!(var_a3 & 0x8000)) {
-                var_a3 = *var_s0++;
+            while (!(glyph & 0x8000)) {
+                glyph = *text++;
             }
-            var_v1++;
-            var_a3 = *var_s0++;
-        } while (arg0 != var_v1);
+            skipped++;
+            glyph = *text++;
+        } while (label != skipped);
     }
-    while (!(var_a3 & 0x8000)) {
-        for (var_v1_2 = 0; var_v1_2 < 4; var_v1_2++) {
-            if (sp10.unk_00[var_v1_2] == var_a3) {
-                var_a1 = -2;
-                var_a2 = 2;
+    while (!(glyph & 0x8000)) {
+        for (i = 0; i < 4; i++) {
+            if (smallKana.codes[i] == glyph) {
+                dx = -2;
+                dy = 2;
             }
         }
-        if (var_a3 == 0xD) {
-            var_a3 = 0xE;
+        if (glyph == 0xD) {
+            glyph = 0xE;
         }
-        if (var_a3 == 2) {
-            var_a1 = -4;
-            var_a2 = 4;
+        if (glyph == 2) {
+            dx = -4;
+            dy = 4;
         }
-        func_8002BA2C(var_a3, var_s1 + var_a1, var_a2 | temp);
-        var_s1 += 0xC;
-        var_a3 = *var_s0++;
-        var_a2 = var_a1 = 0;
+        Text_DrawGlyph(glyph, x + dx, dy | y);
+        x += 0xC;
+        glyph = *text++;
+        dy = dx = 0;
     }
 }
 
-void func_80085240(void) {
-    char *tbl[2] = { D_8007A8C0, D_8007A8C4 };
+void Sumo_UnusedDebugDrawOpponentAnim(void) {
+    char *tbl[2] = { g_sumoDebugOffText, g_sumoDebugOnText };
 
-    func_80022C38(1, 0xA, D_8007A8C8, ((D_8008F1D8_t *)&D_8008F1D8)->unk_4A);
-    func_80022C38(1, 0xB, D_8007A8D8, ((D_8008F1D8_t *)&D_8008F1D8)->unk_4E);
-    func_80022C38(1, 0xC, D_8007A8E8, tbl[((D_8008F088_t_2 *)&D_8008F088)->unk_26]);
-    func_8002BCF8(1, 0x60, 0x60, 0x10);
-    if (((D_8008F088_t_2 *)&D_8008F088)->unk_26 == 1) {
-        func_800850D8(((D_8008F088_t_2 *)&D_8008F088)->unk_24 + 0xC);
+    Debug_PrintCell(1, 0xA, g_sumoDebugAnimFormat, ((Actor *)&g_sumoOpponentActor)->animIndex);
+    Debug_PrintCell(1, 0xB, g_sumoDebugFrameFormat, ((Actor *)&g_sumoOpponentActor)->frame);
+    Debug_PrintCell(1, 0xC, g_sumoDebugSkillFormat, tbl[((SumoFighter *)&g_sumoOpponentFighter)->attacking]);
+    Text_SetColor(1, 0x60, 0x60, 0x10);
+    if (((SumoFighter *)&g_sumoOpponentFighter)->attacking == 1) {
+        Sumo_DebugDrawLabelTop(((SumoFighter *)&g_sumoOpponentFighter)->move + 0xC);
     }
-    func_8002B95C();
+    Text_AddFontTPage();
 }
 
-INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007A8A4);
-INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007A8B0);
-INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007A8B8);
-INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007A8C0);
-INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007A8C4);
-INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007A8C8);
-INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007A8D8);
-INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007A8E8);
+INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", g_sumoCheerTracks);
+INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", g_sumoWorryTracks);
+INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", g_sumoSmallKana);
+INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", g_sumoDebugOffText);
+INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", g_sumoDebugOnText);
+INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", g_sumoDebugAnimFormat);
+INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", g_sumoDebugFrameFormat);
+INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", g_sumoDebugSkillFormat);
 
-void func_80085310(void) {
+void Sumo_UnusedDebugForceMove(void) {
     u8 a[13] = { 1, 2, 3, 3, 1, 4, 3, 2, 1, 3, 4, 4, 0x11 };
     u8 b[13] = { 4, 4, 5, 9, 4, 5, 0xC, 1, 5, 4, 3, 1, 0x12 };
     u8 c[13] = { 6, 7, 8, 0, 0xA, 0xB, 0, 0xD, 0xE, 0xF, 0x10, 8, 0xB };
-    u16 pad = D_8007277E;
+    u16 pad = g_pad2Pressed;
     s32 i = 0;
     u8 v;
 
@@ -3980,476 +3187,476 @@ void func_80085310(void) {
     }
     switch (i) {
     case 1:
-        D_8008F088.unk_24 = a[D_8008F088.unk_01];
-        D_8008F088.unk_25 = 1;
-        D_8008F088.unk_26 = 1;
-        D_8008F088.unk_1E = 9;
+        g_sumoOpponentFighter.move = a[g_sumoOpponentFighter.kind];
+        g_sumoOpponentFighter.moveVariant = 1;
+        g_sumoOpponentFighter.attacking = 1;
+        g_sumoOpponentFighter.action = 9;
         break;
     case 2:
-        D_8008F088.unk_24 = b[D_8008F088.unk_01];
-        D_8008F088.unk_25 = 2;
-        D_8008F088.unk_26 = 1;
-        D_8008F088.unk_1E = 9;
+        g_sumoOpponentFighter.move = b[g_sumoOpponentFighter.kind];
+        g_sumoOpponentFighter.moveVariant = 2;
+        g_sumoOpponentFighter.attacking = 1;
+        g_sumoOpponentFighter.action = 9;
         break;
     case 3:
-        v = c[D_8008F088.unk_01];
+        v = c[g_sumoOpponentFighter.kind];
         if (v != 0) {
-            D_8008F088.unk_24 = v;
-            D_8008F088.unk_25 = 3;
-            D_8008F088.unk_26 = 1;
-            D_8008F088.unk_1E = 9;
+            g_sumoOpponentFighter.move = v;
+            g_sumoOpponentFighter.moveVariant = 3;
+            g_sumoOpponentFighter.attacking = 1;
+            g_sumoOpponentFighter.action = 9;
         }
         break;
     case 4:
-        D_8008F088.unk_24 = 0x13;
-        D_8008F088.unk_25 = 1;
-        D_8008F088.unk_26 = 1;
-        D_8008F088.unk_1E = 9;
+        g_sumoOpponentFighter.move = 0x13;
+        g_sumoOpponentFighter.moveVariant = 1;
+        g_sumoOpponentFighter.attacking = 1;
+        g_sumoOpponentFighter.action = 9;
         break;
     case 5:
-        D_8008F018[0x24] = a[D_8008F018[1]];
-        D_8008F018[0x25] = 2;
-        D_8008F018[0x26] = 1;
-        D_8008F018[0x1E] = 9;
+        g_sumoPlayerFighter.move = a[g_sumoPlayerFighter.kind];
+        g_sumoPlayerFighter.moveVariant = 2;
+        g_sumoPlayerFighter.attacking = 1;
+        g_sumoPlayerFighter.action = 9;
         break;
     case 6:
-        D_8008F018[0x24] = b[D_8008F018[1]];
-        D_8008F018[0x25] = 2;
-        D_8008F018[0x26] = 1;
-        D_8008F018[0x1E] = 9;
+        g_sumoPlayerFighter.move = b[g_sumoPlayerFighter.kind];
+        g_sumoPlayerFighter.moveVariant = 2;
+        g_sumoPlayerFighter.attacking = 1;
+        g_sumoPlayerFighter.action = 9;
         break;
     case 7:
-        v = c[D_8008F018[1]];
+        v = c[g_sumoPlayerFighter.kind];
         if (v != 0) {
-            D_8008F018[0x24] = v;
-            D_8008F018[0x25] = 3;
-            D_8008F018[0x26] = 1;
-            D_8008F018[0x1E] = 9;
+            g_sumoPlayerFighter.move = v;
+            g_sumoPlayerFighter.moveVariant = 3;
+            g_sumoPlayerFighter.attacking = 1;
+            g_sumoPlayerFighter.action = 9;
         }
         break;
     }
 }
 
-void func_80085580(void) {
-    u8 *temp;
+void Sumo_DebugDrawActions(void) {
+    SumoFighter *temp;
 
-    func_8002BCF8(1, 0x60, 0x60, 0x10);
-    temp = D_8008F018;
-    if (temp[0x26] == 1) {
-        func_80084F64(temp[0x24] + 12, 0);
+    Text_SetColor(1, 0x60, 0x60, 0x10);
+    temp = &g_sumoPlayerFighter;
+    if (temp->attacking == 1) {
+        Sumo_DebugDrawLabel(temp->move + 12, 0);
     } else {
-        func_80084F64(D_8007A2B0[temp[0x1E]], 0);
+        Sumo_DebugDrawLabel(g_sumoPlayerActionLabel[temp->action], 0);
     }
-    temp = (u8 *)&D_8008F088;
-    if (temp[0x26] == 1) {
-        func_80084F64(temp[0x24] + 12, 1);
+    temp = &g_sumoOpponentFighter;
+    if (temp->attacking == 1) {
+        Sumo_DebugDrawLabel(temp->move + 12, 1);
     } else {
-        func_80084F64(D_8007A2C0[temp[0x1E]], 1);
+        Sumo_DebugDrawLabel(g_sumoOpponentActionLabel[temp->action], 1);
     }
-    func_8002B95C();
+    Text_AddFontTPage();
 }
 
-void func_8008563C(void) {
-    s32 var_s0;
-    s32 var_s1;
-    s32 var_s2;
-    s32 var_i;
-    u8 *temp_s0;
-    u8 *temp_s0_2;
+void Sumo_DebugDrawParams(void) {
+    s32 weakCount;
+    s32 middleCount;
+    s32 kingCount;
+    s32 i;
+    u8 *player;
+    SumoFighter *opponent;
 
-    var_s0 = 0;
-    var_s1 = 0;
-    var_s2 = 0;
-    for (var_i = 0; var_i < 20; var_i++) {
-        if (D_8003DC28[var_i].unk_00 != 0x63 && D_8003DC28[var_i].pad_02[1] == 1) {
-            var_s0++;
+    weakCount = 0;
+    middleCount = 0;
+    kingCount = 0;
+    for (i = 0; i < 20; i++) {
+        if (g_sumoWeakTier[i].species != 0x63 && g_sumoWeakTier[i].mark == 1) {
+            weakCount++;
         }
-        if (D_8003DB38[var_i].unk_00 != 0x63 && D_8003DB38[var_i].pad_02[1] == 1) {
-            var_s1++;
+        if (g_sumoMiddleTier[i].species != 0x63 && g_sumoMiddleTier[i].mark == 1) {
+            middleCount++;
         }
-        if (D_8003DD20[var_i].unk_00 != 0x63 && D_8003DD20[var_i].pad_02[1] == 1) {
-            var_s2++;
+        if (g_sumoKingTier[i].species != 0x63 && g_sumoKingTier[i].mark == 1) {
+            kingCount++;
         }
     }
-    func_800221AC(0x60, 0x60, 0x80);
-    func_80022C38(1, 7, D_8007A944, var_s0);
-    func_80022C38(1, 8, D_8007A950, var_s1);
-    func_80022C38(1, 9, D_8007A95C, var_s2);
-    temp_s0 = D_8008F018;
-    func_80022C38(1, 0xB, D_8007A968, *(s32 *)(temp_s0 + 0x18));
-    func_80022C38(1, 0xC, D_8007A974, temp_s0[0x10]);
-    func_80022C38(1, 0xD, D_8007A980, temp_s0[0x12]);
-    func_80022C38(1, 0xE, D_8007A98C, temp_s0[0x13]);
-    func_80022C38(1, 0xF, D_8007A998, temp_s0[0x14]);
-    func_80022C38(1, 0x10, D_8007A9A4, temp_s0[0x15]);
-    temp_s0_2 = (u8 *)&D_8008F088;
-    func_80022C38(0x18, 0xB, D_8007A968, *(s32 *)(temp_s0_2 + 0x18));
-    func_80022C38(0x18, 0xC, D_8007A974, temp_s0_2[0x10]);
-    func_80022C38(0x18, 0xD, D_8007A980, temp_s0_2[0x12]);
-    func_80022C38(0x18, 0xE, D_8007A98C, temp_s0_2[0x13]);
-    func_80022C38(0x18, 0xF, D_8007A998, temp_s0_2[0x14]);
-    func_80022C38(0x18, 0x10, D_8007A9A4, temp_s0_2[0x15]);
+    Debug_SetTextColor(0x60, 0x60, 0x80);
+    Debug_PrintCell(1, 7, g_sumoDebugGutsFormat, weakCount);
+    Debug_PrintCell(1, 8, g_sumoDebugFatFormat, middleCount);
+    Debug_PrintCell(1, 9, g_sumoDebugMeganeFormat, kingCount);
+    player = (u8 *)&g_sumoPlayerFighter;
+    Debug_PrintCell(1, 0xB, g_sumoDebugHpFormat, *(s32 *)(player + 0x18));
+    Debug_PrintCell(1, 0xC, g_sumoDebugStrFormat, player[0x10]);
+    Debug_PrintCell(1, 0xD, g_sumoDebugDef0Format, player[0x12]);
+    Debug_PrintCell(1, 0xE, g_sumoDebugDef1Format, player[0x13]);
+    Debug_PrintCell(1, 0xF, g_sumoDebugSpdFormat, player[0x14]);
+    Debug_PrintCell(1, 0x10, g_sumoDebugSiclFormat, player[0x15]);
+    opponent = &g_sumoOpponentFighter;
+    Debug_PrintCell(0x18, 0xB, g_sumoDebugHpFormat, opponent->hp);
+    Debug_PrintCell(0x18, 0xC, g_sumoDebugStrFormat, opponent->strength);
+    Debug_PrintCell(0x18, 0xD, g_sumoDebugDef0Format, opponent->defense0);
+    Debug_PrintCell(0x18, 0xE, g_sumoDebugDef1Format, opponent->defense1);
+    Debug_PrintCell(0x18, 0xF, g_sumoDebugSpdFormat, opponent->speed);
+    Debug_PrintCell(0x18, 0x10, g_sumoDebugSiclFormat, opponent->actCycle);
 }
 
-INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007A944);
-INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007A950);
-INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007A95C);
-INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007A968);
-INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007A974);
-INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007A980);
-INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007A98C);
-INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007A998);
-INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007A9A4);
+INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", g_sumoDebugGutsFormat);
+INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", g_sumoDebugFatFormat);
+INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", g_sumoDebugMeganeFormat);
+INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", g_sumoDebugHpFormat);
+INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", g_sumoDebugStrFormat);
+INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", g_sumoDebugDef0Format);
+INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", g_sumoDebugDef1Format);
+INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", g_sumoDebugSpdFormat);
+INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", g_sumoDebugSiclFormat);
 
-void func_800858C4(void) {
-    func_800858C4_t *var_a0;
-    u16 temp_s0;
+void Sumo_DebugEditParams(void) {
+    SumoFighter *fighter;
+    u16 repeat;
 
-    temp_s0 = D_8007276A;
-    func_8008563C();
-    if (temp_s0 & 0x1000) {
-        D_8008F004--;
+    repeat = g_pad1Repeat;
+    Sumo_DebugDrawParams();
+    if (repeat & 0x1000) {
+        g_sumoDebugParamRow--;
     }
-    if (temp_s0 & 0x4000) {
-        D_8008F004++;
+    if (repeat & 0x4000) {
+        g_sumoDebugParamRow++;
     }
-    D_8008F004 = ((s16)D_8008F004 + 12) % 12;
-    if ((s16)D_8008F004 < 6) {
-        func_80022C38(0x10, (s16)D_8008F004 + 0xB, "<<");
+    g_sumoDebugParamRow = ((s16)g_sumoDebugParamRow + 12) % 12;
+    if ((s16)g_sumoDebugParamRow < 6) {
+        Debug_PrintCell(0x10, (s16)g_sumoDebugParamRow + 0xB, "<<");
     } else {
-        func_80022C38(0x16, (s16)D_8008F004 + 5, ">>");
+        Debug_PrintCell(0x16, (s16)g_sumoDebugParamRow + 5, ">>");
     }
-    if ((s16)D_8008F004 < 6) {
-        var_a0 = (func_800858C4_t *)D_8008F018;
+    if ((s16)g_sumoDebugParamRow < 6) {
+        fighter = (SumoFighter *)&g_sumoPlayerFighter;
     } else {
-        var_a0 = (func_800858C4_t *)&D_8008F088;
+        fighter = (SumoFighter *)&g_sumoOpponentFighter;
     }
-    switch ((s16)D_8008F004) {
+    switch ((s16)g_sumoDebugParamRow) {
     case 0:
     case 6:
-        if (temp_s0 & 0x2000) {
-            var_a0->unk_18 += 1;
+        if (repeat & 0x2000) {
+            fighter->hp += 1;
         }
-        if (temp_s0 & 0x8000) {
-            var_a0->unk_18 -= 1;
+        if (repeat & 0x8000) {
+            fighter->hp -= 1;
         }
-        if (temp_s0 & 8) {
-            var_a0->unk_18 += 0xA0;
+        if (repeat & 8) {
+            fighter->hp += 0xA0;
         }
-        if (temp_s0 & 2) {
-            var_a0->unk_18 -= 0xA0;
+        if (repeat & 2) {
+            fighter->hp -= 0xA0;
         }
         break;
     case 1:
     case 7:
-        if (temp_s0 & 0x2000) {
-            var_a0->unk_10 += 1;
+        if (repeat & 0x2000) {
+            fighter->strength += 1;
         }
-        if (temp_s0 & 0x8000) {
-            var_a0->unk_10 -= 1;
+        if (repeat & 0x8000) {
+            fighter->strength -= 1;
         }
-        if (temp_s0 & 8) {
-            var_a0->unk_10 += 10;
+        if (repeat & 8) {
+            fighter->strength += 10;
         }
-        if (temp_s0 & 2) {
-            var_a0->unk_10 -= 10;
+        if (repeat & 2) {
+            fighter->strength -= 10;
         }
         break;
     case 2:
     case 8:
-        if (temp_s0 & 0x2000) {
-            var_a0->unk_12 += 1;
+        if (repeat & 0x2000) {
+            fighter->defense0 += 1;
         }
-        if (temp_s0 & 0x8000) {
-            var_a0->unk_12 -= 1;
+        if (repeat & 0x8000) {
+            fighter->defense0 -= 1;
         }
-        if (temp_s0 & 8) {
-            var_a0->unk_12 += 10;
+        if (repeat & 8) {
+            fighter->defense0 += 10;
         }
-        if (temp_s0 & 2) {
-            var_a0->unk_12 -= 10;
+        if (repeat & 2) {
+            fighter->defense0 -= 10;
         }
         break;
     case 3:
     case 9:
-        if (temp_s0 & 0x2000) {
-            var_a0->unk_13 += 1;
+        if (repeat & 0x2000) {
+            fighter->defense1 += 1;
         }
-        if (temp_s0 & 0x8000) {
-            var_a0->unk_13 -= 1;
+        if (repeat & 0x8000) {
+            fighter->defense1 -= 1;
         }
-        if (temp_s0 & 8) {
-            var_a0->unk_13 += 10;
+        if (repeat & 8) {
+            fighter->defense1 += 10;
         }
-        if (temp_s0 & 2) {
-            var_a0->unk_13 -= 10;
+        if (repeat & 2) {
+            fighter->defense1 -= 10;
         }
         break;
     case 4:
     case 10:
-        if (temp_s0 & 0x2000) {
-            var_a0->unk_14 += 1;
+        if (repeat & 0x2000) {
+            fighter->speed += 1;
         }
-        if (temp_s0 & 0x8000) {
-            var_a0->unk_14 -= 1;
+        if (repeat & 0x8000) {
+            fighter->speed -= 1;
         }
-        if (temp_s0 & 8) {
-            var_a0->unk_14 += 10;
+        if (repeat & 8) {
+            fighter->speed += 10;
         }
-        if (temp_s0 & 2) {
-            var_a0->unk_14 -= 10;
+        if (repeat & 2) {
+            fighter->speed -= 10;
         }
         break;
     case 5:
     case 11:
-        if (temp_s0 & 0x2000) {
-            var_a0->unk_15 += 1;
+        if (repeat & 0x2000) {
+            fighter->actCycle += 1;
         }
-        if (temp_s0 & 0x8000) {
-            var_a0->unk_15 -= 1;
+        if (repeat & 0x8000) {
+            fighter->actCycle -= 1;
         }
-        if (temp_s0 & 8) {
-            var_a0->unk_15 += 10;
+        if (repeat & 8) {
+            fighter->actCycle += 10;
         }
-        if (temp_s0 & 2) {
-            var_a0->unk_15 -= 10;
+        if (repeat & 2) {
+            fighter->actCycle -= 10;
         }
         break;
     }
-    func_80022C38(0xC, 6, "RIGHT \xCE\xDE\xC0\xDD ---> UP");
-    func_80022C38(0xC, 7, "LEFT  \xCE\xDE\xC0\xDD ---> DOWN");
-    func_80022C38(0xC, 8, "R1    \xCE\xDE\xC0\xDD ---> 10 UP");
-    func_80022C38(0xC, 9, "R2    \xCE\xDE\xC0\xDD ---> 10 DOWN");
+    Debug_PrintCell(0xC, 6, "RIGHT \xCE\xDE\xC0\xDD ---> UP");
+    Debug_PrintCell(0xC, 7, "LEFT  \xCE\xDE\xC0\xDD ---> DOWN");
+    Debug_PrintCell(0xC, 8, "R1    \xCE\xDE\xC0\xDD ---> 10 UP");
+    Debug_PrintCell(0xC, 9, "R2    \xCE\xDE\xC0\xDD ---> 10 DOWN");
 }
 
-void func_80085D00(s16 arg0, s16 arg1) {
-    s16 temp;
-    s32 p;
-    u8 *p2;
+void Sumo_LoadFighterModel(s16 kind, s16 side) {
+    s16 species;
+    s32 animOffset;
+    u8 *animData;
 
-    if (arg0 < 8) {
-        temp = arg0 + 0x17;
+    if (kind < 8) {
+        species = kind + 0x17;
     } else {
-        temp = arg0 + 0x30;
+        species = kind + 0x30;
     }
-    if (arg1 == 0) {
-        func_800129E0(temp + 0x36, D_8008F1CC);
-        func_800129E0(arg0 + 0xD3, D_8008F270);
-        func_80081608(0);
-        p = *(s32 *)(D_8008F270 + 4);
-        p2 = D_8008F270 + p;
-        ((func_80085D00_t *)&D_8008F138)->unk_40 = p2;
-        ((func_80085D00_t *)&D_8008F138)->unk_48 = *(u16 *)p2;
-        func_8001521C(&D_8008F138, 0);
-        D_8008EF68 = 1;
+    if (side == 0) {
+        File_Load(species + 0x36, g_sumoPlayerModelFile);
+        File_Load(kind + 0xD3, g_sumoPlayerAnimFile);
+        Sumo_SetupFighterModel(0);
+        animOffset = *(s32 *)(g_sumoPlayerAnimFile + 4);
+        animData = g_sumoPlayerAnimFile + animOffset;
+        ((Actor *)&g_sumoPlayerActor)->animData = animData;
+        ((Actor *)&g_sumoPlayerActor)->animCount = *(u16 *)animData;
+        Actor_StartAnim(&g_sumoPlayerActor, 0);
+        g_sumoDebugFighterLoaded = 1;
         return;
     }
-    if (arg0 != 0xC) {
-        func_800129E0(temp + 0x36, D_8008F26C);
-        func_800129E0(arg0 + 0xD3, D_8008F274);
-        func_80081608(1);
-        p = *(s32 *)(D_8008F274 + 4);
-        p2 = D_8008F274 + p;
-        ((func_80085D00_t *)&D_8008F1D8)->unk_40 = p2;
-        ((func_80085D00_t *)&D_8008F1D8)->unk_48 = *(u16 *)p2;
+    if (kind != 0xC) {
+        File_Load(species + 0x36, g_sumoOpponentModelFile);
+        File_Load(kind + 0xD3, g_sumoOpponentAnimFile);
+        Sumo_SetupFighterModel(1);
+        animOffset = *(s32 *)(g_sumoOpponentAnimFile + 4);
+        animData = g_sumoOpponentAnimFile + animOffset;
+        ((Actor *)&g_sumoOpponentActor)->animData = animData;
+        ((Actor *)&g_sumoOpponentActor)->animCount = *(u16 *)animData;
     } else {
-        func_800129E0(0x72, D_8008F26C);
-        func_80081608(1);
+        File_Load(0x72, g_sumoOpponentModelFile);
+        Sumo_SetupFighterModel(1);
     }
-    func_8001521C(&D_8008F1D8, 0);
+    Actor_StartAnim(&g_sumoOpponentActor, 0);
 }
 
-void func_80085E4C(u8 arg0, s16 arg1, s16 arg2, s16 arg3) {
-    if (arg3 == 0) {
-        D_8003E099 = arg0;
+void Sumo_SetFighterSize(u8 size, s16 tier, s16 index, s16 side) {
+    if (side == 0) {
+        g_sumoPlayerInsect.size = size;
         return;
     }
-    switch (arg1) {
+    switch (tier) {
     case 0:
-        D_8003DC28[arg2].unk_01 = arg0;
+        g_sumoWeakTier[index].size = size;
         break;
     case 1:
-        D_8003DB38[arg2].unk_01 = arg0;
+        g_sumoMiddleTier[index].size = size;
         break;
     case 2:
-        D_8003DD20[arg2].unk_01 = arg0;
+        g_sumoKingTier[index].size = size;
         break;
     }
 }
 
-void func_80085EDC(s16 arg0, s16 arg1) {
-    switch (arg0) {
+void Sumo_SelectOpponentRecord(s16 tier, s16 index) {
+    switch (tier) {
     case 0:
-        D_8008F328 = &D_8003DC28[arg1];
+        g_sumoOpponentRecord = &g_sumoWeakTier[index];
         break;
     case 1:
-        D_8008F328 = &D_8003DB38[arg1];
+        g_sumoOpponentRecord = &g_sumoMiddleTier[index];
         break;
     case 2:
-        D_8008F328 = &D_8003DD20[arg1];
+        g_sumoOpponentRecord = &g_sumoKingTier[index];
         break;
     }
 }
 
-void func_80085F88(void) {
-    func_80085F88_t sp10;
-    func_80085F88_t sp18;
-    s32 temp_s0;
-    s32 temp_s0_2;
+void Sumo_UpdateRing(void) {
+    SumoTierTracks firstVoices;
+    SumoTierTracks againVoices;
+    s32 viewRight;
+    s32 opponentOnRing;
 
-    sp10 = D_8007AA48;
-    sp18 = D_8007AA50;
-    temp_s0 = D_8008EF78.unk_04;
-    if (temp_s0 == 1) {
-        if (D_8008F318 == 0) {
-            if (D_8003E048 == 0) {
-                D_8008F319 = 0;
-                D_8003E048 = temp_s0;
-                func_80085EDC(D_8008EF78.unk_0E, D_8008EF78.unk_0F);
-                if (D_8003DF8C != 0) {
-                    D_8003E050 = temp_s0;
-                    D_8008EFA8 = 0;
-                } else if (D_8008EFA4.unk_04 == 0 && D_8003D278 <= D_8008F328->pad_02[0]) {
-                    D_8008EFA4.unk_04 = temp_s0;
+    firstVoices = g_sumoRingFirstVoice;
+    againVoices = g_sumoRingAgainVoice;
+    viewRight = g_sumo.viewRight;
+    if (viewRight == 1) {
+        if (g_sumoRingVoicePlayed == 0) {
+            if (g_sumoDrawnToday == 0) {
+                g_sumoRingVoiceKind = 0;
+                g_sumoDrawnToday = viewRight;
+                Sumo_SelectOpponentRecord(g_sumo.tier, g_sumo.opponent);
+                if (g_sumoMiddleClosed != 0) {
+                    g_sumoNoOpponent = viewRight;
+                    g_sumoTierChanged = 0;
+                } else if (g_sumoRingSearch.searchDone == 0 && g_sumoLevel <= g_sumoOpponentRecord->rankOrTired) {
+                    g_sumoRingSearch.searchDone = viewRight;
                 }
-            } else if (D_8003DE15 == 0) {
-                D_8008F319 = temp_s0;
-                func_80085EDC(D_8008EF78.unk_0E, D_8008EF78.unk_0F);
-                if (D_8003DF8C != 0) {
-                    D_8003E050 = temp_s0;
-                    D_8008EFA8 = 0;
-                } else if (D_8008EFA4.unk_04 == 0 && D_8003D278 <= D_8008F328->pad_02[0]) {
-                    D_8008EFA4.unk_04 = temp_s0;
+            } else if (g_sumoTierEmpty == 0) {
+                g_sumoRingVoiceKind = viewRight;
+                Sumo_SelectOpponentRecord(g_sumo.tier, g_sumo.opponent);
+                if (g_sumoMiddleClosed != 0) {
+                    g_sumoNoOpponent = viewRight;
+                    g_sumoTierChanged = 0;
+                } else if (g_sumoRingSearch.searchDone == 0 && g_sumoLevel <= g_sumoOpponentRecord->rankOrTired) {
+                    g_sumoRingSearch.searchDone = viewRight;
                 }
             } else {
-                D_8008F319 = 2;
+                g_sumoRingVoiceKind = 2;
             }
-            func_8002AF98();
-            switch (D_8008F319) {
+            Xa_Reset();
+            switch (g_sumoRingVoiceKind) {
             case 0:
-                func_8002B150(sp10.unk_00[D_8008EF86]);
+                Xa_Seek(firstVoices.tracks[g_sumoTier]);
                 break;
             case 1:
-                func_8002B150(sp18.unk_00[D_8008EF86]);
+                Xa_Seek(againVoices.tracks[g_sumoTier]);
                 break;
             case 2:
-                func_8002B150(2);
+                Xa_Seek(2);
                 break;
             }
-            func_8002B294();
-            switch (D_8008F319) {
+            Xa_WaitReady();
+            switch (g_sumoRingVoiceKind) {
             case 0:
-                func_8002B4E4(sp10.unk_00[D_8008EF86]);
-                D_8008F319++;
+                Xa_Play(firstVoices.tracks[g_sumoTier]);
+                g_sumoRingVoiceKind++;
                 break;
             case 1:
-                func_8002B4E4(sp18.unk_00[D_8008EF86]);
+                Xa_Play(againVoices.tracks[g_sumoTier]);
                 break;
             case 2:
-                func_8002B4E4(2);
+                Xa_Play(2);
                 break;
             }
-            D_8008F318++;
-        } else if (!(D_800359D8 & 1)) {
-            D_8008EF78.unk_0D = temp_s0;
+            g_sumoRingVoicePlayed++;
+        } else if (!(g_xaFlags & 1)) {
+            g_sumo.opponentOnRing = viewRight;
         }
     }
-    if (D_8008EF78.unk_0C == 1) {
-        func_80081D50(D_8008EF78.unk_06);
+    if (g_sumo.playerOnRing == 1) {
+        Sumo_DrawPlayerFighter(g_sumo.scrollX);
     }
-    temp_s0_2 = D_8008EF78.unk_0D;
-    if (temp_s0_2 == 1 && D_8003DE15 == 0) {
-        if (D_8003E050 == 0) {
-            func_80081ECC(D_8008EF78.unk_06);
-            if (func_8008083C() == temp_s0_2) {
-                func_80031CB0(0x28);
+    opponentOnRing = g_sumo.opponentOnRing;
+    if (opponentOnRing == 1 && g_sumoTierEmpty == 0) {
+        if (g_sumoNoOpponent == 0) {
+            Sumo_DrawOpponentFighter(g_sumo.scrollX);
+            if (Sumo_IsOpponentKingRhino() == opponentOnRing) {
+                Diary_OfferPage(0x28);
             }
-            if (func_80080870() == temp_s0_2) {
-                func_80031CB0(0x2C);
+            if (Sumo_IsOpponentGiant() == opponentOnRing) {
+                Diary_OfferPage(0x2C);
             }
-        } else if (D_8008EFA4.unk_04 == 0 && D_8008F31E != 2) {
-            if (!(D_800359D8 & 1)) {
-                if (D_8008EFA4.unk_02 == temp_s0_2) {
-                    D_8008EF78.unk_0E++;
-                    D_8008EFA4.unk_02 = 0;
-                    D_8008EF78.unk_0E = (D_8008EF78.unk_0E + 3) % 3;
+        } else if (g_sumoRingSearch.searchDone == 0 && g_sumoEndPhase != 2) {
+            if (!(g_xaFlags & 1)) {
+                if (g_sumoRingSearch.tierPending == opponentOnRing) {
+                    g_sumo.tier++;
+                    g_sumoRingSearch.tierPending = 0;
+                    g_sumo.tier = (g_sumo.tier + 3) % 3;
                 }
-                D_8008EFA4.unk_00 = func_80086D48();
+                g_sumoRingSearch.nextResult = Sumo_NextOpponent();
             } else {
-                if (D_8008EFA4.unk_00 == 0) {
-                    D_8008EFA4.unk_02 = temp_s0_2;
-                } else if (D_8008EFA4.unk_00 == temp_s0_2) {
-                    func_8002AF98();
-                    func_8002B150(D_8007A2D0[D_8008EF78.unk_0E]);
-                    func_8002B294();
-                    func_8002B4E4(D_8007A2D0[D_8008EF78.unk_0E]);
+                if (g_sumoRingSearch.nextResult == 0) {
+                    g_sumoRingSearch.tierPending = opponentOnRing;
+                } else if (g_sumoRingSearch.nextResult == opponentOnRing) {
+                    Xa_Reset();
+                    Xa_Seek(g_sumoTierVoice[g_sumo.tier]);
+                    Xa_WaitReady();
+                    Xa_Play(g_sumoTierVoice[g_sumo.tier]);
                 }
-                if (D_8008EFA4.unk_00 != 0) {
-                    D_8008EFA4.unk_04 = 1;
+                if (g_sumoRingSearch.nextResult != 0) {
+                    g_sumoRingSearch.searchDone = 1;
                 }
             }
         }
     }
-    func_800820DC();
+    Sumo_UpdateHitBoxes();
 }
 
-void func_80086404(void) {
+void Sumo_PlayResultVoice(void) {
     s16 temp;
 
-    switch (D_8008EF78.unk_0E) {
+    switch (g_sumo.tier) {
     case 0:
-        temp = D_8003DC28[D_8008EF78.unk_0F].unk_00;
+        temp = g_sumoWeakTier[g_sumo.opponent].species;
         break;
     case 1:
-        temp = D_8003DB38[D_8008EF78.unk_0F].unk_00;
+        temp = g_sumoMiddleTier[g_sumo.opponent].species;
         break;
     case 2:
-        temp = D_8003DD20[D_8008EF78.unk_0F].unk_00;
+        temp = g_sumoKingTier[g_sumo.opponent].species;
         break;
     }
-    if (D_8008F31B == 0) {
-        if (D_8008EF78.unk_0A == 4) {
+    if (g_sumoResultVoicePlayed == 0) {
+        if (g_sumo.boutResult == 4) {
             if (temp != 60) {
-                func_8002B4E4(D_8007A2D8[D_8008EF78.unk_0E][func_8004A56C() % 2]);
+                Xa_Play(g_sumoPlayerLostVoices[g_sumo.tier][rand() % 2]);
             } else {
-                func_8002B4E4(9);
+                Xa_Play(9);
             }
-            D_8008F31B = 1;
-        } else if (D_8008EF78.unk_0A == 3) {
+            g_sumoResultVoicePlayed = 1;
+        } else if (g_sumo.boutResult == 3) {
             if (temp != 60) {
-                func_8002B4E4(D_8007A2E4[D_8008EF78.unk_0E][func_8004A56C() % 2]);
+                Xa_Play(g_sumoPlayerWonVoices[g_sumo.tier][rand() % 2]);
             } else {
-                func_8002B4E4(10);
+                Xa_Play(10);
             }
-            D_8008F31B = 1;
+            g_sumoResultVoicePlayed = 1;
         } else {
-            D_8008F31B = 1;
+            g_sumoResultVoicePlayed = 1;
         }
     }
 }
 
-void func_8008659C(void) {
-    D_8008F2D8.unk_00 = 0;
-    D_8008F2D8.unk_02 = 0;
-    D_8008F2D8.unk_04 = 0x14;
-    D_8008F2D8.unk_06 = 0x80;
-    D_8008F2D8.unk_08 = 0xA3;
-    D_8008F2D8.unk_0A = 0x2A;
-    D_8008F2D8.unk_0C = 0x14;
-    D_8008F2D8.unk_0E = 0x80;
-    D_8008F2D8.unk_10 = 0x340;
-    D_8008F2D8.unk_12 = 0;
-    D_8008F2D8.unk_14 = 0x120;
-    D_8008F2D8.unk_16 = 0xF7;
-    D_8008F2D8.unk_18 = 0;
+void Sumo_InitKimariteHeader(void) {
+    g_sumoKimariteHeader.u = 0;
+    g_sumoKimariteHeader.v = 0;
+    g_sumoKimariteHeader.texW = 0x14;
+    g_sumoKimariteHeader.texH = 0x80;
+    g_sumoKimariteHeader.x = 0xA3;
+    g_sumoKimariteHeader.y = 0x2A;
+    g_sumoKimariteHeader.w = 0x14;
+    g_sumoKimariteHeader.h = 0x80;
+    g_sumoKimariteHeader.tpageX = 0x340;
+    g_sumoKimariteHeader.tpageY = 0;
+    g_sumoKimariteHeader.clutX = 0x120;
+    g_sumoKimariteHeader.clutY = 0xF7;
+    g_sumoKimariteHeader.level = 0;
 }
 
-void func_800865F8(s16 arg0) {
+void Sumo_SetKimariteSprite(s16 move) {
     s32 temp;
     s16 a2;
     s16 a3;
 
-    temp = D_8007A2F0[arg0];
+    temp = g_sumoKimariteColumns[move];
     a3 = 0;
     if (temp < 0xB) {
         a2 = 0x8F;
@@ -4459,180 +3666,181 @@ void func_800865F8(s16 arg0) {
         a2 = 0x6F;
     }
     temp *= 0x14;
-    D_8008F2F8.unk_00 = temp;
-    D_8008F2F8.unk_04 = 0x14;
-    D_8008F2F8.unk_02 = a3;
-    D_8008F2F8.unk_06 = a2;
-    if (arg0 == 0x14) {
-        D_8008F2F8.unk_08 = 0x96;
+    g_sumoKimariteName.u = temp;
+    g_sumoKimariteName.texW = 0x14;
+    g_sumoKimariteName.v = a3;
+    g_sumoKimariteName.texH = a2;
+    if (move == 0x14) {
+        g_sumoKimariteName.x = 0x96;
     } else {
-        D_8008F2F8.unk_08 = 0x8E;
+        g_sumoKimariteName.x = 0x8E;
     }
-    D_8008F2F8.unk_0A = 0x2E;
-    D_8008F2F8.unk_0C = 0x14;
-    D_8008F2F8.unk_10 = 0x340;
-    D_8008F2F8.unk_14 = 0x120;
-    D_8008F2F8.unk_0E = a2;
-    D_8008F2F8.unk_12 = 0;
-    D_8008F2F8.unk_16 = 0xF7;
-    D_8008F2F8.unk_18 = 0;
+    g_sumoKimariteName.y = 0x2E;
+    g_sumoKimariteName.w = 0x14;
+    g_sumoKimariteName.tpageX = 0x340;
+    g_sumoKimariteName.clutX = 0x120;
+    g_sumoKimariteName.h = a2;
+    g_sumoKimariteName.tpageY = 0;
+    g_sumoKimariteName.clutY = 0xF7;
+    g_sumoKimariteName.level = 0;
 }
 
-void func_800866BC(s16 arg0) {
-    func_800866BC_t *p;
+void Sumo_DrawResultShade(s16 fadeOut) {
+    SumoShadeTile *p;
 
-    if (arg0 == 0) {
-        if (D_8008F31A < 0x40) {
-            D_8008F31A++;
+    if (fadeOut == 0) {
+        if (g_sumoResultShadeLevel < 0x40) {
+            g_sumoResultShadeLevel++;
         }
-    } else if (D_8008F31A >= 2) {
-        D_8008F31A -= 4;
+    } else if (g_sumoResultShadeLevel >= 2) {
+        g_sumoResultShadeLevel -= 4;
     } else {
-        D_8008F31A = 0;
+        g_sumoResultShadeLevel = 0;
     }
-    p = (func_800866BC_t *)D_800258F0;
-    func_800561CC(p);
-    func_8005617C(p, 1);
-    p->unk_04 = D_8008F31A;
-    p->unk_05 = D_8008F31A;
-    p->unk_06 = D_8008F31A;
-    p->unk_08 = D_8007A308[0];
-    p->unk_0A = D_8007A308[1];
-    p->unk_0C = D_8007A308[2];
-    p->unk_0E = D_8007A308[3];
-    func_800560FC(D_8002593C + 0x2240, p);
-    p = (func_800866BC_t *)((u8 *)p + 0x10);
-    func_8005620C(p, 0, 1, 0);
-    func_800560FC(D_8002593C, p);
-    D_800258F0 = (s32)((u8 *)p + 8);
+    p = (SumoShadeTile *)g_primNext;
+    SetTile(p);
+    SetSemiTrans(p, 1);
+    p->r0 = g_sumoResultShadeLevel;
+    p->g0 = g_sumoResultShadeLevel;
+    p->b0 = g_sumoResultShadeLevel;
+    p->x0 = g_sumoResultShadeRect[0];
+    p->y0 = g_sumoResultShadeRect[1];
+    p->w = g_sumoResultShadeRect[2];
+    p->h = g_sumoResultShadeRect[3];
+    AddPrim(g_ot + 0x2240, p);
+    p = (SumoShadeTile *)((u8 *)p + 0x10);
+    SetDrawTPage(p, 0, 1, 0);
+    AddPrim(g_ot, p);
+    g_primNext = (s32)((u8 *)p + 8);
 }
 
-void func_800867DC(void) {
+void Sumo_ShowKimarite(void) {
     u16 temp;
 
-    temp = D_80072766;
-    if (D_8008EF82 != 3 && D_8008EF82 != 4) {
-        if (D_8008F31A >= 0x40) {
-            ((s32 (*)())func_80036DE0)(&D_8008F2F8, 1, 0, 0);
+    temp = g_pad1Pressed;
+    if (g_sumoBoutResult != 3 && g_sumoBoutResult != 4) {
+        if (g_sumoResultShadeLevel >= 0x40) {
+            ((s32 (*)())Sprite_DrawPulse)(&g_sumoKimariteName, 1, 0, 0);
         }
     } else {
-        if (D_8008F31A >= 0x40) {
-            func_80036DE0(&D_8008F2D8, 0, 0, 0);
+        if (g_sumoResultShadeLevel >= 0x40) {
+            Sprite_DrawPulse(&g_sumoKimariteHeader, 0, 0, 0);
         }
-        if (D_8008F2F0 >= 0x40) {
-            func_80036DE0(&D_8008F2F8, 1, 0, 0);
+        if (g_sumoKimariteHeaderLevel >= 0x40) {
+            Sprite_DrawPulse(&g_sumoKimariteName, 1, 0, 0);
         }
     }
-    func_800866BC(0);
-    if (D_8008F31C >= 300 || (D_8008F31C++, (temp & 0x60) && D_8008F310 >= 0x80)) {
-        func_8002B560();
-        D_8008EF83 = 1;
+    Sumo_DrawResultShade(0);
+    if (g_sumoKimariteFrames >= 300 || (g_sumoKimariteFrames++, (temp & 0x60) && g_sumoKimariteNameLevel >= 0x80)) {
+        Xa_FadeOut();
+        g_sumoResultDone = 1;
     }
 }
 
-void func_800868FC(void) {
+void Sumo_StockBeatenOpponent(void) {
     s16 i;
     s16 j;
-    D_8003DB38_t *p;
-    D_8003DB38_t temp;
+    InsectRecord *p;
+    InsectRecord temp;
 
-    D_8008F2CA = 0;
-    func_80085EDC(D_8008EF78.unk_0E, D_8008EF78.unk_0F);
-    p = D_8008F328;
-    D_8008F2C8 = 0;
+    g_sumoUnusedStockFlag = 0;
+    Sumo_SelectOpponentRecord(g_sumo.tier, g_sumo.opponent);
+    p = g_sumoOpponentRecord;
+    g_sumoStockStored = 0;
     for (i = 0; i < 30; i++) {
-        if (D_8008F2C8 == 0 && D_8003DE18[i].unk_00 == 0x63) {
-            D_8003DB18[i] = D_8008EF78.unk_0E;
-            D_8003DE18[i] = *p;
-            p->unk_00 = 0x63;
-            p->unk_01 = 0;
-            p->pad_02[1] = 0;
-            p->pad_02[0] = 0;
-            D_8008F2C8 = 1;
+        if (g_sumoStockStored == 0 && g_sumoStock[i].species == 0x63) {
+            g_sumoStockIds[i] = g_sumo.tier;
+            g_sumoStock[i] = *p;
+            p->species = 0x63;
+            p->size = 0;
+            p->mark = 0;
+            p->rankOrTired = 0;
+            g_sumoStockStored = 1;
         }
     }
-    if (D_8008F2C8 == 0) {
+    if (g_sumoStockStored == 0) {
         j = 0;
         for (i = 0; i < 30; i++) {
-            if (D_8003DE18[i].pad_02[1] != 1) {
+            if (g_sumoStock[i].mark != 1) {
                 j = i;
                 break;
             }
         }
+        // Full: drop the first unmarked entry (entry 0 if that is entry 29 or none is unmarked), append at 29.
         if (j != 29) {
             for (i = j + 1; i < 30; i++) {
-                D_8003DE18[i - 1] = D_8003DE18[i];
-                D_8003DB18[i - 1] = D_8003DB18[i];
+                g_sumoStock[i - 1] = g_sumoStock[i];
+                g_sumoStockIds[i - 1] = g_sumoStockIds[i];
             }
         } else {
             for (i = 1; i < 30; i++) {
-                D_8003DE18[i - 1] = D_8003DE18[i];
-                D_8003DB18[i - 1] = D_8003DB18[i];
+                g_sumoStock[i - 1] = g_sumoStock[i];
+                g_sumoStockIds[i - 1] = g_sumoStockIds[i];
             }
         }
-        D_8003DE18[29] = *p;
-        D_8003DB35 = D_8008EF86;
-        p->unk_00 = 0x63;
-        p->unk_01 = 0;
-        p->pad_02[1] = 0;
-        p->pad_02[0] = 0;
+        g_sumoStock[29] = *p;
+        g_sumoStockIds[29] = g_sumoTier; /* the tier of the record appended at entry 29 */
+        p->species = 0x63;
+        p->size = 0;
+        p->mark = 0;
+        p->rankOrTired = 0;
     }
 }
 
-void func_80086C28(void) {
-    D_8008EF78_t *temp = &D_8008EF78;
+void Sumo_AddOpponentWin(void) {
+    SumoState *temp = &g_sumo;
 
-    switch (temp->unk_0E) {
+    switch (temp->tier) {
     case 0:
-        if (D_8003DC28[temp->unk_0F].unk_06 != 0xFF) {
-            D_8003DC28[temp->unk_0F].unk_06++;
+        if (g_sumoWeakTier[temp->opponent].wins != 0xFF) {
+            g_sumoWeakTier[temp->opponent].wins++;
         }
         break;
     case 1:
-        if (D_8003DB38[temp->unk_0F].unk_06 != 0xFF) {
-            D_8003DB38[temp->unk_0F].unk_06++;
+        if (g_sumoMiddleTier[temp->opponent].wins != 0xFF) {
+            g_sumoMiddleTier[temp->opponent].wins++;
         }
         break;
     case 2:
-        if (D_8003DD20[temp->unk_0F].unk_06 != 0xFF) {
-            D_8003DD20[temp->unk_0F].unk_06++;
+        if (g_sumoKingTier[temp->opponent].wins != 0xFF) {
+            g_sumoKingTier[temp->opponent].wins++;
         }
         break;
     }
 }
 
-void func_80086CBC(void) {
-    D_8008EF78_t *s = &D_8008EF78;
+void Sumo_AddOpponentLoss(void) {
+    SumoState *s = &g_sumo;
 
-    switch (s->unk_0E) {
+    switch (s->tier) {
     case 0:
-        D_8003DC28[s->unk_0F].unk_07++;
+        g_sumoWeakTier[s->opponent].losses++;
         break;
     case 1:
-        D_8003DB38[s->unk_0F].unk_07++;
+        g_sumoMiddleTier[s->opponent].losses++;
         break;
     case 2:
-        D_8003DD20[s->unk_0F].unk_07++;
+        g_sumoKingTier[s->opponent].losses++;
         break;
     }
 }
 
-s32 func_80086D48(void) {
-    D_8003DB38_t *p;
+s32 Sumo_NextOpponent(void) {
+    InsectRecord *p;
     s16 i;
     s32 v;
     s32 m;
     u8 x;
     u8 *q;
 
-    m = D_8003D27A;
+    m = g_sumoKingState;
     if (m != 2) {
         v = 0;
         goto done;
     }
-    q = D_80035E48;
+    q = g_eventVars;
     if (q[0x44] == 0) {
-        if (D_80028FA0 < 0x1C) {
+        if (g_clock < 0x1C) {
             v = 0;
             goto done;
         }
@@ -4641,11 +3849,11 @@ s32 func_80086D48(void) {
             goto done;
         }
     }
-    if (D_8003DD1B != 0) {
+    if (g_sumoKingClosed != 0) {
         v = 0;
         goto done;
     }
-    if (D_8003DE14 != 0) {
+    if (g_sumoGiantOut != 0) {
         v = 0;
         goto done;
     }
@@ -4653,2414 +3861,2421 @@ s32 func_80086D48(void) {
         v = 0;
         goto done;
     }
-    if (((func_80086D48_t *)&D_8008EF78)->unk_09 == m) {
-        if (D_8008EF78.unk_0E != 0) {
+    if (((SumoState *)&g_sumo)->division == m) {
+        if (g_sumo.tier != 0) {
             v = 0;
             goto done;
         }
-        q[0x44] = ((func_80086D48_t *)&D_8008EF78)->unk_09;
+        q[0x44] = ((SumoState *)&g_sumo)->division;
         v = 1;
         goto done;
     }
     v = 0;
 done:
     if (v == 1) {
-        D_8003DE15 = 0;
-        D_8003E050 = 0;
-        D_8008EF86 = 0;
-        func_80081898();
-        func_80081018(D_8003E098.unk_00);
-        func_80081998();
-        func_8002AF98();
-        func_8002B150(3);
-        func_8002B294();
-        func_8002B4E4(3);
+        g_sumoTierEmpty = 0;
+        g_sumoNoOpponent = 0;
+        g_sumoTier = 0;
+        Sumo_SetupGiant();
+        Sumo_InitBout(g_sumoPlayerInsect.species);
+        Sumo_RestartAnims();
+        Xa_Reset();
+        Xa_Seek(3);
+        Xa_WaitReady();
+        Xa_Play(3);
         return 3;
     }
-    if (D_8003DE14 == 1) {
-        D_8003DC28[0] = D_8003DF80;
-        D_8003DE14 = 0;
+    if (g_sumoGiantOut == 1) {
+        g_sumoWeakTier[0] = g_sumoGiantSavedRecord;
+        g_sumoGiantOut = 0;
     }
-    func_8007AE24();
-    func_80037F70();
-    if (((func_80086D48_t *)&D_8008EF78)->unk_14 >= 3) {
-        switch (((func_80086D48_t *)&D_8008EF78)->unk_09) {
+    Sumo_RotateTiers();
+    Insect_UpdateRecords();
+    if (((SumoState *)&g_sumo)->emptySearches >= 3) {
+        switch (((SumoState *)&g_sumo)->division) {
         case 0:
-            ((func_80086D48_t *)&D_8008EF78)->unk_16 = 1;
+            ((SumoState *)&g_sumo)->weakClosed = 1;
             break;
         case 1:
-            ((func_80086D48_t *)&D_8008EF78)->unk_17 = 1;
-            D_8003DF8C = 1;
+            ((SumoState *)&g_sumo)->middleClosed = 1;
+            g_sumoMiddleClosed = 1;
             break;
         case 2:
-            ((func_80086D48_t *)&D_8008EF78)->unk_18 = 1;
+            ((SumoState *)&g_sumo)->kingClosed = 1;
             break;
         }
-        D_8003DE15 = 1;
-        D_8003E050 = 1;
-        D_8008F318 = 0;
-        if (D_8008EF78.unk_0A != 4) {
-            D_8008EF78.unk_10 = 0xD2;
-            D_8008EF6D = 0x40;
+        g_sumoTierEmpty = 1;
+        g_sumoNoOpponent = 1;
+        g_sumoRingVoicePlayed = 0;
+        if (g_sumo.boutResult != 4) {
+            g_sumo.opponentPanelX = 0xD2;
+            g_sumoFaceFadeLevel = 0x40;
         }
         return 2;
     }
-    func_80085EDC(D_8008EF78.unk_0E, 0);
-    p = D_8008F328;
-    D_8008EF78.unk_0F = 0;
-    switch (((func_80086D48_t *)&D_8008EF78)->unk_09) {
+    Sumo_SelectOpponentRecord(g_sumo.tier, 0);
+    p = g_sumoOpponentRecord;
+    g_sumo.opponent = 0;
+    switch (((SumoState *)&g_sumo)->division) {
     case 0:
         for (i = 0; i < 20; i++, p++) {
-            if (p->unk_00 != 0x63 && p->pad_02[0] < D_8003D278) {
-                D_8008EF78.unk_0F = i;
-                ((void (*)())func_80081238)(D_8008EF78.unk_0E, i);
-                ((func_80086D48_t *)&D_8008EF78)->unk_14 = 0;
-                if (D_8003DE15 == 1) {
-                    D_8003DE15 = 0;
+            if (p->species != 0x63 && p->rankOrTired < g_sumoLevel) {
+                g_sumo.opponent = i;
+                ((void (*)())Sumo_SetOpponentFighter)(g_sumo.tier, i);
+                ((SumoState *)&g_sumo)->emptySearches = 0;
+                if (g_sumoTierEmpty == 1) {
+                    g_sumoTierEmpty = 0;
                 }
-                D_8003E050 = 0;
+                g_sumoNoOpponent = 0;
                 goto end;
             }
         }
         goto notfound;
     case 1:
         for (i = 0; i < 20; i++, p++) {
-            if (p->unk_00 != 0x63 && D_8003D278 <= p->pad_02[0]) {
-                D_8008EF78.unk_0F = i;
-                ((void (*)())func_80081238)(D_8008EF78.unk_0E, i);
-                ((func_80086D48_t *)&D_8008EF78)->unk_14 = 0;
-                if (D_8003DE15 == 1) {
-                    D_8003DE15 = 0;
+            if (p->species != 0x63 && g_sumoLevel <= p->rankOrTired) {
+                g_sumo.opponent = i;
+                ((void (*)())Sumo_SetOpponentFighter)(g_sumo.tier, i);
+                ((SumoState *)&g_sumo)->emptySearches = 0;
+                if (g_sumoTierEmpty == 1) {
+                    g_sumoTierEmpty = 0;
                 }
-                D_8003E050 = 0;
+                g_sumoNoOpponent = 0;
                 goto end;
             }
         }
         goto notfound;
     case 2:
-        if (D_8008EF78.unk_0E == 0) {
+        if (g_sumo.tier == 0) {
             for (i = 0; i < 20; i++, p++) {
-                if (p->unk_00 == 0x1E && p->unk_01 == 0x37 && p->pad_02[0] == 8 && (x = p->pad_02[1]) == 1) {
-                    D_8008EF78.unk_0F = i;
-                    ((void (*)())func_80081238)(D_8008EF78.unk_0E, i);
-                    ((func_80086D48_t *)&D_8008EF78)->unk_14 = 0;
-                    if (D_8003DE15 == x) {
-                        D_8003DE15 = 0;
+                if (p->species == 0x1E && p->size == 0x37 && p->rankOrTired == 8 && (x = p->mark) == 1) {
+                    g_sumo.opponent = i;
+                    ((void (*)())Sumo_SetOpponentFighter)(g_sumo.tier, i);
+                    ((SumoState *)&g_sumo)->emptySearches = 0;
+                    if (g_sumoTierEmpty == x) {
+                        g_sumoTierEmpty = 0;
                     }
-                    D_8003E050 = 0;
+                    g_sumoNoOpponent = 0;
                     goto end;
                 }
             }
         }
-        func_80085EDC(D_8008EF78.unk_0E, 0);
-        p = D_8008F328;
+        Sumo_SelectOpponentRecord(g_sumo.tier, 0);
+        p = g_sumoOpponentRecord;
         for (i = 0; i < 20; i++, p++) {
-            if (p->unk_00 != 0x63 && (x = p->pad_02[1]) == 1) {
-                D_8008EF78.unk_0F = i;
-                ((void (*)())func_80081238)(D_8008EF78.unk_0E, i);
-                ((func_80086D48_t *)&D_8008EF78)->unk_14 = 0;
-                if (D_8003DE15 == x) {
-                    D_8003DE15 = 0;
+            if (p->species != 0x63 && (x = p->mark) == 1) {
+                g_sumo.opponent = i;
+                ((void (*)())Sumo_SetOpponentFighter)(g_sumo.tier, i);
+                ((SumoState *)&g_sumo)->emptySearches = 0;
+                if (g_sumoTierEmpty == x) {
+                    g_sumoTierEmpty = 0;
                 }
-                D_8003E050 = 0;
+                g_sumoNoOpponent = 0;
                 goto end;
             }
         }
     notfound:
-        D_8008EF87 = 0;
+        g_sumoOpponentIndex = 0;
         goto rest;
     }
 end:
-    func_800817B8();
-    func_80081018(D_8003E098.unk_00);
-    func_80081998();
+    Sumo_LoadOpponentModel();
+    Sumo_InitBout(g_sumoPlayerInsect.species);
+    Sumo_RestartAnims();
     return 1;
 rest:
-    D_8003E050 = 1;
-    D_8008EF78.unk_10 = 0;
-    D_8008EF6D = 0;
-    func_8002AF98();
-    func_8002B150(D_8007A310[D_8008EF78.unk_0E]);
-    func_8002B294();
-    func_8002B4E4(D_8007A310[D_8008EF78.unk_0E]);
-    ((func_80086D48_t *)&D_8008EF78)->unk_14++;
+    g_sumoNoOpponent = 1;
+    g_sumo.opponentPanelX = 0;
+    g_sumoFaceFadeLevel = 0;
+    Xa_Reset();
+    Xa_Seek(g_sumoNoOpponentVoice[g_sumo.tier]);
+    Xa_WaitReady();
+    Xa_Play(g_sumoNoOpponentVoice[g_sumo.tier]);
+    ((SumoState *)&g_sumo)->emptySearches++;
     return 0;
 }
 
-void func_800872A0(void) {
+void Sumo_EndBout(void) {
     s16 flag;
     s16 i;
     s32 temp;
 
     flag = 0;
-    if (D_8008F31E == 0) {
-        if (D_8008EF82 != 3 && D_8008EF82 != 4) {
-            func_80036DE0(&D_8008F2D8, 0, 3, 0);
+    if (g_sumoEndPhase == 0) {
+        if (g_sumoBoutResult != 3 && g_sumoBoutResult != 4) {
+            Sprite_DrawPulse(&g_sumoKimariteHeader, 0, 3, 0);
         } else {
-            func_80036DE0(&D_8008F2D8, 0, 3, 0);
-            func_80036DE0(&D_8008F2F8, 1, 3, 0);
+            Sprite_DrawPulse(&g_sumoKimariteHeader, 0, 3, 0);
+            Sprite_DrawPulse(&g_sumoKimariteName, 1, 3, 0);
         }
-        if (D_8008F2F0 <= 0) {
-            func_800866BC(1);
+        if (g_sumoKimariteHeaderLevel <= 0) {
+            Sumo_DrawResultShade(1);
         } else {
-            func_800866BC(0);
+            Sumo_DrawResultShade(0);
         }
-        if (D_8008F31A < 2) {
-            D_8008F31E = 1;
+        if (g_sumoResultShadeLevel < 2) {
+            g_sumoEndPhase = 1;
         }
-    } else if (D_8008F320 < 0x19) {
-        D_8008F320++;
-        if (D_8008EF78.unk_0A != 3) {
-            if (D_8008EF78.unk_12 < 0x50) {
-                D_8008EF78.unk_12 += 8;
+    } else if (g_sumoEndSlideFrames < 0x19) {
+        g_sumoEndSlideFrames++;
+        if (g_sumo.boutResult != 3) {
+            if (g_sumo.playerPanelY < 0x50) {
+                g_sumo.playerPanelY += 8;
             }
-            func_8008070C();
+            Sumo_ShrinkOutPlayer();
         }
-        if (D_8008EF78.unk_0A != 4) {
-            if (D_8008EF78.unk_10 >= -0x12B) {
-                D_8008EF78.unk_10 -= 0xF;
+        if (g_sumo.boutResult != 4) {
+            if (g_sumo.opponentPanelX >= -0x12B) {
+                g_sumo.opponentPanelX -= 0xF;
             }
-            func_80080658();
+            Sumo_ShrinkOutOpponent();
         }
-    } else if (D_8008F31E == 1) {
-        if (D_8008EF78.unk_0A == 4) {
-            D_8008F322 = 2;
-            if (D_8003DE14 == 1) {
-                func_800811B0();
-                D_8003DC28[0] = D_8003DF80;
-            } else if (D_8003DC28[0].unk_00 == 0x3C || D_8003DB38[0].unk_00 == 0x3C || D_8003DD20[0].unk_00 == 0x3C) {
+    } else if (g_sumoEndPhase == 1) {
+        if (g_sumo.boutResult == 4) {
+            g_sumoEndNextResult = 2;
+            if (g_sumoGiantOut == 1) {
+                Sumo_KeepGiantHp();
+                g_sumoWeakTier[0] = g_sumoGiantSavedRecord;
+            } else if (g_sumoWeakTier[0].species == 0x3C || g_sumoMiddleTier[0].species == 0x3C || g_sumoKingTier[0].species == 0x3C) {
                 flag = 1;
             }
-            func_80086C28();
-            D_8008EF84 = 0;
-            ((Struct_8003E098 *)&D_8003E098)->unk_02 = 1;
-            if (((Struct_8003E098 *)&D_8003E098)->unk_07 < 0xFF) {
-                ((Struct_8003E098 *)&D_8003E098)->unk_07++;
+            Sumo_AddOpponentWin();
+            g_sumoPlayerOnRing = 0;
+            ((CatchRecord *)&g_sumoPlayerInsect)->tired = 1;
+            if (((CatchRecord *)&g_sumoPlayerInsect)->losses < 0xFF) {
+                ((CatchRecord *)&g_sumoPlayerInsect)->losses++;
             }
-            if (D_8008EF68 == 1) {
-                func_800816A8();
-                D_8008EF68 = 0;
+            if (g_sumoDebugFighterLoaded == 1) {
+                Sumo_ReturnFighterToCage();
+                g_sumoDebugFighterLoaded = 0;
             } else {
-                func_8007C424();
+                Sumo_PutBackInsect();
             }
             if (flag == 0) {
-                func_80037F70();
+                Insect_UpdateRecords();
             }
-            if (D_8003DE14 == 1) {
-                D_8003DF80 = D_8003DC28[0];
-                D_8003DC28[0].unk_00 = 0x3C;
-                D_8003DC28[0].unk_01 = 0x50;
-                D_8003DC28[0].pad_02[0] = 8;
-                D_8003DC28[0].pad_02[1] = 1;
-                D_8003DC28[0].pad_02[2] = 1;
-                D_8003DC28[0].pad_02[3] = 1;
-                D_8003DC28[0].unk_06 = 0xFF;
-                D_8003DC28[0].unk_07 = 0;
+            if (g_sumoGiantOut == 1) {
+                g_sumoGiantSavedRecord = g_sumoWeakTier[0];
+                g_sumoWeakTier[0].species = 0x3C;
+                g_sumoWeakTier[0].size = 0x50;
+                g_sumoWeakTier[0].rankOrTired = 8;
+                g_sumoWeakTier[0].mark = 1;
+                g_sumoWeakTier[0].serial = 1;
+                g_sumoWeakTier[0].day = 1;
+                g_sumoWeakTier[0].wins = 0xFF;
+                g_sumoWeakTier[0].losses = 0;
             }
-            if (D_8008EF81 == 2) {
-                D_8003DD1B = 1;
+            if (g_sumoDivision == 2) {
+                g_sumoKingClosed = 1;
             }
         } else {
-            if (D_8008EF78.unk_0A == 3) {
-                func_80086CBC();
-                if (((Struct_8003E098 *)&D_8003E098)->unk_06 < 0xFF) {
-                    ((Struct_8003E098 *)&D_8003E098)->unk_06++;
+            if (g_sumo.boutResult == 3) {
+                Sumo_AddOpponentLoss();
+                if (((CatchRecord *)&g_sumoPlayerInsect)->wins < 0xFF) {
+                    ((CatchRecord *)&g_sumoPlayerInsect)->wins++;
                 }
                 for (i = 0; i < 5; i++) {
-                    if (((Struct_8003E098 *)&D_8003E098)->unk_08 < 0xFF) {
-                        ((Struct_8003E098 *)&D_8003E098)->unk_08++;
+                    if (((CatchRecord *)&g_sumoPlayerInsect)->sumoBoost < 0xFF) {
+                        ((CatchRecord *)&g_sumoPlayerInsect)->sumoBoost++;
                     }
                 }
-                D_8008EF78.unk_0D = 0;
-                if (((Struct_8008EF78 *)&D_8008EF78)->unk_09 == 1 && ((func_800872A0_278_t *)&D_8003D278)->unk_00 != 8) {
-                    ((func_800872A0_278_t *)&D_8003D278)->unk_01++;
+                g_sumo.opponentOnRing = 0;
+                if (((SumoState *)&g_sumo)->division == 1 && ((SumoLevelState *)&g_sumoLevel)->level != 8) {
+                    ((SumoLevelState *)&g_sumoLevel)->levelWins++;
                 }
-                if (((Struct_8008EF78 *)&D_8008EF78)->unk_09 == 2) {
-                    ((Struct_8008EF78 *)&D_8008EF78)->unk_09 = 1;
-                    D_8003DD1B = 1;
-                    if (((func_800872A0_278_t *)&D_8003D278)->unk_00 != 8) {
-                        ((func_800872A0_278_t *)&D_8003D278)->unk_01 += 2;
+                if (((SumoState *)&g_sumo)->division == 2) {
+                    ((SumoState *)&g_sumo)->division = 1;
+                    g_sumoKingClosed = 1;
+                    if (((SumoLevelState *)&g_sumoLevel)->level != 8) {
+                        ((SumoLevelState *)&g_sumoLevel)->levelWins += 2;
                     }
                 }
-                if (((func_800872A0_278_t *)&D_8003D278)->unk_02 == 1) {
-                    temp = func_8008083C();
+                if (((SumoLevelState *)&g_sumoLevel)->kingState == 1) {
+                    temp = Sumo_IsOpponentKingRhino();
                     if (temp == 1) {
-                        D_80035E88 = temp;
-                        ((func_800872A0_278_t *)&D_8003D278)->unk_02 = 2;
+                        g_eventVars[0x40] = temp; /* event variable 0x40: the King rhino is beaten */
+                        ((SumoLevelState *)&g_sumoLevel)->kingState = 2;
                     }
                 }
-                if (((func_800872A0_278_t *)&D_8003D278)->unk_02 == 2 && D_8003DE14 == 1) {
-                    if (D_80035E48[0x44] != 0 && D_80035E48[0x45] == 0) {
-                        D_8003DE10 = 3;
-                        D_80035E48[0x45] = D_8003DE14;
-                        D_8008EF78.unk_12 = 0x12C;
-                        D_8008EF78.unk_10 = -0x258;
-                        ((func_800872A0_278_t *)&D_8003D278)->unk_02 = 3;
-                        D_8003DC28[0] = D_8003DF80;
-                        D_8003DE14 = 0;
+                if (((SumoLevelState *)&g_sumoLevel)->kingState == 2 && g_sumoGiantOut == 1) {
+                    if (g_eventVars[0x44] != 0 && g_eventVars[0x45] == 0) {
+                        g_ovlScreen = 3;
+                        g_eventVars[0x45] = g_sumoGiantOut;
+                        g_sumo.playerPanelY = 0x12C;
+                        g_sumo.opponentPanelX = -0x258;
+                        ((SumoLevelState *)&g_sumoLevel)->kingState = 3;
+                        g_sumoWeakTier[0] = g_sumoGiantSavedRecord;
+                        g_sumoGiantOut = 0;
                         return;
                     }
                 } else {
-                    D_8008F318 = 0;
+                    g_sumoRingVoicePlayed = 0;
                 }
-                if (D_8003DE14 == 1) {
-                    D_8003DC28[0] = D_8003DF80;
-                    D_8003DE14 = 0;
+                if (g_sumoGiantOut == 1) {
+                    g_sumoWeakTier[0] = g_sumoGiantSavedRecord;
+                    g_sumoGiantOut = 0;
                 } else {
-                    func_800868FC();
+                    Sumo_StockBeatenOpponent();
                 }
-                D_8008EF78.unk_0E++;
-                D_8008F322 = 0;
-                D_8008F324 = 0;
-                D_8008EF78.unk_0E = (D_8008EF78.unk_0E + 3) % 3;
-                D_8008F326 = D_8008EF78.unk_0E;
-                func_80037F70();
+                g_sumo.tier++;
+                g_sumoEndNextResult = 0;
+                g_sumoEndListPending = 0;
+                g_sumo.tier = (g_sumo.tier + 3) % 3;
+                g_sumoEndTier = g_sumo.tier;
+                Insect_UpdateRecords();
             } else {
-                D_8008EF78.unk_0D = 0;
-                D_8008F318 = 0;
-                if (((Struct_8008EF78 *)&D_8008EF78)->unk_09 == 2) {
-                    ((Struct_8008EF78 *)&D_8008EF78)->unk_09 = 1;
-                    D_8003DD1B = 1;
+                g_sumo.opponentOnRing = 0;
+                g_sumoRingVoicePlayed = 0;
+                if (((SumoState *)&g_sumo)->division == 2) {
+                    ((SumoState *)&g_sumo)->division = 1;
+                    g_sumoKingClosed = 1;
                 }
-                if (((Struct_8003E098 *)&D_8003E098)->unk_08 < 0xFF) {
-                    ((Struct_8003E098 *)&D_8003E098)->unk_08++;
+                if (((CatchRecord *)&g_sumoPlayerInsect)->sumoBoost < 0xFF) {
+                    ((CatchRecord *)&g_sumoPlayerInsect)->sumoBoost++;
                 }
-                D_8008EF78.unk_0C = 0;
-                if (D_8008EF68 == 1) {
-                    func_800816A8();
-                    D_8008EF68 = 0;
+                g_sumo.playerOnRing = 0;
+                if (g_sumoDebugFighterLoaded == 1) {
+                    Sumo_ReturnFighterToCage();
+                    g_sumoDebugFighterLoaded = 0;
                 } else {
-                    func_8007C424();
+                    Sumo_PutBackInsect();
                 }
-                if (D_8003DE14 == 1) {
-                    D_8003DC28[0] = D_8003DF80;
-                    D_8003DE14 = 0;
+                if (g_sumoGiantOut == 1) {
+                    g_sumoWeakTier[0] = g_sumoGiantSavedRecord;
+                    g_sumoGiantOut = 0;
                 }
-                D_8008EF78.unk_0E++;
-                D_8008F322 = 0;
-                D_8008F324 = 0;
-                D_8008EF78.unk_0E = (D_8008EF78.unk_0E + 3) % 3;
-                D_8008F326 = D_8008EF78.unk_0E;
-                func_80037F70();
+                g_sumo.tier++;
+                g_sumoEndNextResult = 0;
+                g_sumoEndListPending = 0;
+                g_sumo.tier = (g_sumo.tier + 3) % 3;
+                g_sumoEndTier = g_sumo.tier;
+                Insect_UpdateRecords();
             }
         }
-        D_8008F31E = 2;
-        func_8001D200(0, 0x3C, 0);
-    } else if (!(D_800359D8 & 1)) {
-        if (D_8008EF78.unk_0A != 4 && D_8008F322 == 0) {
-            if (D_8008F324 == 1) {
-                D_8008EF78.unk_0E++;
-                D_8008F324 = 0;
-                D_8008EF78.unk_0E = (D_8008EF78.unk_0E + 3) % 3;
+        g_sumoEndPhase = 2;
+        Snd_FadeTrack(0, 0x3C, 0);
+    } else if (!(g_xaFlags & 1)) {
+        if (g_sumo.boutResult != 4 && g_sumoEndNextResult == 0) {
+            if (g_sumoEndListPending == 1) {
+                g_sumo.tier++;
+                g_sumoEndListPending = 0;
+                g_sumo.tier = (g_sumo.tier + 3) % 3;
             }
-            if ((D_8008F322 = func_80086D48()) == 0) {
-                D_8008F324 = 1;
+            if ((g_sumoEndNextResult = Sumo_NextOpponent()) == 0) {
+                g_sumoEndListPending = 1;
             }
         } else {
-            if (D_8008F322 == 1) {
-                if (D_8003DE14 == D_8008F322) {
-                    func_8002AF98();
-                    func_8002B150(3);
-                    func_8002B294();
-                    func_8002B4E4(3);
-                } else if (D_8008F326 != D_8008EF78.unk_0E) {
-                    func_8002AF98();
-                    func_8002B150(D_8007A318[D_8008EF78.unk_0E]);
-                    func_8002B294();
-                    func_8002B4E4(D_8007A318[D_8008EF78.unk_0E]);
+            if (g_sumoEndNextResult == 1) {
+                if (g_sumoGiantOut == g_sumoEndNextResult) {
+                    Xa_Reset();
+                    Xa_Seek(3);
+                    Xa_WaitReady();
+                    Xa_Play(3);
+                } else if (g_sumoEndTier != g_sumo.tier) {
+                    Xa_Reset();
+                    Xa_Seek(g_sumoTierVoiceAfterBout[g_sumo.tier]);
+                    Xa_WaitReady();
+                    Xa_Play(g_sumoTierVoiceAfterBout[g_sumo.tier]);
                 }
             }
-            if (D_8008F322 != 0) {
-                func_80081018(D_8003E098.unk_00);
-                func_80081998();
-                if (D_8008EF78.unk_0A != 3) {
-                    D_8008EF78.unk_12 = 0x50;
+            if (g_sumoEndNextResult != 0) {
+                Sumo_InitBout(g_sumoPlayerInsect.species);
+                Sumo_RestartAnims();
+                if (g_sumo.boutResult != 3) {
+                    g_sumo.playerPanelY = 0x50;
                 }
-                if (D_8008EF78.unk_0A != 4) {
-                    D_8008EF78.unk_10 = 0xD2;
+                if (g_sumo.boutResult != 4) {
+                    g_sumo.opponentPanelX = 0xD2;
                 }
-                D_8003DE10 = 8;
-                D_8008EF78.unk_0A = 0;
-                D_8008F2F0 = 0;
-                D_8008F310 = 0;
-                D_8008F31A = 0;
-                D_8008F31C = 0;
-                D_8008EF78.unk_0B = 0;
-                D_8008F320 = 0;
-                D_8008F31B = 0;
-                D_8008F31E = 0;
-                D_8008F322 = 0;
-                D_8008F324 = 0;
+                g_ovlScreen = 8;
+                g_sumo.boutResult = 0;
+                g_sumoKimariteHeaderLevel = 0;
+                g_sumoKimariteNameLevel = 0;
+                g_sumoResultShadeLevel = 0;
+                g_sumoKimariteFrames = 0;
+                g_sumo.resultDone = 0;
+                g_sumoEndSlideFrames = 0;
+                g_sumoResultVoicePlayed = 0;
+                g_sumoEndPhase = 0;
+                g_sumoEndNextResult = 0;
+                g_sumoEndListPending = 0;
             }
         }
     }
 }
 
-void func_80087BB0(void) {
-    func_80081018(D_8003E098.unk_00);
-    D_8003DE10 = 8;
-    D_8008EF78.unk_0A = 0;
-    D_8008F2F0 = 0;
-    D_8008F310 = 0;
-    D_8008F31A = 0;
-    D_8008F31C = 0;
-    D_8008EF78.unk_0B = 0;
-    D_8008F320 = 0;
-    D_8008F31B = 0;
-    D_8008F31E = 0;
+void Sumo_DebugResetBout(void) {
+    Sumo_InitBout(g_sumoPlayerInsect.species);
+    g_ovlScreen = 8;
+    g_sumo.boutResult = 0;
+    g_sumoKimariteHeaderLevel = 0;
+    g_sumoKimariteNameLevel = 0;
+    g_sumoResultShadeLevel = 0;
+    g_sumoKimariteFrames = 0;
+    g_sumo.resultDone = 0;
+    g_sumoEndSlideFrames = 0;
+    g_sumoResultVoicePlayed = 0;
+    g_sumoEndPhase = 0;
 }
 
-void func_80087C28(Struct_80087C28 *arg0) {
-    if (arg0->unk_1E == 3) {
-        if (arg0->unk_44[0] < 0x5A || arg0->unk_44[1] >= 0xE7) {
-            arg0->unk_1E = 0;
-            arg0->unk_22 = 2;
+void Sumo_CancelRetreatAtEdge(SumoFighter *fighter) {
+    if (fighter->action == 3) {
+        if (fighter->bodyBox[0] < 0x5A || fighter->bodyBox[1] >= 0xE7) {
+            fighter->action = 0;
+            fighter->animStart = 2;
         }
     }
 }
 
-INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007AA48);
-INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007AA50);
+INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", g_sumoRingFirstVoice);
+INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", g_sumoRingAgainVoice);
 
-void func_80087C78(Struct_80087C28 *arg0) {
-    u8 sp10[13] = { 0x5A, 0x50, 0x5F, 0x5F, 0x5A, 0x5A, 0x5A, 0x5A, 0x55, 0x4B, 0x55, 0x50, 0x50 };
-    u8 sp20[13];
+void Sumo_PickApartActionHpBand0(SumoFighter *fighter) {
+    u8 advancePct[13] = { 0x5A, 0x50, 0x5F, 0x5F, 0x5A, 0x5A, 0x5A, 0x5A, 0x55, 0x4B, 0x55, 0x50, 0x50 };
+    u8 otherActions[13];
 
-    func_80066500(sp20, 0, 13);
-    sp20[3] = 3;
-    if ((s16)(func_8004A56C() % 100) < sp10[((u8 *)arg0)[1]]) {
-        arg0->unk_1E = 2;
+    memset(otherActions, 0, 13);
+    otherActions[3] = 3;
+    if ((s16)(rand() % 100) < advancePct[fighter->kind]) {
+        fighter->action = 2;
     } else {
-        arg0->unk_1E = sp20[((u8 *)arg0)[1]];
+        fighter->action = otherActions[fighter->kind];
     }
-    func_80087C28(arg0);
+    Sumo_CancelRetreatAtEdge(fighter);
 }
 
-void func_80087D74(Struct_80087C28 *arg0) {
-    u8 sp10[13] = { 0x5A, 0x4B, 0x5F, 0x50, 0x5A, 0x55, 0x55, 0x55, 0x55, 0x46, 0x50, 0x4B, 0x55 };
-    u8 sp20[13] = { 0x5F, 0x5F, 0x64, 0x5A, 0x5F, 0x5A, 0x5A, 0x5F, 0x5F, 0x5F, 0x5F, 0x5F, 0x64 };
-    u8 sp30[13];
+void Sumo_PickApartActionHpBand1(SumoFighter *fighter) {
+    u8 advancePct[13] = { 0x5A, 0x4B, 0x5F, 0x50, 0x5A, 0x55, 0x55, 0x55, 0x55, 0x46, 0x50, 0x4B, 0x55 };
+    u8 otherPct[13] = { 0x5F, 0x5F, 0x64, 0x5A, 0x5F, 0x5A, 0x5A, 0x5F, 0x5F, 0x5F, 0x5F, 0x5F, 0x64 };
+    u8 otherActions[13];
     s16 temp;
 
-    func_80066500(sp30, 0, 13);
-    sp30[3] = 3;
-    temp = func_8004A56C() % 100;
-    if (temp < sp10[((u8 *)arg0)[1]]) {
-        arg0->unk_1E = 2;
-    } else if (temp < sp20[((u8 *)arg0)[1]]) {
-        arg0->unk_1E = sp30[((u8 *)arg0)[1]];
+    memset(otherActions, 0, 13);
+    otherActions[3] = 3;
+    temp = rand() % 100;
+    if (temp < advancePct[fighter->kind]) {
+        fighter->action = 2;
+    } else if (temp < otherPct[fighter->kind]) {
+        fighter->action = otherActions[fighter->kind];
     } else {
-        arg0->unk_1E = 1;
+        fighter->action = 1;
     }
-    func_80087C28(arg0);
+    Sumo_CancelRetreatAtEdge(fighter);
 }
 
-void func_80087EE0(Struct_80087C28 *arg0) {
-    u8 sp10[13] = { 0x41, 0x50, 0x55, 0x46, 0x41, 0x37, 0x37, 0x55, 0x3C, 0x4B, 0x3C, 0x50, 0x50 };
-    u8 sp20[13] = { 0x46, 0x5A, 0x5A, 0x50, 0x46, 0x3C, 0x3C, 0x5F, 0x46, 0x5F, 0x41, 0x5F, 0x5A };
-    u8 sp30[13] = { 0x4B, 0x64, 0x64, 0x64, 0x5F, 0x41, 0x41, 0x64, 0x64, 0x64, 0x4B, 0x64, 0x64 };
-    u8 sp40[13] = { 3, 0, 3, 3, 3, 3, 3, 0, 0, 0, 3, 0, 0 };
-    u8 sp50[13] = { 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 1, 1 };
+void Sumo_PickApartActionHpBand2(SumoFighter *fighter) {
+    u8 advancePct[13] = { 0x41, 0x50, 0x55, 0x46, 0x41, 0x37, 0x37, 0x55, 0x3C, 0x4B, 0x3C, 0x50, 0x50 };
+    u8 firstPct[13] = { 0x46, 0x5A, 0x5A, 0x50, 0x46, 0x3C, 0x3C, 0x5F, 0x46, 0x5F, 0x41, 0x5F, 0x5A };
+    u8 secondPct[13] = { 0x4B, 0x64, 0x64, 0x64, 0x5F, 0x41, 0x41, 0x64, 0x64, 0x64, 0x4B, 0x64, 0x64 };
+    u8 firstActions[13] = { 3, 0, 3, 3, 3, 3, 3, 0, 0, 0, 3, 0, 0 };
+    u8 secondActions[13] = { 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 1, 1 };
     s16 temp;
 
-    temp = func_8004A56C() % 100;
-    if (temp < sp10[((u8 *)arg0)[1]]) {
-        arg0->unk_1E = 2;
-    } else if (temp < sp20[((u8 *)arg0)[1]]) {
-        arg0->unk_1E = sp40[((u8 *)arg0)[1]];
-    } else if (temp < sp30[((u8 *)arg0)[1]]) {
-        arg0->unk_1E = sp50[((u8 *)arg0)[1]];
+    temp = rand() % 100;
+    if (temp < advancePct[fighter->kind]) {
+        fighter->action = 2;
+    } else if (temp < firstPct[fighter->kind]) {
+        fighter->action = firstActions[fighter->kind];
+    } else if (temp < secondPct[fighter->kind]) {
+        fighter->action = secondActions[fighter->kind];
     } else {
-        arg0->unk_1E = 1;
+        fighter->action = 1;
     }
-    func_80087C28(arg0);
+    Sumo_CancelRetreatAtEdge(fighter);
 }
 
-void func_8008813C(Struct_80087C28 *arg0) {
-    func_80088398_t sp10;
-    func_80088398_t sp20;
-    func_80088398_t sp30;
-    func_80088398_t sp40;
-    Struct_80088AB8 sp50;
+void Sumo_PickApartActionHpBand3(SumoFighter *fighter) {
+    SumoKindTable advancePct;
+    SumoKindTable firstPct;
+    SumoKindTable secondPct;
+    SumoKindTable firstActions;
+    SumoKindTable2 secondActions;
     s16 temp;
 
-    sp10 = D_8007AAD8;
-    sp20 = D_8007AAE8;
-    sp30 = D_8007AAF8;
-    sp40 = D_8007AB08;
-    sp50 = D_8007AB18;
-    temp = func_8004A56C() % 100;
-    if (temp < sp10.unk_00[arg0->pad_00[1]]) {
-        arg0->unk_1E = 2;
-    } else if (temp < sp20.unk_00[arg0->pad_00[1]]) {
-        arg0->unk_1E = sp40.unk_00[arg0->pad_00[1]];
-    } else if (temp < sp30.unk_00[arg0->pad_00[1]]) {
-        arg0->unk_1E = sp50.unk_00[arg0->pad_00[1]];
+    advancePct = g_sumoApart3AdvancePct;
+    firstPct = g_sumoApart3FirstPct;
+    secondPct = g_sumoApart3SecondPct;
+    firstActions = g_sumoApart3FirstActions;
+    secondActions = g_sumoApart3SecondActions;
+    temp = rand() % 100;
+    if (temp < advancePct.byKind[fighter->kind]) {
+        fighter->action = 2;
+    } else if (temp < firstPct.byKind[fighter->kind]) {
+        fighter->action = firstActions.byKind[fighter->kind];
+    } else if (temp < secondPct.byKind[fighter->kind]) {
+        fighter->action = secondActions.byKind[fighter->kind];
     } else {
-        arg0->unk_1E = 1;
+        fighter->action = 1;
     }
-    func_80087C28(arg0);
+    Sumo_CancelRetreatAtEdge(fighter);
 }
 
-void func_80088398(Struct_80087C28 *arg0) {
-    func_80088398_t sp10;
-    func_80088398_t sp20;
-    func_80088398_t sp30;
-    func_80088398_t sp40;
-    func_80088398_t sp50;
+void Sumo_PickApartActionHpBand4(SumoFighter *fighter) {
+    SumoKindTable advancePct;
+    SumoKindTable firstPct;
+    SumoKindTable secondPct;
+    SumoKindTable firstActions;
+    SumoKindTable secondActions;
     s16 temp;
 
-    sp10 = D_8007AB28;
-    sp20 = D_8007AB38;
-    sp30 = D_8007AB48;
-    sp40 = D_8007AB58;
-    sp50 = D_8007AB68;
-    temp = func_8004A56C() % 100;
-    if (temp < sp10.unk_00[arg0->pad_00[1]]) {
-        arg0->unk_1E = 2;
-    } else if (temp < sp20.unk_00[arg0->pad_00[1]]) {
-        arg0->unk_1E = sp40.unk_00[arg0->pad_00[1]];
-    } else if (temp < sp30.unk_00[arg0->pad_00[1]]) {
-        arg0->unk_1E = sp50.unk_00[arg0->pad_00[1]];
+    advancePct = g_sumoApart4AdvancePct;
+    firstPct = g_sumoApart4FirstPct;
+    secondPct = g_sumoApart4SecondPct;
+    firstActions = g_sumoApart4FirstActions;
+    secondActions = g_sumoApart4SecondActions;
+    temp = rand() % 100;
+    if (temp < advancePct.byKind[fighter->kind]) {
+        fighter->action = 2;
+    } else if (temp < firstPct.byKind[fighter->kind]) {
+        fighter->action = firstActions.byKind[fighter->kind];
+    } else if (temp < secondPct.byKind[fighter->kind]) {
+        fighter->action = secondActions.byKind[fighter->kind];
     } else {
-        arg0->unk_1E = 1;
+        fighter->action = 1;
     }
-    func_80087C28(arg0);
+    Sumo_CancelRetreatAtEdge(fighter);
 }
 
-void func_800885F4(Struct_80087C28 *arg0) {
-    func_80088398_t sp10;
-    u8 sp20[13];
+void Sumo_PickContactActionHpBand0(SumoFighter *fighter) {
+    SumoKindTable clinchPct;
+    u8 otherActions[13];
     s16 temp;
 
-    sp10 = D_8007AB78;
-    func_80066500(sp20, 0, 13);
-    sp20[3] = 3;
-    temp = func_8004A56C() % 100;
-    if (temp < sp10.unk_00[((u8 *)arg0)[1]]) {
-        arg0->unk_1E = 4;
+    clinchPct = g_sumoContact0ClinchPct;
+    memset(otherActions, 0, 13);
+    otherActions[3] = 3;
+    temp = rand() % 100;
+    if (temp < clinchPct.byKind[fighter->kind]) {
+        fighter->action = 4;
     } else {
-        arg0->unk_1E = sp20[((u8 *)arg0)[1]];
+        fighter->action = otherActions[fighter->kind];
     }
-    func_80087C28(arg0);
+    Sumo_CancelRetreatAtEdge(fighter);
 }
 
-void func_800886F0(Struct_80087C28 *arg0) {
-    func_80088398_t sp10;
-    func_80088398_t sp20;
-    u8 sp30[13];
+void Sumo_PickContactActionHpBand1(SumoFighter *fighter) {
+    SumoKindTable clinchPct;
+    SumoKindTable otherPct;
+    u8 otherActions[13];
     s16 temp;
 
-    sp10 = D_8007AB88;
-    sp20 = D_8007AB98;
-    func_80066500(sp30, 0, 13);
-    sp30[3] = 3;
-    temp = func_8004A56C() % 100;
-    if (temp < sp10.unk_00[((u8 *)arg0)[1]]) {
-        arg0->unk_1E = 4;
-    } else if (temp < sp20.unk_00[((u8 *)arg0)[1]]) {
-        arg0->unk_1E = sp30[((u8 *)arg0)[1]];
+    clinchPct = g_sumoContact1ClinchPct;
+    otherPct = g_sumoContact1OtherPct;
+    memset(otherActions, 0, 13);
+    otherActions[3] = 3;
+    temp = rand() % 100;
+    if (temp < clinchPct.byKind[fighter->kind]) {
+        fighter->action = 4;
+    } else if (temp < otherPct.byKind[fighter->kind]) {
+        fighter->action = otherActions[fighter->kind];
     } else {
-        arg0->unk_1E = 1;
+        fighter->action = 1;
     }
-    func_80087C28(arg0);
+    Sumo_CancelRetreatAtEdge(fighter);
 }
 
-void func_8008885C(Struct_80087C28 *arg0) {
-    func_80088398_t sp10;
-    func_80088398_t sp20;
-    func_80088398_t sp30;
-    Struct_80088AB8 sp40;
-    func_80088398_t sp50;
+void Sumo_PickContactActionHpBand2(SumoFighter *fighter) {
+    SumoKindTable clinchPct;
+    SumoKindTable firstPct;
+    SumoKindTable secondPct;
+    SumoKindTable2 firstActions;
+    SumoKindTable secondActions;
     s16 temp;
     u8 idx;
 
-    sp10 = D_8007ABA8;
-    sp20 = D_8007ABB8;
-    sp30 = D_8007ABC8;
-    sp40 = D_8007ABD8;
-    sp50 = D_8007ABE8;
-    temp = func_8004A56C() % 100;
-    idx = arg0->pad_00[1];
-    if (temp < sp10.unk_00[idx]) {
-        arg0->unk_1E = 4;
-    } else if (temp < sp20.unk_00[idx]) {
-        arg0->unk_1E = sp40.unk_00[idx];
-    } else if (temp < sp30.unk_00[idx]) {
-        arg0->unk_1E = sp50.unk_00[idx];
+    clinchPct = g_sumoContact2ClinchPct;
+    firstPct = g_sumoContact2FirstPct;
+    secondPct = g_sumoContact2SecondPct;
+    firstActions = g_sumoContact2FirstActions;
+    secondActions = g_sumoContact2SecondActions;
+    temp = rand() % 100;
+    idx = fighter->kind;
+    if (temp < clinchPct.byKind[idx]) {
+        fighter->action = 4;
+    } else if (temp < firstPct.byKind[idx]) {
+        fighter->action = firstActions.byKind[idx];
+    } else if (temp < secondPct.byKind[idx]) {
+        fighter->action = secondActions.byKind[idx];
     } else {
-        arg0->unk_1E = 1;
+        fighter->action = 1;
     }
-    func_80087C28(arg0);
+    Sumo_CancelRetreatAtEdge(fighter);
 }
 
-void func_80088AB8(Struct_80087C28 *arg0) {
-    Struct_80088AB8 sp10;
-    Struct_80088AB8 sp20;
-    Struct_80088AB8 sp30;
-    Struct_80088AB8 sp40;
-    Struct_80088AB8 sp50;
+void Sumo_PickContactActionHpBand3(SumoFighter *fighter) {
+    SumoKindTable2 clinchPct;
+    SumoKindTable2 firstPct;
+    SumoKindTable2 secondPct;
+    SumoKindTable2 firstActions;
+    SumoKindTable2 secondActions;
     s16 r;
 
-    sp10 = D_8007ABF8;
-    sp20 = D_8007AC08;
-    sp30 = D_8007AC18;
-    sp40 = D_8007ABD8;
-    sp50 = D_8007AB18;
-    r = func_8004A56C() % 100;
-    if (r < sp10.unk_00[arg0->pad_00[1]]) {
-        arg0->unk_1E = 4;
-    } else if (r < sp20.unk_00[arg0->pad_00[1]]) {
-        arg0->unk_1E = sp40.unk_00[arg0->pad_00[1]];
-    } else if (r < sp30.unk_00[arg0->pad_00[1]]) {
-        arg0->unk_1E = sp50.unk_00[arg0->pad_00[1]];
+    clinchPct = g_sumoContact3ClinchPct;
+    firstPct = g_sumoContact3FirstPct;
+    secondPct = g_sumoContact3SecondPct;
+    firstActions = g_sumoContact2FirstActions;
+    secondActions = g_sumoApart3SecondActions;
+    r = rand() % 100;
+    if (r < clinchPct.byKind[fighter->kind]) {
+        fighter->action = 4;
+    } else if (r < firstPct.byKind[fighter->kind]) {
+        fighter->action = firstActions.byKind[fighter->kind];
+    } else if (r < secondPct.byKind[fighter->kind]) {
+        fighter->action = secondActions.byKind[fighter->kind];
     } else {
-        arg0->unk_1E = 1;
+        fighter->action = 1;
     }
-    func_80087C28(arg0);
+    Sumo_CancelRetreatAtEdge(fighter);
 }
 
-void func_80088D14(Struct_80087C28 *arg0) {
-    D_8007AC28_t sp10;
-    D_8007AC28_t sp20;
-    D_8007AC28_t sp30;
-    D_8007AC28_t sp40;
-    D_8007AC28_t sp50;
+void Sumo_PickContactActionHpBand4(SumoFighter *fighter) {
+    SumoKindTable3 clinchPct;
+    SumoKindTable3 firstPct;
+    SumoKindTable3 secondPct;
+    SumoKindTable3 firstActions;
+    SumoKindTable3 secondActions;
     s16 temp;
 
-    sp10 = D_8007AC28;
-    sp20 = D_8007AC38;
-    sp30 = D_8007AC48;
-    sp40 = D_8007AC58;
-    sp50 = D_8007AC68;
-    temp = func_8004A56C() % 100;
-    if (temp < sp10.unk_00[arg0->pad_00[1]]) {
-        arg0->unk_1E = 4;
-    } else if (temp < sp20.unk_00[arg0->pad_00[1]]) {
-        arg0->unk_1E = sp40.unk_00[arg0->pad_00[1]];
-    } else if (temp < sp30.unk_00[arg0->pad_00[1]]) {
-        arg0->unk_1E = sp50.unk_00[arg0->pad_00[1]];
+    clinchPct = g_sumoContact4ClinchPct;
+    firstPct = g_sumoContact4FirstPct;
+    secondPct = g_sumoContact4SecondPct;
+    firstActions = g_sumoContact4FirstActions;
+    secondActions = g_sumoContact4SecondActions;
+    temp = rand() % 100;
+    if (temp < clinchPct.byKind[fighter->kind]) {
+        fighter->action = 4;
+    } else if (temp < firstPct.byKind[fighter->kind]) {
+        fighter->action = firstActions.byKind[fighter->kind];
+    } else if (temp < secondPct.byKind[fighter->kind]) {
+        fighter->action = secondActions.byKind[fighter->kind];
     } else {
-        arg0->unk_1E = 1;
+        fighter->action = 1;
     }
-    func_80087C28(arg0);
+    Sumo_CancelRetreatAtEdge(fighter);
 }
 
-void func_80088F70(func_80088F70_t *arg0) {
-    arg0->unk_24 = 0;
-    if (func_80036890(arg0->unk_08, D_8007A36C[arg0->unk_01].unk_00[0]) < arg0->unk_18) {
-        func_80087C78(arg0);
-    } else if (func_80036890(arg0->unk_08, D_8007A36C[arg0->unk_01].unk_00[1]) < arg0->unk_18) {
-        func_80087D74(arg0);
-    } else if (func_80036890(arg0->unk_08, D_8007A36C[arg0->unk_01].unk_00[2]) < arg0->unk_18) {
-        func_80087EE0(arg0);
-    } else if (func_80036890(arg0->unk_08, D_8007A36C[arg0->unk_01].unk_00[3]) < arg0->unk_18) {
-        func_8008813C(arg0);
+void Sumo_PickApartAction(SumoApartFighter *fighter) {
+    fighter->move = 0;
+    if (Math_PercentOf(fighter->hpMax, g_sumoApartHpBands[fighter->kind].hpPct[0]) < fighter->hp) {
+        Sumo_PickApartActionHpBand0(fighter);
+    } else if (Math_PercentOf(fighter->hpMax, g_sumoApartHpBands[fighter->kind].hpPct[1]) < fighter->hp) {
+        Sumo_PickApartActionHpBand1(fighter);
+    } else if (Math_PercentOf(fighter->hpMax, g_sumoApartHpBands[fighter->kind].hpPct[2]) < fighter->hp) {
+        Sumo_PickApartActionHpBand2(fighter);
+    } else if (Math_PercentOf(fighter->hpMax, g_sumoApartHpBands[fighter->kind].hpPct[3]) < fighter->hp) {
+        Sumo_PickApartActionHpBand3(fighter);
     } else {
-        func_80088398(arg0);
+        Sumo_PickApartActionHpBand4(fighter);
     }
-    arg0->unk_22 = 2;
+    fighter->animStart = 2;
 }
 
-void func_800890B4(func_800890B4_t *arg0) {
-    arg0->unk_24 = 0;
-    func_8004A56C();
-    if (func_80036890(arg0->unk_08, D_8007A3A0[arg0->unk_01][0]) < arg0->unk_18) {
-        func_800885F4(arg0);
-    } else if (func_80036890(arg0->unk_08, D_8007A3A0[arg0->unk_01][1]) < arg0->unk_18) {
-        func_800886F0(arg0);
-    } else if (func_80036890(arg0->unk_08, D_8007A3A0[arg0->unk_01][2]) < arg0->unk_18) {
-        func_8008885C(arg0);
-    } else if (func_80036890(arg0->unk_08, D_8007A3A0[arg0->unk_01][3]) < arg0->unk_18) {
-        func_80088AB8(arg0);
+void Sumo_PickContactAction(SumoContactFighter *fighter) {
+    fighter->move = 0;
+    rand();
+    if (Math_PercentOf(fighter->hpMax, g_sumoContactHpBands[fighter->kind][0]) < fighter->hp) {
+        Sumo_PickContactActionHpBand0(fighter);
+    } else if (Math_PercentOf(fighter->hpMax, g_sumoContactHpBands[fighter->kind][1]) < fighter->hp) {
+        Sumo_PickContactActionHpBand1(fighter);
+    } else if (Math_PercentOf(fighter->hpMax, g_sumoContactHpBands[fighter->kind][2]) < fighter->hp) {
+        Sumo_PickContactActionHpBand2(fighter);
+    } else if (Math_PercentOf(fighter->hpMax, g_sumoContactHpBands[fighter->kind][3]) < fighter->hp) {
+        Sumo_PickContactActionHpBand3(fighter);
     } else {
-        func_80088D14(arg0);
+        Sumo_PickContactActionHpBand4(fighter);
     }
-    arg0->unk_22 = 2;
+    fighter->animStart = 2;
 }
 
-void func_800891FC(func_800891FC_t *arg0) {
+void Sumo_PickMoveKind0(SumoMoveFighterKind0 *fighter) {
     u8 temp;
 
-    if (arg0->unk_1D != 0 && arg0->unk_1E != 8 && arg0->unk_1E != 0xC && arg0->unk_18 >= 0x97) {
-        if (func_8004A56C() % 100 < arg0->unk_4F * 8 + 0x37 && arg0->unk_18 < func_80036890(arg0->unk_08, 0x28)) {
-            arg0->unk_25 = 3;
+    if (fighter->inContact != 0 && fighter->action != 8 && fighter->action != 0xC && fighter->hp >= 0x97) {
+        if (rand() % 100 < fighter->rouseLevel * 8 + 0x37 && fighter->hp < Math_PercentOf(fighter->hpMax, 0x28)) {
+            fighter->moveVariant = 3;
             temp = 6;
-        } else if (func_8004A56C() % 100 < arg0->unk_4F * 8 + 0xA) {
-            arg0->unk_25 = 2;
+        } else if (rand() % 100 < fighter->rouseLevel * 8 + 0xA) {
+            fighter->moveVariant = 2;
             temp = 4;
-        } else if (func_8004A56C() % 100 < arg0->unk_4F * 8 + 0xA) {
-            arg0->unk_25 = 1;
+        } else if (rand() % 100 < fighter->rouseLevel * 8 + 0xA) {
+            fighter->moveVariant = 1;
             temp = 1;
         } else {
             goto end;
         }
-        arg0->unk_24 = temp;
-        arg0->unk_53 = temp;
-        arg0->unk_1E = 9;
+        fighter->move = temp;
+        fighter->lastMove = temp;
+        fighter->action = 9;
         return;
     }
 end:
-    arg0->unk_24 = 0;
+    fighter->move = 0;
 }
 
-void func_800893A4(Struct_800893A4 *arg0) {
+void Sumo_PickMoveKind1(SumoMoveFighterKind1 *fighter) {
     u8 temp;
 
-    if (arg0->unk_1D != 0 && arg0->unk_1E != 8 && arg0->unk_1E != 0xC && arg0->unk_18 > 150) {
-        if (func_8004A56C() % 100 < arg0->unk_4F * 8 + 30 && arg0->unk_18 < func_80036890(arg0->unk_08, 30)) {
-            arg0->unk_25 = 3;
+    if (fighter->inContact != 0 && fighter->action != 8 && fighter->action != 0xC && fighter->hp > 150) {
+        if (rand() % 100 < fighter->rouseLevel * 8 + 30 && fighter->hp < Math_PercentOf(fighter->hpMax, 30)) {
+            fighter->moveVariant = 3;
             temp = 7;
-        } else if (func_8004A56C() % 100 < arg0->unk_4F * 8 + 10) {
-            arg0->unk_25 = 2;
+        } else if (rand() % 100 < fighter->rouseLevel * 8 + 10) {
+            fighter->moveVariant = 2;
             temp = 4;
-        } else if ((func_8004A56C() % 100 < arg0->unk_4F * 8 + 50 && arg0->unk_18 < func_80036890(arg0->unk_08, 25) && arg0->unk_4D == 0 && arg0->unk_38 > 0) ||
-                   (arg0->unk_4D == 1 && arg0->unk_38 < 0) ||
-                   (func_8004A56C() % 100 < arg0->unk_4F * 8 + 30 && arg0->unk_18 < func_80036890(arg0->unk_08, 50) && arg0->unk_4D == 0 && arg0->unk_38 > 0) ||
-                   (arg0->unk_4D == 1 && arg0->unk_38 < 0) ||
-                   (func_8004A56C() % 100 < arg0->unk_4F * 8 + 15 && arg0->unk_4D == 0 && arg0->unk_38 > 0) ||
-                   (arg0->unk_4D == 1 && arg0->unk_38 < 0)) {
-            arg0->unk_25 = 1;
+            // The swapped tests skip the rolls: a swapped fighter at x < 0 always gets move 2.
+        } else if ((rand() % 100 < fighter->rouseLevel * 8 + 50 && fighter->hp < Math_PercentOf(fighter->hpMax, 25) && fighter->swapped == 0 && fighter->x > 0) ||
+                   (fighter->swapped == 1 && fighter->x < 0) ||
+                   (rand() % 100 < fighter->rouseLevel * 8 + 30 && fighter->hp < Math_PercentOf(fighter->hpMax, 50) && fighter->swapped == 0 && fighter->x > 0) ||
+                   (fighter->swapped == 1 && fighter->x < 0) ||
+                   (rand() % 100 < fighter->rouseLevel * 8 + 15 && fighter->swapped == 0 && fighter->x > 0) ||
+                   (fighter->swapped == 1 && fighter->x < 0)) {
+            fighter->moveVariant = 1;
             temp = 2;
         } else {
             goto end;
         }
-        arg0->unk_24 = temp;
-        arg0->unk_53 = temp;
-        arg0->unk_1E = 9;
+        fighter->move = temp;
+        fighter->lastMove = temp;
+        fighter->action = 9;
         return;
     }
 end:
-    arg0->unk_24 = 0;
+    fighter->move = 0;
 }
 
-void func_800896F8(Struct_800896F8 *arg0) {
-    if (arg0->unk_1D == 0) {
-        if (arg0->unk_1E != 8 && arg0->unk_1E != 12) {
-            if ((func_8004A56C() % 100 < arg0->unk_4F * 8 + 5 && arg0->unk_4D == 0 && arg0->unk_38 > 10) ||
-                (arg0->unk_4D == 1 && arg0->unk_38 < 10)) {
-                arg0->unk_25 = 2;
-                arg0->unk_24 = 5;
-            arg0->unk_53 = 5;
-                arg0->unk_1E = 9;
+void Sumo_PickMoveKind2(SumoMoveFighterKind2 *fighter) {
+    if (fighter->inContact == 0) {
+        if (fighter->action != 8 && fighter->action != 12) {
+            if ((rand() % 100 < fighter->rouseLevel * 8 + 5 && fighter->swapped == 0 && fighter->x > 10) ||
+                (fighter->swapped == 1 && fighter->x < 10)) {
+                fighter->moveVariant = 2;
+                fighter->move = 5;
+            fighter->lastMove = 5;
+                fighter->action = 9;
                 return;
             }
         }
-    } else if (arg0->unk_1E != 8 && arg0->unk_1E != 12 && arg0->unk_18 > 150) {
-        if (func_8004A56C() % 100 < arg0->unk_4F * 8 + 50 && arg0->unk_18 < func_80036890(arg0->unk_08, 50) &&
-            (u32)(arg0->unk_38 + 999) < 1999) {
-            arg0->unk_25 = 3;
-            arg0->unk_24 = 8;
-            arg0->unk_53 = 8;
-            arg0->unk_1E = 9;
+    } else if (fighter->action != 8 && fighter->action != 12 && fighter->hp > 150) {
+        if (rand() % 100 < fighter->rouseLevel * 8 + 50 && fighter->hp < Math_PercentOf(fighter->hpMax, 50) &&
+            (u32)(fighter->x + 999) < 1999) {
+            fighter->moveVariant = 3;
+            fighter->move = 8;
+            fighter->lastMove = 8;
+            fighter->action = 9;
             return;
         }
-        if ((func_8004A56C() % 100 < arg0->unk_4F * 8 + 5 && arg0->unk_4D == 0 && arg0->unk_38 > 10) ||
-            (arg0->unk_4D == 1 && arg0->unk_38 < 10)) {
-            arg0->unk_25 = 2;
-            arg0->unk_24 = 5;
-            arg0->unk_53 = 5;
-            arg0->unk_1E = 9;
+        if ((rand() % 100 < fighter->rouseLevel * 8 + 5 && fighter->swapped == 0 && fighter->x > 10) ||
+            (fighter->swapped == 1 && fighter->x < 10)) {
+            fighter->moveVariant = 2;
+            fighter->move = 5;
+            fighter->lastMove = 5;
+            fighter->action = 9;
             return;
         }
-        if (func_8004A56C() % 100 < arg0->unk_4F * 8 + 7 &&
-            ((arg0->unk_4D == 0 && arg0->unk_38 > 2000) || (arg0->unk_4D == 1 && arg0->unk_38 < -2000))) {
-            arg0->unk_25 = 1;
-            arg0->unk_24 = 3;
-            arg0->unk_53 = 3;
-            arg0->unk_1E = 9;
+        if (rand() % 100 < fighter->rouseLevel * 8 + 7 &&
+            ((fighter->swapped == 0 && fighter->x > 2000) || (fighter->swapped == 1 && fighter->x < -2000))) {
+            fighter->moveVariant = 1;
+            fighter->move = 3;
+            fighter->lastMove = 3;
+            fighter->action = 9;
             return;
         }
     }
-    arg0->unk_24 = 0;
+    fighter->move = 0;
 }
 
-void func_80089A20(func_80089A20_t *arg0) {
-    if (arg0->unk_1D != 0 && arg0->unk_1E != 8 && arg0->unk_1E != 0xC && arg0->unk_18 >= 0x97) {
-        if (func_8004A56C() % 100 < arg0->unk_4F * 8 + 0x3C && arg0->unk_18 < func_80036890(arg0->unk_08, 0x46)) {
-            arg0->unk_25 = 2;
-            arg0->unk_24 = 9;
-            arg0->unk_53 = 9;
-            arg0->unk_1E = 9;
+void Sumo_PickMoveKind3(SumoMoveFighterKind3 *fighter) {
+    if (fighter->inContact != 0 && fighter->action != 8 && fighter->action != 0xC && fighter->hp >= 0x97) {
+        if (rand() % 100 < fighter->rouseLevel * 8 + 0x3C && fighter->hp < Math_PercentOf(fighter->hpMax, 0x46)) {
+            fighter->moveVariant = 2;
+            fighter->move = 9;
+            fighter->lastMove = 9;
+            fighter->action = 9;
             return;
         }
-        if (func_8004A56C() % 100 < arg0->unk_4F * 8 + 3) {
-            if ((arg0->unk_4D == 0 && arg0->unk_38 > 0x7D0) || (arg0->unk_4D == 1 && arg0->unk_38 < -0x7D0)) {
-                arg0->unk_25 = 1;
-                arg0->unk_24 = 3;
-                arg0->unk_53 = 3;
-                arg0->unk_1E = 9;
+        if (rand() % 100 < fighter->rouseLevel * 8 + 3) {
+            if ((fighter->swapped == 0 && fighter->x > 0x7D0) || (fighter->swapped == 1 && fighter->x < -0x7D0)) {
+                fighter->moveVariant = 1;
+                fighter->move = 3;
+                fighter->lastMove = 3;
+                fighter->action = 9;
                 return;
             }
         }
     }
-    arg0->unk_24 = 0;
+    fighter->move = 0;
 }
 
-void func_80089BC0(func_80089BC0_t *arg0) {
+void Sumo_PickMoveKind4(SumoMoveFighterKind4 *fighter) {
     u8 temp;
 
-    if (arg0->unk_1D != 0 && arg0->unk_1E != 8 && arg0->unk_1E != 0xC && arg0->unk_18 >= 0x97) {
-        if (func_8004A56C() % 100 < arg0->unk_4F * 8 + 50 && arg0->unk_18 < func_80036890(arg0->unk_08, 50)) {
-            arg0->unk_25 = 3;
+    if (fighter->inContact != 0 && fighter->action != 8 && fighter->action != 0xC && fighter->hp >= 0x97) {
+        if (rand() % 100 < fighter->rouseLevel * 8 + 50 && fighter->hp < Math_PercentOf(fighter->hpMax, 50)) {
+            fighter->moveVariant = 3;
             temp = 10;
-        } else if (func_8004A56C() % 100 < arg0->unk_4F * 8 + 15) {
-            arg0->unk_25 = 2;
+        } else if (rand() % 100 < fighter->rouseLevel * 8 + 15) {
+            fighter->moveVariant = 2;
             temp = 4;
-        } else if (func_8004A56C() % 100 < arg0->unk_4F * 8 + 20) {
-            arg0->unk_25 = 1;
+        } else if (rand() % 100 < fighter->rouseLevel * 8 + 20) {
+            fighter->moveVariant = 1;
             temp = 1;
         } else {
             goto end;
         }
-        arg0->unk_24 = temp;
-        arg0->unk_53 = temp;
-        arg0->unk_1E = 9;
+        fighter->move = temp;
+        fighter->lastMove = temp;
+        fighter->action = 9;
         return;
     }
 end:
-    arg0->unk_24 = 0;
+    fighter->move = 0;
 }
 
-void func_80089D68(func_80089D68_t *arg0) {
-    if (arg0->unk_1D == 0) {
-        if (arg0->unk_1E != 8 && arg0->unk_1E != 0xC &&
-            ((func_8004A56C() % 100 < arg0->unk_4F * 8 + 3 && arg0->unk_4D == 0 && arg0->unk_38 >= 0xB) ||
-             (arg0->unk_4D == 1 && arg0->unk_38 < 0xA))) {
-            arg0->unk_25 = 2;
-            arg0->unk_24 = 5;
-            arg0->unk_53 = 5;
-            arg0->unk_1E = 9;
+void Sumo_PickMoveKind5(SumoFighter *fighter) {
+    if (fighter->inContact == 0) {
+        if (fighter->action != 8 && fighter->action != 0xC &&
+            ((rand() % 100 < fighter->rouseLevel * 8 + 3 && fighter->swapped == 0 && fighter->x >= 0xB) ||
+             (fighter->swapped == 1 && fighter->x < 0xA))) {
+            fighter->moveVariant = 2;
+            fighter->move = 5;
+            fighter->lastMove = 5;
+            fighter->action = 9;
         } else {
-            arg0->unk_24 = 0;
+            fighter->move = 0;
         }
-    } else if (arg0->unk_1E != 8 && arg0->unk_1E != 0xC && arg0->unk_18 >= 0x97) {
-        if (func_8004A56C() % 100 < arg0->unk_4F * 8 + 0x50 &&
-            ((arg0->unk_4D == 0 && arg0->unk_38 < -0x7D0) || (arg0->unk_4D == 1 && arg0->unk_38 > 0x7D0))) {
-            arg0->unk_25 = 3;
-            arg0->unk_24 = 0xB;
-            arg0->unk_53 = 0xB;
-            arg0->unk_1E = 9;
-        } else if (func_8004A56C() % 100 < arg0->unk_4F * 8 + 0x14) {
-            arg0->unk_25 = 1;
-            arg0->unk_24 = 4;
-            arg0->unk_53 = 4;
-            arg0->unk_1E = 9;
-        } else if ((func_8004A56C() % 100 < arg0->unk_4F * 8 + 3 && arg0->unk_4D == 0 && arg0->unk_38 >= 0xB) ||
-                   (arg0->unk_4D == 1 && arg0->unk_38 < 0xA)) {
-            arg0->unk_25 = 2;
-            arg0->unk_24 = 5;
-            arg0->unk_53 = 5;
-            arg0->unk_1E = 9;
+    } else if (fighter->action != 8 && fighter->action != 0xC && fighter->hp >= 0x97) {
+        if (rand() % 100 < fighter->rouseLevel * 8 + 0x50 &&
+            ((fighter->swapped == 0 && fighter->x < -0x7D0) || (fighter->swapped == 1 && fighter->x > 0x7D0))) {
+            fighter->moveVariant = 3;
+            fighter->move = 0xB;
+            fighter->lastMove = 0xB;
+            fighter->action = 9;
+        } else if (rand() % 100 < fighter->rouseLevel * 8 + 0x14) {
+            fighter->moveVariant = 1;
+            fighter->move = 4;
+            fighter->lastMove = 4;
+            fighter->action = 9;
+        } else if ((rand() % 100 < fighter->rouseLevel * 8 + 3 && fighter->swapped == 0 && fighter->x >= 0xB) ||
+                   (fighter->swapped == 1 && fighter->x < 0xA)) {
+            fighter->moveVariant = 2;
+            fighter->move = 5;
+            fighter->lastMove = 5;
+            fighter->action = 9;
         } else {
-            arg0->unk_24 = 0;
+            fighter->move = 0;
         }
     } else {
-        arg0->unk_24 = 0;
+        fighter->move = 0;
     }
 }
 
-void func_8008A03C(Struct_8008A03C *arg0) {
-    if (arg0->unk_1D != 0 && arg0->unk_1E != 8 && arg0->unk_1E != 0xC && arg0->unk_18 >= 0x97) {
-        if (func_8004A56C() % 100 < arg0->unk_4F * 8 + 0x3C &&
-            arg0->unk_18 < func_80036890(arg0->unk_08, 0x32)) {
-            arg0->unk_25 = 2;
-            arg0->unk_24 = 0xC;
-            arg0->unk_53 = 0xC;
-            arg0->unk_1E = 9;
+void Sumo_PickMoveKind6(SumoMoveFighterKind6 *fighter) {
+    if (fighter->inContact != 0 && fighter->action != 8 && fighter->action != 0xC && fighter->hp >= 0x97) {
+        if (rand() % 100 < fighter->rouseLevel * 8 + 0x3C &&
+            fighter->hp < Math_PercentOf(fighter->hpMax, 0x32)) {
+            fighter->moveVariant = 2;
+            fighter->move = 0xC;
+            fighter->lastMove = 0xC;
+            fighter->action = 9;
             return;
         }
-        if (func_8004A56C() % 100 < arg0->unk_4F * 8 + 3 &&
-            ((arg0->unk_4D == 0 && arg0->unk_38 >= 0x7D1) ||
-             (arg0->unk_4D == 1 && arg0->unk_38 < -0x7D0))) {
-            arg0->unk_25 = 1;
-            arg0->unk_24 = 3;
-            arg0->unk_53 = 3;
-            arg0->unk_1E = 9;
-            return;
-        }
-    }
-    arg0->unk_24 = 0;
-}
-
-void func_8008A1E4(Struct_8008A1E4 *arg0) {
-    if (arg0->unk_1D != 0 && arg0->unk_1E != 8 && arg0->unk_1E != 0xC && arg0->unk_18 > 150) {
-        if (func_8004A56C() % 100 < arg0->unk_4F * 8 + 70 && arg0->unk_18 < func_80036890(arg0->unk_08, 35)) {
-            arg0->unk_25 = 3;
-            arg0->unk_24 = 13;
-            arg0->unk_53 = 13;
-            arg0->unk_1E = 9;
-            return;
-        }
-        if (func_8004A56C() % 100 < arg0->unk_4F * 8 + 35) {
-            arg0->unk_25 = 2;
-            arg0->unk_24 = 1;
-            arg0->unk_53 = 1;
-            arg0->unk_1E = 9;
-            return;
-        }
-        if (func_8004A56C() % 100 < arg0->unk_4F * 8 + 15) {
-            arg0->unk_25 = 2;
-            arg0->unk_24 = 1;
-            arg0->unk_53 = 1;
-            arg0->unk_1E = 9;
-            return;
-        }
-        if ((func_8004A56C() % 100 < arg0->unk_4F * 8 + 60 && arg0->unk_18 < func_80036890(arg0->unk_08, 20) && arg0->unk_4D == 0 && arg0->unk_38 > 0) ||
-            (arg0->unk_4D == 1 && arg0->unk_38 < 0) ||
-            (func_8004A56C() % 100 < arg0->unk_4F * 8 + 40 && arg0->unk_18 < func_80036890(arg0->unk_08, 40) && arg0->unk_4D == 0 && arg0->unk_38 > 0) ||
-            (arg0->unk_4D == 1 && arg0->unk_38 < 0) ||
-            (func_8004A56C() % 100 < arg0->unk_4F * 8 + 20 && arg0->unk_4D == 0 && arg0->unk_38 > 0) ||
-            (arg0->unk_4D == 1 && arg0->unk_38 < 0)) {
-            arg0->unk_25 = 1;
-            arg0->unk_24 = 2;
-            arg0->unk_53 = 2;
-            arg0->unk_1E = 9;
+        if (rand() % 100 < fighter->rouseLevel * 8 + 3 &&
+            ((fighter->swapped == 0 && fighter->x >= 0x7D1) ||
+             (fighter->swapped == 1 && fighter->x < -0x7D0))) {
+            fighter->moveVariant = 1;
+            fighter->move = 3;
+            fighter->lastMove = 3;
+            fighter->action = 9;
             return;
         }
     }
-    arg0->unk_24 = 0;
+    fighter->move = 0;
 }
 
-void func_8008A590(func_8008A590_t *arg0) {
+void Sumo_PickMoveKind7(SumoMoveFighterKind7 *fighter) {
+    if (fighter->inContact != 0 && fighter->action != 8 && fighter->action != 0xC && fighter->hp > 150) {
+        if (rand() % 100 < fighter->rouseLevel * 8 + 70 && fighter->hp < Math_PercentOf(fighter->hpMax, 35)) {
+            fighter->moveVariant = 3;
+            fighter->move = 13;
+            fighter->lastMove = 13;
+            fighter->action = 9;
+            return;
+        }
+        if (rand() % 100 < fighter->rouseLevel * 8 + 35) {
+            fighter->moveVariant = 2;
+            fighter->move = 1;
+            fighter->lastMove = 1;
+            fighter->action = 9;
+            return;
+        }
+        if (rand() % 100 < fighter->rouseLevel * 8 + 15) {
+            fighter->moveVariant = 2;
+            fighter->move = 1;
+            fighter->lastMove = 1;
+            fighter->action = 9;
+            return;
+        }
+        if ((rand() % 100 < fighter->rouseLevel * 8 + 60 && fighter->hp < Math_PercentOf(fighter->hpMax, 20) && fighter->swapped == 0 && fighter->x > 0) ||
+            (fighter->swapped == 1 && fighter->x < 0) ||
+            (rand() % 100 < fighter->rouseLevel * 8 + 40 && fighter->hp < Math_PercentOf(fighter->hpMax, 40) && fighter->swapped == 0 && fighter->x > 0) ||
+            (fighter->swapped == 1 && fighter->x < 0) ||
+            (rand() % 100 < fighter->rouseLevel * 8 + 20 && fighter->swapped == 0 && fighter->x > 0) ||
+            (fighter->swapped == 1 && fighter->x < 0)) {
+            fighter->moveVariant = 1;
+            fighter->move = 2;
+            fighter->lastMove = 2;
+            fighter->action = 9;
+            return;
+        }
+    }
+    fighter->move = 0;
+}
+
+void Sumo_PickMoveKind8(SumoMoveFighterKind8 *fighter) {
     u8 temp;
 
-    if (arg0->unk_1D == 0) {
-        if (arg0->unk_1E != 8 && arg0->unk_1E != 12 &&
-            func_8004A56C() % 100 < arg0->unk_4F * 8 + 10) {
-            if (arg0->unk_38 < 10) {
-                arg0->unk_25 = 2;
+    if (fighter->inContact == 0) {
+        if (fighter->action != 8 && fighter->action != 12 &&
+            rand() % 100 < fighter->rouseLevel * 8 + 10) {
+            if (fighter->x < 10) {
+                fighter->moveVariant = 2;
                 temp = 5;
                 goto end;
             }
-            arg0->unk_24 = 0;
+            fighter->move = 0;
             return;
         }
-    } else if (arg0->unk_1E != 8 && arg0->unk_1E != 12 && arg0->unk_18 > 150) {
-        if (func_8004A56C() % 100 < arg0->unk_4F * 8 + 55 &&
-            arg0->unk_18 < func_80036890(arg0->unk_08, 50)) {
-            arg0->unk_25 = 3;
+    } else if (fighter->action != 8 && fighter->action != 12 && fighter->hp > 150) {
+        if (rand() % 100 < fighter->rouseLevel * 8 + 55 &&
+            fighter->hp < Math_PercentOf(fighter->hpMax, 50)) {
+            fighter->moveVariant = 3;
             temp = 14;
             goto end;
         }
-        if (func_8004A56C() % 100 < arg0->unk_4F * 8 + 30 && arg0->unk_38 > 2000) {
-            arg0->unk_25 = 1;
+        if (rand() % 100 < fighter->rouseLevel * 8 + 30 && fighter->x > 2000) {
+            fighter->moveVariant = 1;
             temp = 1;
             goto end;
         }
-        if (func_8004A56C() % 100 < arg0->unk_4F * 8 + 10 && arg0->unk_38 < 10) {
-            arg0->unk_25 = 2;
+        if (rand() % 100 < fighter->rouseLevel * 8 + 10 && fighter->x < 10) {
+            fighter->moveVariant = 2;
             temp = 5;
         end:
-            arg0->unk_24 = temp;
-            arg0->unk_53 = temp;
-            arg0->unk_1E = 9;
+            fighter->move = temp;
+            fighter->lastMove = temp;
+            fighter->action = 9;
             return;
         }
     }
-    arg0->unk_24 = 0;
+    fighter->move = 0;
 }
 
-void func_8008A7EC(Struct_8008A7EC *arg0) {
-    if (arg0->unk_1D != 0 && arg0->unk_1E != 8 && arg0->unk_1E != 0xC && arg0->unk_18 >= 0x97 &&
-        func_8004A56C() % 100 < arg0->unk_4F * 8 + 3) {
-        if ((arg0->unk_4D == 0 && arg0->unk_38 > 2000) || (arg0->unk_4D == 1 && arg0->unk_38 < -2000)) {
-            arg0->unk_25 = 1;
-            arg0->unk_24 = 3;
-            arg0->unk_53 = 3;
-            arg0->unk_1E = 9;
+void Sumo_PickMoveKind9(SumoFighter *fighter) {
+    if (fighter->inContact != 0 && fighter->action != 8 && fighter->action != 0xC && fighter->hp >= 0x97 &&
+        rand() % 100 < fighter->rouseLevel * 8 + 3) {
+        if ((fighter->swapped == 0 && fighter->x > 2000) || (fighter->swapped == 1 && fighter->x < -2000)) {
+            fighter->moveVariant = 1;
+            fighter->move = 3;
+            fighter->lastMove = 3;
+            fighter->action = 9;
             return;
         }
     }
-    arg0->unk_24 = 0;
+    fighter->move = 0;
 }
 
-void func_8008A900(func_8008A900_t *arg0) {
+void Sumo_PickMoveKind10(SumoMoveFighterKind10 *fighter) {
     u8 temp;
 
-    if (arg0->unk_1D && arg0->unk_1E != 8 && arg0->unk_1E != 12 && arg0->unk_18 > 150) {
-        if (func_8004A56C() % 100 < arg0->unk_4F * 8 + 75 && arg0->unk_18 < func_80036890(arg0->unk_08, 40)) {
-            arg0->unk_25 = 3;
+    if (fighter->inContact && fighter->action != 8 && fighter->action != 12 && fighter->hp > 150) {
+        if (rand() % 100 < fighter->rouseLevel * 8 + 75 && fighter->hp < Math_PercentOf(fighter->hpMax, 40)) {
+            fighter->moveVariant = 3;
             temp = 16;
-        } else if (func_8004A56C() % 100 < arg0->unk_4F * 8 + 40 && arg0->unk_38 < 10) {
-            arg0->unk_25 = 1;
+        } else if (rand() % 100 < fighter->rouseLevel * 8 + 40 && fighter->x < 10) {
+            fighter->moveVariant = 1;
             temp = 4;
-        } else if (func_8004A56C() % 100 < arg0->unk_4F * 8 + 3 &&
-                   ((arg0->unk_4D == 0 && arg0->unk_38 > 2000) || (arg0->unk_4D == 1 && arg0->unk_38 < -2000))) {
-            arg0->unk_25 = 2;
+        } else if (rand() % 100 < fighter->rouseLevel * 8 + 3 &&
+                   ((fighter->swapped == 0 && fighter->x > 2000) || (fighter->swapped == 1 && fighter->x < -2000))) {
+            fighter->moveVariant = 2;
             temp = 3;
         } else {
             goto fail;
         }
-        arg0->unk_24 = temp;
-        arg0->unk_53 = temp;
-        arg0->unk_1E = 9;
+        fighter->move = temp;
+        fighter->lastMove = temp;
+        fighter->action = 9;
         return;
     }
 fail:
-    arg0->unk_24 = 0;
+    fighter->move = 0;
 }
 
-void func_8008AB08(func_8008AB08_t *arg0) {
-    if (arg0->unk_1D != 0 && arg0->unk_1E != 8 && arg0->unk_1E != 12 && arg0->unk_18 >= 151) {
-        if (func_8004A56C() % 100 < arg0->unk_4F * 8 + 50 && arg0->unk_18 < func_80036890(arg0->unk_08, 50) &&
-            (u32)(arg0->unk_38 + 999) < 1999) {
-            arg0->unk_25 = 3;
-            arg0->unk_24 = 8;
-            arg0->unk_53 = 8;
-            arg0->unk_1E = 9;
+void Sumo_PickMoveKind11(SumoMoveFighterKind11 *fighter) {
+    if (fighter->inContact != 0 && fighter->action != 8 && fighter->action != 12 && fighter->hp >= 151) {
+        if (rand() % 100 < fighter->rouseLevel * 8 + 50 && fighter->hp < Math_PercentOf(fighter->hpMax, 50) &&
+            (u32)(fighter->x + 999) < 1999) {
+            fighter->moveVariant = 3;
+            fighter->move = 8;
+            fighter->lastMove = 8;
+            fighter->action = 9;
             return;
         }
-        if (func_8004A56C() % 100 < arg0->unk_4F * 8 + 35 && arg0->unk_38 < 10) {
-            arg0->unk_25 = 1;
-            arg0->unk_24 = 4;
-            arg0->unk_53 = 4;
-            arg0->unk_1E = 9;
+        if (rand() % 100 < fighter->rouseLevel * 8 + 35 && fighter->x < 10) {
+            fighter->moveVariant = 1;
+            fighter->move = 4;
+            fighter->lastMove = 4;
+            fighter->action = 9;
             return;
         }
-        if (func_8004A56C() % 100 < arg0->unk_4F * 8 + 35 && arg0->unk_38 >= 11) {
-            arg0->unk_25 = 2;
-            arg0->unk_24 = 1;
-            arg0->unk_53 = 1;
-            arg0->unk_1E = 9;
+        if (rand() % 100 < fighter->rouseLevel * 8 + 35 && fighter->x >= 11) {
+            fighter->moveVariant = 2;
+            fighter->move = 1;
+            fighter->lastMove = 1;
+            fighter->action = 9;
             return;
         }
-        if (func_8004A56C() % 100 < arg0->unk_4F * 8 + 15) {
-            arg0->unk_25 = 2;
-            arg0->unk_24 = 1;
-            arg0->unk_53 = 1;
-            arg0->unk_1E = 9;
+        if (rand() % 100 < fighter->rouseLevel * 8 + 15) {
+            fighter->moveVariant = 2;
+            fighter->move = 1;
+            fighter->lastMove = 1;
+            fighter->action = 9;
             return;
         }
     }
-    arg0->unk_24 = 0;
+    fighter->move = 0;
 }
 
-void func_8008AD60(Struct_8008AD60 *arg0) {
+void Sumo_PickMoveKind12(SumoMoveFighterKind12 *fighter) {
     u8 v;
 
-    if (arg0->unk_1D != 0 && arg0->unk_1E != 8 && arg0->unk_1E != 0xC && arg0->unk_18 >= 0x97) {
-        if (func_8004A56C() % 100 < arg0->unk_4F * 8 + 0x14 && arg0->unk_18 < func_80036890(arg0->unk_08, 0x1E)) {
-            arg0->unk_25 = 1;
+    if (fighter->inContact != 0 && fighter->action != 8 && fighter->action != 0xC && fighter->hp >= 0x97) {
+        if (rand() % 100 < fighter->rouseLevel * 8 + 0x14 && fighter->hp < Math_PercentOf(fighter->hpMax, 0x1E)) {
+            fighter->moveVariant = 1;
             v = 0x13;
-        } else if (func_8004A56C() % 100 < arg0->unk_4F * 8 + 0x1E && arg0->unk_18 < func_80036890(arg0->unk_08, 0x32)) {
-            arg0->unk_25 = 3;
+        } else if (rand() % 100 < fighter->rouseLevel * 8 + 0x1E && fighter->hp < Math_PercentOf(fighter->hpMax, 0x32)) {
+            fighter->moveVariant = 3;
             v = 0xB;
-        } else if (func_8004A56C() % 100 < arg0->unk_4F * 8 + 0x19 && arg0->unk_18 < func_80036890(arg0->unk_08, 0x3C)) {
-            arg0->unk_25 = 2;
+        } else if (rand() % 100 < fighter->rouseLevel * 8 + 0x19 && fighter->hp < Math_PercentOf(fighter->hpMax, 0x3C)) {
+            fighter->moveVariant = 2;
             v = 0x12;
-        } else if (func_8004A56C() % 100 < arg0->unk_4F * 8 + 0x19 && arg0->unk_18 < func_80036890(arg0->unk_08, 0x46)) {
-            arg0->unk_25 = 1;
+        } else if (rand() % 100 < fighter->rouseLevel * 8 + 0x19 && fighter->hp < Math_PercentOf(fighter->hpMax, 0x46)) {
+            fighter->moveVariant = 1;
             v = 0x11;
         } else {
             goto end;
         }
-        arg0->unk_24 = v;
-        arg0->unk_53 = v;
-        arg0->unk_1E = 9;
+        fighter->move = v;
+        fighter->lastMove = v;
+        fighter->action = 9;
         return;
     }
 end:
-    arg0->unk_24 = 0;
+    fighter->move = 0;
 }
 
-void func_8008AFD0(s32 arg0, s32 arg1, Struct_8008AFD0 *arg2) {
-    D_8007A320[arg2->unk_24 - 1](arg0, arg1, arg2);
+void Sumo_RunMove(s32 attackerActor, s32 defenderActor, SumoFighter *attacker) {
+    /* The handlers take the defender as a fourth argument: the caller's a3 is passed through untouched. */
+    g_sumoMoveFuncs[attacker->move - 1](attackerActor, defenderActor, attacker);
 }
 
-void func_8008B010(func_8008B010_s *arg0) {
-    if (arg0->unk_26 == 1 && arg0->unk_24 != 5) {
-        arg0->unk_26 = 0;
-        arg0->unk_1E = 0;
-        arg0->unk_22 = 1;
+void Sumo_CancelAttack(SumoFighter *fighter) {
+    if (fighter->attacking == 1 && fighter->move != 5) {
+        fighter->attacking = 0;
+        fighter->action = 0;
+        fighter->animStart = 1;
     }
 }
 
-void func_8008B044(Struct_8008B044 *arg0, Struct_8008B044 *arg1, s32 arg2) {
+void Sumo_SetPairGap(SumoFighter *attacker, SumoFighter *defender, s32 gap) {
     s32 temp[2];
 
-    if (arg0->unk_4D != 0) {
-        arg2 = -arg2;
+    if (attacker->swapped != 0) {
+        gap = -gap;
     }
-    arg1->unk_38 = arg2 - arg0->unk_38;
+    /* Each x runs from the ring centre toward the fighter's own side, so attacker x + defender x is their gap. */
+    defender->x = gap - attacker->x;
 }
 
-void func_8008B070(func_8008B070_arg0_t *arg0, s32 arg1, func_8008B070_t *arg2, func_8008B070_t *arg3) {
-    arg2->unk_54 = 0;
-    func_8008B010((func_8008B010_s *)arg3);
-    if (arg0->unk_4C - 1 == arg0->unk_4E) {
-        arg2->unk_26 = 0;
-        arg2->unk_1E = 0;
-        arg2->unk_22 = 2;
-        arg2->unk_18 -= 30;
-        arg3->unk_18 -= 200;
+void Sumo_MoveBuchikamashi(Actor *attackerActor, s32 defenderActor, SumoFighter *attacker, SumoFighter *defender) {
+    attacker->sideSwap = 0;
+    Sumo_CancelAttack((SumoFighter *)defender);
+    if (attackerActor->frameCount - 1 == attackerActor->frame) {
+        attacker->attacking = 0;
+        attacker->action = 0;
+        attacker->animStart = 2;
+        attacker->hp -= 30;
+        defender->hp -= 200;
     } else {
-        if (arg3->unk_1E != 8 && arg0->unk_4E < 4) {
-            arg3->unk_1E = 0;
-            arg3->unk_22 = 1;
+        if (defender->action != 8 && attackerActor->frame < 4) {
+            defender->action = 0;
+            defender->animStart = 1;
         }
-        if (arg0->unk_4E == D_8007A3DC[arg2->unk_01]) {
-            if (arg2->unk_4D == 0) {
-                arg2->unk_38 -= 100;
-                arg3->unk_38 += 800;
+        if (attackerActor->frame == g_sumoBuchikamashiImpactFrames[attacker->kind]) {
+            if (attacker->swapped == 0) {
+                attacker->x -= 100;
+                defender->x += 800;
             } else {
-                arg2->unk_38 += 100;
-                arg3->unk_38 -= 800;
+                attacker->x += 100;
+                defender->x -= 800;
             }
-            arg3->unk_1E = 10;
-            func_80020D80(D_8007A3D4);
+            defender->action = 10;
+            Pad_StartVibSequence(g_sumoHitVibSequence);
         }
     }
-    func_8008DF80(arg2, arg3);
+    Sumo_CheckMoveEnd(attacker, defender);
 }
 
-void func_8008B1A8(func_8008B1A8_t *arg0, s32 arg1, func_8008B010_s *arg2, func_8008B010_s *arg3) {
+void Sumo_MoveTsuppari(Actor *attackerActor, s32 defenderActor, SumoFighter *attacker, SumoFighter *defender) {
     s32 temp;
     u8 v;
 
-    func_8008B010(arg3);
-    arg2->unk_54 = 0;
-    if (D_8008F334 > 60) {
-        arg2->unk_26 = 0;
-        arg2->unk_1E = 0;
-        arg2->unk_22 = 2;
-        arg2->unk_18 -= 30;
-        arg3->unk_1E = 0;
-        arg3->unk_22 = 2;
-        D_8008F334 = 0;
-        D_8008F336 = 0;
+    Sumo_CancelAttack(defender);
+    attacker->sideSwap = 0;
+    if (g_sumoTsuppariFrames > 60) {
+        attacker->attacking = 0;
+        attacker->action = 0;
+        attacker->animStart = 2;
+        attacker->hp -= 30;
+        defender->action = 0;
+        defender->animStart = 2;
+        g_sumoTsuppariFrames = 0;
+        g_sumoTsuppariSide = 0;
     } else {
-        D_8008F334++;
-        if (arg2->unk_01 != 7) {
-            if (arg0->unk_4E == 2 || arg0->unk_4E == 15) {
-                temp = (u8)(arg2->unk_10 / 10);
+        g_sumoTsuppariFrames++;
+        if (attacker->kind != 7) {
+            if (attackerActor->frame == 2 || attackerActor->frame == 15) {
+                /* strength is a u8: strength / 10 never reaches 31, so a thrust always takes 30 hp. */
+                temp = (u8)(attacker->strength / 10);
                 if (temp >= 31) {
-                    arg3->unk_18 -= temp;
+                    defender->hp -= temp;
                 } else {
-                    arg3->unk_18 -= 30;
+                    defender->hp -= 30;
                 }
-                if (arg2->unk_4D == 0) {
-                    arg2->unk_38 -= 400;
-                    arg3->unk_38 += 400;
+                if (attacker->swapped == 0) {
+                    attacker->x -= 400;
+                    defender->x += 400;
                 } else {
-                    arg2->unk_38 += 400;
-                    arg3->unk_38 -= 400;
+                    attacker->x += 400;
+                    defender->x -= 400;
                 }
-                if (D_8008F336 != 0) {
-                    arg3->unk_1E = 8;
+                if (g_sumoTsuppariSide != 0) {
+                    defender->action = 8;
                 } else {
-                    arg3->unk_1E = 12;
+                    defender->action = 12;
                 }
-                D_8008F336 ^= 1;
-                func_80020D80(D_8007A3D4);
+                g_sumoTsuppariSide ^= 1;
+                Pad_StartVibSequence(g_sumoHitVibSequence);
             }
         } else {
-            if (arg0->unk_4E == 2 || arg0->unk_4E == 15) {
-                temp = (u8)(arg2->unk_10 / 10);
+            if (attackerActor->frame == 2 || attackerActor->frame == 15) {
+                temp = (u8)(attacker->strength / 10);
                 if (temp >= 31) {
-                    arg3->unk_18 -= temp;
+                    defender->hp -= temp;
                 } else {
-                    arg3->unk_18 -= 30;
+                    defender->hp -= 30;
                 }
-                if (arg2->unk_4D == 0) {
-                    arg2->unk_38 -= 400;
-                    arg3->unk_38 += 400;
+                if (attacker->swapped == 0) {
+                    attacker->x -= 400;
+                    defender->x += 400;
                 } else {
-                    arg2->unk_38 += 400;
-                    arg3->unk_38 -= 400;
+                    attacker->x += 400;
+                    defender->x -= 400;
                 }
-                if (D_8008F336 == 0) {
-                    arg3->unk_1E = 8;
+                if (g_sumoTsuppariSide == 0) {
+                    defender->action = 8;
                 } else {
-                    arg3->unk_1E = 12;
+                    defender->action = 12;
                 }
-                D_8008F336 ^= 1;
-                func_80020D80(D_8007A3D4);
+                g_sumoTsuppariSide ^= 1;
+                Pad_StartVibSequence(g_sumoHitVibSequence);
             }
         }
     }
-    func_8008DF80(arg2, arg3);
+    Sumo_CheckMoveEnd(attacker, defender);
 }
 
-void func_8008B404(func_8008B404_s *arg0, s32 arg1, func_8008B404_s *arg2, func_8008B404_s *arg3) {
-    s32 var_a1;
-    s16 temp_a0;
-    s32 temp_v1;
-    s32 temp_v2;
-    s32 temp_v3;
+void Sumo_MoveUtchari(SumoUtchariView *attackerActor, s32 defenderActor, SumoUtchariView *attacker, SumoUtchariView *defender) {
+    s32 startFrame;
+    s16 frame;
+    s32 defenderPush;
+    s32 attackerPush;
+    s32 push;
 
-    if (arg2->unk_58 == 0) {
-        arg3->unk_1E = 2;
-        arg3->unk_22 = 1;
-        D_8008F33A = 0;
+    if (attacker->moveFrame == 0) {
+        defender->action = 2;
+        defender->animStart = 1;
+        g_sumoUtchariStep = 0;
     }
-    func_8008B010((func_8008B010_s *)arg3);
-    arg2->unk_54 = 1;
-    if (arg3->unk_01 == 0xC) {
-        arg2->unk_3C = 0x15;
-        arg2->unk_54 = 0;
-        arg2->unk_26 = 0;
-        arg2->unk_1E = 0;
-        arg2->unk_22 = 1;
-        arg3->unk_1E = 0;
-        arg3->unk_22 = 2;
+    Sumo_CancelAttack((SumoFighter *)defender);
+    attacker->sideSwap = 1;
+    if (defender->kind == 0xC) {
+        attacker->y = 0x15;
+        attacker->sideSwap = 0;
+        attacker->attacking = 0;
+        attacker->action = 0;
+        attacker->animStart = 1;
+        defender->action = 0;
+        defender->animStart = 2;
     } else {
-        var_a1 = 0;
-        if (arg2->unk_01 == 2 && arg2->unk_4C == 1) {
-            var_a1 = 0xA;
+        startFrame = 0;
+        if (attacker->kind == 2 && attacker->facing == 1) {
+            startFrame = 0xA;
         }
-        temp_a0 = arg0->unk_4E;
-        if (var_a1 < temp_a0) {
-            if (D_8008F33A < 0xF) {
-                temp_v1 = (arg3->unk_02 - 0x28) * 2;
-                temp_v2 = arg2->unk_02 * 2 + 0x140;
-                temp_v3 = temp_v1 + temp_v2;
-                if (arg2->unk_4D == 0) {
-                    arg3->unk_38 -= temp_v3;
+        frame = attackerActor->frame;
+        if (startFrame < frame) {
+            if (g_sumoUtchariStep < 0xF) {
+                defenderPush = (defender->drawSize - 0x28) * 2;
+                attackerPush = attacker->drawSize * 2 + 0x140;
+                push = defenderPush + attackerPush;
+                if (attacker->swapped == 0) {
+                    defender->x -= push;
                 } else {
-                    arg3->unk_38 += temp_v3;
+                    defender->x += push;
                 }
-                if (D_8008F33A < 7) {
-                    if (arg2->unk_4C == 0) {
-                        arg2->unk_3C = arg2->unk_3C - 0x1E;
+                if (g_sumoUtchariStep < 7) {
+                    if (attacker->facing == 0) {
+                        attacker->y = attacker->y - 0x1E;
                     }
-                } else if (arg2->unk_4C == 0) {
-                    arg2->unk_3C = arg2->unk_3C + 0x1E;
+                } else if (attacker->facing == 0) {
+                    attacker->y = attacker->y + 0x1E;
                 }
-                D_8008F33A++;
-            } else if (temp_a0 >= 0x13) {
-                arg2->unk_3C = 0x15;
-                arg2->unk_54 = 0;
-                arg2->unk_26 = 0;
-                arg2->unk_1E = 0;
-                arg2->unk_22 = 1;
-                arg2->unk_18 = arg2->unk_18 - 0x14;
-                arg3->unk_1E = 0;
-                arg3->unk_22 = 2;
-                if (arg2->unk_4C == 0) {
-                    arg2->unk_4C = 1;
-                    arg3->unk_4C = 0;
+                g_sumoUtchariStep++;
+            } else if (frame >= 0x13) {
+                attacker->y = 0x15;
+                attacker->sideSwap = 0;
+                attacker->attacking = 0;
+                attacker->action = 0;
+                attacker->animStart = 1;
+                attacker->hp = attacker->hp - 0x14;
+                defender->action = 0;
+                defender->animStart = 2;
+                if (attacker->facing == 0) {
+                    attacker->facing = 1;
+                    defender->facing = 0;
                 } else {
-                    arg2->unk_4C = 0;
-                    arg3->unk_4C = 1;
+                    attacker->facing = 0;
+                    defender->facing = 1;
                 }
-                if (arg2->unk_4D == 0) {
-                    arg2->unk_4D = 1;
-                    arg3->unk_4D = 1;
+                if (attacker->swapped == 0) {
+                    attacker->swapped = 1;
+                    defender->swapped = 1;
                 } else {
-                    arg2->unk_4D = 0;
-                    arg3->unk_4D = 0;
+                    attacker->swapped = 0;
+                    defender->swapped = 0;
                 }
-                func_8001D024(2, 1, 0, 0x1000);
+                Snd_PlaySeAtVolume(2, 1, 0, 0x1000);
             }
         }
     }
-    func_8008DF80((func_8008DF80_t *)arg2, (func_8008DF80_t *)arg3);
+    Sumo_CheckMoveEnd((SumoFighter *)attacker, (SumoFighter *)defender);
 }
 
-void func_8008B640(Struct_8008B640_0 *arg0, s32 arg1, Struct_8008B640 *arg2, Struct_8008B640 *arg3) {
+void Sumo_MoveGaburiyori(Actor *attackerActor, s32 defenderActor, SumoFighter *attacker, SumoFighter *defender) {
     s32 temp;
-    u32 temp_v1;
-    u32 temp_u8;
+    u32 loss;
+    u32 defense;
 
-    func_8008B010((func_8008B010_s *)arg3);
-    arg2->unk_54 = 0;
-    if (arg3->unk_01 == 0xC) {
-        arg2->unk_22 = 1;
-        arg2->unk_26 = 0;
-        arg2->unk_1E = 0;
-        arg3->unk_1E = 0;
-        arg3->unk_22 = 2;
+    Sumo_CancelAttack((SumoFighter *)defender);
+    attacker->sideSwap = 0;
+    if (defender->kind == 0xC) {
+        attacker->animStart = 1;
+        attacker->attacking = 0;
+        attacker->action = 0;
+        defender->action = 0;
+        defender->animStart = 2;
     } else {
-        if (arg3->unk_1E != 7) {
-            arg3->unk_1E = 7;
-            arg3->unk_22 = 1;
+        if (defender->action != 7) {
+            defender->action = 7;
+            defender->animStart = 1;
         }
-        if (D_8008F33C >= 0x3D) {
-            arg2->unk_26 = 0;
-            arg2->unk_1E = 0;
-            arg2->unk_22 = 2;
-            arg3->unk_1E = 0;
-            arg3->unk_22 = 2;
-            D_8008F33C = 0;
+        if (g_sumoGaburiyoriFrames >= 0x3D) {
+            attacker->attacking = 0;
+            attacker->action = 0;
+            attacker->animStart = 2;
+            defender->action = 0;
+            defender->animStart = 2;
+            g_sumoGaburiyoriFrames = 0;
         } else {
-            D_8008F33C++;
-            if ((s16)(arg0->unk_4E % 5) == 4) {
-                if (arg2->unk_1E != 8 && arg2->unk_1E != 0xC) {
-                    temp_u8 = arg3->unk_12;
-                    temp = arg2->unk_10 * 2;
+            g_sumoGaburiyoriFrames++;
+            if ((s16)(attackerActor->frame % 5) == 4) {
+                if (attacker->action != 8 && attacker->action != 0xC) {
+                    defense = defender->defense0;
+                    temp = attacker->strength * 2;
                 } else {
-                    temp_u8 = arg3->unk_12;
-                    temp_u8 >>= 1;
-                    temp = arg2->unk_10 * 2;
+                    defense = defender->defense0;
+                    defense >>= 1;
+                    temp = attacker->strength * 2;
                 }
-                if ((s16)(temp - temp_u8) >> 4 > 0) {
-                    temp_v1 = arg2->unk_10 >> 4;
-                    if (temp_v1 < 0xF) {
-                        temp = arg2->unk_18 - temp_v1;
+                if ((s16)(temp - defense) >> 4 > 0) {
+                    loss = attacker->strength >> 4;
+                    if (loss < 0xF) {
+                        temp = attacker->hp - loss;
                     } else {
-                        temp = arg2->unk_18 - 0xF;
+                        temp = attacker->hp - 0xF;
                     }
-                    arg2->unk_18 = temp;
-                    temp_v1 = arg3->unk_10 >> 4;
-                    if (temp_v1 < 0xF) {
-                        temp = arg3->unk_18 - temp_v1;
+                    attacker->hp = temp;
+                    loss = defender->strength >> 4;
+                    if (loss < 0xF) {
+                        temp = defender->hp - loss;
                     } else {
-                        temp = arg3->unk_18 - 0xF;
+                        temp = defender->hp - 0xF;
                     }
-                    arg3->unk_18 = temp;
+                    defender->hp = temp;
                 } else {
-                    arg2->unk_18 -= 5;
-                    arg3->unk_18 -= 5;
+                    attacker->hp -= 5;
+                    defender->hp -= 5;
                 }
-                func_80020D80(D_8007A3D4);
-                if (arg2->unk_4D == 0) {
-                    arg2->unk_38 -= arg2->unk_14 * 8;
-                    arg3->unk_38 += arg2->unk_14 * 8;
+                Pad_StartVibSequence(g_sumoHitVibSequence);
+                if (attacker->swapped == 0) {
+                    attacker->x -= attacker->speed * 8;
+                    defender->x += attacker->speed * 8;
                 } else {
-                    arg2->unk_38 += arg2->unk_14 * 8;
-                    arg3->unk_38 -= arg2->unk_14 * 8;
+                    attacker->x += attacker->speed * 8;
+                    defender->x -= attacker->speed * 8;
                 }
             }
         }
     }
-    func_8008DF80(arg2, arg3);
+    Sumo_CheckMoveEnd(attacker, defender);
 }
 
-void func_8008B898(s32 arg0, s32 arg1, func_8008B898_t *arg2, s32 arg3) {
-    arg2->unk_54 = 0;
-    if (D_8007A3EC[arg2->unk_01] < D_8008F33E) {
-        D_8008F33E = 0;
-        arg2->unk_27 = 1;
-        arg2->unk_28 = 0;
-        arg2->unk_10 = (arg2->unk_11 * D_8007A404[arg2->unk_01]) / 100;
-        arg2->unk_26 = 0;
-        arg2->unk_1E = 0;
-        arg2->unk_18 -= 0x32;
-        arg2->unk_22 = 2;
+void Sumo_MoveKiai(s32 attackerActor, s32 defenderActor, SumoFighter *attacker, s32 defender) {
+    attacker->sideSwap = 0;
+    if (g_sumoKiaiFrames[attacker->kind] < g_sumoKiaiCount) {
+        g_sumoKiaiCount = 0;
+        attacker->kiaiUsed = 1;
+        attacker->unused28 = 0;
+        attacker->strength = (attacker->strengthBase * g_sumoKiaiStrengthPct[attacker->kind]) / 100;
+        attacker->attacking = 0;
+        attacker->action = 0;
+        attacker->hp -= 0x32;
+        attacker->animStart = 2;
     } else {
-        D_8008F33E++;
-        arg2->unk_1E = 9;
-        arg2->unk_10 = 0;
+        g_sumoKiaiCount++;
+        attacker->action = 9;
+        attacker->strength = 0;
     }
-    func_8008DF80(arg2, arg3);
+    Sumo_CheckMoveEnd(attacker, defender);
 }
 
-void func_8008B980(Struct_8008B980_0 *arg0, s32 arg1, Struct_8008B980 *arg2, Struct_8008B980 *arg3) {
-    s16 sp10[25];
-    s16 sp48[25];
+void Sumo_MoveUwatenage(Actor *attackerActor, s32 defenderActor, SumoFighter *attacker, SumoFighter *defender) {
+    s16 liftFacing1[25];
+    s16 liftFacing0[25];
     s16 temp;
 
-    *(Struct_8008B980_T *)sp10 = D_8007AC78;
-    *(Struct_8008B980_T *)sp48 = D_8007ACAC;
-    if (arg2->unk_58 == 0) {
-        func_8008B044((Struct_8008B044 *)arg2, (Struct_8008B044 *)arg3, 0x9F6);
+    *(SumoUwatenageLift *)liftFacing1 = g_sumoUwatenageLift1;
+    *(SumoUwatenageLift *)liftFacing0 = g_sumoUwatenageLift0;
+    if (attacker->moveFrame == 0) {
+        Sumo_SetPairGap((SumoFighter *)attacker, (SumoFighter *)defender, 0x9F6);
     }
-    func_8008B010((func_8008B010_s *)arg3);
-    arg2->unk_54 = 0;
-    if (D_8007A41C[arg2->unk_4C] < arg0->unk_4E) {
-        arg3->unk_1E = 10;
-        if (D_8008F37E < 2000) {
-            if (arg2->unk_4D == 0) {
-                arg3->unk_38 += func_800527CC(D_8008F37E) >> 5;
+    Sumo_CancelAttack((SumoFighter *)defender);
+    attacker->sideSwap = 0;
+    if (g_sumoUwatenageThrowFrames[attacker->facing] < attackerActor->frame) {
+        defender->action = 10;
+        if (g_sumoUwatenageAngle < 2000) {
+            if (attacker->swapped == 0) {
+                defender->x += rsin(g_sumoUwatenageAngle) >> 5;
             } else {
-                arg3->unk_38 -= func_800527CC(D_8008F37E) >> 5;
+                defender->x -= rsin(g_sumoUwatenageAngle) >> 5;
             }
         }
-        D_8008F37E += 0x88;
-        D_8008F37C -= 0x10;
-        if (arg3->unk_3C > 20) {
-            arg3->unk_3C += D_8008F37C;
-            if (arg3->unk_3C < 0) {
-                arg3->unk_3C = 0;
-                arg3->unk_1E = 10;
+        g_sumoUwatenageAngle += 0x88;
+        g_sumoThrowSpeedY -= 0x10;
+        if (defender->y > 20) {
+            defender->y += g_sumoThrowSpeedY;
+            if (defender->y < 0) {
+                defender->y = 0;
+                defender->action = 10;
             }
         } else {
-            func_80020D80(D_8007A3D4);
-            arg2->unk_22 = 2;
-            arg2->unk_1F = 0;
-            arg2->unk_20 = 0;
-            arg2->unk_26 = 0;
-            arg2->unk_1E = 0;
-            arg3->unk_1F = 0;
-            arg3->unk_20 = 0;
-            arg3->unk_3C = 21;
-            arg3->unk_38 = D_8008F378;
-            arg2->unk_18 -= 50;
-            D_8008F340 = 0;
-            arg3->unk_18 -= 300;
-            func_8001D024(2, 1, 0, 0x1000);
+            Pad_StartVibSequence(g_sumoHitVibSequence);
+            attacker->animStart = 2;
+            attacker->actTimer = 0;
+            attacker->specialTimer = 0;
+            attacker->attacking = 0;
+            attacker->action = 0;
+            defender->actTimer = 0;
+            defender->specialTimer = 0;
+            defender->y = 21;
+            defender->x = g_sumoMoveSavedPos;
+            attacker->hp -= 50;
+            g_sumoUwatenageUnused = 0;
+            defender->hp -= 300;
+            Snd_PlaySeAtVolume(2, 1, 0, 0x1000);
         }
     } else {
-        D_8008F37C = 120;
-        D_8008F37E = 0;
-        if (arg0->unk_4E >= 27 && arg0->unk_4E <= 33) {
-            temp = (arg3->unk_02 - 40) / 2 + 40;
-            if (arg2->unk_4D == 0) {
-                arg3->unk_38 -= temp * 100 / 40;
+        g_sumoThrowSpeedY = 120;
+        g_sumoUwatenageAngle = 0;
+        if (attackerActor->frame >= 27 && attackerActor->frame <= 33) {
+            temp = (defender->drawSize - 40) / 2 + 40;
+            if (attacker->swapped == 0) {
+                defender->x -= temp * 100 / 40;
             } else {
-                arg3->unk_38 += temp * 100 / 40;
+                defender->x += temp * 100 / 40;
             }
         }
-        if (arg0->unk_4E >= 25) {
-            if (arg0->unk_4E == 25) {
-                arg3->unk_1E = 7;
-                arg3->unk_22 = 1;
+        if (attackerActor->frame >= 25) {
+            if (attackerActor->frame == 25) {
+                defender->action = 7;
+                defender->animStart = 1;
             }
-            if (arg2->unk_4C == 0) {
-                arg3->unk_3C += sp48[arg0->unk_4E - 25];
+            if (attacker->facing == 0) {
+                defender->y += liftFacing0[attackerActor->frame - 25];
             } else {
-                arg3->unk_3C += sp10[arg0->unk_4E - 25];
+                defender->y += liftFacing1[attackerActor->frame - 25];
             }
         } else {
-            arg3->unk_3C = 21;
-            D_8008F340 = 0;
-            D_8008F378 = arg3->unk_38;
+            defender->y = 21;
+            g_sumoUwatenageUnused = 0;
+            g_sumoMoveSavedPos = defender->x;
         }
     }
-    func_8008DF80((func_8008DF80_t *)arg2, (func_8008DF80_t *)arg3);
+    Sumo_CheckMoveEnd((SumoFighter *)attacker, (SumoFighter *)defender);
 }
 
-void func_8008BE08(func_8008BE08_t0 *arg0, s32 arg1, func_8008BE08_t *arg2, func_8008BE08_t *arg3) {
+void Sumo_MoveBrainBuster(Actor *attackerActor, s32 defenderActor, SumoFighter *attacker, SumoFighter *defender) {
     s16 v;
     s32 temp;
     s32 temp2;
 
-    func_8008B010((func_8008B010_s *)arg3);
-    if (arg2->unk_58 == 0) {
-        arg3->unk_1E = 0xB;
-        arg3->unk_26 = 0;
-        if (arg2->unk_4D == 0) {
+    Sumo_CancelAttack((SumoFighter *)defender);
+    if (attacker->moveFrame == 0) {
+        defender->action = 0xB;
+        defender->attacking = 0;
+        if (attacker->swapped == 0) {
             do {
-                arg2->unk_38 -= 0x384;
+                attacker->x -= 0x384;
             } while (0);
         } else {
-            arg2->unk_38 += 0x384;
+            attacker->x += 0x384;
         }
-        func_8008B044((Struct_8008B044 *)arg2, (Struct_8008B044 *)arg3, 0x8FC);
+        Sumo_SetPairGap((SumoFighter *)attacker, (SumoFighter *)defender, 0x8FC);
     }
-    arg2->unk_54 = 1;
-    if (D_8007A3DA == 0) {
-        D_8008F346 = 0;
-        D_8007A3DA = 1;
+    attacker->sideSwap = 1;
+    /* g_sumoBrainBusterStarted lies in the overlay's rodata but is written: it marks the move's first frame. */
+    if (g_sumoBrainBusterStarted == 0) {
+        g_sumoBrainBusterPhase = 0;
+        g_sumoBrainBusterStarted = 1;
     }
-    switch (D_8008F346) {
+    switch (g_sumoBrainBusterPhase) {
     case 0:
-        if (arg0->unk_4E >= 0x15) {
-            if (D_8008F380 < 8) {
-                if (arg2->unk_50 == 0) {
-                    arg2->unk_50 = 1;
+        if (attackerActor->frame >= 0x15) {
+            if (g_sumoBrainBusterHoldFrames < 8) {
+                if (attacker->animHold == 0) {
+                    attacker->animHold = 1;
                 }
-                D_8008F380++;
+                g_sumoBrainBusterHoldFrames++;
             } else {
-                arg2->unk_50 = 0;
-                if (D_8008F342 < 0xD) {
-                    if (D_8008F342 == 0) {
-                        arg3->unk_40 = 0x320;
+                attacker->animHold = 0;
+                if (g_sumoBrainBusterStep < 0xD) {
+                    if (g_sumoBrainBusterStep == 0) {
+                        defender->z = 0x320;
                     }
-                    v = D_8007A420[D_8008F342];
-                    temp = (arg2->unk_02 - 0x28) * 4;
+                    v = g_sumoBrainBusterPush[g_sumoBrainBusterStep];
+                    temp = (attacker->drawSize - 0x28) * 4;
                     if (temp > 0) {
                         v += temp;
                     }
-                    temp2 = (arg3->unk_02 - 0x28) * 4;
+                    temp2 = (defender->drawSize - 0x28) * 4;
                     if (temp2 > 0) {
                         v += temp2;
                     }
-                    if (arg2->unk_4D == 0) {
-                        arg3->unk_38 -= v;
+                    if (attacker->swapped == 0) {
+                        defender->x -= v;
                     } else {
-                        arg3->unk_38 += v;
+                        defender->x += v;
                     }
-                    if (D_8008F342 < 5) {
-                        if (arg2->unk_4C == 0) {
-                            arg3->unk_34 -= D_8007A458[D_8008F342];
-                            if (arg3->unk_34 < -0x800) {
-                                arg3->unk_34 = -0x800;
+                    if (g_sumoBrainBusterStep < 5) {
+                        if (attacker->facing == 0) {
+                            defender->roll -= g_sumoBrainBusterRoll[g_sumoBrainBusterStep];
+                            if (defender->roll < -0x800) {
+                                defender->roll = -0x800;
                             }
                         } else {
-                            arg3->unk_34 += D_8007A458[D_8008F342];
-                            if (arg3->unk_34 > 0x800) {
-                                arg3->unk_34 = 0x800;
+                            defender->roll += g_sumoBrainBusterRoll[g_sumoBrainBusterStep];
+                            if (defender->roll > 0x800) {
+                                defender->roll = 0x800;
                             }
                         }
-                        arg3->unk_3C += D_8007A43C[D_8008F342];
+                        defender->y += g_sumoBrainBusterLift[g_sumoBrainBusterStep];
                     }
-                    D_8008F342++;
+                    g_sumoBrainBusterStep++;
                 } else {
-                    D_8008F346 = 1;
+                    g_sumoBrainBusterPhase = 1;
                 }
             }
         } else {
-            arg2->unk_50 = 0;
-            D_8008F380 = 0;
-            D_8008F342 = 0;
-            D_8008F344 = 0;
+            attacker->animHold = 0;
+            g_sumoBrainBusterHoldFrames = 0;
+            g_sumoBrainBusterStep = 0;
+            g_sumoBrainBusterSlamFrames = 0;
         }
         break;
     case 1:
-        if (D_8008F344 < 0x14) {
-            if (D_8008F344 == 8) {
-                arg2->unk_1E = 0;
-                arg2->unk_22 = 2;
+        if (g_sumoBrainBusterSlamFrames < 0x14) {
+            if (g_sumoBrainBusterSlamFrames == 8) {
+                attacker->action = 0;
+                attacker->animStart = 2;
             }
-            D_8008F344++;
+            g_sumoBrainBusterSlamFrames++;
         } else {
-            arg2->unk_54 = 0;
-            arg3->unk_40 = 0;
-            arg3->unk_34 = 0;
-            arg3->unk_3C = 0x15;
-            arg2->unk_26 = 0;
-            arg2->unk_18 -= 0x32;
-            arg3->unk_18 -= 0x190;
-            if (arg2->unk_4C == 0) {
-                arg2->unk_4C = 1;
-                arg3->unk_4C = 0;
+            attacker->sideSwap = 0;
+            defender->z = 0;
+            defender->roll = 0;
+            defender->y = 0x15;
+            attacker->attacking = 0;
+            attacker->hp -= 0x32;
+            defender->hp -= 0x190;
+            if (attacker->facing == 0) {
+                attacker->facing = 1;
+                defender->facing = 0;
             } else {
-                arg2->unk_4C = 0;
-                arg3->unk_4C = 1;
+                attacker->facing = 0;
+                defender->facing = 1;
             }
-            if (arg2->unk_4D == 0) {
-                arg2->unk_4D = 1;
-                arg3->unk_4D = 1;
+            if (attacker->swapped == 0) {
+                attacker->swapped = 1;
+                defender->swapped = 1;
             } else {
-                arg2->unk_4D = 0;
-                arg3->unk_4D = 0;
+                attacker->swapped = 0;
+                defender->swapped = 0;
             }
-            D_8008F346 = 0;
-            D_8008F380 = 0;
-            arg2->unk_1E = 0;
-            arg2->unk_22 = 2;
-            arg3->unk_1E = 0xD;
-            arg3->unk_22 = 2;
-            D_8007A3DA = 0;
-            arg3->unk_40 = 0;
-            func_80020D80(D_8007A3D4);
+            g_sumoBrainBusterPhase = 0;
+            g_sumoBrainBusterHoldFrames = 0;
+            attacker->action = 0;
+            attacker->animStart = 2;
+            defender->action = 0xD;
+            defender->animStart = 2;
+            g_sumoBrainBusterStarted = 0;
+            defender->z = 0;
+            Pad_StartVibSequence(g_sumoHitVibSequence);
         }
         break;
     }
-    func_8008DF80((func_8008DF80_t *)arg2, (func_8008DF80_t *)arg3);
+    Sumo_CheckMoveEnd((SumoFighter *)attacker, (SumoFighter *)defender);
 }
 
-void func_8008C1DC(func_8008C1DC_t0 *arg0, s32 arg1, func_8008C1DC_t2 *arg2, func_8008C1DC_t3 *arg3) {
+void Sumo_MoveHikiotoshi(Actor *attackerActor, s32 defenderActor, SumoFighter *attacker, SumoFighter *defender) {
     s32 temp;
     s32 temp2;
     s16 *p;
     s32 temp3;
 
-    func_8008B010((func_8008B010_s *)arg3);
-    arg2->unk_54 = 0;
-    if (arg3->unk_1E != 5) {
-        arg3->unk_1E = 5;
+    Sumo_CancelAttack((SumoFighter *)defender);
+    attacker->sideSwap = 0;
+    if (defender->action != 5) {
+        defender->action = 5;
     }
-    if (arg2->unk_01 != 2) {
-        if (arg0->unk_4E >= 0x10) {
-            if (D_8008F348 < 0xF) {
-                if (D_8008F34A < 0xE) {
-                    if (arg2->unk_4C == 0) {
-                        arg3->unk_34 -= 0x44;
+    if (attacker->kind != 2) {
+        if (attackerActor->frame >= 0x10) {
+            if (g_sumoHikiotoshiFrames < 0xF) {
+                if (g_sumoHikiotoshiSteps < 0xE) {
+                    if (attacker->facing == 0) {
+                        defender->roll -= 0x44;
                     } else {
-                        arg3->unk_34 += 0x44;
+                        defender->roll += 0x44;
                     }
-                    p = arg2->unk_44;
+                    p = attacker->bodyBox;
                     temp3 = p[0] < 0x51;
-                    D_8008F34A++;
+                    g_sumoHikiotoshiSteps++;
                     if (!temp3 && p[1] < 0xF0) {
-                        if (arg2->unk_4D == 0) {
-                            arg2->unk_38 += 0x3C;
-                            arg3->unk_38 -= 0x1E;
+                        if (attacker->swapped == 0) {
+                            attacker->x += 0x3C;
+                            defender->x -= 0x1E;
                         } else {
-                            arg2->unk_38 -= 0x3C;
-                            arg3->unk_38 += 0x1E;
+                            attacker->x -= 0x3C;
+                            defender->x += 0x1E;
                         }
                     }
                 }
-                D_8008F348++;
+                g_sumoHikiotoshiFrames++;
             } else {
-                arg2->unk_26 = 0;
-                arg2->unk_1E = 0;
-                arg2->unk_22 = 2;
-                arg2->unk_18 -= 0x14;
-                arg3->unk_1E = 0xD;
-                arg3->unk_22 = 2;
-                arg3->unk_34 = 0;
-                arg3->unk_18 -= 0xC8;
-                func_80020D80(D_8007A3D4);
+                attacker->attacking = 0;
+                attacker->action = 0;
+                attacker->animStart = 2;
+                attacker->hp -= 0x14;
+                defender->action = 0xD;
+                defender->animStart = 2;
+                defender->roll = 0;
+                defender->hp -= 0xC8;
+                Pad_StartVibSequence(g_sumoHitVibSequence);
             }
         } else {
-            D_8008F348 = 0;
-            D_8008F34A = 0;
+            g_sumoHikiotoshiFrames = 0;
+            g_sumoHikiotoshiSteps = 0;
         }
-    } else if (arg0->unk_4E >= 0xB) {
-        if (D_8008F348 < 0xF) {
-            if (D_8008F34A < 7) {
-                if ((arg3->unk_34 < 0 ? -arg3->unk_34 : arg3->unk_34) < 0x23A) {
-                    if (arg2->unk_4C == 0) {
-                        arg3->unk_34 -= 0x88;
+    } else if (attackerActor->frame >= 0xB) {
+        if (g_sumoHikiotoshiFrames < 0xF) {
+            if (g_sumoHikiotoshiSteps < 7) {
+                if ((defender->roll < 0 ? -defender->roll : defender->roll) < 0x23A) {
+                    if (attacker->facing == 0) {
+                        defender->roll -= 0x88;
                     } else {
-                        arg3->unk_34 += 0x88;
+                        defender->roll += 0x88;
                     }
                 }
-                p = arg2->unk_44;
+                p = attacker->bodyBox;
                 temp3 = p[0] < 0x51;
-                D_8008F34A++;
+                g_sumoHikiotoshiSteps++;
                 if (!temp3 && p[1] < 0xF0) {
-                    if (arg2->unk_4D == 0) {
-                        arg2->unk_38 += 0x78;
-                        arg3->unk_38 -= 0x3C;
+                    if (attacker->swapped == 0) {
+                        attacker->x += 0x78;
+                        defender->x -= 0x3C;
                     } else {
-                        arg2->unk_38 -= 0x78;
-                        arg3->unk_38 += 0x3C;
+                        attacker->x -= 0x78;
+                        defender->x += 0x3C;
                     }
                 }
             }
-            D_8008F348++;
+            g_sumoHikiotoshiFrames++;
         } else {
-            arg2->unk_26 = 0;
-            arg2->unk_1E = 0;
-            arg2->unk_22 = 2;
-            arg2->unk_18 -= 0x14;
-            arg3->unk_1E = 0xD;
-            arg3->unk_22 = 2;
-            if (arg2->unk_4D == 0) {
-                arg3->unk_38 = D_8008F382 - 0x96;
+            attacker->attacking = 0;
+            attacker->action = 0;
+            attacker->animStart = 2;
+            attacker->hp -= 0x14;
+            defender->action = 0xD;
+            defender->animStart = 2;
+            if (attacker->swapped == 0) {
+                defender->x = g_sumoHikiotoshiSavedX - 0x96;
             } else {
-                arg3->unk_38 = D_8008F382 + 0x96;
+                defender->x = g_sumoHikiotoshiSavedX + 0x96;
             }
-            arg3->unk_34 = 0;
-            D_8008F382 = 0;
-            arg3->unk_18 -= 0xC8;
-            func_80020D80(D_8007A3D4);
+            defender->roll = 0;
+            g_sumoHikiotoshiSavedX = 0;
+            defender->hp -= 0xC8;
+            Pad_StartVibSequence(g_sumoHitVibSequence);
         }
     } else {
-        D_8008F348 = 0;
-        D_8008F34A = 0;
-        if (arg2->unk_4D == 0) {
-            arg3->unk_38 -= 0x3C;
+        g_sumoHikiotoshiFrames = 0;
+        g_sumoHikiotoshiSteps = 0;
+        if (attacker->swapped == 0) {
+            defender->x -= 0x3C;
         } else {
-            arg3->unk_38 += 0x3C;
+            defender->x += 0x3C;
         }
-        D_8008F382 = arg3->unk_38;
+        g_sumoHikiotoshiSavedX = defender->x;
     }
-    func_8008DF80(arg2, arg3);
+    Sumo_CheckMoveEnd(attacker, defender);
 }
 
-void func_8008C558(func_8008C558_t_2 *arg0, s32 arg1, func_8008C558_t *arg2, func_8008C558_t *arg3) {
+void Sumo_MoveSusoharai(Actor *attackerActor, s32 defenderActor, SumoFighter *attacker, SumoFighter *defender) {
     s16 temp;
 
-    func_8008B010(arg3);
-    arg2->unk_54 = 0;
-    temp = arg0->unk_4E;
-    if (arg0->unk_4C - 1 == temp) {
-        func_80020D80(D_8007A3D4);
-        arg2->unk_22 = 2;
-        arg2->unk_26 = 0;
-        arg2->unk_1E = 0;
-        arg2->unk_18 -= 0x14;
-        arg3->unk_30 = D_8008F378;
-        arg3->unk_3C = 0x15;
-        arg3->unk_18 -= 0xFA;
+    Sumo_CancelAttack(defender);
+    attacker->sideSwap = 0;
+    temp = attackerActor->frame;
+    if (attackerActor->frameCount - 1 == temp) {
+        Pad_StartVibSequence(g_sumoHitVibSequence);
+        attacker->animStart = 2;
+        attacker->attacking = 0;
+        attacker->action = 0;
+        attacker->hp -= 0x14;
+        defender->yaw = g_sumoMoveSavedPos;
+        defender->y = 0x15;
+        defender->hp -= 0xFA;
     } else if (temp >= 0x1D) {
-        if (D_8008F34C < 0xE71) {
-            if (arg3->unk_4D == 0) {
-                arg3->unk_30 -= 0x190;
+        if (g_sumoSusoharaiTurn < 0xE71) {
+            if (defender->swapped == 0) {
+                defender->yaw -= 0x190;
             } else {
-                arg3->unk_30 += 0x190;
+                defender->yaw += 0x190;
             }
-            D_8008F34C += 0x190;
+            g_sumoSusoharaiTurn += 0x190;
         } else {
-            if (D_8008F34C < 0x1388) {
-                arg3->unk_1E = 0xA;
-                D_8008F34C = 0x1518;
+            if (g_sumoSusoharaiTurn < 0x1388) {
+                defender->action = 0xA;
+                g_sumoSusoharaiTurn = 0x1518;
             }
-            arg3->unk_30 = D_8008F378;
+            defender->yaw = g_sumoMoveSavedPos;
         }
     } else {
-        D_8008F34C = 0;
-        D_8008F378 = arg3->unk_30;
+        g_sumoSusoharaiTurn = 0;
+        g_sumoMoveSavedPos = defender->yaw;
     }
-    func_8008DF80(arg2, arg3);
+    Sumo_CheckMoveEnd(attacker, defender);
 }
 
-void func_8008C6A0(func_8008C6A0_a0 *arg0, s32 arg1, func_8008C6A0_a2 *arg2, func_8008C6A0_a2 *arg3) {
-    D_8007ACE0_t sp10 = D_8007ACE0;
-    D_8007ACE0_t sp38 = D_8007AD08;
+void Sumo_MoveSukuinage(Actor *attackerActor, s32 defenderActor, SumoFighter *attacker, SumoFighter *defender) {
+    SumoSukuinageLift liftFacing1 = g_sumoSukuinageLift1;
+    SumoSukuinageLift liftFacing0 = g_sumoSukuinageLift0;
     s32 temp;
 
-    func_8008B010((func_8008B010_s *)arg3);
-    arg2->unk_54 = 0;
-    if (arg0->unk_4C - 1 == arg0->unk_4E) {
-        if (D_8008F34E < 0x1EDC) {
-            arg3->unk_22 = 1;
-            arg3->unk_1E = 0;
-            if (arg3->unk_4C == 1) {
-                arg3->unk_2C -= 400;
+    Sumo_CancelAttack((SumoFighter *)defender);
+    attacker->sideSwap = 0;
+    if (attackerActor->frameCount - 1 == attackerActor->frame) {
+        if (g_sumoSukuinageSpin < 0x1EDC) {
+            defender->animStart = 1;
+            defender->action = 0;
+            if (defender->facing == 1) {
+                defender->pitch -= 400;
             } else {
-                arg3->unk_2C += 400;
+                defender->pitch += 400;
             }
-            if (arg3->unk_4C == 1) {
-                arg3->unk_3C += 10;
+            if (defender->facing == 1) {
+                defender->y += 10;
             } else {
-                arg3->unk_3C -= 10;
+                defender->y -= 10;
             }
-            D_8008F34E += 400;
+            g_sumoSukuinageSpin += 400;
         } else {
-            arg2->unk_26 = 0;
-            arg2->unk_1E = 0;
-            arg2->unk_22 = 2;
-            arg2->unk_18 = arg2->unk_18 - 50;
-            arg3->unk_1E = 10;
-            arg3->unk_2C = -30;
-            arg3->unk_3C = 21;
-            arg3->unk_18 -= 300;
-            arg3->unk_38 = D_8008F378;
-            D_8008EF78.unk_22 = 0;
-            D_8008EF78.unk_24 = 0;
-            func_80020D80(D_8007A3D4);
+            attacker->attacking = 0;
+            attacker->action = 0;
+            attacker->animStart = 2;
+            attacker->hp = attacker->hp - 50;
+            defender->action = 10;
+            defender->pitch = -30;
+            defender->y = 21;
+            defender->hp -= 300;
+            defender->x = g_sumoMoveSavedPos;
+            g_sumo.playerDamageFrames = 0;
+            g_sumo.opponentDamageFrames = 0;
+            Pad_StartVibSequence(g_sumoHitVibSequence);
         }
-    } else if (arg0->unk_4E >= 2) {
-        if (arg0->unk_4E == 0x12) {
-            arg3->unk_1E = 11;
-            arg3->unk_22 = 0;
+    } else if (attackerActor->frame >= 2) {
+        if (attackerActor->frame == 0x12) {
+            defender->action = 11;
+            defender->animStart = 0;
         }
-        if (arg0->unk_4E == 0x16) {
-            D_8008F378 = arg3->unk_38;
-            func_8008B044((Struct_8008B044 *)arg2, (Struct_8008B044 *)arg3, 0x92E);
-        } else if (arg0->unk_4E >= 0x19) {
-            if (arg3->unk_4C == 1) {
-                temp = sp10.unk_00[arg0->unk_4E - 0x19];
+        if (attackerActor->frame == 0x16) {
+            g_sumoMoveSavedPos = defender->x;
+            Sumo_SetPairGap((SumoFighter *)attacker, (SumoFighter *)defender, 0x92E);
+        } else if (attackerActor->frame >= 0x19) {
+            if (defender->facing == 1) {
+                temp = liftFacing1.dy[attackerActor->frame - 0x19];
             } else {
-                temp = sp38.unk_00[arg0->unk_4E - 0x19];
+                temp = liftFacing0.dy[attackerActor->frame - 0x19];
             }
-            arg3->unk_3C += temp;
-            if (arg0->unk_4E >= 0x28) {
-                arg3->unk_22 = 1;
-                arg3->unk_1E = 0;
-                arg3->unk_38 = D_8008F378;
-                if (arg3->unk_4C == 1) {
-                    arg3->unk_2C -= 400;
+            defender->y += temp;
+            if (attackerActor->frame >= 0x28) {
+                defender->animStart = 1;
+                defender->action = 0;
+                defender->x = g_sumoMoveSavedPos;
+                if (defender->facing == 1) {
+                    defender->pitch -= 400;
                 } else {
-                    arg3->unk_2C += 400;
+                    defender->pitch += 400;
                 }
-                D_8008F34E += 400;
+                g_sumoSukuinageSpin += 400;
             }
         } else {
-            arg3->unk_3C = 21;
-            D_8008F34E = 0;
+            defender->y = 21;
+            g_sumoSukuinageSpin = 0;
         }
     }
-    func_8008DF80(arg2, arg3);
+    Sumo_CheckMoveEnd(attacker, defender);
 }
 
-void func_8008CA78(func_8008CA78_a_t *arg0, s32 arg1, func_8008CA78_b_t *arg2, func_8008CA78_b_t *arg3) {
+void Sumo_MoveTsuridashi(Actor *attackerActor, s32 defenderActor, SumoFighter *attacker, SumoFighter *defender) {
     s16 temp;
 
-    if (arg2->unk_58 == 0) {
-        func_8008B044((Struct_8008B044 *)arg2, (Struct_8008B044 *)arg3, 0x8FC);
+    if (attacker->moveFrame == 0) {
+        Sumo_SetPairGap((SumoFighter *)attacker, (SumoFighter *)defender, 0x8FC);
     }
-    func_8008B010((func_8008B010_s *)arg3);
-    arg2->unk_54 = 0;
-    if (arg2->unk_01 != 0xC) {
-        if (D_8008F350 >= 0x47) {
-            arg2->unk_26 = 0;
-            arg2->unk_1E = 0;
-            arg2->unk_22 = 1;
-            arg2->unk_18 -= 0x1E;
-            arg3->unk_1E = 0xA;
-            arg3->unk_3C = D_8008F352;
-            D_8008F350 = 0;
-            arg3->unk_18 -= 0x64;
-            arg3->unk_38 = D_8008F378;
-            func_8008B044((Struct_8008B044 *)arg2, (Struct_8008B044 *)arg3, 0xFA0);
-        } else if (D_8008F350 >= 0x1A) {
-            if (arg3->unk_1E != 0xB) {
-                arg3->unk_1E = 0xB;
+    Sumo_CancelAttack((SumoFighter *)defender);
+    attacker->sideSwap = 0;
+    if (attacker->kind != 0xC) {
+        if (g_sumoTsuridashiFrames >= 0x47) {
+            attacker->attacking = 0;
+            attacker->action = 0;
+            attacker->animStart = 1;
+            attacker->hp -= 0x1E;
+            defender->action = 0xA;
+            defender->y = g_sumoTsuridashiSavedY;
+            g_sumoTsuridashiFrames = 0;
+            defender->hp -= 0x64;
+            defender->x = g_sumoMoveSavedPos;
+            Sumo_SetPairGap((SumoFighter *)attacker, (SumoFighter *)defender, 0xFA0);
+        } else if (g_sumoTsuridashiFrames >= 0x1A) {
+            if (defender->action != 0xB) {
+                defender->action = 0xB;
             }
-            if (arg2->unk_4D == 0) {
-                arg2->unk_38 -= arg2->unk_14;
-                arg3->unk_38 += arg2->unk_14;
-                D_8008F378 += arg2->unk_14;
+            if (attacker->swapped == 0) {
+                attacker->x -= attacker->speed;
+                defender->x += attacker->speed;
+                g_sumoMoveSavedPos += attacker->speed;
             } else {
-                arg2->unk_38 += arg2->unk_14;
-                arg3->unk_38 -= arg2->unk_14;
-                D_8008F378 -= arg2->unk_14;
+                attacker->x += attacker->speed;
+                defender->x -= attacker->speed;
+                g_sumoMoveSavedPos -= attacker->speed;
             }
         } else {
-            if (arg0->unk_4E == 0xA) {
-                D_8008F378 = arg3->unk_38;
-                temp = (arg3->unk_02 - 0x28) / 2 + 0x28;
-                if (arg2->unk_4D == 0) {
-                    arg3->unk_38 -= temp * 0x28;
+            if (attackerActor->frame == 0xA) {
+                g_sumoMoveSavedPos = defender->x;
+                temp = (defender->drawSize - 0x28) / 2 + 0x28;
+                if (attacker->swapped == 0) {
+                    defender->x -= temp * 0x28;
                 } else {
-                    arg3->unk_38 += temp * 0x28;
+                    defender->x += temp * 0x28;
                 }
             }
-            if (arg0->unk_4E >= 0xB) {
-                if (arg3->unk_1E != 0xB) {
-                    arg3->unk_1E = 0xB;
+            if (attackerActor->frame >= 0xB) {
+                if (defender->action != 0xB) {
+                    defender->action = 0xB;
                 }
-                arg3->unk_3C += 2;
+                defender->y += 2;
             } else {
-                D_8008F352 = arg3->unk_3C;
+                g_sumoTsuridashiSavedY = defender->y;
             }
         }
-    } else if (D_8008F350 >= 0x47) {
-        arg2->unk_26 = 0;
-        arg2->unk_1E = 0;
-        arg2->unk_22 = 2;
-        arg2->unk_18 -= 0x1E;
-        arg3->unk_1E = 0xA;
-        D_8008F350 = 0;
-        arg3->unk_18 -= 0x64;
-        func_8008B044((Struct_8008B044 *)arg2, (Struct_8008B044 *)arg3, 0xFA0);
-    } else if (D_8008F350 >= 0x1A) {
-        if (arg3->unk_1E != 0xB) {
-            arg3->unk_1E = 0xB;
+    } else if (g_sumoTsuridashiFrames >= 0x47) {
+        attacker->attacking = 0;
+        attacker->action = 0;
+        attacker->animStart = 2;
+        attacker->hp -= 0x1E;
+        defender->action = 0xA;
+        g_sumoTsuridashiFrames = 0;
+        defender->hp -= 0x64;
+        Sumo_SetPairGap((SumoFighter *)attacker, (SumoFighter *)defender, 0xFA0);
+    } else if (g_sumoTsuridashiFrames >= 0x1A) {
+        if (defender->action != 0xB) {
+            defender->action = 0xB;
         }
-        if (arg2->unk_4D == 0) {
-            arg2->unk_38 -= arg2->unk_14;
-            arg3->unk_38 += arg2->unk_14;
+        if (attacker->swapped == 0) {
+            attacker->x -= attacker->speed;
+            defender->x += attacker->speed;
         } else {
-            arg2->unk_38 += arg2->unk_14;
-            arg3->unk_38 -= arg2->unk_14;
+            attacker->x += attacker->speed;
+            defender->x -= attacker->speed;
         }
-    } else if (arg0->unk_4E >= 0x11) {
-        if (arg3->unk_1E != 0xB) {
-            arg3->unk_1E = 0xB;
+    } else if (attackerActor->frame >= 0x11) {
+        if (defender->action != 0xB) {
+            defender->action = 0xB;
         }
     }
     do {
-        D_8008F350++;
+        g_sumoTsuridashiFrames++;
     } while (0);
-    func_8008DF80(arg2, arg3);
+    Sumo_CheckMoveEnd(attacker, defender);
 }
 
-void func_8008CDF0(func_8008CDF0_t *arg0, s32 arg1, func_8008CDF0_t *arg2, func_8008CDF0_t *arg3) {
-    func_8008B010((func_8008B010_s *)arg3);
-    arg2->unk_54 = 0;
-    if (D_8008F354 < 10) {
-        arg2->unk_1E = 2;
-        if (arg3->unk_1E != 5) {
-            arg3->unk_1E = 5;
+void Sumo_MoveAshibiki(SumoAshibikiView *attackerActor, s32 defenderActor, SumoAshibikiView *attacker, SumoAshibikiView *defender) {
+    Sumo_CancelAttack((SumoFighter *)defender);
+    attacker->sideSwap = 0;
+    if (g_sumoAshibikiInFrames < 10) {
+        attacker->action = 2;
+        if (defender->action != 5) {
+            defender->action = 5;
         }
-        if (arg3->unk_40 == 0) {
-            arg3->unk_40 = 100;
+        if (defender->z == 0) {
+            defender->z = 100;
         }
-        if (arg2->unk_4D == 0) {
-            arg2->unk_38 -= 0x69;
+        if (attacker->swapped == 0) {
+            attacker->x -= 0x69;
         } else {
-            arg2->unk_38 += 0x69;
+            attacker->x += 0x69;
         }
-        D_8008F35A++;
-        D_8008F354++;
+        g_sumoAshibikiSteps++;
+        g_sumoAshibikiInFrames++;
     } else {
-        switch (D_8008F35C) {
+        switch (g_sumoAshibikiPhase) {
         case 0:
-            if (arg2->unk_1E != 9) {
-                arg2->unk_1E = 9;
+            if (attacker->action != 9) {
+                attacker->action = 9;
             }
-            if (arg0->unk_4E == 12) {
-                D_8008F35C = 1;
+            if (attackerActor->frame == 12) {
+                g_sumoAshibikiPhase = 1;
             }
             break;
         case 1:
-            if (D_8008F356 < 15) {
-                if (D_8008F358 < 14) {
-                    if (arg2->unk_4C == 0) {
-                        arg3->unk_34 += 0x111;
+            if (g_sumoAshibikiTipFrames < 15) {
+                if (g_sumoAshibikiTipSteps < 14) {
+                    if (attacker->facing == 0) {
+                        defender->roll += 0x111;
                     } else {
-                        arg3->unk_34 -= 0x111;
+                        defender->roll -= 0x111;
                     }
-                    if (++D_8008F358 < 7) {
-                        arg3->unk_3C += 20;
+                    if (++g_sumoAshibikiTipSteps < 7) {
+                        defender->y += 20;
                     } else {
-                        arg3->unk_3C -= 20;
+                        defender->y -= 20;
                     }
                 }
-                if (D_8008F35A > 0) {
-                    if (arg2->unk_44[0] > 0x50 && arg2->unk_44[1] < 0xF0) {
-                        if (arg2->unk_4D == 0) {
-                            arg2->unk_38 += 0x69;
+                if (g_sumoAshibikiSteps > 0) {
+                    if (attacker->bodyBox[0] > 0x50 && attacker->bodyBox[1] < 0xF0) {
+                        if (attacker->swapped == 0) {
+                            attacker->x += 0x69;
                         } else {
-                            arg2->unk_38 -= 0x69;
+                            attacker->x -= 0x69;
                         }
                     }
-                    D_8008F35A--;
+                    g_sumoAshibikiSteps--;
                 }
-                D_8008F356++;
+                g_sumoAshibikiTipFrames++;
             } else {
-                arg2->unk_1E = 0;
-                arg2->unk_22 = 2;
-                arg2->unk_26 = 0;
-                arg2->unk_18 -= 20;
-                arg3->unk_3C = 0x15;
-                arg3->unk_1E = 0;
-                arg3->unk_22 = 2;
-                D_8008F358 = 0;
-                D_8008F35C = 0;
-                D_8008F356 = 0;
-                arg3->unk_34 = 0;
-                arg3->unk_40 = 0;
-                D_8008F354 = 0;
-                D_8008F35A = 0;
-                arg3->unk_18 -= 0xFA;
-                func_8001D024(2, 1, 0, 0x1000);
-                func_80020D80(D_8007A3D4);
+                attacker->action = 0;
+                attacker->animStart = 2;
+                attacker->attacking = 0;
+                attacker->hp -= 20;
+                defender->y = 0x15;
+                defender->action = 0;
+                defender->animStart = 2;
+                g_sumoAshibikiTipSteps = 0;
+                g_sumoAshibikiPhase = 0;
+                g_sumoAshibikiTipFrames = 0;
+                defender->roll = 0;
+                defender->z = 0;
+                g_sumoAshibikiInFrames = 0;
+                g_sumoAshibikiSteps = 0;
+                defender->hp -= 0xFA;
+                Snd_PlaySeAtVolume(2, 1, 0, 0x1000);
+                Pad_StartVibSequence(g_sumoHitVibSequence);
             }
             break;
         }
     }
-    func_8008DF80(arg2, arg3);
+    Sumo_CheckMoveEnd(attacker, defender);
 }
 
-void func_8008D0DC(func_8008D0DC_t *arg0, s32 arg1, func_8008D0DC_t *arg2, func_8008D0DC_t *arg3) {
-    func_8008B010((func_8008B010_s *)arg3);
-    arg2->unk_54 = 0;
-    if (D_8008F35E == 0) {
-        D_8008F37C = 0x50;
+void Sumo_MoveHikkurikaeshi(SumoHikkurikaeshiView *attackerActor, s32 defenderActor, SumoHikkurikaeshiView *attacker, SumoHikkurikaeshiView *defender) {
+    Sumo_CancelAttack((SumoFighter *)defender);
+    attacker->sideSwap = 0;
+    if (g_sumoHikkurikaeshiFrames == 0) {
+        g_sumoThrowSpeedY = 0x50;
     }
-    if (arg3->unk_1E != 5) {
-        arg3->unk_1E = 5;
+    if (defender->action != 5) {
+        defender->action = 5;
     }
-    if (arg0->unk_4E >= 0x19) {
-        if (D_8008F35E < 0xF) {
-            if (D_8008F360 < 0xF78) {
-                if (arg2->unk_4C == 0) {
-                    arg3->unk_34 += 0x111;
+    if (attackerActor->frame >= 0x19) {
+        if (g_sumoHikkurikaeshiFrames < 0xF) {
+            if (g_sumoHikkurikaeshiAngle < 0xF78) {
+                if (attacker->facing == 0) {
+                    defender->roll += 0x111;
                 } else {
-                    arg3->unk_34 -= 0x111;
+                    defender->roll -= 0x111;
                 }
-                if (D_8008F360 < 0x7D0) {
-                    if (arg2->unk_4D == 0) {
-                        arg3->unk_38 += func_800527CC(D_8008F360) >> 5;
+                if (g_sumoHikkurikaeshiAngle < 0x7D0) {
+                    if (attacker->swapped == 0) {
+                        defender->x += rsin(g_sumoHikkurikaeshiAngle) >> 5;
                     } else {
-                        arg3->unk_38 -= func_800527CC(D_8008F360) >> 5;
+                        defender->x -= rsin(g_sumoHikkurikaeshiAngle) >> 5;
                     }
                 }
-                D_8008F360 += 0x88;
-                D_8008F37C -= 9;
-                if (arg3->unk_3C > 0x14) {
-                    arg3->unk_3C += D_8008F37C;
+                g_sumoHikkurikaeshiAngle += 0x88;
+                g_sumoThrowSpeedY -= 9;
+                if (defender->y > 0x14) {
+                    defender->y += g_sumoThrowSpeedY;
                 } else {
-                    arg3->unk_3C = 0x14;
+                    defender->y = 0x14;
                 }
             }
-            D_8008F35E++;
+            g_sumoHikkurikaeshiFrames++;
         } else {
-            arg2->unk_26 = 0;
-            arg2->unk_1E = 0;
-            arg2->unk_22 = 1;
-            arg2->unk_18 -= 0x32;
-            arg3->unk_22 = 1;
-            arg3->unk_1E = 0xD;
-            arg3->unk_3C = 0x15;
-            arg3->unk_34 = 0;
-            arg3->unk_18 -= 0x15E;
-            func_80020D80(D_8007A3D4);
+            attacker->attacking = 0;
+            attacker->action = 0;
+            attacker->animStart = 1;
+            attacker->hp -= 0x32;
+            defender->animStart = 1;
+            defender->action = 0xD;
+            defender->y = 0x15;
+            defender->roll = 0;
+            defender->hp -= 0x15E;
+            Pad_StartVibSequence(g_sumoHitVibSequence);
         }
     } else {
-        D_8008F35E = 0;
-        D_8008F360 = 0;
+        g_sumoHikkurikaeshiFrames = 0;
+        g_sumoHikkurikaeshiAngle = 0;
     }
-    func_8008DF80(arg2, arg3);
+    Sumo_CheckMoveEnd(attacker, defender);
 }
 
-void func_8008D2D8(func_8008D2D8_t0 *arg0, s32 arg1, func_8008D2D8_t2 *arg2, func_8008D2D8_t3 *arg3) {
+void Sumo_MoveAbisetaoshi(Actor *attackerActor, s32 defenderActor, SumoFighter *attacker, SumoFighter *defender) {
     s16 temp;
 
-    func_8008B010((func_8008B010_s *)arg3);
-    arg2->unk_54 = 0;
-    if (arg2->unk_1E == 9 && D_8008F332 != 0) {
-        D_8008F332 = 0;
-        D_8008F364 = 0;
+    Sumo_CancelAttack((SumoFighter *)defender);
+    attacker->sideSwap = 0;
+    if (attacker->action == 9 && g_sumoAbisetaoshiPhase != 0) {
+        g_sumoAbisetaoshiPhase = 0;
+        g_sumoAbisetaoshiBackFrames = 0;
     }
-    switch (D_8008F332) {
+    switch (g_sumoAbisetaoshiPhase) {
     case 0:
-        if (arg0->unk_4E < 7) {
-            if (arg3->unk_1E != 7) {
-                arg3->unk_1E = 7;
+        if (attackerActor->frame < 7) {
+            if (defender->action != 7) {
+                defender->action = 7;
             }
-            if (D_8008F384 < 4) {
-                temp = arg3->unk_02 * 2 - 40;
-                if (arg2->unk_4D == 0) {
-                    arg2->unk_38 -= temp * 450 / 40;
+            if (g_sumoAbisetaoshiSteps < 4) {
+                temp = defender->drawSize * 2 - 40;
+                if (attacker->swapped == 0) {
+                    attacker->x -= temp * 450 / 40;
                 } else {
-                    arg2->unk_38 += temp * 450 / 40;
+                    attacker->x += temp * 450 / 40;
                 }
-                D_8008F384++;
+                g_sumoAbisetaoshiSteps++;
             }
-            if (D_8008F362 < 6) {
-                if (arg2->unk_4C == 0) {
-                    arg3->unk_34 += 0xD8;
+            if (g_sumoAbisetaoshiRollSteps < 6) {
+                if (attacker->facing == 0) {
+                    defender->roll += 0xD8;
                 } else {
-                    arg3->unk_34 -= 0xD8;
+                    defender->roll -= 0xD8;
                 }
-                D_8008F362++;
+                g_sumoAbisetaoshiRollSteps++;
             }
-        } else if (arg0->unk_4C - 1 == arg0->unk_4E) {
-            arg2->unk_1E = 2;
-            D_8008F332 = 1;
-            arg2->unk_18 -= 0x32;
-            D_8008F384 = 0;
-            arg3->unk_18 -= 0x12C;
+        } else if (attackerActor->frameCount - 1 == attackerActor->frame) {
+            attacker->action = 2;
+            g_sumoAbisetaoshiPhase = 1;
+            attacker->hp -= 0x32;
+            g_sumoAbisetaoshiSteps = 0;
+            defender->hp -= 0x12C;
         }
         break;
     case 1:
-        if (D_8008F364 < 4) {
-            arg2->unk_1E = 2;
-            temp = arg3->unk_02 * 2 - 40;
-            if (arg2->unk_4D == 0) {
-                arg2->unk_38 += temp * 450 / 40;
+        if (g_sumoAbisetaoshiBackFrames < 4) {
+            attacker->action = 2;
+            temp = defender->drawSize * 2 - 40;
+            if (attacker->swapped == 0) {
+                attacker->x += temp * 450 / 40;
             } else {
-                arg2->unk_38 -= temp * 450 / 40;
+                attacker->x -= temp * 450 / 40;
             }
-            D_8008F364++;
-        } else if (D_8008F364 < 0x10) {
-            D_8008F364++;
+            g_sumoAbisetaoshiBackFrames++;
+        } else if (g_sumoAbisetaoshiBackFrames < 0x10) {
+            g_sumoAbisetaoshiBackFrames++;
         } else {
-            func_80020D80(D_8007A3D4);
-            arg2->unk_1E = 0;
-            arg2->unk_22 = 1;
-            arg2->unk_26 = 0;
-            arg3->unk_22 = 2;
-            arg3->unk_1E = 0;
-            arg3->unk_34 = 0;
-            D_8008F332 = 0;
-            D_8008F364 = 0;
-            D_8008F362 = 0;
-            func_8001D024(2, 1, 0, 0x1000);
+            Pad_StartVibSequence(g_sumoHitVibSequence);
+            attacker->action = 0;
+            attacker->animStart = 1;
+            attacker->attacking = 0;
+            defender->animStart = 2;
+            defender->action = 0;
+            defender->roll = 0;
+            g_sumoAbisetaoshiPhase = 0;
+            g_sumoAbisetaoshiBackFrames = 0;
+            g_sumoAbisetaoshiRollSteps = 0;
+            Snd_PlaySeAtVolume(2, 1, 0, 0x1000);
         }
         break;
+    /* Nothing sets phase 2. */
     case 2:
-        func_80020D80(D_8007A3D4);
-        arg2->unk_1E = 0;
-        arg2->unk_22 = 2;
-        arg2->unk_26 = 0;
-        arg3->unk_1E = 0;
-        arg3->unk_22 = 2;
-        D_8008F364 = 0;
-        arg3->unk_34 = 0;
-        D_8008F332 = 0;
-        D_8008F362 = 0;
+        Pad_StartVibSequence(g_sumoHitVibSequence);
+        attacker->action = 0;
+        attacker->animStart = 2;
+        attacker->attacking = 0;
+        defender->action = 0;
+        defender->animStart = 2;
+        g_sumoAbisetaoshiBackFrames = 0;
+        defender->roll = 0;
+        g_sumoAbisetaoshiPhase = 0;
+        g_sumoAbisetaoshiRollSteps = 0;
         break;
     }
-    func_8008DF80(arg2, arg3);
+    Sumo_CheckMoveEnd(attacker, defender);
 }
 
-void func_8008D690(func_8008D690_t *arg0, s32 arg1, func_8008D690_t *arg2, func_8008D690_t *arg3) {
-    func_8008B010((func_8008B010_s *)arg3);
-    arg2->unk_54 = 0;
-    if (D_8008F338 > 0x3C) {
-        arg2->unk_26 = 0;
-        arg2->unk_1E = 0;
-        arg2->unk_22 = 1;
-        arg2->unk_18 -= 0x32;
-        arg3->unk_1E = 0xA;
-        D_8008F338 = 0;
-        arg3->unk_18 -= 0x64;
+void Sumo_MoveTsukidashi(SumoTsukidashiView *attackerActor, s32 defenderActor, SumoTsukidashiView *attacker, SumoTsukidashiView *defender) {
+    Sumo_CancelAttack((SumoFighter *)defender);
+    attacker->sideSwap = 0;
+    if (g_sumoTsukidashiFrames > 0x3C) {
+        attacker->attacking = 0;
+        attacker->action = 0;
+        attacker->animStart = 1;
+        attacker->hp -= 0x32;
+        defender->action = 0xA;
+        g_sumoTsukidashiFrames = 0;
+        defender->hp -= 0x64;
     } else {
-        D_8008F338++;
-        if (arg3->unk_1E != 5) {
-            arg3->unk_1E = 5;
+        g_sumoTsukidashiFrames++;
+        if (defender->action != 5) {
+            defender->action = 5;
         }
-        switch (arg0->unk_4E) {
+        switch (attackerActor->frame) {
         case 2:
         case 8:
         case 0xF:
         case 0x16:
-            if (arg2->unk_4D == 0) {
-                arg2->unk_38 -= 0xC8;
-                arg3->unk_38 += 0xC8;
+            if (attacker->swapped == 0) {
+                attacker->x -= 0xC8;
+                defender->x += 0xC8;
             } else {
-                arg2->unk_38 += 0xC8;
-                arg3->unk_38 -= 0xC8;
+                attacker->x += 0xC8;
+                defender->x -= 0xC8;
             }
-            func_80020D80(D_8007A3D4);
+            Pad_StartVibSequence(g_sumoHitVibSequence);
             break;
         }
     }
-    func_8008DF80(arg2, arg3);
+    Sumo_CheckMoveEnd(attacker, defender);
 }
 
-void func_8008D7DC(func_8008D7DC_a0_t *arg0, s32 arg1, func_8008D7DC_t *arg2, func_8008D7DC_t *arg3) {
+void Sumo_MoveSabaori(Actor *attackerActor, s32 defenderActor, SumoFighter *attacker, SumoFighter *defender) {
     s16 temp;
 
-    if (arg2->unk_58 == 0) {
-        arg2->unk_40 = 0xC8;
-        D_8008F330 = 0;
+    if (attacker->moveFrame == 0) {
+        attacker->z = 0xC8;
+        g_sumoSabaoriSteps = 0;
     }
-    func_8008B010((func_8008B010_s *)arg3);
-    arg2->unk_54 = 0;
-    if (arg2->unk_1E == 9 && D_8008F333 != 0) {
-        D_8008F333 = 0;
-        D_8008F366 = 0;
+    Sumo_CancelAttack((SumoFighter *)defender);
+    attacker->sideSwap = 0;
+    if (attacker->action == 9 && g_sumoSabaoriPhase != 0) {
+        g_sumoSabaoriPhase = 0;
+        g_sumoSabaoriUnused = 0;
     }
-    switch (D_8008F333) {
+    switch (g_sumoSabaoriPhase) {
     case 0:
-        temp = arg0->unk_4E;
+        temp = attackerActor->frame;
         if (temp < 0xE) {
-            if (arg3->unk_1E != 0) {
-                arg3->unk_1E = 0;
-                arg3->unk_22 = 1;
-                arg3->unk_23 = 0;
+            if (defender->action != 0) {
+                defender->action = 0;
+                defender->animStart = 1;
+                defender->anim = 0;
             }
-            if (arg2->unk_4D == 0) {
-                arg2->unk_38 = arg2->unk_38 - 0x50;
+            if (attacker->swapped == 0) {
+                attacker->x = attacker->x - 0x50;
             } else {
-                arg2->unk_38 = arg2->unk_38 + 0x50;
+                attacker->x = attacker->x + 0x50;
             }
-            D_8008F330++;
-        } else if (arg0->unk_4C - 1 == temp) {
-            arg2->unk_1E = 2;
-            arg2->unk_18 = arg2->unk_18 - 0x32;
-            D_8008F333 = 1;
-            arg3->unk_34 = 0;
-            arg3->unk_18 = arg3->unk_18 - 0x12C;
+            g_sumoSabaoriSteps++;
+        } else if (attackerActor->frameCount - 1 == temp) {
+            attacker->action = 2;
+            attacker->hp = attacker->hp - 0x32;
+            g_sumoSabaoriPhase = 1;
+            defender->roll = 0;
+            defender->hp = defender->hp - 0x12C;
         } else if (temp < 0x2A) {
             if (temp == 0x1A || temp == 0x26) {
-                if (arg3->unk_1E != 0xD) {
-                    arg3->unk_1E = 0xD;
-                    arg3->unk_22 = 2;
+                if (defender->action != 0xD) {
+                    defender->action = 0xD;
+                    defender->animStart = 2;
                 }
             }
-            if (arg0->unk_4E == 0x23 && arg3->unk_1E != 0) {
-                arg3->unk_1E = 0;
-                arg3->unk_22 = 2;
+            if (attackerActor->frame == 0x23 && defender->action != 0) {
+                defender->action = 0;
+                defender->animStart = 2;
             }
         }
         break;
     case 1:
-        if ((s16)D_8008F330 / 2 > 0) {
-            arg2->unk_1E = 2;
-            if (arg2->unk_44[0] > 0x50 && arg2->unk_44[1] < 0xF0) {
-                if (arg2->unk_4D == 0) {
-                    arg2->unk_38 = arg2->unk_38 + 0xA0;
+        if ((s16)g_sumoSabaoriSteps / 2 > 0) {
+            attacker->action = 2;
+            if (attacker->bodyBox[0] > 0x50 && attacker->bodyBox[1] < 0xF0) {
+                if (attacker->swapped == 0) {
+                    attacker->x = attacker->x + 0xA0;
                 } else {
-                    arg2->unk_38 = arg2->unk_38 - 0xA0;
+                    attacker->x = attacker->x - 0xA0;
                 }
             } else {
-                if (arg2->unk_4D == 0) {
-                    arg3->unk_38 = arg3->unk_38 + 0xA0;
+                if (attacker->swapped == 0) {
+                    defender->x = defender->x + 0xA0;
                 } else {
-                    arg3->unk_38 = arg3->unk_38 - 0xA0;
+                    defender->x = defender->x - 0xA0;
                 }
             }
-            D_8008F330 -= 2;
+            g_sumoSabaoriSteps -= 2;
         } else {
-            arg2->unk_26 = 0;
-            arg2->unk_40 = 0;
-            arg2->unk_1E = 0;
-            arg2->unk_22 = 2;
-            arg3->unk_22 = 2;
-            arg3->unk_1E = 0;
-            arg3->unk_34 = 0;
-            D_8008F333 = 0;
-            D_8008F366 = 0;
+            attacker->attacking = 0;
+            attacker->z = 0;
+            attacker->action = 0;
+            attacker->animStart = 2;
+            defender->animStart = 2;
+            defender->action = 0;
+            defender->roll = 0;
+            g_sumoSabaoriPhase = 0;
+            g_sumoSabaoriUnused = 0;
         }
         break;
+    /* Nothing sets phase 2. */
     case 2:
-        arg2->unk_26 = 0;
-        arg2->unk_40 = 0;
-        arg2->unk_1E = 0;
-        arg2->unk_22 = 2;
-        arg3->unk_1E = 0;
-        arg3->unk_22 = 2;
-        arg3->unk_34 = 0;
-        D_8008F333 = 0;
-        D_8008F366 = 0;
+        attacker->attacking = 0;
+        attacker->z = 0;
+        attacker->action = 0;
+        attacker->animStart = 2;
+        defender->action = 0;
+        defender->animStart = 2;
+        defender->roll = 0;
+        g_sumoSabaoriPhase = 0;
+        g_sumoSabaoriUnused = 0;
         break;
     }
-    func_8008DF80(arg2, arg3);
+    Sumo_CheckMoveEnd(attacker, defender);
 }
 
-void func_8008DAD8(func_8008DAD8_t *arg0, s32 arg1, func_8008DAD8_s *arg2, func_8008DAD8_s *arg3) {
-    func_8008B010((func_8008B010_s *)arg3);
-    arg2->unk_54 = 0;
-    if (D_8008F36A == 4) {
-        arg2->unk_22 = 1;
-        arg2->unk_26 = 0;
-        arg2->unk_1E = 0;
-        arg3->unk_1E = 0;
-        arg3->unk_22 = 2;
-        D_8008F36A = 0;
-    } else if (arg0->unk_4E == 8 || arg0->unk_4E == 0x17) {
-        arg2->unk_18 -= 0x19;
-        D_8008F36A++;
-        arg3->unk_18 -= 0x32;
-        if (arg2->unk_4D == 0) {
-            arg2->unk_38 -= 0x32;
-            arg3->unk_38 += 0x32;
+void Sumo_MoveHarite(Actor *attackerActor, s32 defenderActor, SumoHariteFighter *attacker, SumoHariteFighter *defender) {
+    Sumo_CancelAttack((SumoFighter *)defender);
+    attacker->sideSwap = 0;
+    if (g_sumoHariteHits == 4) {
+        attacker->animStart = 1;
+        attacker->attacking = 0;
+        attacker->action = 0;
+        defender->action = 0;
+        defender->animStart = 2;
+        g_sumoHariteHits = 0;
+    } else if (attackerActor->frame == 8 || attackerActor->frame == 0x17) {
+        attacker->hp -= 0x19;
+        g_sumoHariteHits++;
+        defender->hp -= 0x32;
+        if (attacker->swapped == 0) {
+            attacker->x -= 0x32;
+            defender->x += 0x32;
         } else {
-            arg2->unk_38 += 0x32;
-            arg3->unk_38 -= 0x32;
+            attacker->x += 0x32;
+            defender->x -= 0x32;
         }
-        if (D_8008F368 != 0) {
-            arg3->unk_1E = 0xC;
+        if (g_sumoHariteSide != 0) {
+            defender->action = 0xC;
         } else {
-            arg3->unk_1E = 8;
+            defender->action = 8;
         }
-        D_8008F368 ^= 1;
-        func_80020D80(D_8007A3D4);
+        g_sumoHariteSide ^= 1;
+        Pad_StartVibSequence(g_sumoHitVibSequence);
     }
-    func_8008DF80(arg2, arg3);
+    Sumo_CheckMoveEnd(attacker, defender);
 }
 
-void func_8008DC24(func_8008DC24_t_2 *arg0, s32 arg1, func_8008DC24_t *arg2, func_8008DC24_t *arg3) {
+void Sumo_MoveKamabasami(Actor *attackerActor, s32 defenderActor, SumoFighter *attacker, SumoFighter *defender) {
     s16 temp;
 
-    func_8008B010(arg3);
-    arg2->unk_54 = 0;
-    temp = arg0->unk_4E;
+    Sumo_CancelAttack(defender);
+    attacker->sideSwap = 0;
+    temp = attackerActor->frame;
     if (temp == 16) {
-        arg3->unk_1E = 0xB;
-        func_8008B044(arg2, arg3, 0x898);
+        defender->action = 0xB;
+        Sumo_SetPairGap(attacker, defender, 0x898);
     } else if (temp >= 0x16) {
         if (temp == 23 || temp == 31 || temp == 36) {
-            arg2->unk_18 -= 0x14;
-            arg3->unk_18 -= 0x96;
-        } else if (temp == arg0->unk_4C - 1) {
-            arg2->unk_26 = 0;
-            arg2->unk_1E = 0;
-            arg2->unk_22 = 2;
-            arg3->unk_1E = 0;
-            arg3->unk_22 = 2;
-            func_8008B044(arg2, arg3, 0xFA0);
+            attacker->hp -= 0x14;
+            defender->hp -= 0x96;
+        } else if (temp == attackerActor->frameCount - 1) {
+            attacker->attacking = 0;
+            attacker->action = 0;
+            attacker->animStart = 2;
+            defender->action = 0;
+            defender->animStart = 2;
+            Sumo_SetPairGap(attacker, defender, 0xFA0);
         }
     }
-    func_8008DF80(arg2, arg3);
+    Sumo_CheckMoveEnd(attacker, defender);
 }
 
-void func_8008DD20(func_8008DD20_arg0_t *arg0, s32 arg1, func_8008DD20_t *arg2, func_8008DD20_t *arg3) {
+void Sumo_MoveKamabuster(Actor *attackerActor, s32 defenderActor, SumoFighter *attacker, SumoFighter *defender) {
     s32 v;
 
-    func_8008B010((func_8008B010_s *)arg3);
-    arg2->unk_54 = 0;
-    if (D_8008F36E == 2) {
-        if (arg2->unk_25 == 1) {
-            arg2->unk_25 = 3;
-            func_8008B044((Struct_8008B044 *)arg2, (Struct_8008B044 *)arg3, 0x898);
-        } else if (arg0->unk_4E == 0x10) {
-            arg3->unk_1E = 0xB;
-        } else if (arg0->unk_4E >= 0x16) {
-            if (D_8008F370 < 0x10) {
-                arg2->unk_3C += 5;
-                arg3->unk_3C += 5;
-                arg2->unk_40 += 0xFA;
-                D_8008F370++;
-                arg3->unk_40 += 0xFA;
-            } else if (D_8008F372 < 0x10) {
-                arg2->unk_3C -= 5;
-                arg3->unk_3C -= 5;
-                arg2->unk_40 -= 0xFA;
-                D_8008F372++;
-                arg3->unk_40 -= 0xFA;
+    Sumo_CancelAttack((SumoFighter *)defender);
+    attacker->sideSwap = 0;
+    if (g_sumoKamabusterHits == 2) {
+        if (attacker->moveVariant == 1) {
+            attacker->moveVariant = 3;
+            Sumo_SetPairGap((SumoFighter *)attacker, (SumoFighter *)defender, 0x898);
+        } else if (attackerActor->frame == 0x10) {
+            defender->action = 0xB;
+        } else if (attackerActor->frame >= 0x16) {
+            if (g_sumoKamabusterRiseFrames < 0x10) {
+                attacker->y += 5;
+                defender->y += 5;
+                attacker->z += 0xFA;
+                g_sumoKamabusterRiseFrames++;
+                defender->z += 0xFA;
+            } else if (g_sumoKamabusterFallFrames < 0x10) {
+                attacker->y -= 5;
+                defender->y -= 5;
+                attacker->z -= 0xFA;
+                g_sumoKamabusterFallFrames++;
+                defender->z -= 0xFA;
             } else {
-                arg2->unk_26 = 0;
-                arg2->unk_1E = 0;
-                arg2->unk_22 = 1;
-                arg2->unk_18 -= 0x32;
-                arg3->unk_1E = 0xA;
-                arg3->unk_18 -= 0xC8;
-                func_8008B044((Struct_8008B044 *)arg2, (Struct_8008B044 *)arg3, 0xFA0);
-                D_8008F374 = 0;
-                D_8008F36C = 0;
-                D_8008F372 = 0;
-                D_8008F370 = 0;
-                D_8008F36E = 0;
-                func_80020D80(D_8007A3D4);
+                attacker->attacking = 0;
+                attacker->action = 0;
+                attacker->animStart = 1;
+                attacker->hp -= 0x32;
+                defender->action = 0xA;
+                defender->hp -= 0xC8;
+                Sumo_SetPairGap((SumoFighter *)attacker, (SumoFighter *)defender, 0xFA0);
+                g_sumoKamabusterUnused = 0;
+                g_sumoKamabusterSide = 0;
+                g_sumoKamabusterFallFrames = 0;
+                g_sumoKamabusterRiseFrames = 0;
+                g_sumoKamabusterHits = 0;
+                Pad_StartVibSequence(g_sumoHitVibSequence);
             }
         }
-    } else if (arg0->unk_4E == 8 || arg0->unk_4E == 0x17) {
-        D_8008F36E++;
-        *(s32 *)((u8 *)arg2 + 0x38) -= 0x190;
-        *(s32 *)((u8 *)arg3 + 0x38) += 0x190;
-        if (D_8008F36C == 0) {
+    } else if (attackerActor->frame == 8 || attackerActor->frame == 0x17) {
+        g_sumoKamabusterHits++;
+        *(s32 *)((u8 *)attacker + 0x38) -= 0x190;
+        *(s32 *)((u8 *)defender + 0x38) += 0x190;
+        if (g_sumoKamabusterSide == 0) {
             v = 8;
-            arg3->unk_1E = v;
+            defender->action = v;
         } else {
             v = 0xC;
-            arg3->unk_1E = v;
+            defender->action = v;
         }
-        D_8008F36C ^= 1;
-        func_80020D80(D_8007A3D4);
+        g_sumoKamabusterSide ^= 1;
+        Pad_StartVibSequence(g_sumoHitVibSequence);
     }
-    func_8008DF80((func_8008DF80_t *)arg2, (func_8008DF80_t *)arg3);
+    Sumo_CheckMoveEnd((SumoFighter *)attacker, (SumoFighter *)defender);
 }
 
-void func_8008DF80(func_8008DF80_t *arg0, func_8008DF80_t *arg1) {
-    arg0->unk_58++;
-    arg1->unk_26 = 0;
-    if (arg0->unk_24 == 3) {
-        if (arg0->unk_44[0] < 0x46 || arg1->unk_44[0] < 0x46 ||
-            arg0->unk_44[1] >= 0xFB || arg1->unk_44[1] >= 0xFB) {
+void Sumo_CheckMoveEnd(SumoFighter *attacker, SumoFighter *defender) {
+    attacker->moveFrame++;
+    defender->attacking = 0;
+    if (attacker->move == 3) {
+        if (attacker->bodyBox[0] < 0x46 || defender->bodyBox[0] < 0x46 ||
+            attacker->bodyBox[1] >= 0xFB || defender->bodyBox[1] >= 0xFB) {
             goto reset;
         }
     }
-    if (arg0->unk_18 >= 0 && arg1->unk_18 >= 0 && arg0->unk_26 != 0) {
+    if (attacker->hp >= 0 && defender->hp >= 0 && attacker->attacking != 0) {
         return;
     }
 reset:
-    if (arg0->unk_54 != 0) {
-        if (arg0->unk_4C == 0) {
-            arg0->unk_4C = 1;
-            arg1->unk_4C = 0;
+    if (attacker->sideSwap != 0) {
+        if (attacker->facing == 0) {
+            attacker->facing = 1;
+            defender->facing = 0;
         } else {
-            arg0->unk_4C = 0;
-            arg1->unk_4C = 1;
+            attacker->facing = 0;
+            defender->facing = 1;
         }
-        if (arg0->unk_4D == 0) {
-            arg0->unk_4D = 1;
-            arg1->unk_4D = 1;
+        if (attacker->swapped == 0) {
+            attacker->swapped = 1;
+            defender->swapped = 1;
         } else {
-            arg0->unk_4D = 0;
-            arg1->unk_4D = 0;
+            attacker->swapped = 0;
+            defender->swapped = 0;
         }
     }
-    arg0->unk_3C = 0x15;
-    arg0->unk_40 = 0;
-    arg0->unk_2C = -0x1E;
-    arg0->unk_34 = 0;
-    arg1->unk_3C = 0x15;
-    arg1->unk_40 = 0;
-    arg1->unk_2C = -0x1E;
-    arg1->unk_34 = 0;
-    arg0->unk_58 = 0;
-    switch (arg0->unk_4D * 2 + arg0->unk_4C) {
+    attacker->y = 0x15;
+    attacker->z = 0;
+    attacker->pitch = -0x1E;
+    attacker->roll = 0;
+    defender->y = 0x15;
+    defender->z = 0;
+    defender->pitch = -0x1E;
+    defender->roll = 0;
+    attacker->moveFrame = 0;
+    switch (attacker->swapped * 2 + attacker->facing) {
     case 0:
     case 3:
-        arg0->unk_30 = -0x400;
-        arg1->unk_30 = 0x400;
+        attacker->yaw = -0x400;
+        defender->yaw = 0x400;
         break;
     case 1:
     case 2:
-        arg0->unk_30 = 0x400;
-        arg1->unk_30 = -0x400;
+        attacker->yaw = 0x400;
+        defender->yaw = -0x400;
         break;
     }
-    arg0->unk_50 = 0;
-    arg1->unk_50 = 0;
-    arg0->unk_54 = 0;
-    arg0->unk_26 = 0;
-    arg0->unk_1F = 0;
-    arg0->unk_20 = 0;
-    D_8008EF78.unk_22 = 0;
-    D_8008EF78.unk_24 = 0;
-    D_8008F332 = 0;
-    D_8008F333 = 0;
-    D_8008F336 = 0;
-    D_8008F334 = 0;
-    D_8008F338 = 0;
-    D_8008F33A = 0;
-    D_8008F33C = 0;
-    D_8008F33E = 0;
-    D_8008F340 = 0;
-    D_8008F346 = 0;
-    D_8008F344 = 0;
-    D_8008F342 = 0;
-    D_8008F34A = 0;
-    D_8008F348 = 0;
-    D_8008F34C = 0;
-    D_8008F34E = 0;
-    D_8008F352 = 0;
-    D_8008F350 = 0;
-    D_8008F35C = 0;
-    D_8008F35A = 0;
-    D_8008F358 = 0;
-    D_8008F356 = 0;
-    D_8008F354 = 0;
-    D_8008F360 = 0;
-    D_8008F35E = 0;
-    D_8008F364 = 0;
-    D_8008F362 = 0;
-    D_8008F366 = 0;
-    D_8008F36A = 0;
-    D_8008F368 = 0;
-    D_8008F374 = 0;
-    D_8008F372 = 0;
-    D_8008F370 = 0;
-    D_8008F36E = 0;
-    D_8008F36C = 0;
-    D_8008F378 = 0;
-    D_8008F37C = 0;
-    D_8008F37E = 0;
-    D_8008F380 = 0;
-    D_8007A3DA = 0;
-    D_8008F382 = 0;
-    D_8008F384 = 0;
+    attacker->animHold = 0;
+    defender->animHold = 0;
+    attacker->sideSwap = 0;
+    attacker->attacking = 0;
+    attacker->actTimer = 0;
+    attacker->specialTimer = 0;
+    g_sumo.playerDamageFrames = 0;
+    g_sumo.opponentDamageFrames = 0;
+    g_sumoAbisetaoshiPhase = 0;
+    g_sumoSabaoriPhase = 0;
+    g_sumoTsuppariSide = 0;
+    g_sumoTsuppariFrames = 0;
+    g_sumoTsukidashiFrames = 0;
+    g_sumoUtchariStep = 0;
+    g_sumoGaburiyoriFrames = 0;
+    g_sumoKiaiCount = 0;
+    g_sumoUwatenageUnused = 0;
+    g_sumoBrainBusterPhase = 0;
+    g_sumoBrainBusterSlamFrames = 0;
+    g_sumoBrainBusterStep = 0;
+    g_sumoHikiotoshiSteps = 0;
+    g_sumoHikiotoshiFrames = 0;
+    g_sumoSusoharaiTurn = 0;
+    g_sumoSukuinageSpin = 0;
+    g_sumoTsuridashiSavedY = 0;
+    g_sumoTsuridashiFrames = 0;
+    g_sumoAshibikiPhase = 0;
+    g_sumoAshibikiSteps = 0;
+    g_sumoAshibikiTipSteps = 0;
+    g_sumoAshibikiTipFrames = 0;
+    g_sumoAshibikiInFrames = 0;
+    g_sumoHikkurikaeshiAngle = 0;
+    g_sumoHikkurikaeshiFrames = 0;
+    g_sumoAbisetaoshiBackFrames = 0;
+    g_sumoAbisetaoshiRollSteps = 0;
+    g_sumoSabaoriUnused = 0;
+    g_sumoHariteHits = 0;
+    g_sumoHariteSide = 0;
+    g_sumoKamabusterUnused = 0;
+    g_sumoKamabusterFallFrames = 0;
+    g_sumoKamabusterRiseFrames = 0;
+    g_sumoKamabusterHits = 0;
+    g_sumoKamabusterSide = 0;
+    g_sumoMoveSavedPos = 0;
+    g_sumoThrowSpeedY = 0;
+    g_sumoUwatenageAngle = 0;
+    g_sumoBrainBusterHoldFrames = 0;
+    g_sumoBrainBusterStarted = 0;
+    g_sumoHikiotoshiSavedX = 0;
+    g_sumoAbisetaoshiSteps = 0;
 }
 
-void func_8008E290(void) {
-    D_8008F332 = 0;
-    D_8008F333 = 0;
-    D_8008F336 = 0;
-    D_8008F334 = 0;
-    D_8008F338 = 0;
-    D_8008F33A = 0;
-    D_8008F33C = 0;
-    D_8008F33E = 0;
-    D_8008F340 = 0;
-    D_8008F346 = 0;
-    D_8008F344 = 0;
-    D_8008F342 = 0;
-    D_8008F34A = 0;
-    D_8008F348 = 0;
-    D_8008F34C = 0;
-    D_8008F34E = 0;
-    D_8008F352 = 0;
-    D_8008F350 = 0;
-    D_8008F35C = 0;
-    D_8008F35A = 0;
-    D_8008F358 = 0;
-    D_8008F356 = 0;
-    D_8008F354 = 0;
-    D_8008F360 = 0;
-    D_8008F35E = 0;
-    D_8008F364 = 0;
-    D_8008F362 = 0;
-    D_8008F366 = 0;
-    D_8008F36A = 0;
-    D_8008F368 = 0;
-    D_8008F374 = 0;
-    D_8008F372 = 0;
-    D_8008F370 = 0;
-    D_8008F36E = 0;
-    D_8008F36C = 0;
-    D_8008F378 = 0;
-    D_8008F37C = 0;
-    D_8008F37E = 0;
-    D_8008F380 = 0;
-    D_8007A3DA = 0;
-    D_8008F382 = 0;
-    D_8008F384 = 0;
+void Sumo_ClearBoutVars(void) {
+    g_sumoAbisetaoshiPhase = 0;
+    g_sumoSabaoriPhase = 0;
+    g_sumoTsuppariSide = 0;
+    g_sumoTsuppariFrames = 0;
+    g_sumoTsukidashiFrames = 0;
+    g_sumoUtchariStep = 0;
+    g_sumoGaburiyoriFrames = 0;
+    g_sumoKiaiCount = 0;
+    g_sumoUwatenageUnused = 0;
+    g_sumoBrainBusterPhase = 0;
+    g_sumoBrainBusterSlamFrames = 0;
+    g_sumoBrainBusterStep = 0;
+    g_sumoHikiotoshiSteps = 0;
+    g_sumoHikiotoshiFrames = 0;
+    g_sumoSusoharaiTurn = 0;
+    g_sumoSukuinageSpin = 0;
+    g_sumoTsuridashiSavedY = 0;
+    g_sumoTsuridashiFrames = 0;
+    g_sumoAshibikiPhase = 0;
+    g_sumoAshibikiSteps = 0;
+    g_sumoAshibikiTipSteps = 0;
+    g_sumoAshibikiTipFrames = 0;
+    g_sumoAshibikiInFrames = 0;
+    g_sumoHikkurikaeshiAngle = 0;
+    g_sumoHikkurikaeshiFrames = 0;
+    g_sumoAbisetaoshiBackFrames = 0;
+    g_sumoAbisetaoshiRollSteps = 0;
+    g_sumoSabaoriUnused = 0;
+    g_sumoHariteHits = 0;
+    g_sumoHariteSide = 0;
+    g_sumoKamabusterUnused = 0;
+    g_sumoKamabusterFallFrames = 0;
+    g_sumoKamabusterRiseFrames = 0;
+    g_sumoKamabusterHits = 0;
+    g_sumoKamabusterSide = 0;
+    g_sumoMoveSavedPos = 0;
+    g_sumoThrowSpeedY = 0;
+    g_sumoUwatenageAngle = 0;
+    g_sumoBrainBusterHoldFrames = 0;
+    g_sumoBrainBusterStarted = 0;
+    g_sumoHikiotoshiSavedX = 0;
+    g_sumoAbisetaoshiSteps = 0;
 }
 
-INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007AAD8);
-INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007AAE8);
-INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007AAF8);
-INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007AB08);
-INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007AB18);
-INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007AB28);
-INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007AB38);
-INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007AB48);
-INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007AB58);
-INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007AB68);
-INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007AB78);
-INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007AB88);
-INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007AB98);
-INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007ABA8);
-INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007ABB8);
-INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007ABC8);
-INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007ABD8);
-INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007ABE8);
-INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007ABF8);
-INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007AC08);
-INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007AC18);
-INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007AC28);
-INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007AC38);
-INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007AC48);
-INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007AC58);
-INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007AC68);
-INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007AC78);
-INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007ACAC);
-INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007ACE0);
-INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", D_8007AD08);
+INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", g_sumoApart3AdvancePct);
+INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", g_sumoApart3FirstPct);
+INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", g_sumoApart3SecondPct);
+INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", g_sumoApart3FirstActions);
+INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", g_sumoApart3SecondActions);
+INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", g_sumoApart4AdvancePct);
+INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", g_sumoApart4FirstPct);
+INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", g_sumoApart4SecondPct);
+INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", g_sumoApart4FirstActions);
+INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", g_sumoApart4SecondActions);
+INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", g_sumoContact0ClinchPct);
+INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", g_sumoContact1ClinchPct);
+INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", g_sumoContact1OtherPct);
+INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", g_sumoContact2ClinchPct);
+INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", g_sumoContact2FirstPct);
+INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", g_sumoContact2SecondPct);
+INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", g_sumoContact2FirstActions);
+INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", g_sumoContact2SecondActions);
+INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", g_sumoContact3ClinchPct);
+INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", g_sumoContact3FirstPct);
+INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", g_sumoContact3SecondPct);
+INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", g_sumoContact4ClinchPct);
+INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", g_sumoContact4FirstPct);
+INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", g_sumoContact4SecondPct);
+INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", g_sumoContact4FirstActions);
+INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", g_sumoContact4SecondActions);
+INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", g_sumoUwatenageLift1);
+INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", g_sumoUwatenageLift0);
+INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", g_sumoSukuinageLift1);
+INCLUDE_RODATA("asm/ovl/musi/nonmatchings/musi_2", g_sumoSukuinageLift0);

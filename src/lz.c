@@ -1,110 +1,110 @@
 #include "common.h"
 #include "gte.h"
 
-u8 *func_800681AC(u8 *dst, u8 *src, u32 n);
-extern u32 D_8007160C[];
+u8 *Movie_LzDecode(u8 *dst, u8 *src, u32 n);
+extern u32 g_movieVlcTable[];
 
-void func_80067F20(u16 *arg0, u16 *arg1) {
-    s32 var_v1;
-    u16 *var_s0;
-    u8 *var_t3;
-    u8 *var_t1;
-    u16 *var_t0;
-    u16 *var_a1_2;
-    s32 var_s1;
-    s32 var_a1;
-    u32 var_a2;
-    s32 var_a0;
-    s32 var_a3;
+void Movie_DecodeFrame(u16 *frame, u16 *out) {
+    s32 mbCount;
+    u16 *src;
+    u8 *dcLo;
+    u8 *dcHi;
+    u16 *dst;
+    u16 *end;
+    s32 blocks;
+    s32 bitCount;
+    u32 bitBuf;
+    s32 code;
+    s32 len;
     u32 temp;
     u8 *temp2;
 
-    arg1[0] = arg0[0];
-    arg1[1] = arg0[1];
-    var_v1 = ((arg0[2] + 15) >> 4) * ((arg0[3] + 15) >> 4);
-    var_s0 = (u16 *)((u8 *)arg0 + 10);
-    temp2 = (u8 *)var_s0;
-    var_s0 = (u16 *)(temp2 + arg0[4]);
-    var_s1 = var_v1 * 6;
-    temp2 = func_800681AC(__builtin_alloca(var_v1 * 12), temp2, var_v1 * 12);
-    var_a2 = (var_s0[0] << 16) | var_s0[1];
-    var_s0 += 2;
-    var_a1 = 16;
-    var_t1 = temp2;
-    var_t3 = temp2 + var_s1;
-    var_t0 = arg1 + 2;
-    for (var_s1--; var_s1 != -1; var_s1--) {
-        *var_t0++ = (*var_t1++ << 8) | *var_t3++;
+    out[0] = frame[0];
+    out[1] = frame[1];
+    mbCount = ((frame[2] + 15) >> 4) * ((frame[3] + 15) >> 4);
+    src = (u16 *)((u8 *)frame + 10);
+    temp2 = (u8 *)src;
+    src = (u16 *)(temp2 + frame[4]);
+    blocks = mbCount * 6;
+    temp2 = Movie_LzDecode(__builtin_alloca(mbCount * 12), temp2, mbCount * 12);
+    bitBuf = (src[0] << 16) | src[1];
+    src += 2;
+    bitCount = 16;
+    dcHi = temp2;
+    dcLo = temp2 + blocks;
+    dst = out + 2;
+    for (blocks--; blocks != -1; blocks--) {
+        *dst++ = (*dcHi++ << 8) | *dcLo++;
     block_1:
-            gte_mtc2(var_a2, 30);
-            var_a0 = var_a2 >> 29;
-            if ((s32)var_a2 < 0) {
-                var_a3 = 3;
-                if (var_a0 < 6) {
-                    *var_t0++ = 0xFE00;
-                    var_a1 -= 2;
-                    var_a2 <<= 2;
-                    if (var_a1 <= 0) {
-                        var_a1 += 16;
-                        var_a2 |= *var_s0++ << (16 - var_a1);
+            gte_mtc2(bitBuf, 30);
+            code = bitBuf >> 29;
+            if ((s32)bitBuf < 0) {
+                len = 3;
+                if (code < 6) {
+                    *dst++ = 0xFE00;
+                    bitCount -= 2;
+                    bitBuf <<= 2;
+                    if (bitCount <= 0) {
+                        bitCount += 16;
+                        bitBuf |= *src++ << (16 - bitCount);
                     }
                     continue;
                 }
                 temp = 0x3FF;
-                if (var_a0 == 6) {
+                if (code == 6) {
                     temp = 1;
                 }
-                *var_t0++ = temp;
+                *dst++ = temp;
             } else {
-                gte_mfc2(var_a0, 31);
-                var_a3 = var_a0 << 8;
-                if ((var_a2 >> 23) == 0) {
-                    var_a1 -= 9;
-                    var_a2 <<= 9;
-                    if (var_a1 <= 0) {
-                        var_a1 += 16;
-                        var_a2 |= *var_s0++ << (16 - var_a1);
+                gte_mfc2(code, 31);
+                len = code << 8;
+                if ((bitBuf >> 23) == 0) {
+                    bitCount -= 9;
+                    bitBuf <<= 9;
+                    if (bitCount <= 0) {
+                        bitCount += 16;
+                        bitBuf |= *src++ << (16 - bitCount);
                     }
-                    var_a0 -= 9;
+                    code -= 9;
                     goto block_2;
-                } else if (var_a0 == 5) {
-                    var_a1 -= 6;
-                    var_a2 <<= 6;
-                    if (var_a1 <= 0) {
-                        var_a1 += 16;
-                        var_a2 |= *var_s0++ << (16 - var_a1);
+                } else if (code == 5) {
+                    bitCount -= 6;
+                    bitBuf <<= 6;
+                    if (bitCount <= 0) {
+                        bitCount += 16;
+                        bitBuf |= *src++ << (16 - bitCount);
                     }
-                    *var_t0++ = var_a2 >> 16;
-                    var_a3 = 16;
+                    *dst++ = bitBuf >> 16;
+                    len = 16;
                 } else {
                 block_2:
-                    var_a3 += (var_a2 >> (23 - var_a0)) & 0xFC;
-                    temp = *(u32 *)((u8 *)D_8007160C + var_a3);
-                    var_t0++;
-                    var_a3 = temp >> 26;
-                    var_t0[-1] = temp;
+                    len += (bitBuf >> (23 - code)) & 0xFC;
+                    temp = *(u32 *)((u8 *)g_movieVlcTable + len);
+                    dst++;
+                    len = temp >> 26;
+                    dst[-1] = temp;
                 }
             }
-            var_a1 -= var_a3;
-            var_a2 <<= var_a3;
-            if (var_a1 <= 0) {
-                var_a1 += 16;
-                var_a2 |= *var_s0++ << (16 - var_a1);
+            bitCount -= len;
+            bitBuf <<= len;
+            if (bitCount <= 0) {
+                bitCount += 16;
+                bitBuf |= *src++ << (16 - bitCount);
             }
             goto block_1;
     }
-    var_a1_2 = (u16 *)((u8 *)arg1 + (arg1[0] * 4 + 4));
+    end = (u16 *)((u8 *)out + (out[0] * 4 + 4));
     temp = 0xFE00;
-    if (var_t0 < var_a1_2) {
+    if (dst < end) {
     block_3:
-        *var_t0++ = temp;
-        if (var_t0 < var_a1_2) {
+        *dst++ = temp;
+        if (dst < end) {
             goto block_3;
         }
     }
 }
 
-u8 *func_800681AC(u8 *dst, u8 *src, u32 n) {
+u8 *Movie_LzDecode(u8 *dst, u8 *src, u32 n) {
     u8 *d = dst;
     s32 flags;
     s32 bit;

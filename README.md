@@ -6,7 +6,7 @@ The goal is C that rebuilds the retail executable `SCPS_100.88` and the seven ov
 
 ## Status
 
-Matching stage done: the build splits and relinks every file to the retail bytes, and all 1,384 non-Sony functions are C (390,392 bytes, 100 %). Next: reading, so that every name in the code is ours (the progress map below counts functions read).
+Matching stage done: the build splits and relinks every file to the retail bytes, and all 1,384 non-Sony functions are C (390,392 bytes, 100 %). Reading done: all 1,384 functions read (the progress map below counts them), and `src/` and `include/` hold no default name (no `func_`, `D_`, `jtbl_` or `unk_`). The 41 records that several files share live in `include/` (`actor.h`, `event.h`, `game.h`, `gfx.h`, `insect.h`, `map.h`) and in one header each for MUSI and TITLE. [docs/layout.md](docs/layout.md) maps every source file to its address range, with the evidence for each file cut. The build is shiftable: its addresses come from symbols, so the game can be relinked at another address. `tools/rawscan.py` relinks the executable and the overlays 0x10000 higher and finds 0 addresses left as numbers; `tools/shift.py` builds the game moved by 0x100 into a copy of the disc, and that build played the same as retail in PCSX-Redux, from the boot logos and the title to the first field, six of the seven overlays (all but the ending), a save and a load. A plain `make` follows too: with `.main` moved in the linker script, it writes the same 8 files as `tools/shift.py`, since each overlay takes the executable's names from build/boku.elf. Left: 507 labels in the data that no C code names (most of them Sony's) (docs/layout.md, Moving the build).
 
 - `SCPS_100.88` (524,288 bytes): four game modules (175,772 bytes of code, 820 functions), then 129,444 bytes of libraries: Sony's PSY-Q 4.6/4.7 and its anti-modchip check (88,884 bytes), plus 40,560 bytes of other code, mostly an HD/SQ sound driver that programs the SPU itself.
 - Seven overlays loaded at 0x80079A08 (174,060 bytes of code, 441 functions): `BUMPER`, `ENDOTI`, `HHON`, `MUSI`, `TAKO`, `TITLE`, `ZUKAN`.
@@ -36,6 +36,8 @@ make check                      # builds them and compares the 8 sha1s
 ```
 
 `make check` must print `OK` for `build/SCPS_100.88` and for each `build/ovl/*.OVL`.
+
+Where each subsystem lives in the source tree, how the files were cut and where new code, records and symbols go: [docs/layout.md](docs/layout.md).
 
 ## Legal
 

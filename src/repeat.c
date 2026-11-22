@@ -1,40 +1,40 @@
 #include "common.h"
 
-extern u8 D_80072678[2][34];
-extern u8 D_800726BC[2][34];
-extern u16 D_80072752;
+extern u8 g_padRecv[2][34];
+extern u8 g_padLast[2][34];
+extern u16 g_padAnalogButtons;
 void *memcpy(void *, const void *, unsigned int);
 typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-    u16 unk_02;
-    u16 unk_04;
-    u16 unk_06;
-    u16 unk_08;
+    u8 status;
+    u8 type;
+    u16 held;
+    u16 heldBefore;
+    u16 pressed;
+    u16 released;
     u8 pad_0A[6];
-    s16 unk_10;
-    s16 unk_12;
-    s16 unk_14;
-    s16 unk_16;
-} D_80072760_t;
+    s16 stickLX;
+    s16 stickLY;
+    s16 stickRX;
+    s16 stickRY;
+} PadState;
 typedef struct {
-    u16 unk_00;
+    u16 enabled;
     u8 pad_02[2];
-    u16 unk_04;
-    u16 unk_06;
-    u16 unk_08;
-} D_80072750_t;
-s32 func_8005BBBC();
-extern D_80072750_t D_80072750;
-extern u16 D_80072756;
-extern D_80072760_t D_80072760[2];
+    u16 analogDpad;
+    u16 analogThreshold;
+    u16 analogCenter;
+} PadConfig;
+s32 Pad_ReadButtons();
+extern PadConfig g_padConfig;
+extern u16 g_padAnalogThreshold;
+extern PadState g_pads[2];
 
-s32 func_8005BBBC(s32 arg0) {
-    if (D_80072678[arg0][0] == 0xFF) {
+s32 Pad_ReadButtons(s32 port) {
+    if (g_padRecv[port][0] == 0xFF) {
         return 0xF0000000;
     }
-    memcpy(D_800726BC[arg0], D_80072678[arg0], 34);
-    switch (D_80072678[arg0][1] >> 4) {
+    memcpy(g_padLast[port], g_padRecv[port], 34);
+    switch (g_padRecv[port][1] >> 4) {
     case 1:
         return 0x01000000;
     case 2:
@@ -44,12 +44,12 @@ s32 func_8005BBBC(s32 arg0) {
     case 6:
         return 0x06000000;
     case 4:
-        return ~((D_80072678[arg0][2] << 8) | D_80072678[arg0][3]) | 0x04000000;
+        return ~((g_padRecv[port][2] << 8) | g_padRecv[port][3]) | 0x04000000;
     case 5:
         return 0x05000000;
     case 7:
-        if (D_80072752 != 0) {
-            return ~((D_80072678[arg0][2] << 8) | D_80072678[arg0][3]) | 0x07000000;
+        if (g_padAnalogButtons != 0) {
+            return ~((g_padRecv[port][2] << 8) | g_padRecv[port][3]) | 0x07000000;
         }
         return 0x07000000;
     case 8:
@@ -58,75 +58,75 @@ s32 func_8005BBBC(s32 arg0) {
     return 0;
 }
 
-void func_8005BD9C(void) {
+void Pad_Read(void) {
     u32 i;
-    u16 temp_s3;
+    u16 center;
     u8 *q;
-    D_80072760_t *p;
-    s32 var_a1;
-    s32 temp_a3;
+    PadState *p;
+    s32 dpadBits;
+    s32 buttons;
     u16 temp;
-    D_80072750_t *c = &D_80072750;
+    PadConfig *c = &g_padConfig;
 
-    temp_s3 = c->unk_08;
+    center = c->analogCenter;
     for (i = 0; i < 2; i++) {
-        p = &D_80072760[i];
-        q = D_80072678[i];
-        p->unk_00 = q[0];
-        p->unk_01 = q[1];
-        if (c->unk_00 == 0) {
-            p->unk_02 = 0;
-            p->unk_06 = 0;
-            p->unk_08 = 0;
-            p->unk_04 = 0;
-            p->unk_10 = 0;
-            p->unk_12 = 0;
-            p->unk_14 = 0;
-            p->unk_16 = 0;
+        p = &g_pads[i];
+        q = g_padRecv[i];
+        p->status = q[0];
+        p->type = q[1];
+        if (c->enabled == 0) {
+            p->held = 0;
+            p->pressed = 0;
+            p->released = 0;
+            p->heldBefore = 0;
+            p->stickLX = 0;
+            p->stickLY = 0;
+            p->stickRX = 0;
+            p->stickRY = 0;
         } else {
-            p->unk_00 = q[0];
-            p->unk_01 = q[1];
-            p->unk_02 = func_8005BBBC(i);
-            temp_a3 = p->unk_02;
-            if (p->unk_00 != 0) {
+            p->status = q[0];
+            p->type = q[1];
+            p->held = Pad_ReadButtons(i);
+            buttons = p->held;
+            if (p->status != 0) {
                 goto zero;
             }
-            if ((p->unk_01 & 0xF0) == 0x70) {
-                p->unk_10 = q[6] - temp_s3;
-                p->unk_12 = q[7] - temp_s3;
-                p->unk_14 = q[4] - temp_s3;
-                p->unk_16 = q[5] - temp_s3;
-                if (c->unk_04 != 0) {
-                    D_80072750_t *c2 = &D_80072750;
-                    var_a1 = 0;
-                    if (p->unk_12 >= 0) {
-                        if (p->unk_12 >= D_80072756) {
-                            var_a1 = 0x4000;
+            if ((p->type & 0xF0) == 0x70) {
+                p->stickLX = q[6] - center;
+                p->stickLY = q[7] - center;
+                p->stickRX = q[4] - center;
+                p->stickRY = q[5] - center;
+                if (c->analogDpad != 0) {
+                    PadConfig *c2 = &g_padConfig;
+                    dpadBits = 0;
+                    if (p->stickLY >= 0) {
+                        if (p->stickLY >= g_padAnalogThreshold) {
+                            dpadBits = 0x4000;
                         }
-                    } else if (-p->unk_12 >= c2->unk_06) {
-                        var_a1 = 0x1000;
+                    } else if (-p->stickLY >= c2->analogThreshold) {
+                        dpadBits = 0x1000;
                     }
-                    if (p->unk_10 >= 0) {
-                        if (p->unk_10 >= c2->unk_06) {
-                            var_a1 |= 0x2000;
+                    if (p->stickLX >= 0) {
+                        if (p->stickLX >= c2->analogThreshold) {
+                            dpadBits |= 0x2000;
                         }
-                    } else if (-p->unk_10 >= c2->unk_06) {
-                        var_a1 |= 0x8000;
+                    } else if (-p->stickLX >= c2->analogThreshold) {
+                        dpadBits |= 0x8000;
                     }
-                    p->unk_02 |= var_a1;
+                    p->held |= dpadBits;
                 }
             } else {
 zero:
-                p->unk_10 = 0;
-                p->unk_12 = 0;
-                p->unk_14 = 0;
-                p->unk_16 = 0;
+                p->stickLX = 0;
+                p->stickLY = 0;
+                p->stickRX = 0;
+                p->stickRY = 0;
             }
-            p->unk_06 = p->unk_02 & (p->unk_02 ^ p->unk_04);
-            temp = p->unk_04 | p->unk_02; p->unk_08 = temp ^ p->unk_02;
-            p->unk_04 = temp_a3;
+            p->pressed = p->held & (p->held ^ p->heldBefore);
+            temp = p->heldBefore | p->held; p->released = temp ^ p->held;
+            p->heldBefore = buttons;
         }
     }
 }
 
-INCLUDE_RODATA("asm/main/nonmatchings/repeat", D_80048EB0);
+INCLUDE_RODATA("asm/main/nonmatchings/repeat", g_repeatRcsHeader);

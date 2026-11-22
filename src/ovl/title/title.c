@@ -1,668 +1,501 @@
 #include "common.h"
+#include "gfx.h"
+#include "game.h"
+#include "title.h"
 
+s32 MemCardAccept(s32);
+void Text_AddFontTPage(void);
+void Text_SetColor(s32, s32, s32, s32);
+void Card_DrawMessage(s16 message);
+void Card_Draw(void);
+void Card_Input(void);
+void Title_AddBackTile(void);
+void Card_UpdateState(void);
+extern s32 g_fadeFlags;
+void Title_MemoriesFrame();
+void Title_SettingsFrame();
+extern u8 g_dinnerQuizResult;
+extern u8 g_sumoLevel[];
+void Sprite_Draw();
+extern u8 *g_ot;
+extern u8 g_cardBookIcon[];
+s32 MemCardExist();
+s32 MemCardSync();
+extern PlayData g_playData;
+typedef struct SaveBlock {
+    s32 data;
+    s32 size;
+    struct SaveBlock *next;
+} SaveBlock;
+s32 MemCardFormat(s32);
+void rand();
+extern s32 g_ovlScreen;
+extern void (*g_titleScreenTable[])();
+extern TitleState g_title;
 typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-    u8 pad_02;
-    u8 unk_03;
-    u8 pad_04;
-    u8 unk_05;
-    u8 pad_06[2];
-    u8 unk_08;
-    u8 pad_09;
-    u16 unk_0A;
-} func_8007B550_t;
-s32 func_80056EEC(s32);
-void func_8002B95C(void);
-void func_8002BCF8(s32, s32, s32, s32);
-void func_8007CB54(s16 arg0);
-void func_8007D090(void);
-void func_8007D33C(void);
-void func_8007DD64(void);
-void func_8007E7B4(void);
-extern s32 D_80025B54;
-void func_80080E8C();
-void func_8007FFC8();
-extern u8 D_80035E49;
-extern u8 D_8003D278[];
-void func_800368C8();
-extern u8 *D_8002593C;
-extern u8 D_800815CC[];
+    u8 day[15];
+    u8 hours[15];
+    u8 minutes[15];
+    u8 frames[15];
+    u8 noNewFile;
+    u8 fileNo[15];
+    u8 count;
+    u8 broken[15];
+} CardList;
+extern CardList g_cardList;
+extern s16 g_cardListTop;
+void Text_SetLight();
+s32 MemCardCreateFile();
+extern s16 g_memoriesSubStep;
+void Fade_Start();
+void Title_MemoriesInit(void);
+s32 MemCardGetDirentry();
+s32 strlen();
+s32 atol();
+extern u8 g_cardFilePrefix[];
+extern u8 g_cardDir[][40];
+typedef struct SaveBlockPackView {
+    s32 data;
+    s32 size;
+    struct SaveBlockPackView *next;
+} SaveBlockPackView;
+void Mem_Copy();
+s32 MemCardReadFile();
+extern s32 g_modeBuffer;
+extern char g_cardFileName[];
+extern TitleScreen g_titleScreen;
+void Card_NewGameUpdate(TitleScreen *screen);
+void Card_LoadUpdate(TitleScreen *screen);
+void Card_SaveUpdate(TitleScreen *screen);
+typedef struct SaveBlockUnpackView {
+    s32 data;
+    s32 size;
+    struct SaveBlockUnpackView *next;
+} SaveBlockUnpackView;
+void LoadImage();
+void DrawSync();
+void Text_DrawGlyph(s16, s16, s16);
+extern s16 g_memoriesLabels[];
+void Tim_LoadAt();
+void File_Load();
+void Title_LoadSettingsPictures();
+extern s16 g_settingsRow;
+extern s16 g_settingsOnBack;
+extern s16 g_settingsExit;
+extern s16 g_settingsRepeatDelay;
+extern u8 g_settingsValues[];
+s32 Card_Checksum(u8 *buf, s32 size);
 typedef struct {
-    u8 pad_00[1];
-    u8 unk_01;
-    u8 pad_02[1];
-    u8 unk_03;
-    u8 unk_04;
-} Struct_8007B210;
-s32 func_80056B68();
-s32 func_80057F44();
-typedef struct {
-    s32 unk_00;
-    u8 pad_04[4];
-    s32 unk_08;
-    u8 unk_0C;
-    u8 pad_0D[4];
-    u8 unk_11;
-} Struct_80025908;
-extern Struct_80025908 D_80025908;
-typedef struct func_8007B9D0_t {
-    s32 unk_00;
-    s32 unk_04;
-    struct func_8007B9D0_t *unk_08;
-} func_8007B9D0_t;
-s32 func_8005815C(s32);
-typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    u8 pad_04[7];
-    u8 unk_0B;
-} D_800820A0_t;
-void func_8004A56C();
-extern s32 D_8003DE10;
-extern void (*D_80081768[])();
-extern D_800820A0_t D_800820A0;
-extern u8 D_80081FA8[];
-extern s16 D_8008206C;
-void func_8002BCAC();
-s32 func_80058060();
-extern s16 D_800820D4;
-void func_80013EA4();
-void func_800812A0(void);
-s32 func_80057CD4();
-s32 func_8004A71C();
-s32 func_8004BAEC();
-extern u8 D_80081400[];
-extern u8 D_80081C20[][40];
-typedef struct func_8007B95C_t {
-    s32 unk_00;
-    s32 unk_04;
-    struct func_8007B95C_t *unk_08;
-} func_8007B95C_t;
-void func_80014D8C();
-typedef struct {
-    u8 pad_00[3];
-    u8 unk_03;
-    u8 pad_04;
-    u8 unk_05;
-} func_8007B5E4_arg0_t;
-s32 func_80057894();
-extern s32 D_800258E0;
-extern char D_80081E78[];
-extern u8 D_80025AF0[];
-void func_8007A65C(func_8007B550_t *arg0);
-typedef struct {
-    u8 pad_00[1];
-    u8 unk_01;
-    u8 unk_02;
-    u8 unk_03;
-    u8 pad_04[1];
-    u8 unk_05;
-    u8 pad_06[2];
-    u8 unk_08;
-} func_8007A780_t;
-void func_8007A780(func_8007A780_t *arg0);
-typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-    u8 unk_02;
-    u8 unk_03;
-    u8 unk_04;
-    u8 unk_05;
-    u8 unk_06;
-    u8 unk_07;
-    u8 unk_08;
-    u8 pad_09;
-    u16 unk_0A;
-} Struct_8007AADC;
-void func_8007AADC(Struct_8007AADC *arg0);
-typedef struct func_8007B8E8_t {
-    s32 unk_00;
-    s32 unk_04;
-    struct func_8007B8E8_t *unk_08;
-} func_8007B8E8_t;
-typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-} func_8007EE34_t;
-void func_80053684();
-void func_800533D8();
-void func_8002BA2C(s16, s16, s16);
-extern s16 D_8003DA00[];
-typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-} func_8007DEAC_t;
-void func_80014C98();
-typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-} func_80080354_t;
-typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-} func_8007EDAC_t;
-typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-} func_8007FA08_rect_t;
-void func_800129E0();
-void func_8007FA08();
-extern s16 D_800820B8;
-extern s16 D_800820BA;
-extern s16 D_800820BC;
-extern s16 D_800820BE;
-extern u8 D_800820C0[];
-s32 func_8007B014(u8 *arg0, s32 arg1);
-typedef struct {
-    s32 unk_00;
-    s32 unk_04;
-    u8 unk_08;
-    u8 unk_09;
+    s32 checksum;
+    s32 playFrames;
+    u8 day;
+    u8 clearedSave;
     u8 pad_0A[2];
-} func_8007B044_arg0_t;
-typedef struct {
-    u8 pad_00[8];
-    u8 unk_08;
-    u8 pad_09;
-    u16 unk_0A;
-    u16 unk_0C;
-} func_8007B044_arg1_t;
-extern u8 D_80025914;
-extern u8 D_80028FA0[];
-extern s32 D_80081C18;
-extern func_8007B044_arg0_t D_80081E90[];
-void func_8008139C(void);
-void func_80080334(void);
-void func_800802A0();
-void func_8004B1EC();
-extern char D_80079B0C[];
-extern u8 D_80081450[];
-void func_8004A5AC();
-void func_8004A6CC();
-extern s32 D_8008141C[];
+} CardSummary;
+extern u8 g_clearedSaveFound;
+extern u8 g_clock[];
+extern s32 g_cardSavePlayFrames;
+extern CardSummary g_cardSummaries[];
+void Title_MemoriesUpdate(void);
+void Title_SettingsUpdate(void);
+void Title_SettingsInit();
+void sprintf();
+extern char g_cardFileNameFormat[];
+extern u8 g_cardPlayTimeLabel[];
+void strcat();
+void strcpy();
+extern s32 g_saveTitleParts[];
 typedef struct {
     u8 pad_00[6];
-    u8 unk_06;
-    u8 unk_07;
-} D_80081614_t;
-extern D_80081614_t D_80081614;
-extern s16 D_80081F50;
-extern s16 D_80081F52;
-typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-    s16 unk_08;
-    s16 unk_0A;
-    s16 unk_0C;
-    s16 unk_0E;
-    s16 unk_10;
-    s16 unk_12;
-    s16 unk_14;
-    s16 unk_16;
-    s32 unk_18;
-} D_80081F68_t;
-extern D_80081F68_t D_80081F68;
-extern D_80081F68_t D_80081F88;
-extern u8 D_80081FF4;
-extern s16 D_8008206E;
-void func_80036DE0();
+    u8 u;
+    u8 v;
+} CardWarningIconDesc;
+extern CardWarningIconDesc g_cardWarningIcon;
+extern s16 g_cardWarningFrame;
+extern s16 g_cardWarningTimer;
+extern PulseSprite g_cardUpArrow;
+extern PulseSprite g_cardDownArrow;
+extern u8 g_cardListCount;
+extern s16 g_cardArrowPulse;
+void Sprite_DrawPulse();
 typedef struct {
     u8 pad_00[6];
-    u8 unk_06;
-    u8 unk_07;
+    u8 u;
+    u8 v;
     u8 pad_08[4];
-    s16 unk_0C;
-} D_800815FC_t;
-extern D_800815FC_t D_800815FC;
-extern s16 D_80081F4C;
-extern s16 D_80081F4E;
+    s16 tpageX;
+} CardPageIconDesc;
+extern CardPageIconDesc g_cardPageIcon;
+extern s16 g_cardPageFrame;
+extern s16 g_cardPageTimer;
+void Title_LoadMemoriesPictures(s32 *arg0);
+extern s16 g_memoriesRow;
+extern s16 g_memoriesOnBack;
+extern s16 g_memoriesState;
+extern s16 g_memoriesUnused;
+void Insect_RefreshBoxSlots();
+void Pad_SetRepeat();
+void ClearImage();
+void SetDispMask();
 typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-    u8 unk_02;
-    u8 unk_03;
-    u8 unk_04;
-    u8 unk_05;
-    u8 pad_06;
-    u8 unk_07;
-    u8 pad_08[2];
-    s16 unk_0A;
-} func_8007B800_t;
-typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-} func_800812A0_t;
-void func_80080354(s32 *arg0);
-extern s16 D_800820CC;
-extern s16 D_800820CE;
-extern s16 D_800820D0;
-extern s16 D_800820D2;
-void func_8004075C();
-void func_8005DDE8();
-void func_8005355C();
-void func_80053340();
-typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-    u8 pad_02[1];
-    u8 unk_03;
-    u8 unk_04;
-    u8 unk_05;
-    u8 pad_06[2];
-    u8 unk_08;
-    u8 pad_09[3];
-    u16 unk_0C;
-} func_8007B65C_t;
-typedef struct {
-    s32 unk_00;
-    u8 unk_04;
-    u8 unk_05;
-    u8 unk_06;
-} D_80081F58_t;
-extern u8 D_80025AF1;
-extern u16 D_8003D27E;
-extern u16 D_8003D280;
-extern D_80081F58_t D_80081F58;
-extern u8 D_80082008[];
-extern s16 D_80082066;
-extern s16 D_80082068;
-extern s16 D_8008206A;
-extern s16 D_80082070;
-extern s16 D_80082072;
-extern u8 D_80082074;
-extern u8 D_80082075;
-extern u8 D_80082076;
-extern u8 D_80082077;
-extern u8 D_80082078;
-extern u8 D_80082079;
-extern u8 D_8008207A;
+    s32 timer;
+    u8 action;
+    u8 unused05;
+    u8 unused06;
+} CardExit;
+extern u8 g_titleScreenState;
+extern u16 g_cardLastListTop;
+extern u16 g_cardLastListRow;
+extern CardExit g_cardExit;
+extern CardList g_cardListScratch;
+extern s16 g_cardListCursor;
+extern s16 g_cardYesNoCursor;
+extern s16 g_cardListRow;
+extern s16 g_cardSaveStarted;
+extern s16 g_cardEmptyListReset;
+extern u8 g_cardShownState;
+extern u8 g_cardExitStarted;
+extern u8 g_cardFormatAsked;
+extern u8 g_cardUnusedFlag77;
+extern u8 g_cardUnusedFlag78;
+extern u8 g_cardUnusedFlag79;
+extern u8 g_cardFormatThenSave;
 typedef struct {
     u8 pad_00[4];
-    u8 unk_04;
-    u8 unk_05;
-    u8 unk_06;
+    u8 r;
+    u8 g;
+    u8 b;
     u8 pad_07;
-    s16 unk_08;
-    s16 unk_0A;
-    s16 unk_0C;
-    s16 unk_0E;
-} func_8007DD64_t;
-extern u8 *D_800258F0;
-void func_800560FC();
-void func_8005617C();
-void func_800561CC();
-void func_8005620C();
-void func_8007DEAC(s32 *arg0);
+    s16 x;
+    s16 y;
+    s16 w;
+    s16 h;
+} TilePrim;
+extern u8 *g_primNext;
+void AddPrim();
+void SetSemiTrans();
+void SetTile();
+void SetDrawTPage();
+void Card_LoadPictures(s32 *file);
 typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-} func_8007EC00_t;
-extern u8 D_800237E5;
-extern s32 D_800237EC;
-void func_8007BA04();
+    s16 x;
+    s16 y;
+    s16 w;
+    s16 h;
+} Rect;
+extern u8 g_prevMode;
+extern s32 g_vsyncWait;
+void Card_ResetView();
 typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-    u8 pad_02[2];
-} D_80081560_t;
-void func_8007BCB8(s16 arg0);
-void func_8007BCFC(s16 arg0);
-void func_8007BDA8(s16 arg0);
-void func_8007BE9C(s16 arg0);
-extern D_80081560_t D_80081560[];
-s32 func_8007B550(func_8007B550_t *arg0);
-void func_8007B5E4(func_8007B5E4_arg0_t *arg0);
-void func_8007B7B4(u8 *arg0);
-void func_8007B3B0(func_8007B550_t *arg0, s32 arg1);
-void func_8007B65C();
-void func_8007B800();
-extern u8 D_80025AF4;
-extern u8 D_80081F5C;
+    u8 listShown;
+    u8 icon;
+    u8 cursorKind;
+    u8 handShown;
+} CardMessageView;
+void Card_DrawBookIcon(s16 listShown);
+void Card_DrawWritingIcon(s16 listShown);
+void Card_DrawPageIcon(s16 listShown);
+void Card_DrawWarningIcon(s16 listShown);
+extern CardMessageView g_cardMessageViews[];
+s32 Card_NextSummary(TitleScreen *screen);
+void Card_ReadSummary(TitleScreen *screen);
+void Card_Accept(u8 *screen);
+void Card_ScanDirectory(TitleScreen *screen, s32 msgBase);
+void Card_SummaryReadDone();
+void Card_AcceptDone();
+extern u8 g_titleScreenBusy;
+extern u8 g_cardExitAction;
 typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-    u8 pad_02[3];
-} D_800814C0_t;
-extern s16 D_80081480[];
-extern D_800814C0_t D_800814C0[];
-extern u8 D_80081468[];
-void func_800402D8();
-void func_8007BA04(void);
-void func_80011A98(s32 arg0);
-void func_80013240();
-void func_800132A4(void);
-void func_80013D34(s32 arg0);
-void func_80019230();
+    u8 lineCount;
+    u8 layout;
+    u8 texts[3];
+} CardMessage;
+extern s16 g_cardYesNoGlyphs[];
+extern CardMessage g_cardMessages[];
+extern u8 g_cardPlayTimeColons[];
+void Text_DrawNumber();
+void Card_ResetView(void);
+void Game_SetMode(s32 arg0);
+void Game_StartNewGame();
+void Title_KeepOptions(void);
+void Title_SetScreen(s32 arg0);
+void Game_StartMorning();
 typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-} Struct_8008148C;
-extern Struct_8008148C D_8008148C[];
-extern Struct_8008148C D_80081498[];
-void func_80042C78();
-void func_8007B344(void);
-void func_8007DF38(void);
-void func_8007E06C(void);
-extern s16 D_80081760[];
-void func_8007E2C8(void);
-void func_8007BC80(void);
+    s16 x;
+    s16 y;
+    s16 pointRight;
+} CardCursorPos;
+extern CardCursorPos g_cardYesNoCursorPos[];
+extern CardCursorPos g_cardListCursorPos[];
+void Menu_DrawCursorSlow();
+void Card_Update(void);
+void Card_StartEndWait(void);
+void Card_Leave(void);
+extern s16 g_cardMemoriesKeepStates[];
+void Card_BuildList(void);
+void Card_CountQuizAnswer(void);
 typedef struct {
-    s8 unk_00;
-    s8 unk_01;
-    s8 unk_02;
-    s8 unk_03;
-} func_8007D33C_b;
-extern u16 D_80072760[];
-extern func_8007D33C_b D_800814AC[];
-extern func_8007D33C_b D_800814B4[];
-extern s16 D_80081F54;
-extern s16 D_80082064;
-extern u8 D_80025AF2;
-extern u8 D_80025AF8;
-void func_8001CF94();
-s32 func_8007A570(s32 arg0);
-s32 func_8007A5D0(s32 arg0, s32 arg1, s32 arg2);
-void func_8007B210(Struct_8007B210 *arg0, s32 arg1);
-s32 func_8007B228(void);
-void func_8007B65C(func_8007B65C_t *arg0, s32 arg1);
-extern s32 D_80025910;
-s32 func_80057AB4();
-s32 func_8007B100(u8 *arg0, func_8007B044_arg1_t *arg1);
-extern u16 D_8007276A;
-extern s32 D_800813FC;
-extern s16 D_800246B0[];
-extern char D_80026C00[];
-extern char D_80079A98[];
-extern char D_80079AAC[];
-extern char D_80079ABC[];
-extern char D_80079AC0[];
-extern char D_80079ACC[];
-extern char D_80079AD4[];
-extern char D_80079AE0[];
-extern char D_80079AE4[];
-extern char D_80079AEC[];
-extern char D_80079AFC[];
-extern char D_80079B04[];
-void func_80022C38();
-void func_800192D4();
-void func_800221AC();
+    s8 left;
+    s8 right;
+    s8 up;
+    s8 down;
+} CardCursorMoves;
+extern u16 g_pads[];
+extern CardCursorMoves g_cardYesNoMoves[];
+extern CardCursorMoves g_cardListMoves[];
+extern s16 g_cardListRepeatTimer;
+extern s16 g_cardSavedIndex;
+extern u8 g_titleScreenChoice;
+extern u8 g_titleScreenSlot;
+void Snd_PlaySe();
+s32 Card_FormatRetry(s32 port);
+s32 Card_CreateFileRetry(s32 port, s32 name, s32 blocks);
+void Card_Fail(TitleScreen *screen, s32 kind);
+s32 Card_IsRemoved(void);
+void Card_SummaryReadDone(TitleScreen *screen, s32 result);
+extern s32 g_playFrames;
+s32 MemCardWriteFile();
+s32 Card_BuildSaveFile(u8 *buf, TitleScreen *screen);
+extern u16 g_pad1Repeat;
+extern s32 g_debugMapPickerField;
+extern s16 g_mapPicker[];
+extern char g_mapName[];
+extern char g_mapPickerTitle[];
+extern char g_mapPickerNameFormat[];
+extern char g_mapPickerLetterFormat[];
+extern char g_mapPickerAreaLabel[];
+extern char g_mapPickerTwoDigitFormat[];
+extern char g_mapPickerMapLabel[];
+extern char g_mapPickerDigitFormat[];
+extern char g_mapPickerTimesLabel[];
+extern char g_mapPickerEventLabel[];
+extern char g_mapPickerTxtSuffix[];
+extern char g_mapPickerDayFormat[];
+void Debug_PrintCell();
+void Clock_SetForPhase();
+void Debug_SetTextColor();
 typedef struct {
-    s16 unk_00[4];
-} D_80079BD4_t;
+    s16 codes[4];
+} CardSmallKanaGlyphs;
 typedef struct {
-    u16 unk_00[7];
-} D_80079BDC_t;
-extern D_80079BD4_t D_80079BD4;
-extern D_80079BDC_t D_80079BDC;
-extern u16 D_8003D5F0[];
-s32 func_8007A4B4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
-s32 func_8007B280(s32 arg0);
-extern char D_80079BC8[];
-s32 func_8004A7DC();
-void func_8007B3B0();
-void func_8007B800(s32 arg0, func_8007B800_t *arg1, s32 arg2);
-s32 func_8007B9D0(func_8007B9D0_t *arg0);
-typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-    u8 unk_02;
-    u8 unk_03;
-    u8 unk_04;
-    u8 unk_05;
-    u8 unk_06;
-} func_8007A9D4_t;
-void func_8007A9D4(func_8007A9D4_t *arg0, s32 arg1);
-extern func_8007B9D0_t D_80081410;
+    u16 y[7];
+} CardMessageRowY;
+extern CardSmallKanaGlyphs g_cardSmallKana;
+extern CardMessageRowY g_cardMessageRowY;
+extern u16 g_cardMessageTexts[];
+s32 Card_GetDirentryRetry(s32 port, s32 pattern, s32 dir, s32 count, s32 start, s32 max);
+s32 Card_GetFileNumberMask(s32 entryMask);
+extern char g_cardDirPattern[];
+s32 strstr();
+void Card_ScanDirectory();
+void Card_AcceptDone(s32 result, TitleScreen *screen, s32 msgBase);
+s32 Card_GetBlocksSize(SaveBlock *node);
+void Card_LoadDataDone(TitleScreen *screen, s32 result);
+extern SaveBlock g_saveBlocks;
 typedef struct {
     u8 pad_00[6];
-    u8 unk_06;
-} D_800815E4_t;
-extern D_800815E4_t D_800815E4;
-extern s16 D_80081F48;
-extern s16 D_80081F4A;
-typedef struct {
-    u8 pad_00[0xF];
-    u8 unk_0F[0xF];
-    u8 unk_1E[0xF];
-    u8 unk_2D[0x1F];
-    u8 unk_4C;
-    u8 unk_4D[1];
-} func_8007C27C_t;
-extern u8 D_80081FE4;
-typedef struct {
-    u8 unk_00[0x5C];
-} func_8007E2C8_t;
-typedef struct {
-    u8 unk_00[15];
-    u8 unk_0F[15];
-    u8 unk_1E[15];
-    u8 unk_2D[15];
-    u8 pad_3C;
-    u8 unk_3D[15];
-    u8 unk_4C;
-    u8 unk_4D[15];
-} func_8007E2C8_u;
-typedef struct {
-    u8 unk_00;
-    u8 pad_01[7];
-    u8 unk_08;
-    u8 pad_09;
-    u16 unk_0A;
-    u16 unk_0C;
-} func_8007E2C8_s;
-s32 func_8007B8E8(s32 arg0, func_8007B8E8_t *arg1);
-extern Struct_80025908 D_80025920;
-extern u8 D_8003D27D;
-void func_8007AEF4(s32 arg0, s32 arg1, s32 arg2);
-void func_8007B044(func_8007B044_arg0_t *arg0, func_8007B044_arg1_t *arg1);
-s32 func_8007B95C(u8 *arg0, func_8007B95C_t *arg1);
-typedef struct {
-    u8 pad_00[8];
-    s32 unk_08;
-} D_80028C50_t;
-extern D_80028C50_t D_80028C50;
-void func_8007C27C(void);
-void func_8007C5B4(void);
-void func_8007C69C(s16 arg0);
-void func_8007C838(s32 arg0);
-void func_8007C884(s16 arg0);
-void func_8007BB60(s16 arg0, s16 arg1, s16 arg2);
-typedef struct {
-    u8 pad_00[0x3D];
-    u8 unk_3D[1];
-} Struct_80081FA8;
-void func_8007BF68(void);
-void func_8007C038(void);
-void func_8007C154(void);
-void func_8007CF7C(s16 arg0);
-typedef struct {
-    u8 pad_00[0x16];
-} D_8008162C_t;
-void func_80042ABC();
-void func_8007C8EC();
-extern s32 D_800477E0;
-extern D_8008162C_t D_8008162C[];
-extern D_8008162C_t D_800816B0[];
-void func_8007A108(void);
-void func_8001D2C4();
-void func_80020DA0();
-void func_80045894();
-void func_8002DD4C();
-void func_80017CE8();
-void func_80045990();
-void func_800175E4();
-void func_80036780();
-void func_80020D80();
-extern s32 D_800813BC;
-extern s32 D_80025050;
-extern s32 D_800246B8;
-extern char *D_800813C0[];
-extern u16 D_8007277E;
-extern u8 D_800813F0[];
+    u8 u;
+} CardWritingIconDesc;
+extern CardWritingIconDesc g_cardWritingIcon;
+extern s16 g_cardWritingFrame;
+extern s16 g_cardWritingTimer;
+extern u8 g_cardListNoNewFile;
+s32 Card_UnpackBlocks(s32 src, SaveBlockUnpackView *node);
+extern PlayData g_playDataCopy;
+extern u8 g_optionsChanged;
+void Card_MakeSaveTitle(s32 dst, s32 fileNo, s32 day);
+void Card_MakeSummary(CardSummary *summary, TitleScreen *screen);
+s32 Card_PackBlocks(u8 *dst, SaveBlockPackView *node);
+extern TimFileHeader g_saveIconTim;
+void Card_DrawPlayTimes(void);
+void Card_DrawPlayTimeLabels(void);
+void Card_DrawNewFileRow(s16 row);
+void Card_DrawBrokenRow(s32 row);
+void Card_SetDateColor(s16 row);
+void Card_DrawDate(s16 x, s16 y, s16 day);
+void Card_DrawIcon(void);
+void Card_DrawCursor(void);
+void Card_DrawScrollArrows(void);
+void Card_DrawYesNo(s16 message);
+void Sprite_DrawEntry();
+void Card_DrawFileList();
+extern s32 g_cageSprites;
+extern SpriteDesc g_cardFrameSprites[];
+extern SpriteDesc g_cardListFrameSprites[];
+void Debug_LauncherMapPicker(void);
+void Snd_StopAllTracks();
+void Field_StartDemo();
+void Debug_DrawKagoList();
+void Event_StartDay();
+void Map_LoadNow();
+void Debug_StartKagoList();
+void Sumo_LoadData();
+void Insect_ResetRecords();
+void Pad_StartVibSequence();
+extern s32 g_debugLauncherRow;
+extern s32 g_demoNet;
+extern s32 g_paused;
+extern char *g_debugLauncherNames[];
+extern u16 g_pad2Pressed;
+extern u8 g_debugLauncherVibration[];
 
-INCLUDE_RODATA("asm/ovl/title/nonmatchings/title", D_80079A0C);
+/* No caller: a developer launcher left in the overlay. */
+INCLUDE_RODATA("asm/ovl/title/nonmatchings/title", g_debugLauncherNames_11);
+INCLUDE_RODATA("asm/ovl/title/nonmatchings/title", g_debugLauncherNames_10);
+INCLUDE_RODATA("asm/ovl/title/nonmatchings/title", g_debugLauncherNames_9);
+INCLUDE_RODATA("asm/ovl/title/nonmatchings/title", g_debugLauncherNames_8);
+INCLUDE_RODATA("asm/ovl/title/nonmatchings/title", g_debugLauncherNames_7);
+INCLUDE_RODATA("asm/ovl/title/nonmatchings/title", g_debugLauncherNames_6);
+INCLUDE_RODATA("asm/ovl/title/nonmatchings/title", g_debugLauncherNames_5);
+INCLUDE_RODATA("asm/ovl/title/nonmatchings/title", g_debugLauncherNames_4);
+INCLUDE_RODATA("asm/ovl/title/nonmatchings/title", g_debugLauncherNames_3);
+INCLUDE_RODATA("asm/ovl/title/nonmatchings/title", g_debugLauncherNames_2);
+INCLUDE_RODATA("asm/ovl/title/nonmatchings/title", g_debugLauncherNames_1);
+INCLUDE_RODATA("asm/ovl/title/nonmatchings/title", g_debugLauncherNames_0);
 
-void func_80079EBC(void) {
-    u16 temp_s1;
+void Debug_UnusedLauncher(void) {
+    u16 pressed;
 
-    func_8001D2C4();
-    temp_s1 = D_80072760[3];
-    if (D_80072760[5] & 8) {
-        D_800813BC++;
+    Snd_StopAllTracks();
+    pressed = g_pads[3];
+    if (g_pads[5] & 8) {
+        g_debugLauncherRow++;
     }
-    if (D_80072760[5] & 4) {
-        D_800813BC--;
+    if (g_pads[5] & 4) {
+        g_debugLauncherRow--;
     }
-    if (D_800813BC < -1) {
-        D_800813BC = -1;
+    if (g_debugLauncherRow < -1) {
+        g_debugLauncherRow = -1;
     }
-    if (D_800813BC >= 12) {
-        D_800813BC = 11;
+    if (g_debugLauncherRow >= 12) {
+        g_debugLauncherRow = 11;
     }
-    if (D_800813BC < 0) {
-        func_80022C38(0xE, 0xE, "DEMO GAME");
-        if (temp_s1 & 0x800) {
-            func_80020DA0();
+    if (g_debugLauncherRow < 0) {
+        Debug_PrintCell(0xE, 0xE, "DEMO GAME");
+        if (pressed & 0x800) {
+            Field_StartDemo();
         }
-        if (temp_s1 & 0x10) {
-            D_80025050 ^= 1;
+        if (pressed & 0x10) {
+            g_demoNet ^= 1;
         }
-        if (D_80025050 != 0) {
-            func_80022C38(0xF, 0x11, "AMI ON");
+        if (g_demoNet != 0) {
+            Debug_PrintCell(0xF, 0x11, "AMI ON");
         } else {
-            func_80022C38(0xF, 0x11, "AMI OFF");
+            Debug_PrintCell(0xF, 0x11, "AMI OFF");
         }
         return;
     }
-    if (D_800813BC == 0) {
-        func_8007A108();
+    if (g_debugLauncherRow == 0) {
+        Debug_LauncherMapPicker();
     }
-    if (D_800813BC == 4) {
-        func_80045894();
+    if (g_debugLauncherRow == 4) {
+        Debug_DrawKagoList();
     }
-    if (temp_s1 & 0x800) {
-        func_80011A98(D_800813BC + 5);
-        D_800246B8 = 0;
-        if (D_800813BC == 0) {
-            func_8002DD4C();
-            func_8007A108();
-            func_80017CE8();
+    if (pressed & 0x800) {
+        Game_SetMode(g_debugLauncherRow + 5);
+        g_paused = 0;
+        if (g_debugLauncherRow == 0) {
+            Event_StartDay();
+            Debug_LauncherMapPicker();
+            Map_LoadNow();
         }
-        if (D_800813BC == 4) {
-            func_80045990();
+        if (g_debugLauncherRow == 4) {
+            Debug_StartKagoList();
         }
-        if (D_800813BC == 10) {
-            func_80013D34(3);
+        if (g_debugLauncherRow == 10) {
+            Title_SetScreen(3);
         }
-        if (D_800813BC == 2) {
-            func_800175E4();
-            func_80036780();
+        if (g_debugLauncherRow == 2) {
+            Sumo_LoadData();
+            Insect_ResetRecords();
         }
     }
-    func_80022C38(0x10, 0xE, "%s", D_800813C0[D_800813BC]);
-    temp_s1 = D_8007277E;
-    if (temp_s1 & 0x10) {
-        func_80020D80(D_800813F0);
+    Debug_PrintCell(0x10, 0xE, "%s", g_debugLauncherNames[g_debugLauncherRow]);
+    pressed = g_pad2Pressed;
+    if (pressed & 0x10) {
+        Pad_StartVibSequence(g_debugLauncherVibration);
     }
 }
 
-void func_8007A108(void) {
+void Debug_LauncherMapPicker(void) {
     u16 temp;
     u8 c;
     s16 *p;
 
-    temp = D_8007276A;
+    temp = g_pad1Repeat;
     if (temp & 0x8000) {
-        D_800813FC--;
+        g_debugMapPickerField--;
     }
     if (temp & 0x2000) {
-        D_800813FC++;
+        g_debugMapPickerField++;
     }
-    if (D_800813FC < 0) {
-        D_800813FC = 0;
+    if (g_debugMapPickerField < 0) {
+        g_debugMapPickerField = 0;
     }
-    if (D_800813FC >= 4) {
-        D_800813FC = 3;
+    if (g_debugMapPickerField >= 4) {
+        g_debugMapPickerField = 3;
     }
     if (temp & 0x1000) {
-        D_800246B0[D_800813FC]++;
-        if (D_800813FC == 0 && D_800246B0[0] >= 9) {
-            D_800246B0[0] = 8;
+        g_mapPicker[g_debugMapPickerField]++;
+        if (g_debugMapPickerField == 0 && g_mapPicker[0] >= 9) {
+            g_mapPicker[0] = 8;
         }
     }
     if (temp & 0x4000) {
-        D_800246B0[D_800813FC]--;
-        if (D_800246B0[D_800813FC] < 0) {
-            D_800246B0[D_800813FC] = 0;
+        g_mapPicker[g_debugMapPickerField]--;
+        if (g_mapPicker[g_debugMapPickerField] < 0) {
+            g_mapPicker[g_debugMapPickerField] = 0;
         }
     }
-    func_80022C38(11, 7, D_80079A98);
-    c = D_800246B0[0] + 'A';
-    func_8004B1EC(D_80026C00, D_80079AAC, c, D_800246B0[1], D_800246B0[2], D_800246B0[3]);
-    func_800192D4(D_800246B0[2]);
-    func_800221AC(0x80, 0x80, 0x80);
-    if (D_800813FC == 0) {
-        func_80022C38(14, 12, D_80079ABC, c);
-        func_80022C38(13, 10, D_80079AC0);
+    Debug_PrintCell(11, 7, g_mapPickerTitle);
+    c = g_mapPicker[0] + 'A';
+    sprintf(g_mapName, g_mapPickerNameFormat, c, g_mapPicker[1], g_mapPicker[2], g_mapPicker[3]);
+    Clock_SetForPhase(g_mapPicker[2]);
+    Debug_SetTextColor(0x80, 0x80, 0x80);
+    if (g_debugMapPickerField == 0) {
+        Debug_PrintCell(14, 12, g_mapPickerLetterFormat, c);
+        Debug_PrintCell(13, 10, g_mapPickerAreaLabel);
     }
-    if (D_800813FC == 1) {
-        func_80022C38(15, 12, D_80079ACC, D_800246B0[1]);
-        func_80022C38(14, 10, D_80079AD4);
+    if (g_debugMapPickerField == 1) {
+        Debug_PrintCell(15, 12, g_mapPickerTwoDigitFormat, g_mapPicker[1]);
+        Debug_PrintCell(14, 10, g_mapPickerMapLabel);
     }
-    if (D_800813FC == 2) {
-        func_80022C38(17, 12, D_80079AE0, D_800246B0[2]);
-        func_80022C38(16, 10, D_80079AE4);
+    if (g_debugMapPickerField == 2) {
+        Debug_PrintCell(17, 12, g_mapPickerDigitFormat, g_mapPicker[2]);
+        Debug_PrintCell(16, 10, g_mapPickerTimesLabel);
     }
-    if (D_800813FC == 3) {
-        func_80022C38(18, 12, D_80079ACC, D_800246B0[3]);
-        func_80022C38(13, 10, D_80079AEC);
+    if (g_debugMapPickerField == 3) {
+        Debug_PrintCell(18, 12, g_mapPickerTwoDigitFormat, g_mapPicker[3]);
+        Debug_PrintCell(13, 10, g_mapPickerEventLabel);
     }
-    func_800221AC(0x40, 0x40, 0x40);
-    func_80022C38(14, 12, D_80079ABC, c);
-    func_80022C38(15, 12, D_80079ACC, D_800246B0[1]);
-    func_80022C38(17, 12, D_80079AE0, D_800246B0[2]);
-    func_80022C38(18, 12, D_80079ACC, D_800246B0[3]);
-    func_80022C38(20, 12, D_80079AFC);
-    func_800221AC(0x80, 0x80, 0x80);
+    Debug_SetTextColor(0x40, 0x40, 0x40);
+    Debug_PrintCell(14, 12, g_mapPickerLetterFormat, c);
+    Debug_PrintCell(15, 12, g_mapPickerTwoDigitFormat, g_mapPicker[1]);
+    Debug_PrintCell(17, 12, g_mapPickerDigitFormat, g_mapPicker[2]);
+    Debug_PrintCell(18, 12, g_mapPickerTwoDigitFormat, g_mapPicker[3]);
+    Debug_PrintCell(20, 12, g_mapPickerTxtSuffix);
+    Debug_SetTextColor(0x80, 0x80, 0x80);
     if (temp & 2) {
-        D_80028FA0[0]++;
+        g_clock[0]++;
     }
     if (temp & 1) {
-        D_80028FA0[0]--;
+        g_clock[0]--;
     }
-    if (D_80028FA0[0] == 0) {
-        D_80028FA0[0] = 1;
+    if (g_clock[0] == 0) {
+        g_clock[0] = 1;
     }
-    if (D_80028FA0[0] >= 0x20) {
-        D_80028FA0[0] = 0x1F;
+    if (g_clock[0] >= 0x20) {
+        g_clock[0] = 0x1F;
     }
-    func_80022C38(16, 18, D_80079B04, D_80028FA0[0]);
+    Debug_PrintCell(16, 18, g_mapPickerDayFormat, g_clock[0]);
 }
 
-s32 func_8007A4B4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+s32 Card_GetDirentryRetry(s32 port, s32 pattern, s32 dir, s32 count, s32 start, s32 max) {
     s32 i;
     s32 temp;
 
     for (i = 0; i < 5; i++) {
-        while ((temp = func_80057CD4(arg0, arg1, arg2, arg3, arg4, arg5)) == -1) {
+        while ((temp = MemCardGetDirentry(port, pattern, dir, count, start, max)) == -1) {
         }
         if (temp == 0) {
             return 0;
@@ -671,12 +504,12 @@ s32 func_8007A4B4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     return temp;
 }
 
-s32 func_8007A570(s32 arg0) {
+s32 Card_FormatRetry(s32 port) {
     s32 i;
     s32 temp;
 
     for (i = 0; i < 1; i++) {
-        while ((temp = func_8005815C(arg0)) == -1) {
+        while ((temp = MemCardFormat(port)) == -1) {
         }
         if (temp == 0) {
             return 0;
@@ -685,13 +518,13 @@ s32 func_8007A570(s32 arg0) {
     return temp;
 }
 
-s32 func_8007A5D0(s32 arg0, s32 arg1, s32 arg2) {
+s32 Card_CreateFileRetry(s32 port, s32 name, s32 blocks) {
     s32 i;
     s32 temp;
 
     for (i = 0; i < 5; i++) {
         do {
-            temp = func_80058060(arg0, arg1, arg2);
+            temp = MemCardCreateFile(port, name, blocks);
         } while (temp == -1);
         if (temp == 0) {
             return 0;
@@ -700,38 +533,38 @@ s32 func_8007A5D0(s32 arg0, s32 arg1, s32 arg2) {
     return temp;
 }
 
-void func_8007A65C(func_8007B550_t *arg0) {
-    s32 sp10;
-    s32 sp14;
+void Card_NewGameUpdate(TitleScreen *screen) {
+    s32 cmd;
+    s32 result;
     s32 temp;
 
-    temp = func_80057F44(1, &sp10, &sp14);
+    temp = MemCardSync(1, &cmd, &result);
     if (temp != 0) {
-        switch (arg0->unk_03) {
+        switch (screen->step) {
         case 0:
-            func_8007B7B4((u8 *)arg0);
+            Card_Accept((u8 *)screen);
             break;
         case 1:
-            func_8007B3B0(arg0, 0);
+            Card_ScanDirectory(screen, 0);
             break;
         case 7:
-            if (func_8007B550(arg0) != 0) {
-                arg0->pad_06[0] = 1;
-                arg0->pad_04 = 0;
-                arg0->unk_03 = 0xFF;
+            if (Card_NextSummary(screen) != 0) {
+                screen->finished = 1;
+                screen->busy = 0;
+                screen->step = 0xFF;
             }
             break;
         case 8:
-            func_8007B5E4((func_8007B5E4_arg0_t *)arg0);
+            Card_ReadSummary((TitleScreen *)screen);
             break;
         default:
             if (temp != -1) {
-                switch (sp10) {
+                switch (cmd) {
                 case 2:
-                    func_8007B800(sp14, arg0, 1);
+                    Card_AcceptDone(result, screen, 1);
                     break;
                 case 3:
-                    func_8007B65C(arg0, sp14);
+                    Card_SummaryReadDone(screen, result);
                     break;
                 }
             }
@@ -740,90 +573,90 @@ void func_8007A65C(func_8007B550_t *arg0) {
     }
 }
 
-INCLUDE_RODATA("asm/ovl/title/nonmatchings/title", D_80079A98);
-INCLUDE_RODATA("asm/ovl/title/nonmatchings/title", D_80079AAC);
-INCLUDE_RODATA("asm/ovl/title/nonmatchings/title", D_80079ABC);
-INCLUDE_RODATA("asm/ovl/title/nonmatchings/title", D_80079AC0);
-INCLUDE_RODATA("asm/ovl/title/nonmatchings/title", D_80079ACC);
-INCLUDE_RODATA("asm/ovl/title/nonmatchings/title", D_80079AD4);
-INCLUDE_RODATA("asm/ovl/title/nonmatchings/title", D_80079AE0);
-INCLUDE_RODATA("asm/ovl/title/nonmatchings/title", D_80079AE4);
-INCLUDE_RODATA("asm/ovl/title/nonmatchings/title", D_80079AEC);
-INCLUDE_RODATA("asm/ovl/title/nonmatchings/title", D_80079AFC);
-INCLUDE_RODATA("asm/ovl/title/nonmatchings/title", D_80079B04);
-INCLUDE_RODATA("asm/ovl/title/nonmatchings/title", D_80079B0C);
+INCLUDE_RODATA("asm/ovl/title/nonmatchings/title", g_mapPickerTitle);
+INCLUDE_RODATA("asm/ovl/title/nonmatchings/title", g_mapPickerNameFormat);
+INCLUDE_RODATA("asm/ovl/title/nonmatchings/title", g_mapPickerLetterFormat);
+INCLUDE_RODATA("asm/ovl/title/nonmatchings/title", g_mapPickerAreaLabel);
+INCLUDE_RODATA("asm/ovl/title/nonmatchings/title", g_mapPickerTwoDigitFormat);
+INCLUDE_RODATA("asm/ovl/title/nonmatchings/title", g_mapPickerMapLabel);
+INCLUDE_RODATA("asm/ovl/title/nonmatchings/title", g_mapPickerDigitFormat);
+INCLUDE_RODATA("asm/ovl/title/nonmatchings/title", g_mapPickerTimesLabel);
+INCLUDE_RODATA("asm/ovl/title/nonmatchings/title", g_mapPickerEventLabel);
+INCLUDE_RODATA("asm/ovl/title/nonmatchings/title", g_mapPickerTxtSuffix);
+INCLUDE_RODATA("asm/ovl/title/nonmatchings/title", g_mapPickerDayFormat);
+INCLUDE_RODATA("asm/ovl/title/nonmatchings/title", g_cardFileNameFormat);
 
-void func_8007A780(func_8007A780_t *arg0) {
-    s32 sp18;
-    s32 sp1C;
+void Card_LoadUpdate(TitleScreen *screen) {
+    s32 cmd;
+    s32 result;
     s32 temp;
-    s32 temp_s2;
-    s32 temp_s0;
+    s32 buf;
+    s32 size;
 
-    temp = func_80057F44(1, &sp18, &sp1C);
+    temp = MemCardSync(1, &cmd, &result);
     if (temp == 0) {
         return;
     }
-    switch (arg0->unk_03) {
+    switch (screen->step) {
     case 0:
-        func_8007B7B4((u8 *)arg0);
+        Card_Accept((u8 *)screen);
         break;
     case 1:
-        func_8007B3B0(arg0, 3);
+        Card_ScanDirectory(screen, 3);
         break;
     case 7:
-        if (func_8007B550((func_8007B550_t *)arg0) != 0) {
-            arg0->unk_01 = 9;
-            arg0->unk_03 = 0xA;
-            arg0->unk_02 = 3;
+        if (Card_NextSummary((TitleScreen *)screen) != 0) {
+            screen->state = 9;
+            screen->step = 0xA;
+            screen->choice = 3;
         }
         break;
     case 8:
-        func_8007B5E4((func_8007B5E4_arg0_t *)arg0);
+        Card_ReadSummary((TitleScreen *)screen);
         break;
     case 10:
-        if (arg0->unk_02 == 1) {
-            arg0->unk_01 = 0xD;
-            func_8004B1EC(D_80081E78, D_80079B0C, D_80081400, arg0->unk_08);
-            arg0->unk_03 = 0xC;
-            arg0->unk_05 = 0;
+        if (screen->choice == 1) {
+            screen->state = 0xD;
+            sprintf(g_cardFileName, g_cardFileNameFormat, g_cardFilePrefix, screen->slot);
+            screen->step = 0xC;
+            screen->tries = 0;
         }
-        if (arg0->unk_02 == 2) {
-            arg0->unk_02 = 3;
+        if (screen->choice == 2) {
+            screen->choice = 3;
         }
         break;
     case 12:
-        if (func_8007B228() == 1) {
-            func_8007B210((Struct_8007B210 *)arg0, 2);
+        if (Card_IsRemoved() == 1) {
+            Card_Fail((TitleScreen *)screen, 2);
             break;
         }
-        if (arg0->unk_05 < 2) {
-            arg0->unk_05++;
+        if (screen->tries < 2) {
+            screen->tries++;
             break;
         }
-        arg0->unk_03 = 0xD;
-        arg0->unk_05 = 0;
+        screen->step = 0xD;
+        screen->tries = 0;
         break;
     case 13:
-        temp_s2 = D_800258E0;
-        temp_s0 = func_8007B9D0(&D_80081410);
-        temp_s0 = (temp_s0 + 0x7F) >> 7 << 7;
-        while (func_80057894(0, D_80081E78, temp_s2, 0x280, temp_s0) == 0) {
+        buf = g_modeBuffer;
+        size = Card_GetBlocksSize(&g_saveBlocks);
+        size = (size + 0x7F) >> 7 << 7;
+        while (MemCardReadFile(0, g_cardFileName, buf, 0x280, size) == 0) {
         }
-        arg0->unk_03 = 0xFE;
-        arg0->unk_05++;
+        screen->step = 0xFE;
+        screen->tries++;
         break;
     default:
         if (temp != -1) {
-            switch (sp18) {
+            switch (cmd) {
             case 2:
-                func_8007B800(sp1C, (func_8007B800_t *)arg0, 4);
+                Card_AcceptDone(result, (TitleScreen *)screen, 4);
                 break;
             case 3:
-                if (arg0->unk_03 == 0xFE) {
-                    func_8007A9D4(arg0, sp1C);
+                if (screen->step == 0xFE) {
+                    Card_LoadDataDone(screen, result);
                 } else {
-                    func_8007B65C((func_8007B65C_t *)arg0, sp1C);
+                    Card_SummaryReadDone((TitleScreen *)screen, result);
                 }
                 break;
             }
@@ -832,180 +665,180 @@ void func_8007A780(func_8007A780_t *arg0) {
     }
 }
 
-void func_8007A9D4(func_8007A9D4_t *arg0, s32 arg1) {
+void Card_LoadDataDone(TitleScreen *screen, s32 result) {
     s32 *p;
     s32 temp;
 
-    if (arg1 == 0) {
-        p = (s32 *)D_800258E0;
+    if (result == 0) {
+        p = (s32 *)g_modeBuffer;
         temp = p[0];
         p[0] = 0;
-        if (p[1] == func_8007B9D0(&D_80081410) && temp == func_8007B014((u8 *)p, p[1])) {
-            func_8007B8E8((s32)p, (func_8007B8E8_t *)&D_80081410);
-            if (D_8003D27D != 0) {
-                D_80025908.pad_0D[0] = D_80025920.pad_0D[0];
-                D_80025908.pad_0D[1] = D_80025920.pad_0D[1];
-                D_80025908.pad_0D[2] = D_80025920.pad_0D[2];
-                D_80025908.pad_0D[3] = D_80025920.pad_0D[3];
+        if (p[1] == Card_GetBlocksSize(&g_saveBlocks) && temp == Card_Checksum((u8 *)p, p[1])) {
+            Card_UnpackBlocks((s32)p, (SaveBlockUnpackView *)&g_saveBlocks);
+            if (g_optionsChanged != 0) {
+                g_playData.textOff = g_playDataCopy.textOff;
+                g_playData.mono = g_playDataCopy.mono;
+                g_playData.buttonConfig = g_playDataCopy.buttonConfig;
+                g_playData.vibrationOff = g_playDataCopy.vibrationOff;
             }
-            arg0->unk_06 = 1;
-            arg0->unk_01 = 0x12;
-            arg0->unk_04 = 0;
-            arg0->unk_03 = 0xFE;
+            screen->finished = 1;
+            screen->state = 0x12;
+            screen->busy = 0;
+            screen->step = 0xFE;
             return;
         }
     }
-    if (arg0->unk_05 >= 4) {
-        arg0->unk_04 = 0;
-        arg0->unk_01 = 0xF;
-        arg0->unk_03 = 0xFF;
+    if (screen->tries >= 4) {
+        screen->busy = 0;
+        screen->state = 0xF;
+        screen->step = 0xFF;
         return;
     }
-    arg0->unk_03 = 0xD;
+    screen->step = 0xD;
 }
 
-void func_8007AADC(Struct_8007AADC *arg0) {
-    s32 sp18;
-    s32 sp1C;
+void Card_SaveUpdate(TitleScreen *screen) {
+    s32 cmd;
+    s32 result;
     s32 ret;
     s32 i;
-    s32 temp_s2;
+    s32 buf;
     u8 temp;
     u16 bits;
 
-    if (arg0->unk_02 == 3) {
+    if (screen->choice == 3) {
         return;
     }
-    ret = func_80057F44(1, &sp18, &sp1C);
+    ret = MemCardSync(1, &cmd, &result);
     if (ret == 0) {
         return;
     }
-    switch (arg0->unk_03) {
+    switch (screen->step) {
     case 0:
-        func_8007B7B4((u8 *)arg0);
+        Card_Accept((u8 *)screen);
         break;
     case 1:
-        func_8007B3B0(arg0, 3);
+        Card_ScanDirectory(screen, 3);
         break;
     case 2:
-        if (arg0->unk_02 == 1) {
-            arg0->unk_01 = 0x16;
-            if (++arg0->unk_05 == 2) {
-                arg0->unk_03 = 3;
+        if (screen->choice == 1) {
+            screen->state = 0x16;
+            if (++screen->tries == 2) {
+                screen->step = 3;
             }
         }
         break;
     case 3:
-        if (func_8007B228() == 0) {
-            if ((sp1C = func_8007A570(0)) == 0) {
-                arg0->unk_01 = 0x18;
-                arg0->unk_03 = 10;
-                arg0->unk_02 = 3;
+        if (Card_IsRemoved() == 0) {
+            if ((result = Card_FormatRetry(0)) == 0) {
+                screen->state = 0x18;
+                screen->step = 10;
+                screen->choice = 3;
             } else {
-                arg0->unk_01 = 0x17;
-                arg0->unk_03 = 0xFF;
-                arg0->unk_04 = 0;
+                screen->state = 0x17;
+                screen->step = 0xFF;
+                screen->busy = 0;
             }
         } else {
-            arg0->unk_01 = 0x11;
-            arg0->unk_03 = 0xFF;
-            arg0->unk_04 = 0;
+            screen->state = 0x11;
+            screen->step = 0xFF;
+            screen->busy = 0;
         }
         break;
     case 7:
-        if (func_8007B550((func_8007B550_t *)arg0) != 0) {
-            arg0->unk_01 = 10;
-            arg0->unk_03 = 10;
-            arg0->unk_02 = 3;
+        if (Card_NextSummary((TitleScreen *)screen) != 0) {
+            screen->state = 10;
+            screen->step = 10;
+            screen->choice = 3;
         }
         break;
     case 8:
-        func_8007B5E4((func_8007B5E4_arg0_t *)arg0);
+        Card_ReadSummary((TitleScreen *)screen);
         break;
     case 10:
-        if (arg0->unk_02 == 1) {
-            arg0->unk_01 = 0xE;
-            if (arg0->unk_08 == 0) {
-                arg0->unk_03 = 0xB;
+        if (screen->choice == 1) {
+            screen->state = 0xE;
+            if (screen->slot == 0) {
+                screen->step = 0xB;
             } else {
-                func_8004B1EC(D_80081E78, D_80079B0C, D_80081400, arg0->unk_08);
-                arg0->unk_03 = 0xC;
+                sprintf(g_cardFileName, g_cardFileNameFormat, g_cardFilePrefix, screen->slot);
+                screen->step = 0xC;
             }
-            arg0->unk_05 = 0;
+            screen->tries = 0;
         }
-        if (arg0->unk_02 == 2) {
-            arg0->unk_02 = 3;
+        if (screen->choice == 2) {
+            screen->choice = 3;
         }
         break;
     case 11:
-        if (arg0->unk_05 < 2) {
-            arg0->unk_05++;
+        if (screen->tries < 2) {
+            screen->tries++;
             break;
         }
-        bits = arg0->unk_0A;
+        bits = screen->saveMask;
         for (i = 0; i < 15; i++) {
             if (!((bits >> i) & 1)) {
-                if (func_8007B228() == 0) {
-                    func_8004B1EC(D_80081E78, D_80079B0C, D_80081400, i + 1);
-                    sp1C = func_8007A5D0(0, (s32)D_80081E78, 1);
-                    if (sp1C == 0) {
-                        arg0->unk_03 = 0xC;
-                        arg0->unk_08 = i + 1;
-                        arg0->unk_07++;
+                if (Card_IsRemoved() == 0) {
+                    sprintf(g_cardFileName, g_cardFileNameFormat, g_cardFilePrefix, i + 1);
+                    result = Card_CreateFileRetry(0, (s32)g_cardFileName, 1);
+                    if (result == 0) {
+                        screen->step = 0xC;
+                        screen->slot = i + 1;
+                        screen->blocksUsed++;
                         return;
                     }
-                    func_8007B210((Struct_8007B210 *)arg0, 1);
+                    Card_Fail((TitleScreen *)screen, 1);
                     return;
                 }
-                func_8007B210((Struct_8007B210 *)arg0, 2);
+                Card_Fail((TitleScreen *)screen, 2);
                 return;
             }
         }
         break;
     case 12:
-        if (func_8007B228() == 1) {
-            func_8007B210((Struct_8007B210 *)arg0, 2);
+        if (Card_IsRemoved() == 1) {
+            Card_Fail((TitleScreen *)screen, 2);
             break;
         }
-        if (arg0->unk_05 < 2) {
-            arg0->unk_05++;
+        if (screen->tries < 2) {
+            screen->tries++;
             break;
         }
-        arg0->unk_03 = 0xD;
-        arg0->unk_05 = 0;
-        D_80081C18 = D_80025910;
+        screen->step = 0xD;
+        screen->tries = 0;
+        g_cardSavePlayFrames = g_playFrames;
         break;
     case 13:
-        temp_s2 = D_800258E0;
-        i = ((func_8007B100(temp_s2, arg0) + 0x7F) >> 7) << 7;
-        while (func_80057AB4(0, D_80081E78, temp_s2, 0, i) == 0) {
+        buf = g_modeBuffer;
+        i = ((Card_BuildSaveFile(buf, screen) + 0x7F) >> 7) << 7;
+        while (MemCardWriteFile(0, g_cardFileName, buf, 0, i) == 0) {
         }
-        arg0->unk_03 = 0xFF;
-        arg0->unk_05++;
+        screen->step = 0xFF;
+        screen->tries++;
         break;
     default:
         if (ret == -1) {
             break;
         }
-        switch (sp18) {
+        switch (cmd) {
         case 2:
-            func_8007B800(sp1C, (func_8007B800_t *)arg0, 4);
+            Card_AcceptDone(result, (TitleScreen *)screen, 4);
             break;
         case 3:
-            func_8007B65C((func_8007B65C_t *)arg0, sp1C);
+            Card_SummaryReadDone((TitleScreen *)screen, result);
             break;
         case 4:
-            if (sp1C == 0) {
-                arg0->unk_01 = 0x13;
-                arg0->unk_03 = 0xFF;
-                arg0->unk_04 = 0;
-                arg0->unk_06 = 1;
-            } else if (arg0->unk_05 >= 4) {
-                arg0->unk_01 = 0x10;
-                arg0->unk_04 = 0;
-                arg0->unk_03 = 0xFF;
+            if (result == 0) {
+                screen->state = 0x13;
+                screen->step = 0xFF;
+                screen->busy = 0;
+                screen->finished = 1;
+            } else if (screen->tries >= 4) {
+                screen->state = 0x10;
+                screen->busy = 0;
+                screen->step = 0xFF;
             } else {
-                arg0->unk_03 = 0xD;
+                screen->step = 0xD;
             }
             break;
         }
@@ -1013,55 +846,55 @@ void func_8007AADC(Struct_8007AADC *arg0) {
     }
 }
 
-void func_8007AEF4(s32 arg0, s32 arg1, s32 arg2) {
+void Card_MakeSaveTitle(s32 dst, s32 fileNo, s32 day) {
     s32 temp;
 
-    func_8004A6CC(arg0, D_8008141C[10]);
-    temp = arg1 / 10;
+    strcpy(dst, g_saveTitleParts[10]);
+    temp = fileNo / 10;
     if (temp != 0) {
-        func_8004A5AC(arg0, D_8008141C[temp]);
+        strcat(dst, g_saveTitleParts[temp]);
     }
-    temp = arg1 % 10;
-    func_8004A5AC(arg0, D_8008141C[temp]);
-    func_8004A5AC(arg0, D_8008141C[11]);
-    temp = arg2 / 10;
+    temp = fileNo % 10;
+    strcat(dst, g_saveTitleParts[temp]);
+    strcat(dst, g_saveTitleParts[11]);
+    temp = day / 10;
     if (temp != 0) {
-        func_8004A5AC(arg0, D_8008141C[temp]);
+        strcat(dst, g_saveTitleParts[temp]);
     }
-    temp = arg2 % 10;
-    func_8004A5AC(arg0, D_8008141C[temp]);
-    func_8004A5AC(arg0, D_8008141C[12]);
+    temp = day % 10;
+    strcat(dst, g_saveTitleParts[temp]);
+    strcat(dst, g_saveTitleParts[12]);
 }
 
-s32 func_8007B014(u8 *arg0, s32 arg1) {
+s32 Card_Checksum(u8 *buf, s32 size) {
     s32 i;
     s32 temp;
 
     temp = 0;
     i = 0;
-    while (i < arg1) {
+    while (i < size) {
         i++;
-        temp += *arg0++;
+        temp += *buf++;
     }
     return temp;
 }
 
-void func_8007B044(func_8007B044_arg0_t *arg0, func_8007B044_arg1_t *arg1) {
+void Card_MakeSummary(CardSummary *summary, TitleScreen *screen) {
     s32 temp;
 
-    arg0->unk_00 = 0;
-    arg0->unk_04 = D_80081C18;
-    arg0->unk_08 = D_80028FA0[0];
-    arg0->unk_09 = D_80025914;
-    arg0->unk_00 = func_8007B014((u8 *)arg0, 0xC);
-    temp = arg1->unk_08 - 1;
-    func_80014D8C(&D_80081E90[temp], arg0, 0xC);
-    arg1->unk_0A |= 1 << temp;
-    arg1->unk_0C &= ~(1 << temp);
+    summary->checksum = 0;
+    summary->playFrames = g_cardSavePlayFrames;
+    summary->day = g_clock[0];
+    summary->clearedSave = g_clearedSaveFound;
+    summary->checksum = Card_Checksum((u8 *)summary, 0xC);
+    temp = screen->slot - 1;
+    Mem_Copy(&g_cardSummaries[temp], summary, 0xC);
+    screen->saveMask |= 1 << temp;
+    screen->badMask &= ~(1 << temp);
 }
 
-s32 func_8007B100(u8 *arg0, func_8007B044_arg1_t *arg1) {
-    D_80028C50_t *temp5;
+s32 Card_BuildSaveFile(u8 *buf, TitleScreen *screen) {
+    TimFileHeader *temp5;
     u8 *temp;
     u8 *temp2;
     u8 *temp3;
@@ -1069,710 +902,720 @@ s32 func_8007B100(u8 *arg0, func_8007B044_arg1_t *arg1) {
     s32 temp4;
     u8 *temp6;
 
-    temp = arg0;
-    temp5 = &D_80028C50;
+    temp = buf;
+    temp5 = &g_saveIconTim;
+    /* TIM: the CLUT data at +0x14, the pixel data 0xC bytes after the CLUT block */
     temp6 = (u8 *)temp5 + 0x14;
-    temp3 = temp6 - 0x14 + temp5->unk_08;
+    temp3 = temp6 - 0x14 + temp5->clutBlockSize;
     temp3 += 0x14;
-    temp2 = arg0;
+    temp2 = buf;
     for (i = 0x7F; i >= 0; i--) {
         *temp2++ = 0;
     }
-    *(u16 *)arg0 = 0x4353;
-    arg0[2] = 0x13;
-    arg0[3] = 1;
-    func_8007AEF4((s32)(arg0 + 4), arg1->unk_08, D_80028FA0[0]);
-    func_80014D8C(arg0 + 0x60, temp6, 0x20);
-    arg0 += 0x80;
-    func_80014D8C(arg0, temp3, 0x180);
-    arg0 += 0x180;
-    func_8007B044((func_8007B044_arg0_t *)arg0, arg1);
-    arg0 += 0x80;
-    temp4 = func_8007B95C(arg0, (func_8007B95C_t *)&D_80081410);
-    *(s32 *)arg0 = 0;
-    *(s32 *)(arg0 + 4) = temp4;
-    *(s32 *)arg0 = func_8007B014(arg0, temp4);
-    arg0 += temp4;
-    return arg0 - temp;
+    /* "SC", 3 icon frames (0x13), 1 block */
+    *(u16 *)buf = 0x4353;
+    buf[2] = 0x13;
+    buf[3] = 1;
+    Card_MakeSaveTitle((s32)(buf + 4), screen->slot, g_clock[0]);
+    Mem_Copy(buf + 0x60, temp6, 0x20);
+    buf += 0x80;
+    Mem_Copy(buf, temp3, 0x180);
+    buf += 0x180;
+    Card_MakeSummary((CardSummary *)buf, screen);
+    buf += 0x80;
+    temp4 = Card_PackBlocks(buf, (SaveBlockPackView *)&g_saveBlocks);
+    *(s32 *)buf = 0;
+    *(s32 *)(buf + 4) = temp4;
+    *(s32 *)buf = Card_Checksum(buf, temp4);
+    buf += temp4;
+    return buf - temp;
 }
 
-void func_8007B210(Struct_8007B210 *arg0, s32 arg1) {
-    arg0->unk_01 = arg1 + 0xF;
-    arg0->unk_04 = 0;
-    arg0->unk_03 = 0xFF;
+void Card_Fail(TitleScreen *screen, s32 kind) {
+    screen->state = kind + 0xF;
+    screen->busy = 0;
+    screen->step = 0xFF;
 }
 
-s32 func_8007B228(void) {
-    s32 sp10;
-    s32 sp14;
+s32 Card_IsRemoved(void) {
+    s32 cmd;
+    s32 result;
     s32 temp;
 
     temp = 0;
-    while (func_80056B68(0) == 0);
+    while (MemCardExist(0) == 0);
     while (temp != 1) {
-        temp = func_80057F44(1, &sp10, &sp14);
+        temp = MemCardSync(1, &cmd, &result);
     }
-    return sp14 != 0;
+    return result != 0;
 }
 
-s32 func_8007B280(s32 arg0) {
+s32 Card_GetFileNumberMask(s32 entryMask) {
     s32 temp = 0;
     s32 i;
 
     for (i = 0; i < 15; i++) {
-        if ((arg0 >> i) & 1) {
-            temp |= 1 << (func_8004BAEC(&D_80081C20[i][func_8004A71C(D_80081400)]) - 1);
+        if ((entryMask >> i) & 1) {
+            temp |= 1 << (atol(&g_cardDir[i][strlen(g_cardFilePrefix)]) - 1);
         }
     }
     return temp;
 }
 
-void func_8007B328(void) {
-    D_80025908.unk_00 = 0;
-    D_80025908.unk_08 = 0;
-    D_80025908.unk_0C = 0;
-    D_80025908.unk_11 = 0;
+void Title_OvlClearPlayData(void) {
+    g_playData.saveChecksum = 0;
+    g_playData.playFrames = 0;
+    g_playData.clearedSaveFound = 0;
+    g_playData.musicFlags = 0;
 }
 
-void func_8007B344(void) {
-    s32 temp = D_80025AF0[0];
+void Card_Update(void) {
+    s32 temp = g_titleScreen.screen;
 
     if (temp == 0) {
-        func_8007A65C(D_80025AF0);
+        Card_NewGameUpdate((TitleScreen *)&g_titleScreen);
     } else if (temp == 1) {
-        func_8007A780(D_80025AF0);
+        Card_LoadUpdate((TitleScreen *)&g_titleScreen);
     } else if (temp == 2) {
-        func_8007A780(D_80025AF0);
+        Card_LoadUpdate((TitleScreen *)&g_titleScreen);
     } else if (temp == 3) {
-        func_8007AADC(D_80025AF0);
+        Card_SaveUpdate((TitleScreen *)&g_titleScreen);
     }
 }
 
-void func_8007B3B0(func_8007B550_t *arg0, s32 arg1) {
-    s32 sp18;
-    s32 temp_s6;
+void Card_ScanDirectory(TitleScreen *screen, s32 msgBase) {
+    s32 count;
+    s32 ret;
     s32 i;
-    s32 var_s3;
-    s32 var_s5;
-    s32 temp_v0;
+    s32 blocksUsed;
+    s32 entryMask;
+    s32 fileMask;
 
-    var_s5 = 0;
-    sp18 = 0;
-    temp_s6 = func_8007A4B4(0, (s32)D_80079BC8, (s32)D_80081C20, (s32)&sp18, 0, 0xF);
+    entryMask = 0;
+    count = 0;
+    ret = Card_GetDirentryRetry(0, (s32)g_cardDirPattern, (s32)g_cardDir, (s32)&count, 0, 0xF);
     i = 0;
-    var_s3 = 0;
-    for (; i < sp18; i++) {
-        u8 *temp_p = D_80081C20[i];
-        s32 temp_s0 = ((s32 *)temp_p)[6];
-        temp_s0 /= 8192;
-        if (func_8004A7DC(temp_p, D_80081400) != 0) {
-            var_s5 |= 1 << i;
+    blocksUsed = 0;
+    for (; i < count; i++) {
+        u8 *entry = g_cardDir[i];
+        s32 blocks = ((s32 *)entry)[6];
+        /* a memory card block is 8192 bytes */
+        blocks /= 8192;
+        if (strstr(entry, g_cardFilePrefix) != 0) {
+            entryMask |= 1 << i;
         }
-        var_s3 += temp_s0;
+        blocksUsed += blocks;
     }
-    arg0->pad_06[1] = var_s3;
-    temp_v0 = func_8007B280(var_s5);
-    arg0->unk_0A = temp_v0;
-    if (temp_s6 == 0) {
-        if (var_s3 < 15 || (u16)temp_v0 != 0) {
-            arg0->unk_08 = 0;
-            arg0->unk_03 = 7;
+    screen->blocksUsed = blocksUsed;
+    fileMask = Card_GetFileNumberMask(entryMask);
+    screen->saveMask = fileMask;
+    if (ret == 0) {
+        if (blocksUsed < 15 || (u16)fileMask != 0) {
+            screen->slot = 0;
+            screen->step = 7;
         } else {
-            arg0->unk_01 = arg1 + 3;
-            arg0->pad_04 = 0;
-            arg0->unk_03 = 0xFF;
+            screen->state = msgBase + 3;
+            screen->busy = 0;
+            screen->step = 0xFF;
         }
     } else {
-        if (temp_s6 == 1) {
-            arg0->unk_01 = arg1 + 1;
+        if (ret == 1) {
+            screen->state = msgBase + 1;
         }
-        if (temp_s6 == 2) {
-            arg0->unk_01 = arg1 + 2;
+        if (ret == 2) {
+            screen->state = msgBase + 2;
         }
-        arg0->pad_04 = 0;
-        arg0->unk_03 = 0xFF;
+        screen->busy = 0;
+        screen->step = 0xFF;
     }
-    if ((u32)(arg0->unk_00 - 1) < 2 && arg0->unk_0A == 0) {
-        arg0->unk_01 = arg1 + 4;
-        arg0->pad_04 = 0;
-        arg0->unk_03 = 0xFF;
+    if ((u32)(screen->screen - 1) < 2 && screen->saveMask == 0) {
+        screen->state = msgBase + 4;
+        screen->busy = 0;
+        screen->step = 0xFF;
     }
 }
 
-s32 func_8007B550(func_8007B550_t *arg0) {
+s32 Card_NextSummary(TitleScreen *screen) {
     s32 temp;
     s32 temp2;
 
-    temp2 = arg0->unk_0A;
-    for (temp = arg0->unk_08; temp < 0xF; temp++) {
+    temp2 = screen->saveMask;
+    for (temp = screen->slot; temp < 0xF; temp++) {
         if ((temp2 >> temp) & 1) {
-            func_8004B1EC(D_80081E78, D_80079B0C, D_80081400, temp + 1);
-            arg0->unk_03 = 8;
-            arg0->unk_05 = 0;
-            arg0->unk_08 = temp;
+            sprintf(g_cardFileName, g_cardFileNameFormat, g_cardFilePrefix, temp + 1);
+            screen->step = 8;
+            screen->tries = 0;
+            screen->slot = temp;
             return 0;
         }
     }
     return 1;
 }
 
-void func_8007B5E4(func_8007B5E4_arg0_t *arg0) {
-    s32 temp = D_800258E0;
+void Card_ReadSummary(TitleScreen *screen) {
+    s32 temp = g_modeBuffer;
     s32 temp2 = 0x80;
 
-    while (func_80057894(0, D_80081E78, temp, 0x200, temp2) == 0) {
+    while (MemCardReadFile(0, g_cardFileName, temp, 0x200, temp2) == 0) {
     }
-    arg0->unk_03 = 0xFF;
-    arg0->unk_05++;
+    screen->step = 0xFF;
+    screen->tries++;
 }
 
-void func_8007B65C(func_8007B65C_t *arg0, s32 arg1) {
-    func_8007B044_arg0_t *p;
+void Card_SummaryReadDone(TitleScreen *screen, s32 result) {
+    CardSummary *p;
     s32 temp;
     s32 n;
 
     n = 3;
-    if (arg0->unk_00 == 0) {
+    if (screen->screen == 0) {
         n = 0;
     }
-    if (arg1 == 0) {
-        p = (func_8007B044_arg0_t *)D_800258E0;
-        temp = p->unk_00;
-        p->unk_00 = 0;
-        if (temp == func_8007B014((u8 *)p, 0xC)) {
-            if (arg0->unk_00 == 0) {
-                if (p->unk_08 >= 0x1F) {
-                    D_80025914 = 1;
+    if (result == 0) {
+        p = (CardSummary *)g_modeBuffer;
+        temp = p->checksum;
+        p->checksum = 0;
+        if (temp == Card_Checksum((u8 *)p, 0xC)) {
+            if (screen->screen == 0) {
+                if (p->day >= 0x1F) {
+                    g_clearedSaveFound = 1;
                 }
             } else {
-                func_80014D8C(&D_80081E90[arg0->unk_08], p, 0xC);
+                Mem_Copy(&g_cardSummaries[screen->slot], p, 0xC);
             }
-            arg0->unk_03 = 7;
-            arg0->unk_08++;
+            screen->step = 7;
+            screen->slot++;
             return;
         }
     }
-    if (arg0->unk_05 >= 4) {
-        if (arg1 == 1 || arg1 == 3) {
-            arg0->unk_03 = 0xFF;
-            arg0->unk_04 = 0;
-            arg0->unk_01 = n + 1;
+    if (screen->tries >= 4) {
+        if (result == 1 || result == 3) {
+            screen->step = 0xFF;
+            screen->busy = 0;
+            screen->state = n + 1;
             return;
         }
-        arg0->unk_03 = 7;
-        arg0->unk_0C |= 1 << arg0->unk_08;
-        arg0->unk_08++;
+        screen->step = 7;
+        screen->badMask |= 1 << screen->slot;
+        screen->slot++;
         return;
     }
-    arg0->unk_03 = 8;
+    screen->step = 8;
 }
 
-void func_8007B7B4(u8 *arg0) {
-    while (func_80056EEC(0) == 0) {
+void Card_Accept(u8 *screen) {
+    while (MemCardAccept(0) == 0) {
     }
-    arg0[4] = 1;
-    arg0[3] = 0xFF;
-    arg0[1] = 0;
-    arg0[5]++;
+    screen[4] = 1;
+    screen[3] = 0xFF;
+    screen[1] = 0;
+    screen[5]++;
 }
 
-void func_8007B800(s32 arg0, func_8007B800_t *arg1, s32 arg2) {
-    if (arg1->unk_00 == 1 && arg0 == 4) {
-        arg1->unk_01 = 7;
-        arg1->unk_04 = 0;
-        arg1->unk_03 = 0xFF;
+void Card_AcceptDone(s32 result, TitleScreen *screen, s32 msgBase) {
+    if (screen->screen == 1 && result == 4) {
+        screen->state = 7;
+        screen->busy = 0;
+        screen->step = 0xFF;
     }
-    if (arg1->unk_00 == 3 && arg0 == 4) {
-        if (arg1->unk_05 >= 4) {
-            arg1->unk_03 = 2;
-            arg1->unk_01 = 0x15;
-            arg1->unk_02 = 3;
-            arg1->unk_05 = 0;
-            arg1->unk_07 = 0;
-            arg1->unk_0A = 0;
+    if (screen->screen == 3 && result == 4) {
+        if (screen->tries >= 4) {
+            screen->step = 2;
+            screen->state = 0x15;
+            screen->choice = 3;
+            screen->tries = 0;
+            screen->blocksUsed = 0;
+            screen->saveMask = 0;
             return;
         }
-        arg1->unk_03 = 0;
+        screen->step = 0;
         return;
     }
-    if (arg0 == 0 || arg0 == 3 || arg0 == 4) {
-        arg1->unk_03 = 1;
+    if (result == 0 || result == 3 || result == 4) {
+        screen->step = 1;
         return;
     }
-    if (arg1->unk_05 >= 4) {
-        if (arg0 == 1) {
-            arg1->unk_01 = arg2;
+    if (screen->tries >= 4) {
+        if (result == 1) {
+            screen->state = msgBase;
         }
-        if (arg0 == 2) {
-            arg1->unk_01 = arg2 + 1;
+        if (result == 2) {
+            screen->state = msgBase + 1;
         }
-        arg1->unk_04 = 0;
-        arg1->unk_03 = 0xFF;
+        screen->busy = 0;
+        screen->step = 0xFF;
         return;
     }
-    arg1->unk_03 = 0;
+    screen->step = 0;
 }
 
-s32 func_8007B8E8(s32 arg0, func_8007B8E8_t *arg1) {
+s32 Card_UnpackBlocks(s32 src, SaveBlockUnpackView *node) {
     s32 temp;
 
     temp = 0;
-    while (arg1->unk_08 != NULL) {
-        func_80014D8C(arg1->unk_00, arg0, arg1->unk_04);
-        arg0 += arg1->unk_04;
-        temp += arg1->unk_04;
-        arg1 = arg1->unk_08;
+    while (node->next != NULL) {
+        Mem_Copy(node->data, src, node->size);
+        src += node->size;
+        temp += node->size;
+        node = node->next;
     }
     return temp;
 }
 
-s32 func_8007B95C(u8 *arg0, func_8007B95C_t *arg1) {
+s32 Card_PackBlocks(u8 *dst, SaveBlockPackView *node) {
     s32 temp = 0;
 
-    while (arg1->unk_08 != 0) {
-        func_80014D8C(arg0, arg1->unk_00, arg1->unk_04);
-        arg0 += arg1->unk_04;
-        temp += arg1->unk_04;
-        arg1 = arg1->unk_08;
+    while (node->next != 0) {
+        Mem_Copy(dst, node->data, node->size);
+        dst += node->size;
+        temp += node->size;
+        node = node->next;
     }
     return temp;
 }
 
-s32 func_8007B9D0(func_8007B9D0_t *arg0) {
+/* The chain ends with an empty node whose next is 0. */
+s32 Card_GetBlocksSize(SaveBlock *node) {
     s32 temp;
 
     temp = 0;
-    while (arg0->unk_08 != 0) {
-        temp += arg0->unk_04;
-        arg0 = arg0->unk_08;
+    while (node->next != 0) {
+        temp += node->size;
+        node = node->next;
     }
     return temp;
 }
 
-void func_8007BA04(void) {
+void Card_ResetView(void) {
     s16 i;
-    u8 *temp;
-    u8 *temp2;
 
-    if (D_80025AF0[0] == 3) {
-        D_8008206C = D_8003D27E;
-        D_80082066 = D_8008206A = D_8003D280;
+    if (g_titleScreen.screen == 3) {
+        g_cardListTop = g_cardLastListTop;
+        g_cardListCursor = g_cardListRow = g_cardLastListRow;
     } else {
-        D_8008206C = 0;
-        D_8008206A = 0;
-        D_80082066 = 0;
+        g_cardListTop = 0;
+        g_cardListRow = 0;
+        g_cardListCursor = 0;
     }
-    D_8008206E = 0;
-    D_80082068 = 0;
+    g_cardArrowPulse = 0;
+    g_cardYesNoCursor = 0;
     for (i = 0; i < 15; i++) {
-        temp = &D_80081FA8[i];
-        temp2 = &D_80082008[i];
-        temp[0] = 0;
-        temp[0xF] = 0;
-        temp[0x1E] = 0;
-        temp[0x2D] = 0;
-        temp[0x3D] = 0;
-        temp[0x4D] = 0;
-        temp2[0] = 0;
-        temp2[0xF] = 0;
-        temp2[0x1E] = 0;
-        temp2[0x2D] = 0;
-        temp2[0x3D] = 0;
-        temp2[0x4D] = 0;
+        g_cardList.day[i] = 0;
+        g_cardList.hours[i] = 0;
+        g_cardList.minutes[i] = 0;
+        g_cardList.frames[i] = 0;
+        g_cardList.fileNo[i] = 0;
+        g_cardList.broken[i] = 0;
+        g_cardListScratch.day[i] = 0;
+        g_cardListScratch.hours[i] = 0;
+        g_cardListScratch.minutes[i] = 0;
+        g_cardListScratch.frames[i] = 0;
+        g_cardListScratch.fileNo[i] = 0;
+        g_cardListScratch.broken[i] = 0;
     }
-    D_80081FA8[0x3C] = 0;
-    D_80081FA8[0x4C] = 0;
-    D_80082008[0x3C] = 0;
-    D_80082008[0x4C] = 0;
-    D_80081F58.unk_04 = 0;
-    D_80081F58.unk_00 = 0;
-    D_80081F58.unk_05 = 0;
-    D_80081F58.unk_06 = 0;
-    D_80082075 = 0;
-    D_80082076 = 0;
-    D_80082077 = 0;
-    D_80082078 = 0;
-    D_80082079 = 0;
-    D_8008207A = 0;
-    D_80082070 = 0;
-    D_80082072 = 0;
-    D_80082074 = D_80025AF1;
+    g_cardList.noNewFile = 0;
+    g_cardList.count = 0;
+    g_cardListScratch.noNewFile = 0;
+    g_cardListScratch.count = 0;
+    g_cardExit.action = 0;
+    g_cardExit.timer = 0;
+    g_cardExit.unused05 = 0;
+    g_cardExit.unused06 = 0;
+    g_cardExitStarted = 0;
+    g_cardFormatAsked = 0;
+    g_cardUnusedFlag77 = 0;
+    g_cardUnusedFlag78 = 0;
+    g_cardUnusedFlag79 = 0;
+    g_cardFormatThenSave = 0;
+    g_cardSaveStarted = 0;
+    g_cardEmptyListReset = 0;
+    g_cardShownState = g_titleScreenState;
 }
 
-void func_8007BB60(s16 arg0, s16 arg1, s16 arg2) {
+void Card_DrawDate(s16 x, s16 y, s16 day) {
     s16 temp;
     s16 temp3;
     s16 temp4;
     s16 temp2;
 
-    temp = arg2 / 10;
-    temp3 = arg2 - temp * 10;
-    ((void (*)())func_8002BA2C)(0x3C, arg0, arg1);
-    ((void (*)())func_8002BA2C)(0x1B8, (s16)(arg0 + 0xC), arg1);
-    temp2 = arg0 + 0x1A;
+    temp = day / 10;
+    temp3 = day - temp * 10;
+    ((void (*)())Text_DrawGlyph)(0x3C, x, y);
+    ((void (*)())Text_DrawGlyph)(0x1B8, (s16)(x + 0xC), y);
+    temp2 = x + 0x1A;
     if (temp != 0) {
-        ((void (*)())func_8002BA2C)(temp + 0x34, temp2, arg1);
-        ((void (*)())func_8002BA2C)(temp3 + 0x34, (s16)(arg0 + 0x24), arg1);
-        temp4 = arg0 + 0x30;
+        ((void (*)())Text_DrawGlyph)(temp + 0x34, temp2, y);
+        ((void (*)())Text_DrawGlyph)(temp3 + 0x34, (s16)(x + 0x24), y);
+        temp4 = x + 0x30;
     } else {
-        ((void (*)())func_8002BA2C)(temp3 + 0x34, (s16)(arg0 + 0x24), arg1);
-        temp4 = arg0 + 0x30;
+        ((void (*)())Text_DrawGlyph)(temp3 + 0x34, (s16)(x + 0x24), y);
+        temp4 = x + 0x30;
     }
-    ((void (*)())func_8002BA2C)(0x157, temp4, arg1 - 1);
-    func_8002B95C();
+    ((void (*)())Text_DrawGlyph)(0x157, temp4, y - 1);
+    Text_AddFontTPage();
 }
 
-void func_8007BC80(void) {
-    if (D_80035E49 == 1 || D_80035E49 == 2) {
-        D_8003D278[3]++;
+void Card_CountQuizAnswer(void) {
+    if (g_dinnerQuizResult == 1 || g_dinnerQuizResult == 2) {
+        g_sumoLevel[3]++;
     }
 }
 
-void func_8007BCB8(s16 arg0) {
+void Card_DrawBookIcon(s16 listShown) {
     s32 temp;
 
     temp = 0;
-    if (arg0 == 0) {
+    if (listShown == 0) {
         temp = 0x1A;
     }
-    func_800368C8(D_8002593C + 0x7FF4, D_800815CC, 0, temp);
+    Sprite_Draw(g_ot + 0x7FF4, g_cardBookIcon, 0, temp);
 }
 
-void func_8007BCFC(s16 arg0) {
+void Card_DrawWritingIcon(s16 listShown) {
     s32 temp2;
     u8 *temp3;
 
-    if (D_80081F4A < 12) {
-        D_80081F4A++;
+    if (g_cardWritingTimer < 12) {
+        g_cardWritingTimer++;
     } else {
-        D_80081F4A = 0;
-        D_80081F48 = ((s16)(D_80081F48 + 1) + 2) % 2;
+        g_cardWritingTimer = 0;
+        g_cardWritingFrame = ((s16)(g_cardWritingFrame + 1) + 2) % 2;
     }
     temp2 = 0;
-    if (arg0 == 0) {
+    if (listShown == 0) {
         temp2 = 26;
     }
-    temp3 = D_8002593C + 0x7FF4;
-    D_800815E4.unk_06 = D_80081F48 * 64;
-    func_800368C8(temp3, &D_800815E4, 0, temp2);
+    temp3 = g_ot + 0x7FF4;
+    g_cardWritingIcon.u = g_cardWritingFrame * 64;
+    Sprite_Draw(temp3, &g_cardWritingIcon, 0, temp2);
 }
 
-void func_8007BDA8(s16 arg0) {
+void Card_DrawPageIcon(s16 listShown) {
     s32 temp;
     u8 *temp2;
-    D_800815FC_t *temp3;
+    CardPageIconDesc *temp3;
     s32 temp4;
     s32 temp6;
 
-    if (D_80081F4E < 8) {
-        D_80081F4E++;
+    if (g_cardPageTimer < 8) {
+        g_cardPageTimer++;
     } else {
-        D_80081F4E = 0;
-        D_80081F4C++;
-        D_80081F4C = (D_80081F4C + 4) % 4;
+        g_cardPageTimer = 0;
+        g_cardPageFrame++;
+        g_cardPageFrame = (g_cardPageFrame + 4) % 4;
     }
     temp = 0;
-    if (arg0 == 0) {
+    if (listShown == 0) {
         temp = 0x1A;
     }
-    temp2 = D_8002593C + 0x7FF4;
-    temp3 = &D_800815FC;
-    temp6 = D_80081F4C;
+    temp2 = g_ot + 0x7FF4;
+    temp3 = &g_cardPageIcon;
+    temp6 = g_cardPageFrame;
     if (temp6 == 3) {
-        temp3->unk_06 = 0x80;
+        temp3->u = 0x80;
         temp4 = 0x60;
     } else {
-        temp3->unk_06 = (temp6 << 6) + 0x10;
+        temp3->u = (temp6 << 6) + 0x10;
         temp4 = 0x68;
     }
-    temp3->unk_07 = temp4;
-    if (D_80081F4C == 3) {
-        temp3->unk_0C = 0x140;
+    temp3->v = temp4;
+    if (g_cardPageFrame == 3) {
+        temp3->tpageX = 0x140;
     } else {
-        temp3->unk_0C = 0x180;
+        temp3->tpageX = 0x180;
     }
-    func_800368C8(temp2, temp3, 0, temp);
+    Sprite_Draw(temp2, temp3, 0, temp);
 }
 
-void func_8007BE9C(s16 arg0) {
+void Card_DrawWarningIcon(s16 listShown) {
     s32 temp;
     u8 *buf;
-    D_80081614_t *ptr;
+    CardWarningIconDesc *ptr;
 
-    if (D_80081F52 < 0xC) {
-        D_80081F52++;
+    if (g_cardWarningTimer < 0xC) {
+        g_cardWarningTimer++;
     } else {
-        D_80081F52 = 0;
-        D_80081F50 = ((s16)(D_80081F50 + 1) + 2) % 2;
+        g_cardWarningTimer = 0;
+        g_cardWarningFrame = ((s16)(g_cardWarningFrame + 1) + 2) % 2;
     }
     temp = 0;
-    if (arg0 == 0) {
+    if (listShown == 0) {
         temp = 0x1A;
     }
-    buf = D_8002593C + 0x7FF4;
-    ptr = &D_80081614;
-    if (D_80081F50 == 0) {
-        ptr->unk_06 = 0x50;
-        ptr->unk_07 = 0x28;
+    buf = g_ot + 0x7FF4;
+    ptr = &g_cardWarningIcon;
+    if (g_cardWarningFrame == 0) {
+        ptr->u = 0x50;
+        ptr->v = 0x28;
     } else {
-        ptr->unk_06 = 0x28;
-        ptr->unk_07 = 0x68;
+        ptr->u = 0x28;
+        ptr->v = 0x68;
     }
-    func_800368C8(buf, ptr, 0, temp);
+    Sprite_Draw(buf, ptr, 0, temp);
 }
 
-void func_8007BF68(void) {
-    if (D_80082074 != 0xFF) {
-        switch (D_80081560[D_80082074].unk_01) {
+void Card_DrawIcon(void) {
+    if (g_cardShownState != 0xFF) {
+        switch (g_cardMessageViews[g_cardShownState].icon) {
         case 0:
-            func_8007BCB8(D_80081560[D_80082074].unk_00);
+            Card_DrawBookIcon(g_cardMessageViews[g_cardShownState].listShown);
             break;
         case 1:
-            func_8007BCFC(D_80081560[D_80082074].unk_00);
+            Card_DrawWritingIcon(g_cardMessageViews[g_cardShownState].listShown);
             break;
         case 2:
-            func_8007BDA8(D_80081560[D_80082074].unk_00);
+            Card_DrawPageIcon(g_cardMessageViews[g_cardShownState].listShown);
             break;
         case 3:
-            func_8007BE9C(D_80081560[D_80082074].unk_00);
+            Card_DrawWarningIcon(g_cardMessageViews[g_cardShownState].listShown);
             break;
         }
     } else {
-        func_8007BCB8(0);
+        Card_DrawBookIcon(0);
     }
 }
 
-INCLUDE_RODATA("asm/ovl/title/nonmatchings/title", D_80079B84);
-INCLUDE_RODATA("asm/ovl/title/nonmatchings/title", D_80079BC8);
+INCLUDE_RODATA("asm/ovl/title/nonmatchings/title", g_saveTitleParts_12);
+INCLUDE_RODATA("asm/ovl/title/nonmatchings/title", g_saveTitleParts_11);
+INCLUDE_RODATA("asm/ovl/title/nonmatchings/title", g_saveTitleParts_10);
+INCLUDE_RODATA("asm/ovl/title/nonmatchings/title", g_saveTitleParts_9);
+INCLUDE_RODATA("asm/ovl/title/nonmatchings/title", g_saveTitleParts_8);
+INCLUDE_RODATA("asm/ovl/title/nonmatchings/title", g_saveTitleParts_7);
+INCLUDE_RODATA("asm/ovl/title/nonmatchings/title", g_saveTitleParts_6);
+INCLUDE_RODATA("asm/ovl/title/nonmatchings/title", g_saveTitleParts_5);
+INCLUDE_RODATA("asm/ovl/title/nonmatchings/title", g_saveTitleParts_4);
+INCLUDE_RODATA("asm/ovl/title/nonmatchings/title", g_saveTitleParts_3);
+INCLUDE_RODATA("asm/ovl/title/nonmatchings/title", g_saveTitleParts_2);
+INCLUDE_RODATA("asm/ovl/title/nonmatchings/title", g_saveTitleParts_1);
+INCLUDE_RODATA("asm/ovl/title/nonmatchings/title", g_saveTitleParts_0);
+INCLUDE_RODATA("asm/ovl/title/nonmatchings/title", g_cardDirPattern);
 
-void func_8007C038(void) {
-    s16 sp10[3] = { 0xB7, 0xBD, 0xC4 };
+void Card_DrawCursor(void) {
+    s16 yesNoY[3] = { 0xB7, 0xBD, 0xC4 };
 
-    if (D_80082074 != 0xFF) {
-        switch (D_80081560[D_80082074].pad_02[0]) {
+    if (g_cardShownState != 0xFF) {
+        switch (g_cardMessageViews[g_cardShownState].cursorKind) {
         case 0:
             break;
         case 1:
-            func_80042C78(D_8002593C, D_8008148C[D_80082068].unk_00,
-                          sp10[D_800814C0[D_80082074].unk_01 - 2],
-                          D_8008148C[D_80082068].unk_04);
+            Menu_DrawCursorSlow(g_ot, g_cardYesNoCursorPos[g_cardYesNoCursor].x,
+                          yesNoY[g_cardMessages[g_cardShownState].layout - 2],
+                          g_cardYesNoCursorPos[g_cardYesNoCursor].pointRight);
             break;
         case 2:
-            func_80042C78(D_8002593C, D_80081498[D_80082066].unk_00,
-                          D_80081498[D_80082066].unk_02,
-                          D_80081498[D_80082066].unk_04);
+            Menu_DrawCursorSlow(g_ot, g_cardListCursorPos[g_cardListCursor].x,
+                          g_cardListCursorPos[g_cardListCursor].y,
+                          g_cardListCursorPos[g_cardListCursor].pointRight);
             break;
         }
     }
 }
 
-void func_8007C154(void) {
-    D_8008206E = (u8)D_8008206E;
-    if (D_8008206C != 0) {
-        func_80036DE0(&D_80081F68, 0, 1, 0);
-        D_80081F68.unk_18 = D_8008206E;
+void Card_DrawScrollArrows(void) {
+    g_cardArrowPulse = (u8)g_cardArrowPulse;
+    if (g_cardListTop != 0) {
+        Sprite_DrawPulse(&g_cardUpArrow, 0, 1, 0);
+        g_cardUpArrow.level = g_cardArrowPulse;
     }
-    if (D_80081FA8[0x4C] >= 2) {
-        if (D_80081FA8[0x4C] < 0xF && D_80081FA8[0x3C] == 0) {
-            if (D_8008206C != D_80081FA8[0x4C] - 1) {
-                func_80036DE0(&D_80081F88, 1, 1, 0);
-                D_80081F88.unk_18 = D_8008206E;
+    if (g_cardList.count >= 2) {
+        if (g_cardList.count < 0xF && g_cardList.noNewFile == 0) {
+            if (g_cardListTop != g_cardList.count - 1) {
+                Sprite_DrawPulse(&g_cardDownArrow, 1, 1, 0);
+                g_cardDownArrow.level = g_cardArrowPulse;
             }
-        } else if (D_8008206C != D_80081FF4 - 2) {
-            func_80036DE0(&D_80081F88, 1, 1, 0);
-            D_80081F88.unk_18 = D_8008206E;
+        } else if (g_cardListTop != g_cardListCount - 2) {
+            Sprite_DrawPulse(&g_cardDownArrow, 1, 1, 0);
+            g_cardDownArrow.level = g_cardArrowPulse;
         }
     }
-    D_8008206E += 8;
+    g_cardArrowPulse += 8;
 }
 
-void func_8007C27C(void) {
-    u8 *p;
+void Card_DrawPlayTimes(void) {
     s32 temp;
-    u8 temp_a;
-    u8 temp_b;
-    u8 temp_c;
-    u8 temp_d;
-    u8 temp_a2;
-    u8 temp_b2;
-    u8 temp_c2;
+    u8 hours;
+    u8 minutes;
+    u8 frames;
+    u8 broken;
+    u8 hours2;
+    u8 minutes2;
+    u8 frames2;
     u8 *q;
     s16 n;
     s16 i;
     u8 *base;
 
-    temp_a = ((func_8007C27C_t *)D_80081FA8)->unk_0F[D_8008206C];
-    temp_b = ((func_8007C27C_t *)D_80081FA8)->unk_1E[D_8008206C];
-    temp_d = ((func_8007C27C_t *)D_80081FA8)->unk_4D[D_8008206C];
-    temp_c = ((func_8007C27C_t *)D_80081FA8)->unk_2D[D_8008206C];
-    if (temp_d == 0) {
-        if (temp_a == 0) {
-            func_800402D8(0, 0x98, 0x47, 1, 1);
+    hours = g_cardList.hours[g_cardListTop];
+    minutes = g_cardList.minutes[g_cardListTop];
+    broken = g_cardList.broken[g_cardListTop];
+    frames = g_cardList.frames[g_cardListTop];
+    if (broken == 0) {
+        if (hours == 0) {
+            Text_DrawNumber(0, 0x98, 0x47, 1, 1);
         } else {
-            func_800402D8(temp_a, 0x91, 0x47, 2, 1);
+            Text_DrawNumber(hours, 0x91, 0x47, 2, 1);
         }
-        if (temp_b < 10) {
-            func_800402D8(temp_b, 0xA4, 0x47, 2, 1);
-            func_800402D8(0, 0xA4, 0x47, 1, 1);
+        if (minutes < 10) {
+            Text_DrawNumber(minutes, 0xA4, 0x47, 2, 1);
+            Text_DrawNumber(0, 0xA4, 0x47, 1, 1);
         } else {
-            func_800402D8(temp_b, 0xA4, 0x47, 2, 1);
+            Text_DrawNumber(minutes, 0xA4, 0x47, 2, 1);
         }
-        if (temp_c < 10) {
-            func_800402D8(temp_c, 0xB7, 0x47, 2, 1);
-            func_800402D8(0, 0xB7, 0x47, 1, 1);
+        if (frames < 10) {
+            Text_DrawNumber(frames, 0xB7, 0x47, 2, 1);
+            Text_DrawNumber(0, 0xB7, 0x47, 1, 1);
         } else {
-            func_800402D8(temp_c, 0xB7, 0x47, 2, 1);
+            Text_DrawNumber(frames, 0xB7, 0x47, 2, 1);
         }
     }
-    if (D_8008206C + 2 > D_80081FA8[0x4C]) {
+    if (g_cardListTop + 2 > g_cardList.count) {
         n = 2;
     } else {
-        temp = D_8008206C + 1;
-        p = &D_80081FA8[temp];
-        if (p[0x4D] == 0) {
-            temp_b2 = p[0x1E];
-            temp_a2 = p[0xF];
-            temp_c2 = p[0x2D];
-            if (temp_a2 == 0) {
-                func_800402D8(0, 0x98, 0x67, 1, 1);
+        temp = g_cardListTop + 1;
+        if (g_cardList.broken[temp] == 0) {
+            minutes2 = g_cardList.minutes[temp];
+            hours2 = g_cardList.hours[temp];
+            frames2 = g_cardList.frames[temp];
+            if (hours2 == 0) {
+                Text_DrawNumber(0, 0x98, 0x67, 1, 1);
             } else {
-                func_800402D8(temp_a2, 0x91, 0x67, 2, 1);
+                Text_DrawNumber(hours2, 0x91, 0x67, 2, 1);
             }
-            if (temp_b2 < 10) {
-                func_800402D8(temp_b2, 0xA4, 0x67, 2, 1);
-                func_800402D8(0, 0xA4, 0x67, 1, 1);
+            if (minutes2 < 10) {
+                Text_DrawNumber(minutes2, 0xA4, 0x67, 2, 1);
+                Text_DrawNumber(0, 0xA4, 0x67, 1, 1);
             } else {
-                func_800402D8(temp_b2, 0xA4, 0x67, 2, 1);
+                Text_DrawNumber(minutes2, 0xA4, 0x67, 2, 1);
             }
-            if (temp_c2 < 10) {
-                func_800402D8(temp_c2, 0xB7, 0x67, 2, 1);
-                func_800402D8(0, 0xB7, 0x67, 1, 1);
+            if (frames2 < 10) {
+                Text_DrawNumber(frames2, 0xB7, 0x67, 2, 1);
+                Text_DrawNumber(0, 0xB7, 0x67, 1, 1);
             } else {
-                func_800402D8(temp_c2, 0xB7, 0x67, 2, 1);
+                Text_DrawNumber(frames2, 0xB7, 0x67, 2, 1);
             }
             n = 4;
         } else {
             n = 2;
         }
     }
-    base = D_8002593C + 0x7FD8;
-    q = D_80081468;
+    base = g_ot + 0x7FD8;
+    q = g_cardPlayTimeColons;
     for (i = 0; i < n; i++) {
-        if (D_80081FA8[D_8008206C + i / 2 + 0x4D] == 0) {
-            func_800368C8(base, q, (s16)((i % 2) * 0x13), (s16)((i / 2) * 32));
+        if (g_cardList.broken[g_cardListTop + i / 2] == 0) {
+            Sprite_Draw(base, q, (s16)((i % 2) * 0x13), (s16)((i / 2) * 32));
         }
     }
 }
 
-void func_8007C5B4(void) {
+void Card_DrawPlayTimeLabels(void) {
     u8 *temp2;
     u8 *temp;
     s16 n;
     s16 i;
 
-    temp2 = D_80081450;
-    temp = D_8002593C + 0x7FEC;
-    n = (D_8008206C + 2 <= D_80081FA8[0x4C]) ? 2 : 1;
+    temp2 = g_cardPlayTimeLabel;
+    temp = g_ot + 0x7FEC;
+    n = (g_cardListTop + 2 <= g_cardList.count) ? 2 : 1;
     for (i = 0; i < n; i++) {
-        if (D_80081FA8[D_8008206C + i + 0x4D] == 0) {
-            func_800368C8(temp, temp2, 0, (s16)(i * 32));
+        if (g_cardList.broken[g_cardListTop + i] == 0) {
+            Sprite_Draw(temp, temp2, 0, (s16)(i * 32));
         }
     }
 }
 
-void func_8007C69C(s16 arg0) {
+void Card_DrawNewFileRow(s16 row) {
     s32 temp;
-    s16 var_s0;
-    s16 temp_v0;
-    u8 *temp_s2;
-    u8 *temp_s3;
+    s16 i;
+    s16 col;
+    u8 *ot;
+    u8 *colon;
 
-    func_8007CB54(arg0 + 0x1B);
-    func_8002B95C();
-    temp = ((arg0 << 5) + 0x47) & 0xFFFF;
-    func_800402D8(0, 0x91, temp, 2, 1);
-    func_800402D8(0, 0xA4, temp, 2, 1);
-    func_800402D8(0, 0xB7, temp, 2, 1);
-    func_800402D8(0, 0xA4, temp, 1, 1);
-    func_800402D8(0, 0xB7, temp, 1, 1);
-    func_800368C8(D_8002593C + 0x7FEC, D_80081450, 0, (s16)(arg0 * 32));
-    temp_s2 = D_8002593C + 0x7FD8;
-    temp_s3 = D_80081468;
-    for (var_s0 = arg0 * 2; var_s0 < arg0 * 2 + 2; var_s0++) {
-        temp_v0 = var_s0 % 2;
-        func_800368C8(temp_s2, temp_s3, (s16)(temp_v0 * 0x13), (s16)((var_s0 / 2) << 5));
+    Card_DrawMessage(row + 0x1B);
+    Text_AddFontTPage();
+    temp = ((row << 5) + 0x47) & 0xFFFF;
+    Text_DrawNumber(0, 0x91, temp, 2, 1);
+    Text_DrawNumber(0, 0xA4, temp, 2, 1);
+    Text_DrawNumber(0, 0xB7, temp, 2, 1);
+    Text_DrawNumber(0, 0xA4, temp, 1, 1);
+    Text_DrawNumber(0, 0xB7, temp, 1, 1);
+    Sprite_Draw(g_ot + 0x7FEC, g_cardPlayTimeLabel, 0, (s16)(row * 32));
+    ot = g_ot + 0x7FD8;
+    colon = g_cardPlayTimeColons;
+    for (i = row * 2; i < row * 2 + 2; i++) {
+        col = i % 2;
+        Sprite_Draw(ot, colon, (s16)(col * 0x13), (s16)((i / 2) << 5));
     }
 }
 
-void func_8007C838(s32 arg0) {
-    func_8002BCF8(0, 0x5C, 0x10, 0x10);
-    func_8007CB54(arg0 + 0x1D);
-    func_8002B95C();
+void Card_DrawBrokenRow(s32 row) {
+    Text_SetColor(0, 0x5C, 0x10, 0x10);
+    Card_DrawMessage(row + 0x1D);
+    Text_AddFontTPage();
 }
 
-void func_8007C884(s16 arg0) {
-    if (D_80081FA8[D_8008206C + arg0] != 0x1F) {
-        func_8002BCAC(0);
+void Card_SetDateColor(s16 row) {
+    if (g_cardList.day[g_cardListTop + row] != 0x1F) {
+        Text_SetLight(0);
     } else {
-        func_8002BCF8(0, 0x60, 0x10, 0x10);
+        Text_SetColor(0, 0x60, 0x10, 0x10);
     }
 }
 
-void func_8007C8EC(void) {
-    s32 temp_a2;
-    s32 temp_a0;
-    s16 temp_s0;
+void Card_DrawFileList(void) {
+    s32 tens;
+    s32 tens2;
+    s16 ones;
 
-    func_8002BCAC(0);
-    temp_a2 = (u8)(((Struct_80081FA8 *)D_80081FA8)->unk_3D[D_8008206C] / 10);
-    temp_s0 = ((Struct_80081FA8 *)D_80081FA8)->unk_3D[D_8008206C] - temp_a2 * 10;
-    if (D_80081FA8[0x4C] != 0) {
-        if (temp_a2 == 0) {
-            func_8002BA2C(temp_s0 + 0x34, 0x38, 0x38);
-            func_8002BA2C(0x5B0, 0x41, 0x38);
+    Text_SetLight(0);
+    tens = (u8)(g_cardList.fileNo[g_cardListTop] / 10);
+    ones = g_cardList.fileNo[g_cardListTop] - tens * 10;
+    if (g_cardList.count != 0) {
+        if (tens == 0) {
+            Text_DrawGlyph(ones + 0x34, 0x38, 0x38);
+            Text_DrawGlyph(0x5B0, 0x41, 0x38);
         } else {
-            func_8002BA2C(temp_a2 + 0x34, 0x30, 0x38);
-            func_8002BA2C(temp_s0 + 0x34, 0x39, 0x38);
-            func_8002BA2C(0x5B0, 0x42, 0x38);
+            Text_DrawGlyph(tens + 0x34, 0x30, 0x38);
+            Text_DrawGlyph(ones + 0x34, 0x39, 0x38);
+            Text_DrawGlyph(0x5B0, 0x42, 0x38);
         }
-        if (D_80081FA8[D_8008206C + 0x4D] == 1) {
-            func_8007C838(0);
+        if (g_cardList.broken[g_cardListTop] == 1) {
+            Card_DrawBrokenRow(0);
         } else {
-            func_8007C884(0);
-            func_8007BB60(0x4A, 0x38, D_80081FA8[D_8008206C]);
+            Card_SetDateColor(0);
+            Card_DrawDate(0x4A, 0x38, g_cardList.day[g_cardListTop]);
         }
-        func_8002BCAC(0);
-        if (D_8008206C + 2 <= D_80081FA8[0x4C]) {
-            temp_a0 = (u8)(((Struct_80081FA8 *)D_80081FA8)->unk_3D[D_8008206C + 1] / 10);
-            temp_s0 = ((Struct_80081FA8 *)D_80081FA8)->unk_3D[D_8008206C + 1] - temp_a0 * 10;
-            if (temp_a0 == 0) {
-                func_8002BA2C(temp_s0 + 0x34, 0x38, 0x58);
-                func_8002BA2C(0x5B0, 0x41, 0x58);
+        Text_SetLight(0);
+        if (g_cardListTop + 2 <= g_cardList.count) {
+            tens2 = (u8)(g_cardList.fileNo[g_cardListTop + 1] / 10);
+            ones = g_cardList.fileNo[g_cardListTop + 1] - tens2 * 10;
+            if (tens2 == 0) {
+                Text_DrawGlyph(ones + 0x34, 0x38, 0x58);
+                Text_DrawGlyph(0x5B0, 0x41, 0x58);
             } else {
-                func_8002BA2C(temp_a0 + 0x34, 0x30, 0x58);
-                func_8002BA2C(temp_s0 + 0x34, 0x39, 0x58);
-                func_8002BA2C(0x5B0, 0x42, 0x58);
+                Text_DrawGlyph(tens2 + 0x34, 0x30, 0x58);
+                Text_DrawGlyph(ones + 0x34, 0x39, 0x58);
+                Text_DrawGlyph(0x5B0, 0x42, 0x58);
             }
-            if (D_80081FA8[D_8008206C + 0x4E] == 1) {
-                func_8007C838(1);
+            if (g_cardList.broken[g_cardListTop + 1] == 1) {
+                Card_DrawBrokenRow(1);
             } else {
-                func_8007C884(1);
-                func_8007BB60(0x4A, 0x58, D_80081FA8[D_8008206C + 1]);
+                Card_SetDateColor(1);
+                Card_DrawDate(0x4A, 0x58, g_cardList.day[g_cardListTop + 1]);
             }
-            func_8002BCAC(0);
-        } else if (D_80081FA8[0x3C] == 0) {
-            func_8007C69C(1);
+            Text_SetLight(0);
+        } else if (g_cardList.noNewFile == 0) {
+            Card_DrawNewFileRow(1);
         }
-        func_8007C27C();
-        func_8007C5B4();
+        Card_DrawPlayTimes();
+        Card_DrawPlayTimeLabels();
     } else {
-        func_8007C69C(0);
+        Card_DrawNewFileRow(0);
     }
 }
 
-void func_8007CB54(s16 arg0) {
-    D_80079BD4_t sp10;
-    D_80079BDC_t sp18;
+void Card_DrawMessage(s16 message) {
+    CardSmallKanaGlyphs smallKana;
+    CardMessageRowY rowY;
     u16 *s0;
     s16 s1;
     s16 s2;
@@ -1782,17 +1625,17 @@ void func_8007CB54(s16 arg0) {
     s32 a0;
     s16 i;
     s16 j;
-    u16 sp28;
-    u16 sp30;
+    u16 y;
+    u16 lineCount;
 
-    sp10 = D_80079BD4;
-    sp18 = D_80079BDC;
-    if (arg0 == 0xFF) {
+    smallKana = g_cardSmallKana;
+    rowY = g_cardMessageRowY;
+    if (message == 0xFF) {
         return;
     }
-    s0 = D_8003D5F0;
+    s0 = g_cardMessageTexts;
     s5 = 0x22;
-    switch (D_800814C0[arg0].unk_01) {
+    switch (g_cardMessages[message].layout) {
     case 5:
     case 6:
         s5 = 0x4A;
@@ -1801,21 +1644,21 @@ void func_8007CB54(s16 arg0) {
     s6 = 0;
     s2 = 0;
     s1 = 0;
-    s4 = D_800814C0[arg0].pad_02[0];
-    sp28 = sp18.unk_00[D_800814C0[arg0].unk_01];
-    sp30 = D_800814C0[arg0].unk_00;
+    s4 = g_cardMessages[message].texts[0];
+    y = rowY.y[g_cardMessages[message].layout];
+    lineCount = g_cardMessages[message].lineCount;
     switch (s4) {
     case 0xD:
     case 0x1F:
-        func_8002BCF8(0, 8, 0x10, 0x60);
+        Text_SetColor(0, 8, 0x10, 0x60);
         break;
     default:
         if (s4 < 0x1D) {
-            func_8002BCAC(0);
+            Text_SetLight(0);
         }
         break;
     }
-    for (i = 0; i < sp30; i++) {
+    for (i = 0; i < lineCount; i++) {
         a0 = *s0++;
         if (s4 != 0) {
             while (s4 != s6) {
@@ -1828,7 +1671,8 @@ void func_8007CB54(s16 arg0) {
         }
         while (!(a0 & 0x8000)) {
             for (j = 0; j < 4; j++) {
-                if (sp10.unk_00[j] == a0) {
+                /* small kana sit 2 pixels left and 2 lower */
+                if (smallKana.codes[j] == a0) {
                     s1 = -2;
                     s2 = 2;
                 }
@@ -1840,7 +1684,7 @@ void func_8007CB54(s16 arg0) {
                 s1 = -4;
                 s2 = 4;
             }
-            ((void (*)())func_8002BA2C)(a0, s5 + s1, s2 + (s16)sp28);
+            ((void (*)())Text_DrawGlyph)(a0, s5 + s1, s2 + (s16)y);
             s5 += 0xC;
             a0 = *s0++;
             s1 = 0;
@@ -1848,40 +1692,40 @@ void func_8007CB54(s16 arg0) {
         }
         if (i == 0) {
             s5 = 0x22;
-            s0 = D_8003D5F0;
+            s0 = g_cardMessageTexts;
             s6 = 0;
             s2 = 0;
-            s4 = D_800814C0[arg0].pad_02[1];
-            sp28 = sp18.unk_00[D_800814C0[arg0].unk_01] + 0x10;
+            s4 = g_cardMessages[message].texts[1];
+            y = rowY.y[g_cardMessages[message].layout] + 0x10;
             s1 = 0;
             switch (s4) {
             case 0xD:
             case 0x1F:
-                func_8002BCF8(0, 8, 0x10, 0x60);
+                Text_SetColor(0, 8, 0x10, 0x60);
                 break;
             default:
                 if (s4 < 0x1D) {
-                    func_8002BCAC(0);
+                    Text_SetLight(0);
                 }
                 break;
             }
         }
         if (i == 1) {
             s5 = 0x22;
-            s0 = D_8003D5F0;
+            s0 = g_cardMessageTexts;
             s6 = 0;
             s2 = 0;
-            s4 = D_800814C0[arg0].pad_02[2];
-            sp28 = sp18.unk_00[D_800814C0[arg0].unk_01] + 0x20;
+            s4 = g_cardMessages[message].texts[2];
+            y = rowY.y[g_cardMessages[message].layout] + 0x20;
             s1 = 0;
             switch (s4) {
             case 0xD:
             case 0x1F:
-                func_8002BCF8(0, 8, 0x10, 0x60);
+                Text_SetColor(0, 8, 0x10, 0x60);
                 break;
             default:
                 if (s4 < 0x1D) {
-                    func_8002BCAC(0);
+                    Text_SetLight(0);
                 }
                 break;
             }
@@ -1889,423 +1733,424 @@ void func_8007CB54(s16 arg0) {
     }
 }
 
-INCLUDE_RODATA("asm/ovl/title/nonmatchings/title", D_80079BD4);
-INCLUDE_RODATA("asm/ovl/title/nonmatchings/title", D_80079BDC);
+INCLUDE_RODATA("asm/ovl/title/nonmatchings/title", g_cardSmallKana);
+INCLUDE_RODATA("asm/ovl/title/nonmatchings/title", g_cardMessageRowY);
 
-void func_8007CF7C(s16 arg0) {
-    s16 sp10[3] = { 0xB9, 0xBF, 0xC4 };
-    s16 var_s1;
+void Card_DrawYesNo(s16 message) {
+    s16 yesNoY[3] = { 0xB9, 0xBF, 0xC4 };
+    s16 x;
     s16 i;
-    s16 temp_s3;
+    s16 y;
 
-    if (arg0 != 0xFF) {
-        var_s1 = 0x70;
-        if (D_800814C0[arg0].unk_01 >= 2) {
-            temp_s3 = sp10[D_800814C0[arg0].unk_01 - 2];
+    if (message != 0xFF) {
+        x = 0x70;
+        if (g_cardMessages[message].layout >= 2) {
+            y = yesNoY[g_cardMessages[message].layout - 2];
             for (i = 0; i < 5; i++) {
-                func_8002BA2C(D_80081480[i], var_s1, temp_s3);
+                Text_DrawGlyph(g_cardYesNoGlyphs[i], x, y);
                 if (i == 1) {
-                    var_s1 += 0x30;
+                    x += 0x30;
                 } else {
-                    var_s1 += 0xC;
+                    x += 0xC;
                 }
             }
         }
     }
 }
 
-void func_8007D090(void) {
-    u8 *ot = D_8002593C + 0x7FFC;
+void Card_Draw(void) {
+    u8 *ot = g_ot + 0x7FFC;
     s16 i;
 
-    func_8007BF68();
-    if (D_80025B54 != 1) {
-        func_8007C038();
+    Card_DrawIcon();
+    if (g_fadeFlags != 1) {
+        Card_DrawCursor();
     }
-    if (D_80081560[D_80082074].pad_02[1] == 1) {
-        func_80042ABC(D_8002593C + 0x7FEC, D_800477E0, 0x11, D_80081498[D_80082066].unk_00, D_80081498[D_80082066].unk_02);
+    if (g_cardMessageViews[g_cardShownState].handShown == 1) {
+        Sprite_DrawEntry(g_ot + 0x7FEC, g_cageSprites, 0x11, g_cardListCursorPos[g_cardListCursor].x, g_cardListCursorPos[g_cardListCursor].y);
     }
-    if (D_80081560[D_80082074].unk_00 == 0 || D_80082074 == 0xFF) {
+    if (g_cardMessageViews[g_cardShownState].listShown == 0 || g_cardShownState == 0xFF) {
         for (i = 0; i < 6; i++) {
-            func_800368C8(ot, &D_8008162C[i], 0, 0);
+            Sprite_Draw(ot, &g_cardFrameSprites[i], 0, 0);
         }
     } else {
-        if (D_80082070 == 0) {
-            if (D_80081FA8[0x4C] != 0) {
-                if (D_80081FA8[0x4C] - 1 < (s16)D_8003D27E + (s16)D_8003D280) {
-                    D_80082066 = 0;
-                    D_8008206A = 0;
-                    D_8003D27E = 0;
-                    D_8003D280 = 0;
-                    D_8008206C = 0;
+        /* The list place kept from the last save is dropped when it lies past the list (or the list is empty). */
+        if (g_cardSaveStarted == 0) {
+            if (g_cardList.count != 0) {
+                if (g_cardList.count - 1 < (s16)g_cardLastListTop + (s16)g_cardLastListRow) {
+                    g_cardListCursor = 0;
+                    g_cardListRow = 0;
+                    g_cardLastListTop = 0;
+                    g_cardLastListRow = 0;
+                    g_cardListTop = 0;
                 }
-            } else if (D_80082072 == 0) {
-                D_8003D27E = 0;
-                D_8003D280 = 0;
-                D_80082066 = 0;
-                D_80082072 = 1;
-                D_8008206A = 0;
-                D_8008206C = 0;
+            } else if (g_cardEmptyListReset == 0) {
+                g_cardLastListTop = 0;
+                g_cardLastListRow = 0;
+                g_cardListCursor = 0;
+                g_cardEmptyListReset = 1;
+                g_cardListRow = 0;
+                g_cardListTop = 0;
             }
         }
-        if (D_80081FF4 >= 2) {
-            func_8007C154();
+        if (g_cardListCount >= 2) {
+            Card_DrawScrollArrows();
         }
-        func_8007C8EC();
+        Card_DrawFileList();
         for (i = 0; i < 8; i++) {
-            func_800368C8(ot, &D_800816B0[i], 0, 0);
+            Sprite_Draw(ot, &g_cardListFrameSprites[i], 0, 0);
         }
     }
-    func_8007CB54(D_80082074);
-    func_8007CF7C(D_80082074);
-    if (D_80082074 != 0xFF) {
-        func_8002B95C();
+    Card_DrawMessage(g_cardShownState);
+    Card_DrawYesNo(g_cardShownState);
+    if (g_cardShownState != 0xFF) {
+        Text_AddFontTPage();
     }
 }
 
-void func_8007D33C(void) {
-    u16 *temp3 = D_80072760;
-    u16 temp;
-    u16 temp2;
-    s16 temp4;
+void Card_Input(void) {
+    u16 *pads = g_pads;
+    u16 pressed;
+    u16 repeat;
+    s16 top;
 
-    temp = temp3[3];
-    temp2 = temp3[5];
-    switch (D_80081560[D_80082074].pad_02[0]) {
+    pressed = pads[3];
+    repeat = pads[5];
+    switch (g_cardMessageViews[g_cardShownState].cursorKind) {
     case 0:
         break;
     case 1:
-        if (temp & 0x8000) {
-            if (D_800814AC[D_80082068].unk_00 != D_80082068) {
-                func_8001CF94(0, 0, 1);
+        if (pressed & 0x8000) {
+            if (g_cardYesNoMoves[g_cardYesNoCursor].left != g_cardYesNoCursor) {
+                Snd_PlaySe(0, 0, 1);
             }
-            D_80082068 = D_800814AC[D_80082068].unk_00;
+            g_cardYesNoCursor = g_cardYesNoMoves[g_cardYesNoCursor].left;
         }
-        if (temp & 0x2000) {
-            if (D_800814AC[D_80082068].unk_01 != D_80082068) {
-                func_8001CF94(0, 0, 1);
+        if (pressed & 0x2000) {
+            if (g_cardYesNoMoves[g_cardYesNoCursor].right != g_cardYesNoCursor) {
+                Snd_PlaySe(0, 0, 1);
             }
-            D_80082068 = D_800814AC[D_80082068].unk_01;
+            g_cardYesNoCursor = g_cardYesNoMoves[g_cardYesNoCursor].right;
         }
         break;
     case 2:
-        if (temp & 0x8000) {
-            if (D_800814B4[D_80082066].unk_00 != D_80082066) {
-                func_8001CF94(0, 0, 1);
+        if (pressed & 0x8000) {
+            if (g_cardListMoves[g_cardListCursor].left != g_cardListCursor) {
+                Snd_PlaySe(0, 0, 1);
             }
-            D_80082066 = D_800814B4[D_80082066].unk_00;
+            g_cardListCursor = g_cardListMoves[g_cardListCursor].left;
         }
-        if (temp & 0x2000) {
-            if (D_800814B4[D_80082066].unk_01 != D_80082066) {
-                func_8001CF94(0, 0, 1);
+        if (pressed & 0x2000) {
+            if (g_cardListMoves[g_cardListCursor].right != g_cardListCursor) {
+                Snd_PlaySe(0, 0, 1);
             }
-            D_80082066 = D_800814B4[D_80082066].unk_01;
-            D_8008206A = 0;
+            g_cardListCursor = g_cardListMoves[g_cardListCursor].right;
+            g_cardListRow = 0;
         }
-        if (temp & 0x40) {
-            if (D_80082066 != 2) {
-                func_8001CF94(0, 0, 1);
+        if (pressed & 0x40) {
+            if (g_cardListCursor != 2) {
+                Snd_PlaySe(0, 0, 1);
             }
-            D_80082066 = 2;
-            D_8008206A = 0;
+            g_cardListCursor = 2;
+            g_cardListRow = 0;
         }
-        if (D_80082066 != 2) {
-            if (((temp2 & 0x1000) && D_80081F54 >= 5) || (temp & 0x1000)) {
-                D_80081F54 = 0;
-                if (D_8008206A == 0) {
-                    if (D_8008206C != 0) {
-                        D_8008206C--;
-                        func_8001CF94(0, 0, 1);
+        if (g_cardListCursor != 2) {
+            if (((repeat & 0x1000) && g_cardListRepeatTimer >= 5) || (pressed & 0x1000)) {
+                g_cardListRepeatTimer = 0;
+                if (g_cardListRow == 0) {
+                    if (g_cardListTop != 0) {
+                        g_cardListTop--;
+                        Snd_PlaySe(0, 0, 1);
                     }
                 } else {
-                    D_8008206A ^= 1;
-                    D_80082066 = D_800814B4[D_80082066].unk_02;
-                    func_8001CF94(0, 0, 1);
+                    g_cardListRow ^= 1;
+                    g_cardListCursor = g_cardListMoves[g_cardListCursor].up;
+                    Snd_PlaySe(0, 0, 1);
                 }
             }
-            if (((temp2 & 0x4000) && D_80081F54 >= 5) || (temp & 0x4000)) {
-                D_80081F54 = 0;
-                if (D_8008206A == 1) {
-                    if (D_80081FA8[0x4C] >= 2) {
-                        if (D_80081FA8[0x4C] < 0xF && D_80081FA8[0x3C] == 0) {
-                            if (D_8008206C < D_80081FA8[0x4C] - 1) {
-                                D_8008206C++;
-                                func_8001CF94(0, 0, 1);
+            if (((repeat & 0x4000) && g_cardListRepeatTimer >= 5) || (pressed & 0x4000)) {
+                g_cardListRepeatTimer = 0;
+                if (g_cardListRow == 1) {
+                    if (g_cardList.count >= 2) {
+                        if (g_cardList.count < 0xF && g_cardList.noNewFile == 0) {
+                            if (g_cardListTop < g_cardList.count - 1) {
+                                g_cardListTop++;
+                                Snd_PlaySe(0, 0, 1);
                             }
-                        } else if (D_8008206C < D_80081FF4 - 2) {
-                            D_8008206C++;
-                            func_8001CF94(0, 0, 1);
+                        } else if (g_cardListTop < g_cardListCount - 2) {
+                            g_cardListTop++;
+                            Snd_PlaySe(0, 0, 1);
                         }
                     }
-                } else if (D_80081FA8[0x4C] != 0 && (D_80081FA8[0x4C] != 1 || D_80081FA8[0x3C] != D_80081FA8[0x4C])) {
-                    D_8008206A ^= 1;
-                    D_80082066 = D_800814B4[D_80082066].unk_03;
-                    func_8001CF94(0, 0, 1);
+                } else if (g_cardList.count != 0 && (g_cardList.count != 1 || g_cardList.noNewFile != g_cardList.count)) {
+                    g_cardListRow ^= 1;
+                    g_cardListCursor = g_cardListMoves[g_cardListCursor].down;
+                    Snd_PlaySe(0, 0, 1);
                 }
             }
-            if (D_80081F54 < 5) {
-                D_80081F54++;
+            if (g_cardListRepeatTimer < 5) {
+                g_cardListRepeatTimer++;
             }
         }
-        if ((temp2 & 0x20) && D_80082066 == 2) {
-            func_8001CF94(0, 0, 2);
-            if (D_80025AF0[0] == 3) {
-                func_8007BA04();
-                func_80013D34(D_80025AF0[0]);
+        if ((repeat & 0x20) && g_cardListCursor == 2) {
+            Snd_PlaySe(0, 0, 2);
+            if (g_titleScreen.screen == 3) {
+                Card_ResetView();
+                Title_SetScreen(g_titleScreen.screen);
                 return;
             }
-            D_80028FA0[0] = 1;
-            func_8007BA04();
-            func_80011A98(2);
+            g_clock[0] = 1;
+            Card_ResetView();
+            Game_SetMode(2);
             return;
         }
         break;
     }
-    switch (D_80082074) {
+    switch (g_cardShownState) {
     case 1:
     case 2:
     case 3:
-        if (temp & 0x20) {
-            func_8001CF94(0, 0, 2);
-            if (D_80082068 == 0) {
-                func_80011A98(2);
-                func_80013240();
-                D_80025AF2 = 1;
+        if (pressed & 0x20) {
+            Snd_PlaySe(0, 0, 2);
+            if (g_cardYesNoCursor == 0) {
+                Game_SetMode(2);
+                Game_StartNewGame();
+                g_titleScreenChoice = 1;
             } else {
-                func_80011A98(2);
-                D_80025AF2 = 2;
+                Game_SetMode(2);
+                g_titleScreenChoice = 2;
             }
         }
         break;
     case 9:
     case 10:
-        if (temp & 0x20) {
-            func_8001CF94(0, 0, 2);
-            if (D_8008206A == 0) {
-                if (D_80025AF0[0] == 3) {
-                    if (D_80081FF4 != 0) {
-                        D_80025AF0[1] = 0xC;
+        if (pressed & 0x20) {
+            Snd_PlaySe(0, 0, 2);
+            if (g_cardListRow == 0) {
+                if (g_titleScreen.screen == 3) {
+                    if (g_cardListCount != 0) {
+                        g_titleScreen.state = 0xC;
                     } else {
-                        D_80025AF0[1] = 0xB;
+                        g_titleScreen.state = 0xB;
                     }
-                    D_80082068 = 1;
-                } else if (D_80081FA8[D_8008206C + 0x4D] == 0) {
-                    D_80025AF0[1] = 0xB;
-                    D_80082068 = 0;
+                    g_cardYesNoCursor = 1;
+                } else if (g_cardList.broken[g_cardListTop] == 0) {
+                    g_titleScreen.state = 0xB;
+                    g_cardYesNoCursor = 0;
                 }
-            } else if (D_80025AF0[0] == 3) {
-                if (D_80081FA8[0x4C] != 0) {
-                    if (D_80081FA8[0x4C] >= D_8008206C + 2) {
-                        D_80025AF0[1] = 0xC;
+            } else if (g_titleScreen.screen == 3) {
+                if (g_cardList.count != 0) {
+                    if (g_cardList.count >= g_cardListTop + 2) {
+                        g_titleScreen.state = 0xC;
                     } else {
-                        D_80025AF0[1] = 0xB;
+                        g_titleScreen.state = 0xB;
                     }
                 } else {
-                    D_80025AF0[1] = 0xB;
+                    g_titleScreen.state = 0xB;
                 }
-                D_80082068 = 1;
-            } else if (D_80081FA8[D_8008206C + 0x4E] == 0) {
-                D_80025AF0[1] = 0xB;
-                D_80082068 = 0;
+                g_cardYesNoCursor = 1;
+            } else if (g_cardList.broken[g_cardListTop + 1] == 0) {
+                g_titleScreen.state = 0xB;
+                g_cardYesNoCursor = 0;
             }
         }
         break;
     case 11:
-        if (temp & 0x20) {
-            func_8001CF94(0, 0, 2);
-            if (D_80082068 == 0) {
-                if (D_80025AF0[0] == 3) {
-                    D_80082070 = 1;
-                    D_80025AF0[2] = 1;
-                    D_80025AF0[1] = 0xE;
-                    D_8003D27E = D_8008206C;
-                    D_8003D280 = D_8008206A;
+        if (pressed & 0x20) {
+            Snd_PlaySe(0, 0, 2);
+            if (g_cardYesNoCursor == 0) {
+                if (g_titleScreen.screen == 3) {
+                    g_cardSaveStarted = 1;
+                    g_titleScreen.choice = 1;
+                    g_titleScreen.state = 0xE;
+                    g_cardLastListTop = g_cardListTop;
+                    g_cardLastListRow = g_cardListRow;
                 } else {
-                    D_80025AF0[2] = 1;
-                    D_80025AF0[1] = 0xD;
-                    D_8003D27E = D_8008206C;
-                    D_8003D280 = D_8008206A;
+                    g_titleScreen.choice = 1;
+                    g_titleScreen.state = 0xD;
+                    g_cardLastListTop = g_cardListTop;
+                    g_cardLastListRow = g_cardListRow;
                 }
-                if (D_8008206A == 0) {
-                    D_80025AF8 = D_80081FA8[D_8008206C + 0x3D];
+                if (g_cardListRow == 0) {
+                    g_titleScreenSlot = g_cardList.fileNo[g_cardListTop];
                 } else {
-                    D_80025AF8 = D_80081FA8[D_8008206C + 0x3E];
+                    g_titleScreenSlot = g_cardList.fileNo[g_cardListTop + 1];
                 }
-            } else if (D_80025AF0[0] == 3) {
-                D_80025AF0[2] = 2;
-                D_80025AF0[1] = 0xA;
+            } else if (g_titleScreen.screen == 3) {
+                g_titleScreen.choice = 2;
+                g_titleScreen.state = 0xA;
             } else {
-                D_80025AF0[2] = 2;
-                D_80025AF0[1] = 9;
+                g_titleScreen.choice = 2;
+                g_titleScreen.state = 9;
             }
         }
         break;
     case 12:
-        if (temp & 0x20) {
-            func_8001CF94(0, 0, 2);
-            if (D_80082068 == 0) {
-                D_80025AF0[2] = 1;
-                D_80025AF0[1] = 0xE;
-                D_8003D27E = D_8008206C;
-                D_8003D280 = D_8008206A;
-                if (D_8008206A == 0) {
-                    D_80025AF0[8] = D_80081FA8[D_8008206C + 0x3D];
+        if (pressed & 0x20) {
+            Snd_PlaySe(0, 0, 2);
+            if (g_cardYesNoCursor == 0) {
+                g_titleScreen.choice = 1;
+                g_titleScreen.state = 0xE;
+                g_cardLastListTop = g_cardListTop;
+                g_cardLastListRow = g_cardListRow;
+                if (g_cardListRow == 0) {
+                    g_titleScreen.slot = g_cardList.fileNo[g_cardListTop];
                 } else {
-                    D_80025AF0[8] = D_80081FA8[D_8008206C + 0x3E];
+                    g_titleScreen.slot = g_cardList.fileNo[g_cardListTop + 1];
                 }
             } else {
-                D_80025AF0[2] = 2;
-                D_80025AF0[1] = 0xA;
+                g_titleScreen.choice = 2;
+                g_titleScreen.state = 0xA;
             }
         }
         break;
     case 20:
-        if (temp & 0x20) {
-            func_8001CF94(0, 0, 2);
-            if (D_80082068 == 0) {
-                D_80025AF2 = 1;
-            } else if (D_80028FA0[0] != 0x1F) {
-                D_80025AF1 = 0x19;
-                D_80082074 = 0x19;
-                D_80082068 = 0;
+        if (pressed & 0x20) {
+            Snd_PlaySe(0, 0, 2);
+            if (g_cardYesNoCursor == 0) {
+                g_titleScreenChoice = 1;
+            } else if (g_clock[0] != 0x1F) {
+                g_titleScreenState = 0x19;
+                g_cardShownState = 0x19;
+                g_cardYesNoCursor = 0;
             } else {
-                func_80011A98(2);
-                D_80025AF2 = 2;
+                Game_SetMode(2);
+                g_titleScreenChoice = 2;
             }
         }
         break;
     case 21:
-        if (temp & 0x20) {
-            func_8001CF94(0, 0, 2);
-            if (D_80082068 == 0) {
-                D_80025AF0[2] = 1;
-                D_80025AF0[1] = 0x16;
-                D_80082066 = 0;
-                D_8008206A = 0;
-                D_8008206C = 0;
+        if (pressed & 0x20) {
+            Snd_PlaySe(0, 0, 2);
+            if (g_cardYesNoCursor == 0) {
+                g_titleScreen.choice = 1;
+                g_titleScreen.state = 0x16;
+                g_cardListCursor = 0;
+                g_cardListRow = 0;
+                g_cardListTop = 0;
             } else {
-                D_80025AF0[2] = 2;
-                func_8007BA04();
-                func_80013D34(D_80025AF0[0]);
+                g_titleScreen.choice = 2;
+                Card_ResetView();
+                Title_SetScreen(g_titleScreen.screen);
             }
         }
         break;
     case 25:
-        if (temp & 0x20) {
-            func_8001CF94(0, 0, 2);
-            if (D_80082068 == 0) {
-                func_8007BC80();
-                D_80025AF2 = 1;
-                func_80019230();
+        if (pressed & 0x20) {
+            Snd_PlaySe(0, 0, 2);
+            if (g_cardYesNoCursor == 0) {
+                Card_CountQuizAnswer();
+                g_titleScreenChoice = 1;
+                Game_StartMorning();
             } else {
-                func_80011A98(2);
+                Game_SetMode(2);
             }
-            if (D_80082070 != 0) {
-                temp4 = D_80082064 - 1;
-                if (temp4 < 0) {
-                    temp4 = 0;
+            if (g_cardSaveStarted != 0) {
+                top = g_cardSavedIndex - 1;
+                if (top < 0) {
+                    top = 0;
                 }
-                D_8003D27E = temp4;
-                if (D_80082064 == 0) {
-                    D_8003D280 = 0;
+                g_cardLastListTop = top;
+                if (g_cardSavedIndex == 0) {
+                    g_cardLastListRow = 0;
                 } else {
-                    D_8003D280 = 1;
+                    g_cardLastListRow = 1;
                 }
             }
         }
         break;
     }
-    if (D_80081F58.unk_04 == 0x32 && (temp & 0x60)) {
-        D_80081F58.unk_04 = 0x33;
+    if (g_cardExit.action == 0x32 && (pressed & 0x60)) {
+        g_cardExit.action = 0x33;
     }
-    if (D_80081F58.unk_04 == 0x46 && (temp & 0x60)) {
-        D_80081F58.unk_04 = 0x47;
-    }
-}
-
-void func_8007DD64(void) {
-    u8 *temp;
-    u8 *temp2;
-    u8 *temp3;
-
-    temp = D_800258F0;
-    temp2 = D_8002593C + 0x7FFC;
-    func_800561CC(temp);
-    func_8005617C(temp, 0);
-    ((func_8007DD64_t *)temp)->unk_04 = 0xEF;
-    ((func_8007DD64_t *)temp)->unk_05 = 0xEF;
-    ((func_8007DD64_t *)temp)->unk_06 = 0xEF;
-    ((func_8007DD64_t *)temp)->unk_0C = 0x13F;
-    ((func_8007DD64_t *)temp)->unk_08 = 0;
-    ((func_8007DD64_t *)temp)->unk_0A = 0;
-    ((func_8007DD64_t *)temp)->unk_0E = 0xEF;
-    func_800560FC(temp2, temp);
-    temp += 0x10;
-    func_8005620C(temp, 0, 1, 0);
-    temp3 = temp;
-    func_800560FC(D_8002593C, temp3);
-    temp3 += 8;
-    D_800258F0 = temp3;
-    if (D_80082074 == 0x19) {
-        temp2 = D_8002593C;
-        func_800561CC(temp3);
-        func_8005617C(temp3, 0);
-        temp = temp3;
-        ((func_8007DD64_t *)temp)->unk_08 = 0xC8;
-        ((func_8007DD64_t *)temp)->unk_04 = 0;
-        ((func_8007DD64_t *)temp)->unk_05 = 0;
-        ((func_8007DD64_t *)temp)->unk_06 = 0;
-        ((func_8007DD64_t *)temp)->unk_0A = 0;
-        ((func_8007DD64_t *)temp)->unk_0C = 0x77;
-        ((func_8007DD64_t *)temp)->unk_0E = 0x77;
-        func_800560FC(temp2, temp);
-        temp += 0x10;
-        func_8005620C(temp, 0, 1, 0);
-        temp3 = temp;
-        func_800560FC(D_8002593C, temp3);
-        temp3 += 8;
-        D_800258F0 = temp3;
+    if (g_cardExit.action == 0x46 && (pressed & 0x60)) {
+        g_cardExit.action = 0x47;
     }
 }
 
-void func_8007DEAC(s32 *arg0) {
-    func_8007DEAC_t sp10;
-    u8 *temp;
+void Title_AddBackTile(void) {
+    u8 *prim;
+    u8 *ot;
+    u8 *next;
 
-    temp = (u8 *)arg0 + arg0[1];
-    sp10.unk_00 = 0x140;
-    sp10.unk_02 = 0;
-    sp10.unk_04 = 0x100;
-    sp10.unk_06 = 0xF0;
-    func_80014C98(temp, &sp10);
-    temp = (u8 *)arg0 + arg0[3];
-    sp10.unk_00 = 0x140;
-    sp10.unk_02 = 0x110;
-    sp10.unk_04 = 0x100;
-    sp10.unk_06 = 0x108;
-    func_80014C98(temp, &sp10);
-    func_800533D8(0);
+    prim = g_primNext;
+    ot = g_ot + 0x7FFC;
+    SetTile(prim);
+    SetSemiTrans(prim, 0);
+    ((TilePrim *)prim)->r = 0xEF;
+    ((TilePrim *)prim)->g = 0xEF;
+    ((TilePrim *)prim)->b = 0xEF;
+    ((TilePrim *)prim)->w = 0x13F;
+    ((TilePrim *)prim)->x = 0;
+    ((TilePrim *)prim)->y = 0;
+    ((TilePrim *)prim)->h = 0xEF;
+    AddPrim(ot, prim);
+    prim += 0x10;
+    SetDrawTPage(prim, 0, 1, 0);
+    next = prim;
+    AddPrim(g_ot, next);
+    next += 8;
+    g_primNext = next;
+    if (g_cardShownState == 0x19) {
+        ot = g_ot;
+        SetTile(next);
+        SetSemiTrans(next, 0);
+        prim = next;
+        ((TilePrim *)prim)->x = 0xC8;
+        ((TilePrim *)prim)->r = 0;
+        ((TilePrim *)prim)->g = 0;
+        ((TilePrim *)prim)->b = 0;
+        ((TilePrim *)prim)->y = 0;
+        ((TilePrim *)prim)->w = 0x77;
+        ((TilePrim *)prim)->h = 0x77;
+        AddPrim(ot, prim);
+        prim += 0x10;
+        SetDrawTPage(prim, 0, 1, 0);
+        next = prim;
+        AddPrim(g_ot, next);
+        next += 8;
+        g_primNext = next;
+    }
 }
 
-void func_8007DF38(void) {
-    switch (D_80082074) {
+void Card_LoadPictures(s32 *file) {
+    TimLoadPlace place;
+    u8 *tim;
+
+    tim = (u8 *)file + file[1];
+    place.x = 0x140;
+    place.y = 0;
+    place.clutX = 0x100;
+    place.clutY = 0xF0;
+    Tim_LoadAt(tim, &place);
+    tim = (u8 *)file + file[3];
+    place.x = 0x140;
+    place.y = 0x110;
+    place.clutX = 0x100;
+    place.clutY = 0x108;
+    Tim_LoadAt(tim, &place);
+    DrawSync(0);
+}
+
+void Card_StartEndWait(void) {
+    switch (g_cardShownState) {
     case 4:
     case 5:
     case 6:
     case 7:
     case 8:
-        if (D_80025AF0[4] == 0) {
-            if (D_80025AF0[0] != 3) {
-                if (D_80081F58.unk_04 < 70) {
-                    D_80081F58.unk_00 = 480;
-                    D_80081F58.unk_04 = 70;
+        if (g_titleScreen.busy == 0) {
+            if (g_titleScreen.screen != 3) {
+                if (g_cardExit.action < 70) {
+                    g_cardExit.timer = 480;
+                    g_cardExit.action = 70;
                     return;
                 }
             } else {
             block_7:
-                if (D_80081F58.unk_04 < 50) {
-                    D_80081F58.unk_00 = 480;
-                    D_80081F58.unk_04 = 50;
+                if (g_cardExit.action < 50) {
+                    g_cardExit.timer = 480;
+                    g_cardExit.action = 50;
                     return;
                 }
             }
@@ -2317,67 +2162,67 @@ void func_8007DF38(void) {
     case 16:
     case 17:
     case 23:
-        if (D_80025AF4 != 0) {
+        if (g_titleScreenBusy != 0) {
             break;
         }
         goto block_7;
     case 18:
-        D_80081F5C = 20;
+        g_cardExitAction = 20;
         return;
     case 19:
-        D_80081F58.unk_04 = 30;
-        D_80081F58.unk_00 = 90;
+        g_cardExit.action = 30;
+        g_cardExit.timer = 90;
         return;
     case 24:
-        if (D_80081F58.unk_04 < 40) {
-            D_80081F58.unk_00 = 90;
-            D_80081F58.unk_04 = 40;
+        if (g_cardExit.action < 40) {
+            g_cardExit.timer = 90;
+            g_cardExit.action = 40;
             return;
         }
         break;
     default:
-        D_80081F5C = 0;
+        g_cardExitAction = 0;
         break;
     }
 }
 
-void func_8007E06C(void) {
-    switch (D_80082074) {
+void Card_Leave(void) {
+    switch (g_cardShownState) {
     case 0:
     case 0x12:
     case 0x13:
     case 0x1A:
     case 0xFF:
-        switch (D_80025AF0[0]) {
+        switch (g_titleScreen.screen) {
         case 1:
-            if (D_80028FA0[0] != 0x1F) {
-                func_800132A4();
+            if (g_clock[0] != 0x1F) {
+                Title_KeepOptions();
             }
         case 3:
-            if (D_80028FA0[0] != 0x1F) {
-                if (D_80025AF0[0] != 3) {
-                    func_80019230(D_80025AF0);
+            if (g_clock[0] != 0x1F) {
+                if (g_titleScreen.screen != 3) {
+                    Game_StartMorning(&g_titleScreen);
                 } else {
-                    D_80025AF0[1] = 0x19;
-                    D_80082074 = 0x19;
-                    D_80082068 = 0;
+                    g_titleScreen.state = 0x19;
+                    g_cardShownState = 0x19;
+                    g_cardYesNoCursor = 0;
                 }
-            } else if (D_80025AF0[0] == 3) {
-                D_80028FA0[0] = 1;
-                D_800237E5 = 0;
-                func_80011A98(2);
+            } else if (g_titleScreen.screen == 3) {
+                g_clock[0] = 1;
+                g_prevMode = 0;
+                Game_SetMode(2);
             } else {
-                func_80011A98(2);
-                D_800237E5 = 0xF;
+                Game_SetMode(2);
+                g_prevMode = 0xF;
             }
             break;
         case 0:
-            func_80011A98(2);
-            func_80013240();
+            Game_SetMode(2);
+            Game_StartNewGame();
             break;
         case 2:
-            func_80011A98(2);
-            D_800237E5 = 0xF;
+            Game_SetMode(2);
+            g_prevMode = 0xF;
             break;
         }
         break;
@@ -2389,33 +2234,33 @@ void func_8007E06C(void) {
     case 0xF:
     case 0x10:
     case 0x17:
-        switch (D_80025AF0[0]) {
+        switch (g_titleScreen.screen) {
         case 1:
         case 2:
-            func_80011A98(2);
+            Game_SetMode(2);
             break;
         case 3:
-            func_8007BA04();
-            func_80013D34(D_80025AF0[0]);
+            Card_ResetView();
+            Title_SetScreen(g_titleScreen.screen);
             break;
         }
         break;
     case 0x11:
-        if (D_80081F58.unk_04 < 0x32) {
-            D_80081F58.unk_00 = 0x1E0;
-            D_80081F58.unk_04 = 0x32;
+        if (g_cardExit.action < 0x32) {
+            g_cardExit.timer = 0x1E0;
+            g_cardExit.action = 0x32;
         }
         break;
     default:
-        switch (D_80025AF0[0]) {
+        switch (g_titleScreen.screen) {
         case 0:
-            func_80011A98(2);
-            func_80013240();
+            Game_SetMode(2);
+            Game_StartNewGame();
             break;
         case 1:
         case 2:
-            func_80011A98(2);
-            D_800237E5 = 0xF;
+            Game_SetMode(2);
+            g_prevMode = 0xF;
             break;
         case 3:
             break;
@@ -2424,7 +2269,7 @@ void func_8007E06C(void) {
     }
 }
 
-void func_8007E2C8(void) {
+void Card_BuildList(void) {
     s16 i;
     s16 n;
     u8 k;
@@ -2433,269 +2278,271 @@ void func_8007E2C8(void) {
     s16 m;
 
     n = 0;
-    D_80082064 = 0x63;
+    g_cardSavedIndex = 0x63;
     for (i = 0; i < 15; i++) {
-        ((func_8007E2C8_u *)D_80081FA8)->unk_3D[i] = 0;
-        ((func_8007E2C8_u *)D_80081FA8)->unk_4D[i] = 0;
+        g_cardList.fileNo[i] = 0;
+        g_cardList.broken[i] = 0;
     }
     for (i = 0; i < 15; i++) {
-        if ((((func_8007E2C8_s *)D_80025AF0)->unk_0A & (1 << i)) == (1 << i)) {
-            if (D_80025AF0[0] != 2) {
-                if (D_80082070 != 0 && ((func_8007E2C8_s *)D_80025AF0)->unk_08 != 0) {
-                    m = ((func_8007E2C8_s *)D_80025AF0)->unk_08 - 1;
-                    D_80082064 = m;
+        if ((g_titleScreen.saveMask & (1 << i)) == (1 << i)) {
+            if (g_titleScreen.screen != 2) {
+                if (g_cardSaveStarted != 0 && g_titleScreen.slot != 0) {
+                    m = g_titleScreen.slot - 1;
+                    g_cardSavedIndex = m;
                 }
-                if ((((func_8007E2C8_s *)D_80025AF0)->unk_0C & (1 << i)) == (1 << i)) {
-                    ((func_8007E2C8_u *)D_80081FA8)->unk_4D[n] = 1;
+                if ((g_titleScreen.badMask & (1 << i)) == (1 << i)) {
+                    g_cardList.broken[n] = 1;
                 } else {
-                    ((func_8007E2C8_u *)D_80081FA8)->unk_4D[n] = 0;
+                    g_cardList.broken[n] = 0;
                 }
             } else {
-                if (D_80081E90[i].unk_08 != 0x1F) {
+                if (g_cardSummaries[i].day != 0x1F) {
                     goto next;
                 }
-                if ((((func_8007E2C8_s *)D_80025AF0)->unk_0C & (1 << i)) == (1 << i)) {
-                    ((func_8007E2C8_u *)D_80081FA8)->unk_4D[n] = 1;
+                if ((g_titleScreen.badMask & (1 << i)) == (1 << i)) {
+                    g_cardList.broken[n] = 1;
                 } else {
-                    ((func_8007E2C8_u *)D_80081FA8)->unk_4D[n] = 0;
+                    g_cardList.broken[n] = 0;
                 }
             }
-            ((func_8007E2C8_u *)D_80081FA8)->unk_3D[n] = i + 1;
-            t = D_80081E90[i].unk_04;
+            g_cardList.fileNo[n] = i + 1;
+            t = g_cardSummaries[i].playFrames;
             if (t > 0x14996C4) {
                 t = 0x14996C4;
             }
             h = t / 216000;
-            ((func_8007E2C8_u *)D_80081FA8)->unk_0F[n] = h;
-            ((func_8007E2C8_u *)D_80081FA8)->unk_1E[n] = (t - h * 216000) / 3600;
-            ((func_8007E2C8_u *)D_80081FA8)->unk_2D[n] = t % 60;
-            ((func_8007E2C8_u *)D_80081FA8)->unk_00[n] = D_80081E90[i].unk_08;
+            g_cardList.hours[n] = h;
+            g_cardList.minutes[n] = (t - h * 216000) / 3600;
+            g_cardList.frames[n] = t % 60;
+            g_cardList.day[n] = g_cardSummaries[i].day;
             n++;
         }
     next:
-        ((func_8007E2C8_u *)D_80081FA8)->unk_4C = n;
+        g_cardList.count = n;
     }
-    if (D_80082070 != 0) {
+    /* After a new file save, that file (number = list index + 1, the first free number) moves to the end, under the new file row. */
+    if (g_cardSaveStarted != 0) {
         k = 0;
         for (i = 0; i < n; i++) {
-            if (D_80082064 != i) {
-                ((func_8007E2C8_u *)D_80082008)->unk_00[k] = ((func_8007E2C8_u *)D_80081FA8)->unk_00[i];
-                ((func_8007E2C8_u *)D_80082008)->unk_0F[k] = ((func_8007E2C8_u *)D_80081FA8)->unk_0F[i];
-                ((func_8007E2C8_u *)D_80082008)->unk_1E[k] = ((func_8007E2C8_u *)D_80081FA8)->unk_1E[i];
-                ((func_8007E2C8_u *)D_80082008)->unk_2D[k] = ((func_8007E2C8_u *)D_80081FA8)->unk_2D[i];
-                ((func_8007E2C8_u *)D_80082008)->unk_3D[k] = ((func_8007E2C8_u *)D_80081FA8)->unk_3D[i];
-                ((func_8007E2C8_u *)D_80082008)->unk_4D[k] = ((func_8007E2C8_u *)D_80081FA8)->unk_4D[i];
+            if (g_cardSavedIndex != i) {
+                g_cardListScratch.day[k] = g_cardList.day[i];
+                g_cardListScratch.hours[k] = g_cardList.hours[i];
+                g_cardListScratch.minutes[k] = g_cardList.minutes[i];
+                g_cardListScratch.frames[k] = g_cardList.frames[i];
+                g_cardListScratch.fileNo[k] = g_cardList.fileNo[i];
+                g_cardListScratch.broken[k] = g_cardList.broken[i];
                 k++;
             }
         }
-        if (D_80082064 != 0x63 && ((func_8007E2C8_u *)D_80081FA8)->unk_00[D_80082064] != 0) {
-            ((func_8007E2C8_u *)D_80082008)->unk_00[k] = ((func_8007E2C8_u *)D_80081FA8)->unk_00[D_80082064];
-            ((func_8007E2C8_u *)D_80082008)->unk_0F[k] = ((func_8007E2C8_u *)D_80081FA8)->unk_0F[D_80082064];
-            ((func_8007E2C8_u *)D_80082008)->unk_1E[k] = ((func_8007E2C8_u *)D_80081FA8)->unk_1E[D_80082064];
-            ((func_8007E2C8_u *)D_80082008)->unk_2D[k] = ((func_8007E2C8_u *)D_80081FA8)->unk_2D[D_80082064];
-            ((func_8007E2C8_u *)D_80082008)->unk_3D[k] = ((func_8007E2C8_u *)D_80081FA8)->unk_3D[D_80082064];
-            ((func_8007E2C8_u *)D_80082008)->unk_4D[k] = ((func_8007E2C8_u *)D_80081FA8)->unk_4D[D_80082064];
-            ((func_8007E2C8_u *)D_80082008)->unk_4C = ((func_8007E2C8_u *)D_80081FA8)->unk_4C;
-            *(func_8007E2C8_t *)D_80081FA8 = *(func_8007E2C8_t *)D_80082008;
+        if (g_cardSavedIndex != 0x63 && g_cardList.day[g_cardSavedIndex] != 0) {
+            g_cardListScratch.day[k] = g_cardList.day[g_cardSavedIndex];
+            g_cardListScratch.hours[k] = g_cardList.hours[g_cardSavedIndex];
+            g_cardListScratch.minutes[k] = g_cardList.minutes[g_cardSavedIndex];
+            g_cardListScratch.frames[k] = g_cardList.frames[g_cardSavedIndex];
+            g_cardListScratch.fileNo[k] = g_cardList.fileNo[g_cardSavedIndex];
+            g_cardListScratch.broken[k] = g_cardList.broken[g_cardSavedIndex];
+            g_cardListScratch.count = g_cardList.count;
+            g_cardList = g_cardListScratch;
         }
     }
-    if (D_80025AF0[0] != 1 && D_80025AF0[0] != 2 && D_80025AF0[7] < 0xF) {
-        D_80081FE4 = 0;
+    if (g_titleScreen.screen != 1 && g_titleScreen.screen != 2 && g_titleScreen.blocksUsed < 0xF) {
+        g_cardListNoNewFile = 0;
     } else {
-        D_80081FE4 = 1;
+        g_cardListNoNewFile = 1;
     }
 }
 
-void func_8007E7B4(void) {
+void Card_UpdateState(void) {
     s16 i;
-    s16 temp;
+    s16 keepState;
 
-    func_8007B344();
-    func_8007E2C8();
-    temp = 0;
-    if (D_80025AF0[0] == 2) {
+    Card_Update();
+    Card_BuildList();
+    keepState = 0;
+    if (g_titleScreen.screen == 2) {
         for (i = 0; i < 4; i++) {
-            if (D_80025AF0[1] == D_80081760[i]) {
-                temp = 1;
+            if (g_titleScreen.state == g_cardMemoriesKeepStates[i]) {
+                keepState = 1;
             }
         }
-        if (D_80081FF4 == 0 && temp == 0) {
-            D_80025AF0[1] = 8;
-            D_80025AF0[4] = 0;
-            D_80025AF0[6] = 1;
+        if (g_cardListCount == 0 && keepState == 0) {
+            g_titleScreen.state = 8;
+            g_titleScreen.busy = 0;
+            g_titleScreen.finished = 1;
         }
     }
-    D_80082074 = D_80025AF1;
-    if (D_80082074 == 0x18) {
-        if (D_80081F58.unk_04 < 0x28) {
-            D_80081F58.unk_04 = 0x28;
+    g_cardShownState = g_titleScreenState;
+    if (g_cardShownState == 0x18) {
+        if (g_cardExit.action < 0x28) {
+            g_cardExit.action = 0x28;
         }
     }
-    if (D_8008207A == 1 && D_80082074 == 0xE) {
-        D_80025AF1 = 0x1A;
-        D_80082074 = 0x1A;
+    if (g_cardFormatThenSave == 1 && g_cardShownState == 0xE) {
+        g_titleScreenState = 0x1A;
+        g_cardShownState = 0x1A;
     }
-    if (D_80082074 == 0x15 && D_80082076 == 0) {
-        D_80082068 = 1;
-        D_80082076 = 1;
+    if (g_cardShownState == 0x15 && g_cardFormatAsked == 0) {
+        g_cardYesNoCursor = 1;
+        g_cardFormatAsked = 1;
     }
-    if (D_80082075 == 0) {
-        func_8007DF38();
-        if (D_80025AF0[6] == 1 && D_80025AF0[4] == 0) {
-            D_80082075 = D_80025AF0[6];
-            D_80081F58.unk_04 = 0x46;
-            D_80081F58.unk_00 = 0x1E0;
+    if (g_cardExitStarted == 0) {
+        Card_StartEndWait();
+        if (g_titleScreen.finished == 1 && g_titleScreen.busy == 0) {
+            g_cardExitStarted = g_titleScreen.finished;
+            g_cardExit.action = 0x46;
+            g_cardExit.timer = 0x1E0;
         }
-        if (D_80025AF0[1] == 0x1E) {
-            D_80025AF0[6] = 1;
-            D_80082075 = 1;
-            D_80081F58.unk_04 = 0x46;
-            D_80081F58.unk_00 = 0x1E0;
+        if (g_titleScreen.state == 0x1E) {
+            g_titleScreen.finished = 1;
+            g_cardExitStarted = 1;
+            g_cardExit.action = 0x46;
+            g_cardExit.timer = 0x1E0;
         }
     }
-    switch (D_80081F5C) {
+    switch (g_cardExitAction) {
     case 0:
         break;
     case 10:
-        if (D_80081F58.unk_00 != 0) {
-            D_80081F58.unk_00--;
+        if (g_cardExit.timer != 0) {
+            g_cardExit.timer--;
         } else {
-            D_80081F58.unk_04 = 11;
+            g_cardExit.action = 11;
         }
         break;
     case 11:
-        func_80013EA4(2, 0x10);
-        D_80081F5C = 12;
+        Fade_Start(2, 0x10);
+        g_cardExitAction = 12;
         break;
     case 12:
-        if (D_80025B54 != 2) {
-            func_80013EA4(1, 0x10);
-            func_80011A98(2);
+        if (g_fadeFlags != 2) {
+            Fade_Start(1, 0x10);
+            Game_SetMode(2);
         }
         break;
     case 20:
-        if (D_80028FA0[0] != 0x1F) {
-            func_80019230();
+        if (g_clock[0] != 0x1F) {
+            Game_StartMorning();
         } else {
-            func_80011A98(2);
-            D_800237E5 = 0xF;
+            Game_SetMode(2);
+            g_prevMode = 0xF;
         }
         break;
     case 30:
-        if (D_80081F58.unk_00 != 0) {
-            D_80081F58.unk_00--;
+        if (g_cardExit.timer != 0) {
+            g_cardExit.timer--;
         } else {
-            D_80081F58.unk_04 = 31;
+            g_cardExit.action = 31;
         }
         break;
     case 31:
-        D_80025AF1 = 0x19;
-        D_80082074 = 0x19;
-        D_80082068 = 0;
+        g_titleScreenState = 0x19;
+        g_cardShownState = 0x19;
+        g_cardYesNoCursor = 0;
         break;
     case 40:
-        D_8008207A = 1;
-        D_80082070 = 1;
-        D_80025AF0[2] = 1;
-        D_80025AF0[1] = 0x1A;
-        D_80082074 = 0x1A;
-        D_8003D27E = D_8008206C;
-        D_8003D280 = D_8008206A;
+        g_cardFormatThenSave = 1;
+        g_cardSaveStarted = 1;
+        g_titleScreen.choice = 1;
+        g_titleScreen.state = 0x1A;
+        g_cardShownState = 0x1A;
+        g_cardLastListTop = g_cardListTop;
+        g_cardLastListRow = g_cardListRow;
         break;
     case 50:
-        if (D_80081F58.unk_00 != 0) {
-            D_80081F58.unk_00--;
+        if (g_cardExit.timer != 0) {
+            g_cardExit.timer--;
         } else {
-            D_80081F58.unk_04 = 51;
+            g_cardExit.action = 51;
         }
         break;
     case 51:
-        func_8007BA04();
-        func_80013D34(D_80025AF0[0]);
+        Card_ResetView();
+        Title_SetScreen(g_titleScreen.screen);
         break;
     case 70:
-        if (D_80081F58.unk_00 != 0) {
-            D_80081F58.unk_00--;
+        if (g_cardExit.timer != 0) {
+            g_cardExit.timer--;
         } else {
-            D_80081F58.unk_04 = 71;
+            g_cardExit.action = 71;
         }
         break;
     case 71:
-        if (D_80025AF0[0] != 3) {
-            func_80013EA4(2, 0x10);
+        if (g_titleScreen.screen != 3) {
+            Fade_Start(2, 0x10);
         }
-        D_80081F5C = 72;
+        g_cardExitAction = 72;
         break;
     case 72:
-        if (D_80025AF0[0] != 3) {
-            if (D_80025B54 == 2) {
+        if (g_titleScreen.screen != 3) {
+            if (g_fadeFlags == 2) {
                 break;
             }
-            func_80013EA4(1, 0x10);
+            Fade_Start(1, 0x10);
         }
-        func_8007E06C();
+        Card_Leave();
         break;
     }
 }
 
-void func_8007EC00(void) {
-    func_8007EC00_t temp;
-    s16 temp2[0x100];
+void Title_OvlScreenInit(void) {
+    Rect rect;
+    s16 clut[0x100];
     s32 i;
-    s32 temp3;
+    s32 file;
 
-    temp2[0] = 0;
+    /* The white CLUT at (0x100, 0x10F), word 0x43D0, of Sprite_DrawPulse's subtractive pass. */
+    clut[0] = 0;
     for (i = 1; i < 0x100; i++) {
-        temp2[i] = -1;
+        clut[i] = -1;
     }
-    temp.unk_00 = 0x100;
-    temp.unk_02 = 0x10F;
-    temp.unk_04 = 0x100;
-    temp.unk_06 = 1;
-    func_80053684(&temp, temp2);
-    func_800533D8(0);
-    temp3 = D_800258E0;
-    func_800129E0(0x92, temp3);
-    func_8007DEAC((s32 *)temp3);
-    D_800237EC = 0;
-    D_80081F68.unk_00 = 0xC0;
-    D_80081F68.unk_02 = 0x60;
-    D_80081F68.unk_04 = 8;
-    D_80081F68.unk_06 = 8;
-    D_80081F68.unk_08 = 0x70;
-    D_80081F68.unk_0A = 0x28;
-    D_80081F68.unk_0C = 8;
-    D_80081F68.unk_0E = 8;
-    D_80081F68.unk_10 = 0x140;
-    D_80081F68.unk_12 = 0;
-    D_80081F68.unk_14 = 0x130;
-    D_80081F68.unk_16 = 0xF0;
-    D_80081F68.unk_18 = 0;
-    D_80081F88.unk_00 = 0xC8;
-    D_80081F88.unk_02 = 0x60;
-    D_80081F88.unk_04 = 8;
-    D_80081F88.unk_06 = 8;
-    D_80081F88.unk_08 = 0x70;
-    D_80081F88.unk_0A = 0x78;
-    D_80081F88.unk_0C = 8;
-    D_80081F88.unk_0E = 8;
-    D_80081F88.unk_10 = 0x140;
-    D_80081F88.unk_12 = 0;
-    D_80081F88.unk_14 = 0x130;
-    D_80081F88.unk_16 = 0xF0;
-    D_80081F88.unk_18 = 0;
-    if (D_800237E5 != 2) {
-        D_80025AF0[0] = 3;
+    rect.x = 0x100;
+    rect.y = 0x10F;
+    rect.w = 0x100;
+    rect.h = 1;
+    LoadImage(&rect, clut);
+    DrawSync(0);
+    file = g_modeBuffer;
+    File_Load(0x92, file);
+    Card_LoadPictures((s32 *)file);
+    g_vsyncWait = 0;
+    g_cardUpArrow.u = 0xC0;
+    g_cardUpArrow.v = 0x60;
+    g_cardUpArrow.texW = 8;
+    g_cardUpArrow.texH = 8;
+    g_cardUpArrow.x = 0x70;
+    g_cardUpArrow.y = 0x28;
+    g_cardUpArrow.w = 8;
+    g_cardUpArrow.h = 8;
+    g_cardUpArrow.tpageX = 0x140;
+    g_cardUpArrow.tpageY = 0;
+    g_cardUpArrow.clutX = 0x130;
+    g_cardUpArrow.clutY = 0xF0;
+    g_cardUpArrow.level = 0;
+    g_cardDownArrow.u = 0xC8;
+    g_cardDownArrow.v = 0x60;
+    g_cardDownArrow.texW = 8;
+    g_cardDownArrow.texH = 8;
+    g_cardDownArrow.x = 0x70;
+    g_cardDownArrow.y = 0x78;
+    g_cardDownArrow.w = 8;
+    g_cardDownArrow.h = 8;
+    g_cardDownArrow.tpageX = 0x140;
+    g_cardDownArrow.tpageY = 0;
+    g_cardDownArrow.clutX = 0x130;
+    g_cardDownArrow.clutY = 0xF0;
+    g_cardDownArrow.level = 0;
+    if (g_prevMode != 2) {
+        g_titleScreen.screen = 3;
     }
-    func_8007BA04();
-    func_80013EA4(1, 4);
+    Card_ResetView();
+    Fade_Start(1, 4);
 }
 
-void func_8007ED64(void) {
-    if (D_80025B54 != 1) {
-        func_8007D33C();
-        func_8007E7B4();
+void Title_OvlScreenUpdate(void) {
+    if (g_fadeFlags != 1) {
+        Card_Input();
+        Card_UpdateState();
     }
-    func_8007D090();
-    func_8007DD64();
+    Card_Draw();
+    Title_AddBackTile();
 }

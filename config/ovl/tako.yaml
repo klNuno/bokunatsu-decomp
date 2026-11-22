@@ -1,6 +1,7 @@
 # splat config for \_DATA\TAKO.OVL, an overlay of SCPS_100.88 loaded at 0x80079A08 (the area after
 # the executable's bss). Layout: one word (overlay number 9), .rdata, .text 0x8007A100..0x80080B9C, .data.
-# Calls into the executable stay addresses (linker/ovl/tako/undefined_*_auto.txt) for now.
+# Names it uses but does not define (linker/ovl/tako/undefined_*_auto.txt) are linked by name: make gives each
+# executable name its value in build/boku.elf (build/ovl/tako.syms.ld), so the overlay follows the executable.
 name: TAKO.OVL
 sha1: 1244d8fbe63d9243bc3ba9d86df4654d8de3f867
 options:
@@ -18,8 +19,15 @@ options:
   undefined_funcs_auto_path: linker/ovl/tako/undefined_funcs_auto.txt
   undefined_syms_auto_path: linker/ovl/tako/undefined_syms_auto.txt
 
+  # Words of the overlay's data that hold an executable address become symbols (the executable's
+  # names in the symbol file below, else D_ names in undefined_syms_auto): spimdisasm only reads a
+  # word as a pointer inside its global range, which would be the overlay alone.
+  global_vram_start: 0x80010000
   gp_value: 0x8007220C
-  ld_gp_expression: "0x8007220C"
+  # $gp and the load address are the executable's link symbols (values in the symbol file below):
+  # the overlay area starts at the end of its bss, main_BSS_START + main_BSS_SIZE (main_BSS_END is
+  # the same address as the overlay's first word, so splat would name that word after it).
+  ld_gp_expression: "main_SDATA_START"
   find_file_boundaries: True
   migrate_rodata_to_functions: True
   disassemble_all: True
@@ -48,8 +56,10 @@ segments:
     type: code
     start: 0x0
     vram: 0x80079A08
+    vram_symbol: "main_BSS_START + main_BSS_SIZE"
     subsegments:
       - [0x0, .rodata, tako]   # the overlay number word is tako's own: its jump tables are 0 mod 8 from 0x80079A08
       - [0x6F8, c, tako]
-      - [0x7194, data, tako]
+      - [0x7194, data, tako_data]   # not "tako": the .data line below would write its asm to the same file
+      - [0x7854, .data, tako]       # 0x8008125C, the last halfword (g_handLineEndY), defined in tako.c: splat drops a data tail under 4 bytes
   - [0x7856]

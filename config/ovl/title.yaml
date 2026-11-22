@@ -1,6 +1,7 @@
 # splat config for \_DATA\TITLE.OVL, an overlay of SCPS_100.88 loaded at 0x80079A08 (the area after
 # the executable's bss). Layout: one word (overlay number 11), .rdata, .text 0x80079EBC..0x800813BC, .data.
-# Calls into the executable stay addresses (linker/ovl/title/undefined_*_auto.txt) for now.
+# Names it uses but does not define (linker/ovl/title/undefined_*_auto.txt) are linked by name: make gives each
+# executable name its value in build/boku.elf (build/ovl/title.syms.ld), so the overlay follows the executable.
 name: TITLE.OVL
 sha1: 5b611e053ed880543875aca5d165809aef68bc30
 options:
@@ -18,8 +19,15 @@ options:
   undefined_funcs_auto_path: linker/ovl/title/undefined_funcs_auto.txt
   undefined_syms_auto_path: linker/ovl/title/undefined_syms_auto.txt
 
+  # Words of the overlay's data that hold an executable address become symbols (the executable's
+  # names in the symbol file below, else D_ names in undefined_syms_auto): spimdisasm only reads a
+  # word as a pointer inside its global range, which would be the overlay alone.
+  global_vram_start: 0x80010000
   gp_value: 0x8007220C
-  ld_gp_expression: "0x8007220C"
+  # $gp and the load address are the executable's link symbols (values in the symbol file below):
+  # the overlay area starts at the end of its bss, main_BSS_START + main_BSS_SIZE (main_BSS_END is
+  # the same address as the overlay's first word, so splat would name that word after it).
+  ld_gp_expression: "main_SDATA_START"
   find_file_boundaries: True
   migrate_rodata_to_functions: True
   disassemble_all: True
@@ -48,6 +56,7 @@ segments:
     type: code
     start: 0x0
     vram: 0x80079A08
+    vram_symbol: "main_BSS_START + main_BSS_SIZE"
     subsegments:
       - [0x0, rodata, title_head]   # the overlay number word, before the object's .rdata
       - [0x4, .rodata, title]

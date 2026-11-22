@@ -34,12 +34,14 @@ def find_unit(func, ovl=None):
 
 
 def rodata_syms(func):
-    """D_ symbols that FUNC's original asm references and that have an INCLUDE_RODATA file."""
+    """Data symbols (D_x or a name of ours) that FUNC's original asm references and that have an
+    INCLUDE_RODATA file (one that holds no function)."""
     hits = glob.glob(f"{ROOT}/asm/**/nonmatchings/**/{func}.s", recursive=True)
     if not hits:
         return []
-    names = set(re.findall(r"%(?:hi|lo)\((D_[0-9A-F]{8})\)", open(hits[0], encoding="utf-8").read()))
-    return sorted(n for n in names if glob.glob(f"{ROOT}/asm/**/nonmatchings/**/{n}.s", recursive=True))
+    names = set(re.findall(r"%(?:hi|lo)\(((?!jtbl_)\w+)\)", open(hits[0], encoding="utf-8").read()))
+    files = {n: glob.glob(f"{ROOT}/asm/**/nonmatchings/**/{n}.s", recursive=True) for n in names}
+    return sorted(n for n, f in files.items() if f and "glabel " not in open(f[0], encoding="utf-8").read())
 
 
 def split_candidate(func, text):
@@ -223,7 +225,7 @@ def main():
     block = ("\n".join(new) + "\n\n" if new else "") + body + "\n"
     patched = head + block + unit[m.end():]
     # The function's own strings and constants now come from its C literals, emitted at its
-    # position: drop the INCLUDE_RODATA lines of every D_ symbol its asm references and the
+    # position: drop the INCLUDE_RODATA lines of every data symbol its asm references and the
     # candidate does not name (an `extern` use keeps the line).
     for sym in rodata_syms(func):
         if not re.search(r"\b" + sym + r"\b", decls + body):

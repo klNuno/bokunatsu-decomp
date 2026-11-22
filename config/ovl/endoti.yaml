@@ -1,6 +1,7 @@
 # splat config for \_DATA\ENDOTI.OVL, an overlay of SCPS_100.88 loaded at 0x80079A08 (the area after
 # the executable's bss). Layout: one word (overlay number 15), .rdata, .text 0x80079A20..0x8007A0C4, .data.
-# Calls into the executable stay addresses (linker/ovl/endoti/undefined_*_auto.txt) for now.
+# Names it uses but does not define (linker/ovl/endoti/undefined_*_auto.txt) are linked by name: make gives each
+# executable name its value in build/boku.elf (build/ovl/endoti.syms.ld), so the overlay follows the executable.
 name: ENDOTI.OVL
 sha1: 09d2301b13c46b4d75c74340f321417a1e0f1d97
 options:
@@ -18,8 +19,15 @@ options:
   undefined_funcs_auto_path: linker/ovl/endoti/undefined_funcs_auto.txt
   undefined_syms_auto_path: linker/ovl/endoti/undefined_syms_auto.txt
 
+  # Words of the overlay's data that hold an executable address become symbols (the executable's
+  # names in the symbol file below, else D_ names in undefined_syms_auto): spimdisasm only reads a
+  # word as a pointer inside its global range, which would be the overlay alone.
+  global_vram_start: 0x80010000
   gp_value: 0x8007220C
-  ld_gp_expression: "0x8007220C"
+  # $gp and the load address are the executable's link symbols (values in the symbol file below):
+  # the overlay area starts at the end of its bss, main_BSS_START + main_BSS_SIZE (main_BSS_END is
+  # the same address as the overlay's first word, so splat would name that word after it).
+  ld_gp_expression: "main_SDATA_START"
   find_file_boundaries: True
   migrate_rodata_to_functions: True
   disassemble_all: True
@@ -48,6 +56,7 @@ segments:
     type: code
     start: 0x0
     vram: 0x80079A08
+    vram_symbol: "main_BSS_START + main_BSS_SIZE"
     subsegments:
       - [0x0, rodata, endoti_head]   # the overlay number word, before the object's .rdata
       - [0x4, .rodata, endoti]

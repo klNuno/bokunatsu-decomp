@@ -17,7 +17,7 @@ PYTHON  := .venv/bin/python
 SPLAT   := config/splat.yaml
 # Overlays from \_DATA\*.OVL, each with its own splat config, linker script and sha1 (config/ovl/).
 OVLS    := bumper endoti hhon musi tako title zukan
-# Byte sizes: splat drops a data tail shorter than 4 bytes (musi and tako end in 2 zero bytes).
+# Retail byte sizes (musi and tako end in a halfword, defined in C; the truncate keeps the size checked).
 OVL_SIZE_bumper := 2000
 OVL_SIZE_endoti := 1832
 OVL_SIZE_hhon := 27660
@@ -41,6 +41,7 @@ CROSS     := $(if $(wildcard tools/bin/mipsel-linux-gnu-as),tools/bin/,)mipsel-l
 AS        := $(CROSS)as
 LD        := $(CROSS)ld
 OBJCOPY   := $(CROSS)objcopy
+NM        := $(CROSS)nm
 
 CPPFLAGS    := -Iinclude -undef -lang-c -nostdinc -Dmips -D__mips__ -D__mips -D__GNUC__=2 -D__OPTIMIZE__ \
                -Dpsx -D__psx__ -D__psx -D_PSYQ -D__EXTENSIONS__ -D_MIPSEL -D_LANGUAGE_C -DLANGUAGE_C
@@ -80,10 +81,21 @@ $(ELF): $(OBJS) linker/boku.ld
 
 # One rule per overlay: its objects are known only after make split, hence the second expansion.
 .SECONDEXPANSION:
-$(BUILD)/ovl/%.elf: $$(call ovl_objs,$$*) linker/boku.ld
+# The names splat left undefined, as the link sees them: a name the overlay's objects define is
+# dropped (its label moves with the overlay), a name the executable defines takes the executable's
+# value (it moves with the executable), any other keeps splat's number.
+$(BUILD)/ovl/%.syms.ld: $$(call ovl_objs,$$*) $(ELF) linker/ovl/%/undefined_syms_auto.txt linker/ovl/%/undefined_funcs_auto.txt
 	@mkdir -p $(@D)
-	$(LD) -nostdlib --no-check-sections -T linker/ovl/$*/$*.ld -T linker/ovl/$*/undefined_syms_auto.txt \
-	  -T linker/ovl/$*/undefined_funcs_auto.txt -Map $(BUILD)/ovl/$*.map -o $@
+	{ $(NM) $(call ovl_objs,$*) | awk 'NF == 3 && $$2 ~ /^[A-Z]$$/ { print "O", $$3 }'; \
+	  $(NM) $(ELF) | awk 'NF == 3 && $$2 ~ /^[A-Z]$$/ { print "E", $$3, $$1 }'; } | \
+	awk 'FILENAME == "-" { if ($$1 == "O") o[$$2] = 1; else e[$$2] = $$3; next } \
+	  ($$1 in o) { next } ($$1 in e) { print $$1 " = 0x" e[$$1] ";"; next } { print }' \
+	  - linker/ovl/$*/undefined_syms_auto.txt linker/ovl/$*/undefined_funcs_auto.txt > $@
+
+$(BUILD)/ovl/%.elf: $$(call ovl_objs,$$*) linker/boku.ld $(BUILD)/ovl/%.syms.ld
+	@mkdir -p $(@D)
+	$(LD) -nostdlib --no-check-sections -T linker/ovl/$*/$*.ld -T $(BUILD)/ovl/$*.syms.ld \
+	  -Map $(BUILD)/ovl/$*.map -o $@
 
 $(BUILD)/ovl/%.OVL: $(BUILD)/ovl/%.elf Makefile
 	$(OBJCOPY) -O binary $< $@

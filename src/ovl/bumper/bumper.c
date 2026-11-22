@@ -6,7 +6,7 @@ typedef struct {
     s16 clutX;
     s16 clutY;
 } TimPlace;
-void func_80014C98();
+void Tim_LoadAt();
 void DrawSync();
 typedef struct {
     u8 pad_00[4];
@@ -19,21 +19,21 @@ typedef struct {
     s16 w;
     s16 h;
 } TilePrim;
-extern u8 *D_800258F0;
-extern s32 D_8002593C;
+extern u8 *g_primNext;
+extern s32 g_ot;
 void AddPrim();
 void SetSemiTrans();
 void SetTile();
 void SetDrawTPage();
-void func_80011A98();
-void func_8001218C();
-void func_800124EC();
-void func_80013EA4();
+void Game_SetMode();
+void Game_LoadResidentData();
+void Gfx_SetScreenMode();
+void Fade_Start();
 void rand();
 void SetDispMask();
-extern s32 D_80025938;
-extern s32 D_8003DE10;
-extern u16 D_80072766;
+extern s32 g_debugKeys;
+extern s32 g_ovlScreen;
+extern u16 g_pad1Pressed;
 extern void (*g_bumperScreens[])();
 extern s16 g_bumperDone;
 extern s16 g_bumperPhase;
@@ -48,16 +48,16 @@ typedef struct {
 } Rect;
 void Bumper_LoadLogoPicture(s32 *file);
 void Bumper_AddBlackTile(void);
-void func_800129E0();
+void File_Load();
 void ClearImage();
-extern s32 *D_800258E0;
-extern s32 D_800237EC;
+extern s32 *g_modeBuffer;
+extern s32 g_vsyncWait;
 extern s16 g_bumperHold;
 typedef struct {
     u8 desc[0x16];
 } SceLogoSprite;
 extern SceLogoSprite g_sceLogoSprites[];
-void func_80036A3C();
+void Sprite_DrawDesc();
 typedef struct {
     u8 pad_00[0x16];
 } ContrailLogoSprite;
@@ -72,7 +72,7 @@ void Bumper_ShowSceLogo(void) {
     s16 i;
     s32 phase;
 
-    ot = D_8002593C + 0x7FFC;
+    ot = g_ot + 0x7FFC;
     if (g_bumperDone == 0) {
         phase = g_bumperPhase;
         switch (phase) {
@@ -95,7 +95,7 @@ void Bumper_ShowSceLogo(void) {
                 if (g_bumperSkip == phase) {
                     g_bumperDone = phase;
                 } else {
-                    D_8003DE10 = phase;
+                    g_ovlScreen = phase;
                     g_bumperPhase = 0;
                 }
             } else if (g_bumperSkip == phase) {
@@ -107,7 +107,7 @@ void Bumper_ShowSceLogo(void) {
         }
     }
     for (i = 0; i < 2; i++) {
-        func_80036A3C(ot, &g_sceLogoSprites[i], 0, 0, g_bumperDarkness, g_bumperDarkness, g_bumperDarkness, 0);
+        Sprite_DrawDesc(ot, &g_sceLogoSprites[i], 0, 0, g_bumperDarkness, g_bumperDarkness, g_bumperDarkness, 0);
     }
 }
 
@@ -115,7 +115,7 @@ void Bumper_ShowContrailLogo(void) {
     s32 ot;
     s16 i;
 
-    ot = D_8002593C + 0x7FFC;
+    ot = g_ot + 0x7FFC;
     if (g_bumperDone == 0) {
         switch (g_bumperPhase) {
         case 0:
@@ -137,7 +137,7 @@ void Bumper_ShowContrailLogo(void) {
                 if (g_bumperSkip == 1) {
                     g_bumperDone = 1;
                 } else {
-                    D_8003DE10 = 2;
+                    g_ovlScreen = 2;
                     g_bumperPhase = 0;
                 }
             } else {
@@ -151,7 +151,7 @@ void Bumper_ShowContrailLogo(void) {
         }
     }
     for (i = 0; i < 2; i++) {
-        func_80036A3C(ot, &g_contrailLogoSprites[i], 0, 0, g_bumperDarkness, g_bumperDarkness, g_bumperDarkness, 0);
+        Sprite_DrawDesc(ot, &g_contrailLogoSprites[i], 0, 0, g_bumperDarkness, g_bumperDarkness, g_bumperDarkness, 0);
     }
 }
 
@@ -160,7 +160,7 @@ void Bumper_ShowKitchenLogo(void) {
     s16 i;
     
 
-    ot = D_8002593C + 0x7FFC;
+    ot = g_ot + 0x7FFC;
     if (g_bumperDone == 0) {
         switch (g_bumperPhase) {
         case 0:
@@ -192,7 +192,7 @@ void Bumper_ShowKitchenLogo(void) {
         }
     }
     for (i = 0; i < 2; i++) {
-        func_80036A3C(ot, &g_kitchenLogoSprites[i], 0, 0, g_bumperDarkness, g_bumperDarkness, g_bumperDarkness, 0);
+        Sprite_DrawDesc(ot, &g_kitchenLogoSprites[i], 0, 0, g_bumperDarkness, g_bumperDarkness, g_bumperDarkness, 0);
     }
 }
 
@@ -205,14 +205,14 @@ void Bumper_LoadLogoPicture(s32 *file) {
     place.clutX = 0x280;
     place.imageY = 0;
     place.clutY = 0xF0;
-    func_80014C98((u8 *)file + offset, &place);
+    Tim_LoadAt((u8 *)file + offset, &place);
     DrawSync(0);
 }
 
 void Bumper_AddBlackTile(void) {
     u8 *prim;
 
-    prim = D_800258F0;
+    prim = g_primNext;
     SetTile(prim);
     SetSemiTrans(prim, 0);
     ((TilePrim *)prim)->r = 0;
@@ -222,30 +222,30 @@ void Bumper_AddBlackTile(void) {
     ((TilePrim *)prim)->y = 0;
     ((TilePrim *)prim)->w = 0x280;
     ((TilePrim *)prim)->h = 0x1E0;
-    AddPrim(D_8002593C, prim);
+    AddPrim(g_ot, prim);
     prim += 0x10;
     SetDrawTPage(prim, 0, 1, 0);
-    AddPrim(D_8002593C, prim);
+    AddPrim(g_ot, prim);
     prim += 8;
-    D_800258F0 = prim;
+    g_primNext = prim;
 }
 
 void Bumper_Init(void) {
     Rect rect;
     s32 *buf;
 
-    buf = D_800258E0;
-    func_800129E0(0x105, buf);
+    buf = g_modeBuffer;
+    File_Load(0x105, buf);
     Bumper_LoadLogoPicture(buf);
-    D_8003DE10 = 0;
-    D_800237EC = 0;
+    g_ovlScreen = 0;
+    g_vsyncWait = 0;
     g_bumperDone = 0;
     g_bumperHold = 0;
     g_bumperPhase = 0;
     g_bumperExitStep = 0;
     g_bumperSkip = 0;
     g_bumperDarkness = 0x80;
-    func_800124EC(7, 0x400);
+    Gfx_SetScreenMode(7, 0x400);
     Bumper_AddBlackTile();
     rect.w = 0x280;
     rect.x = 0;
@@ -260,23 +260,23 @@ void Bumper_Update(void) {
     u16 pressed;
 
     rand();
-    pressed = D_80072766;
-    g_bumperScreens[D_8003DE10]();
+    pressed = g_pad1Pressed;
+    g_bumperScreens[g_ovlScreen]();
     if (g_bumperDone == 0) {
-        if (D_80025938 == 1 && (pressed & 0x820)) {
+        if (g_debugKeys == 1 && (pressed & 0x820)) {
             g_bumperSkip = 1;
             g_bumperPhase = 1;
         }
     } else if (g_bumperDarkness >= 0x80) {
         if (g_bumperExitStep == 0) {
-            func_80013EA4(2, 0xFF);
+            Fade_Start(2, 0xFF);
             SetDispMask(0);
             g_bumperExitStep = 1;
         } else {
-            func_800124EC(1, 0x400);
-            func_8001218C();
-            D_8003DE10 = 0;
-            func_80011A98(2);
+            Gfx_SetScreenMode(1, 0x400);
+            Game_LoadResidentData();
+            g_ovlScreen = 0;
+            Game_SetMode(2);
         }
     }
 }

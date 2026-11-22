@@ -1,1210 +1,1120 @@
 #include "common.h"
 #include "gte.h"
+#include "gfx.h"
+#include "actor.h"
+#include "game.h"
 
-void func_8002B598(void);
-void func_8007A258(void);
-extern s32 D_8003DE10;
-extern void (*D_80079A2C[])(void);
-void func_800368C8(s32, void *, s32, s32);
-extern s32 D_8002593C;
-extern s32 D_80079AE8;
-typedef struct { u8 pad_00[0x74]; } D_80080D80_t;
-typedef struct { D_80080D80_t *unk_00; s32 unk_04; s16 unk_08, unk_0A, unk_0C, unk_0E; s32 unk_10; } D_800810B0_t;
-extern s32 D_800258C4;
-extern D_80080D80_t D_80080D80[];
-extern D_800810B0_t D_800810B0;
-void func_8001EA04(s32, s32, s32);
-s32 func_8004A56C(void);
-extern s16 D_80080CD4;
-extern u8 D_800237E1;
+void Xa_Update(void);
+void Tako_DrawFlight(void);
+extern s32 g_ovlScreen;
+extern void (*g_takoScreens[])(void);
+void Sprite_Draw(s32, void *, s32, s32);
+extern s32 g_ot;
+extern s32 g_groundPanelSprite;
+extern s32 g_scratch2k;
+extern Actor g_kiteActors[];
+extern ModelSetupArgs g_kiteModelArgs;
+void Actor_SetFaceAndMouth(s32, s32, s32);
+s32 rand(void);
+extern s16 g_goalFaceTimer;
+extern u8 g_lastFrameMode;
 typedef struct {
     u8 pad_00[0x16];
-} D_80079A48_t;
-extern D_80079A48_t D_80079A48[];
+} HudUnitSprite;
+extern HudUnitSprite g_hudUnitSprites[];
 typedef struct {
     u8 pad_00[0x16];
-} D_80079A8C_t;
-extern D_80079A8C_t D_80079A8C[];
-void func_8002BCAC();
-void func_8007C5B0(void);
-void func_8007C684(void);
-void func_8007E39C();
-extern s16 D_8008123E;
-extern s16 D_80081240;
+} HudLabelSprite;
+extern HudLabelSprite g_hudLabelSprites[];
+void Text_SetLight();
+void Tako_DrawCrashBox(void);
+void Tako_DrawCrashText(void);
+void Tako_UpdateCrashFace();
+extern s16 g_crashFrames;
+extern s16 g_crashBoxTimer;
 typedef struct {
-    s16 unk_00;
-    u16 unk_02;
-    u8 pad_04[0x1C];
-    s32 unk_20;
-    s32 unk_24;
-    u8 pad_28[8];
-    s16 unk_30;
-} D_80080BC0_t;
-void func_80011A98();
-void func_80013EA4();
-void func_80014E60();
-extern u8 D_800237E5;
-extern s32 D_800258E0;
-extern s32 D_80025B54;
-extern s32 D_8003E04C;
-extern D_80080BC0_t D_80080BC0;
+    s16 lineLength;
+    u16 altitude;
+    s16 altitudeTarget;
+    s16 windSpeed;
+    s16 windSpeedTarget;
+    s16 lift;
+    s16 liftFull;
+    s16 windDirTarget;
+    s16 windDir;
+    s16 kiteDir;
+    s16 viewDir;
+    u8 action;
+    u8 actionTimer;
+    u8 goalState;
+    u8 goalAnimStarted;
+    s16 unused1A;
+    s16 viewLag;
+    u8 pad_1E[2];
+    s32 lineAngle;
+    s32 groundDist;
+    s16 climb;
+    u8 sinking;
+    u8 reelStage;
+    u8 reelFrame;
+    u8 pad_2D;
+    s16 flightFrames;
+    s16 exitFadeStarted;
+} KiteFlight;
+void Game_SetMode();
+void Fade_Start();
+void Tim_LoadSubTim();
+extern u8 g_prevMode;
+extern s32 g_modeBuffer;
+extern s32 g_fadeFlags;
+extern s32 g_savedModeBuffer;
+extern KiteFlight g_kite;
 typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-} func_8007F800_sp10_t;
+    s16 x;
+    s16 y;
+    s16 clutX;
+    s16 clutY;
+} BgTimPlace;
 typedef struct {
     u8 pad_00[4];
-    s32 unk_04;
+    s32 tim0Offset;
     u8 pad_08[4];
-    s32 unk_0C;
+    s32 tim1Offset;
     u8 pad_10[4];
-    s32 unk_14;
-} func_8007F800_arg0_t;
-void func_80014C98();
-void func_800533D8();
-s32 func_80052CCC();
-s32 func_80052DAC();
-extern u8 D_80081244;
-extern u8 D_80081245;
-typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    u8 pad_04[0x12];
-} D_80079C00_t;
-extern s16 D_80079BF8[];
-extern D_80079C00_t D_80079C00[];
-s32 func_8002D10C();
-void func_8001CF94();
-extern u16 D_80072766;
-extern u8 D_80079A0C[];
-extern u8 D_80080BFC;
-extern s16 D_80080BC8;
-extern s16 D_80080CD2;
-extern s16 D_800811D0[];
+    s32 tim2Offset;
+} BgFile;
+void Tim_LoadAt();
+void DrawSync();
+s32 SquareRoot0();
+s32 ratan2();
+extern u8 g_boyEyesClosed;
+extern u8 g_boyBlinkTimer;
+extern s16 g_skyPieceX[];
+extern SpriteDescHalves g_skySprites[];
+s32 Text_RunChoice();
+void Snd_PlaySe();
+extern u16 g_pad1Pressed;
+extern u8 g_textStopOrChangeKite[];
+extern u8 g_kiteInputArmed;
+extern s16 g_kiteWindTarget;
+extern s16 g_viewFollowUnused;
+extern s16 g_kiteDirHistory[];
 int abs(int);
 typedef struct {
     u8 pad_00[4];
-    u8 unk_04;
-    u8 unk_05;
-    u8 unk_06;
+    u8 r0;
+    u8 g0;
+    u8 b0;
     u8 pad_07;
-    s16 unk_08;
-    s16 unk_0A;
-    s16 unk_0C;
-    s16 unk_0E;
-} Struct_8007C5B0;
-extern u8 *D_800258F0;
-void func_800560FC();
-void func_8005617C();
-void func_800561CC();
-void func_8005620C();
-s32 func_8007CE04(void);
-void func_8007E2AC(void);
+    s16 x0;
+    s16 y0;
+    s16 w;
+    s16 h;
+} CrashBoxTile;
+extern u8 *g_primNext;
+void AddPrim();
+void SetSemiTrans();
+void SetTile();
+void SetDrawTPage();
+s32 Tako_UpdateLineAngle(void);
+void Tako_UpdateBoyBlink(void);
 s32 abs();
-extern u8 D_8003DD18;
-extern s16 D_80081160[];
-extern u8 D_800811A0;
-extern u8 D_8008123C;
+extern u8 g_selectedKite;
+extern s16 g_kiteDepths[];
+extern u8 g_tuneKite;
+extern u8 g_launchFrames;
 typedef struct {
     u8 pad_00[4];
-    u8 unk_04;
-    u8 unk_05;
-    u8 unk_06;
+    u8 r0;
+    u8 g0;
+    u8 b0;
     u8 pad_07;
-    s16 unk_08;
-    s16 unk_0A;
-    s16 unk_0C;
-    s16 unk_0E;
-} Struct_8007AC98;
-s32 func_8007CEAC(void);
-extern s32 D_800811BC;
-extern s32 D_800811C0;
-typedef struct { u8 pad_00[0xE]; s16 unk_0E; s16 unk_10; } func_8007D640_s;
-extern u8 D_80028FA0;
-extern u8 D_8003DD1D;
-extern s16 D_80080CC8;
-extern s16 D_80080CCA;
-void func_800153A8();
-extern s16 D_80080CCC;
+    s16 x0;
+    s16 y0;
+    s16 w;
+    s16 h;
+} DotTile;
+s32 Tako_LimitTargetAngle(void);
+extern s32 g_kiteClimbLimit;
+extern s32 g_kiteSinkLimit;
+typedef struct { u8 pad_00[0xE]; s16 windDirTarget; s16 windDir; } KiteFlightWindDirView;
+extern u8 g_clock;
+extern u8 g_luck;
+extern s16 g_windDirTargetSet;
+extern s16 g_windDirHoldTimer;
+void Actor_BlendAnimLoop();
+extern s16 g_reelActionTimer;
+extern Actor g_boy;
+void Tako_LoadBgTims(BgFile *file);
 typedef struct {
-    u8 pad_00[0x2C];
-    s16 unk_2C;
-    s16 unk_2E;
-    u8 pad_30[0x1A];
-    s16 unk_4A;
-    u8 pad_4C[2];
-    s16 unk_4E;
-    u8 pad_50[0x10];
-    s16 unk_60;
-    s16 unk_62;
-    u8 pad_64[4];
-    u8 unk_68;
-} D_80080CE0_t;
-extern D_80080CE0_t D_80080CE0;
-void func_8007F800(func_8007F800_arg0_t *arg0);
-typedef struct {
-    s16 unk_00;
-    u16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-    s16 unk_08;
-    s16 unk_0A;
-    s16 unk_0C;
-    s16 unk_0E;
-    s16 unk_10;
-    s16 unk_12;
-    s16 unk_14;
-    u8 unk_16;
-    u8 unk_17;
-    u8 unk_18;
-    u8 unk_19;
-    s16 unk_1A;
-    s16 unk_1C;
+    s16 lineLength;
+    u16 altitude;
+    s16 altitudeTarget;
+    s16 windSpeed;
+    s16 windSpeedTarget;
+    s16 lift;
+    s16 liftFull;
+    s16 windDirTarget;
+    s16 windDir;
+    s16 kiteDir;
+    s16 viewDir;
+    u8 action;
+    u8 actionTimer;
+    u8 goalState;
+    u8 goalAnimStarted;
+    s16 unused1A;
+    s16 viewLag;
     u8 pad_1E[2];
-    s32 unk_20;
-    s32 unk_24;
-    s16 unk_28;
-    u8 unk_2A;
-    u8 unk_2B;
-    u8 unk_2C;
+    s32 lineAngle;
+    s32 groundDist;
+    s16 climb;
+    u8 sinking;
+    u8 reelStage;
+    u8 reelFrame;
     u8 pad_2D[1];
-    s16 unk_2E;
-    s16 unk_30;
-    s16 unk_32;
-    s16 unk_34;
+    s16 flightFrames;
+    s16 exitFadeStarted;
+    s16 unused32;
+    s16 unused34;
     u8 pad_36[6];
-    u8 unk_3C;
-    u8 unk_3D;
-} func_8007A100_t;
-extern s32 D_800237EC;
-extern u8 D_80028FC1;
-extern s32 D_80080BBC;
-extern s16 D_80080BA0[];
-void func_800129E0();
-void func_8002B560();
-void func_80053340();
-void func_8007B43C(void);
-void func_8007B7C4(void);
-void func_8007B99C(void);
+    u8 inputArmed;
+    u8 unused3D;
+} KiteFlightInitView;
+extern s32 g_vsyncWait;
+extern u8 g_entryClockHour;
+extern s32 g_takoBgFile;
+extern s16 g_takoUnusedInit[];
+void File_Load();
+void Xa_FadeOut();
+void SetDispMask();
+void Tako_ResetFlight(void);
+void Tako_LoadBoy(void);
+void Tako_LoadKite(void);
+extern Camera g_camera;
+extern s16 g_boyCamPos[];
+extern s16 g_boyCamAngles[];
+void Model_StepAnim();
+void Camera_BuildMatrix();
+s32 Model_Draw();
+s32 Model_DrawShadow();
+void Actor_AnimateFace();
+void Tako_ProjectBoyLinePoints(void);
+void Tako_UpdateGoalFace(void);
+void Xa_Play();
+extern u8 g_eventVars[];
+extern u8 g_kitesFlown;
 typedef struct {
-    u8 pad_00[0x20];
-    s32 unk_20;
-    s32 unk_24;
-    s32 unk_28;
-    u8 pad_2C[4];
-    s16 unk_30;
-    s16 unk_32;
-    s16 unk_34;
-    u8 pad_36[2];
-    s16 unk_38;
-    s16 unk_3A;
-    s16 unk_3C;
-} D_80026B80_t;
-extern D_80026B80_t D_80026B80;
-extern s16 D_800810C8[];
-extern s16 D_800810D0[];
-void func_80015900();
-void func_80015A24();
-s32 func_80015DE4();
-s32 func_80016C98();
-void func_8001EA38();
-void func_8007BC40(void);
-void func_8007E328(void);
-void func_8002B4E4();
-extern u8 D_80035E48[];
-extern u8 D_8003E094;
+    s16 texX;
+    s16 texY;
+    s16 clutX;
+    s16 clutY;
+} TimPlace;
 typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-} func_8007B7C4_r;
-typedef struct {
-    void *unk_00;
-    s32 unk_04;
-    s16 unk_08;
-    s16 unk_0A;
-    s16 unk_0C;
-    s16 unk_0E;
-    s32 unk_10;
-} func_8007B7C4_b;
-typedef struct {
-    s16 unk_00;
-    s16 unk_02;
+    s16 x;
+    s16 y;
     u8 pad_04[4];
-} func_8007B7C4_c;
-s32 func_80012D64();
-void func_800150D4();
-void func_8001521C();
-s32 func_800159F8();
-void func_80015DA4();
-s16 func_8005609C();
-s16 func_800560DC();
-extern u8 D_80024940[][4][2];
-extern func_8007B7C4_c D_800277CC[];
-extern func_8007B7C4_b D_80080D60;
-extern s32 D_80080D74;
-extern s16 D_80080CDA;
-extern s16 D_80080CDC;
-extern s16 D_80080CDE;
-extern s32 D_80081248;
-void func_80043608();
-void func_800425F4();
-s32 func_8004258C();
-void func_800436EC();
+} TexPartPos;
+s32 File_GetSize();
+void Model_Setup();
+void Actor_StartAnim();
+s32 Actor_SetPoseBuffers();
+void Camera_Reset();
+s16 GetTPage();
+s16 GetClut();
+extern u8 g_charTexPartPos[][4][2];
+extern TexPartPos g_actorTexPartPos[];
+extern ModelSetupArgs g_boyModelArgs;
+extern s32 g_boyModelFile;
+extern s16 g_kiteSwapState;
+extern s16 g_kiteSwapUnused;
+extern s16 g_kiteSwapResult;
+extern s32 g_kiteSwapBufferUnused;
+void Menu_SaveAreaMap();
+void Menu_KitesInit();
+s32 Menu_KitesUpdate();
+void Menu_RestoreAreaMap();
 typedef struct {
     u8 pad_00[3];
-    u8 unk_03;
-    u8 unk_04;
-    u8 unk_05;
-    u8 unk_06;
-    u8 unk_07;
-    s16 unk_08;
-    s16 unk_0A;
-    u8 unk_0C;
-    u8 unk_0D;
-    s16 unk_0E;
-    s16 unk_10;
-    s16 unk_12;
-    u8 unk_14;
-    u8 unk_15;
-    s16 unk_16;
-    s16 unk_18;
-    s16 unk_1A;
-    u8 unk_1C;
-    u8 unk_1D;
+    u8 len;
+    u8 r0;
+    u8 g0;
+    u8 b0;
+    u8 code;
+    s16 x0;
+    s16 y0;
+    u8 u0;
+    u8 v0;
+    s16 clut;
+    s16 x1;
+    s16 y1;
+    u8 u1;
+    u8 v1;
+    s16 tpage;
+    s16 x2;
+    s16 y2;
+    u8 u2;
+    u8 v2;
     u8 pad_1E[2];
-    s16 unk_20;
-    s16 unk_22;
-    u8 unk_24;
-    u8 unk_25;
+    s16 x3;
+    s16 y3;
+    u8 u3;
+    u8 v3;
     u8 pad_26[2];
-} D_80080C70_t;
-extern u8 D_80025940;
-extern D_80080C70_t D_80080C70[];
-s32 func_800527CC(s16);
-s32 func_8005289C(s16);
-void func_8007BEC8(void);
-u8 *func_8007F8B4();
-extern s16 D_800810E0[][4];
-extern s16 D_80081120[][4];
-extern s16 D_80081198[];
-extern s32 D_80081220[];
-extern s32 D_8003E044;
+} WindArrowPoly;
+extern u8 g_bufferIndex;
+extern WindArrowPoly g_windArrowPolys[];
+s32 rsin(s16);
+s32 rcos(s16);
+void Tako_PlaceKites(void);
+u8 *Tako_DrawKiteModel();
+extern s16 g_kiteCamPos[][4];
+extern s16 g_kiteCamAngles[][4];
+extern s16 g_kiteAngleOffset[];
+extern s32 g_kiteOtEntries[];
+extern s32 g_kiteNearDepth;
 typedef struct {
     u8 pad_00[2];
-    u16 unk_02;
+    u16 held;
     u8 pad_04[2];
-    u16 unk_06;
-} func_8007CF48_t;
-extern func_8007CF48_t D_80072760;
-extern s16 D_800811C6;
-extern s16 D_800811C8;
+    u16 pressed;
+} PadState;
+extern PadState g_pads;
+extern s16 g_kiteTurnSpeed;
+extern s16 g_kiteSideSpeed;
 typedef struct {
-    s16 unk_00;
-    u16 unk_02;
+    s16 lineLength;
+    u16 altitude;
     u8 pad_04[2];
-    s16 unk_06;
+    s16 windSpeed;
     u8 pad_08[8];
-    s16 unk_10;
+    s16 windDir;
     u8 pad_12[2];
-    s16 unk_14;
+    s16 viewDir;
     u8 pad_16[0x15];
-    u8 unk_2B;
-    u8 unk_2C;
-} func_8007A258_t;
-typedef struct { s16 unk_00, unk_02, unk_04, unk_06; } RECT;
-void func_8007A480(void);
-void func_8007A510(void);
-void func_8007AC60(void);
-void func_8007B358(s16 arg0);
-void func_8007BDD8(void);
-void func_80054164();
-void func_8007A5A0(s16 arg0);
-void func_8007A814(s16 arg0);
-void func_8007AA80(s16 arg0, s16 arg1);
-void func_8007ADBC();
-void func_8007C384();
-void func_8007C75C(void);
-void func_8007CA90(void);
-extern u8 D_80080BB0[];
+    u8 reelStage;
+    u8 reelFrame;
+} KiteFlightDrawView;
+typedef struct { s16 x, y, w, h; } RECT;
+void Tako_DrawHudUnits(void);
+void Tako_DrawHudLabels(void);
+void Tako_DrawGroundPanel(void);
+void Tako_DrawSky(s16 viewDir);
+void Tako_DrawBoy(void);
+void SetDrawArea();
+void Tako_DrawCompassDial(s16 angle);
+void Tako_DrawWindArrow(s16 angle);
+void Tako_DrawReel(s16 stage, s16 frame);
+void Tako_DrawHudNumbers();
+void Tako_DrawKites();
+void Tako_DrawHandLine(void);
+void Tako_DrawKiteLines(void);
+extern u8 g_hudBlink[];
 typedef struct {
-    u16 unk_00;
+    u16 joint17X;
     u8 pad_02[2];
-    u16 unk_04;
+    u16 joint17Y;
     u8 pad_06[2];
-    u16 unk_08;
+    u16 joint22X;
     u8 pad_0A[2];
-    u16 unk_0C;
-} D_80080C00_t;
+    u16 joint22Y;
+} BoyLinePoints;
 typedef struct {
     u8 pad_00[3];
-    u8 unk_03;
-    u8 unk_04;
-    u8 unk_05;
-    u8 unk_06;
-    u8 unk_07;
-    s16 unk_08;
-    s16 unk_0A;
-    u8 unk_0C;
-    u8 unk_0D;
-    u8 unk_0E;
+    u8 len;
+    u8 r0;
+    u8 g0;
+    u8 b0;
+    u8 code;
+    s16 x0;
+    s16 y0;
+    u8 r1;
+    u8 g1;
+    u8 b1;
     u8 pad_0F;
-    s16 unk_10;
-    s16 unk_12;
-} func_8007C75C_s1;
+    s16 x1;
+    s16 y1;
+} HandLineG2;
 typedef struct {
     u8 pad_00[3];
-    u8 unk_03;
-    u8 unk_04;
-    u8 unk_05;
-    u8 unk_06;
-    u8 unk_07;
-    s16 unk_08;
-    s16 unk_0A;
-    s16 unk_0C;
-    s16 unk_0E;
-} func_8007C75C_s2;
+    u8 len;
+    u8 r0;
+    u8 g0;
+    u8 b0;
+    u8 code;
+    s16 x0;
+    s16 y0;
+    s16 x1;
+    s16 y1;
+} HandLineF2;
 typedef struct {
     u8 pad_00[3];
-    u8 unk_03;
-    u32 unk_04;
-} func_8007C75C_s3;
-extern s32 D_80080BE0;
-extern D_80080C00_t D_80080C00;
-extern s16 D_80080CC2;
-extern s16 D_8008125C;
+    u8 len;
+    u32 code;
+} HandLineTPage;
+extern s32 g_kiteLineAngle;
+extern BoyLinePoints g_boyLinePoints;
+extern s16 g_lineSwayAngle;
+s16 g_handLineEndY = 0; /* the file's last halfword (TAKO is 2 mod 4 bytes long) */
 typedef struct {
-    s16 unk_00[4];
-} D_80079E48_t;
-void func_8002BA2C();
-void func_8002B95C();
-extern D_80079E48_t D_80079E48;
-extern u8 D_8003E052[];
+    s16 codes[4];
+} CrashGlyphs;
+void Text_DrawGlyph();
+void Text_AddFontTPage();
+extern CrashGlyphs g_crashGlyphs;
+extern u8 g_jizoStates[];
 typedef struct {
-    s16 unk_00[7];
-} func_8007B99C_t;
-void func_8007B934(s16 arg0);
+    s16 rows[7];
+} TrainClutRows;
+void Tako_SetKiteModelArgs(s16 segment);
 typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-} func_80080A6C_sp10;
+    s16 x;
+    s16 y;
+    s16 clutX;
+    s16 clutY;
+} KiteTimPlace;
 typedef struct {
-    u8 pad_00[0x24];
-    s16 *unk_24;
-    s32 unk_28;
-    s16 unk_2C;
-    s16 unk_2E;
-    u8 pad_30[8];
-    s32 unk_38;
-    u8 pad_3C[4];
-    u16 *unk_40;
-    u8 pad_44[4];
-    u16 unk_48;
-} func_80080A6C_s2;
+    Actor *actor;
+    s32 vertexBuf;
+    s16 texX;
+    s16 texY;
+    s16 clutX;
+    s16 clutY;
+    s32 uvsDone;
+} KiteSetupArgs;
+void Tako_SetupKiteModel(ModelFileHeader *file, KiteSetupArgs *args, s32 clutRow);
+extern TrainClutRows g_trainKiteClutRows;
+extern s16 g_kiteSegmentCount;
+extern s32 g_kiteModelFile;
+void Tako_UpdateWindDir(void);
+void Tako_UpdateReelAction(void);
+void Tako_UpdateAltitude(void);
+void Tako_UpdateViewDir(void);
+void Tako_UpdateGoal(void);
+void Debug_PrintCell();
+void Tako_ReadPad();
+void Tako_UpdateWindSpeed(void);
+void Tako_UpdateLift(void);
+void Tako_ApplyPullBoost(void);
+void Tako_UpdateClimb(void);
+void Tako_UpdateTurn(void);
+void Tako_DriftWithWind(void);
+void Tako_DebugDrawParams(void);
+void Tako_DebugTuneParams(void);
+extern s32 g_debugKeys;
+extern s16 g_windHoldTimer;
+extern u16 g_kiteViewDir;
+extern s16 g_boyCamYaw;
+extern s16 g_tuneValuesShown;
+extern s16 g_kiteTuneMode;
+extern char g_windSpeedFormat[];
+extern char g_windTargetFormat[];
 typedef struct {
-    func_80080A6C_s2 *unk_00;
-    s32 unk_04;
-    s16 unk_08;
-    s16 unk_0A;
-    s16 unk_0C;
-    s16 unk_0E;
-    s32 unk_10;
-} func_80080A6C_a1;
-typedef struct {
-    s32 unk_00;
-    s32 unk_04;
-    s32 unk_08;
-    s32 unk_0C;
-    s32 unk_10;
-    s32 unk_14;
-    s32 unk_18;
-    s32 unk_1C;
-} func_80080A6C_a0;
-void func_80080A6C(func_80080A6C_a0 *arg0, func_80080A6C_a1 *arg1, s32 arg2);
-extern func_8007B99C_t D_80079E38;
-extern s16 D_80080CC0;
-extern s32 D_800810C4;
-void func_8007D640(void);
-void func_8007DAA0(void);
-void func_8007DE14(void);
-void func_8007E1E4(void);
-void func_8007E410(void);
-void func_80022C38();
-void func_8007CF48();
-void func_8007D368(void);
-void func_8007D7A0(void);
-void func_8007DC0C(void);
-void func_8007DD68(void);
-void func_8007DF60(void);
-void func_8007E088(void);
-void func_8007E638(void);
-void func_8007E968(void);
-extern s32 D_80025938;
-extern s16 D_80079D9C;
-extern u16 D_80080BD4;
-extern s16 D_800810D2;
-extern s16 D_800811A2;
-extern s16 D_800811A4;
-extern char D_8007A0C8[];
-extern char D_8007A0D4[];
-typedef struct {
-    s16 unk_00;
-    u16 unk_02;
+    s16 lineLength;
+    u16 altitude;
     u8 pad_04[2];
-    s16 unk_06;
-    s16 unk_08;
+    s16 windSpeed;
+    s16 windSpeedTarget;
     u8 pad_0A[0xA];
-    s16 unk_14;
+    s16 viewDir;
     u8 pad_16[0x18];
-    s16 unk_2E;
-} func_8007F264_t;
-s32 func_8007D1FC(s32 arg0, s32 arg1);
-extern s16 D_80080CC4;
-extern s16 D_80080CC6;
-extern u8 D_80079DA0[];
-extern u8 D_80079DA4[];
+    s16 flightFrames;
+} KiteFlightUpdateView;
+s32 Tako_RandAvoidingWindTarget(s32 min, s32 max);
+extern s16 g_windTargetSet;
+extern s16 g_windStepTimer;
+extern u8 g_windHoldOdds[];
+extern u8 g_windHoldSeconds[];
 typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-} Struct_80079C5C;
-extern Struct_80079C5C D_80079C5C[];
-extern s16 D_800811A8;
-extern s16 D_800811CA;
-extern s16 D_800811C4;
-extern s16 D_800811CC;
-extern s16 D_800811CE;
-extern s32 D_800811B8;
-extern s32 D_800811AC;
-extern s32 D_800811B0;
-extern s32 D_800811B4;
-extern char D_80079FD4[];
-void func_800221AC();
+    s16 baseLift;
+    s16 catchUpSpeed;
+    s16 stability;
+} KiteBaseParams;
+extern KiteBaseParams g_kiteBaseParams[];
+extern s16 g_tuneRow;
+extern s16 g_kiteTurnDecel;
+extern s16 g_kiteFollowDelay;
+extern s16 g_kiteUpBoost;
+extern s16 g_kiteDownBoost;
+extern s32 g_kiteTilt;
+extern s32 g_kiteWindScale;
+extern s32 g_kiteClimbRate;
+extern s32 g_kiteSinkRate;
+extern char g_tuneCursorText[];
+void Debug_SetTextColor();
 typedef struct {
-    s16 unk_00[4];
-} func_8007A5A0_a;
+    s16 v[4];
+} CornerOffsets;
 typedef struct {
     u8 pad_00[3];
-    u8 unk_03;
-    u8 unk_04;
-    u8 unk_05;
-    u8 unk_06;
-    u8 unk_07;
-    s16 unk_08;
-    s16 unk_0A;
-    u8 unk_0C;
-    u8 unk_0D;
-    u16 unk_0E;
-    s16 unk_10;
-    s16 unk_12;
-    u8 unk_14;
-    u8 unk_15;
-    u16 unk_16;
-    s16 unk_18;
-    s16 unk_1A;
-    u8 unk_1C;
-    u8 unk_1D;
+    u8 len;
+    u8 r0;
+    u8 g0;
+    u8 b0;
+    u8 code;
+    s16 x0;
+    s16 y0;
+    u8 u0;
+    u8 v0;
+    u16 clut;
+    s16 x1;
+    s16 y1;
+    u8 u1;
+    u8 v1;
+    u16 tpage;
+    s16 x2;
+    s16 y2;
+    u8 u2;
+    u8 v2;
     u8 pad_1E[2];
-    s16 unk_20;
-    s16 unk_22;
-    u8 unk_24;
-    u8 unk_25;
+    s16 x3;
+    s16 y3;
+    u8 u3;
+    u8 v3;
     u8 pad_26[2];
-} func_8007A5A0_p;
-extern func_8007A5A0_a D_80079DA8;
-extern func_8007A5A0_a D_80079DB0;
-extern func_8007A5A0_p D_80080C10[];
-extern s16 D_80080C60;
-void func_8007AC98(s16 arg0, s16 arg1);
+} DialPoly;
+extern CornerOffsets g_dialCornerX;
+extern CornerOffsets g_dialCornerY;
+extern DialPoly g_dialPolys[];
+extern s16 g_dialAngle;
+void Tako_DrawDecimalPoint(s16 x, s16 y);
 typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-    s16 unk_08;
-} Struct_8007ADBC;
+    s16 redFalling;
+    s16 whiteFalling;
+    s16 whiteHold;
+    s16 redLevel;
+    s16 whiteLevel;
+} HudBlink;
 typedef struct {
     u8 pad_00[2];
-    s16 unk_02;
+    s16 x;
     u8 pad_04[2];
-    u8 unk_06;
+    u8 u;
     u8 pad_07[0xF];
-} Struct_80079B1C;
-extern u8 D_80079B00[][2];
-extern s16 D_80079B14[];
-extern Struct_80079B1C D_80079B1C[];
-void func_80036A3C(s32, Struct_80079B1C *, s32, s32, s16, s16, s16, s16);
+} DigitSprite;
+extern u8 g_hudDigitU[][2];
+extern s16 g_hudNumberX[];
+extern DigitSprite g_hudDigitSprites[];
+void Sprite_DrawDesc(s32, DigitSprite *, s32, s32, s16, s16, s16, s16);
 typedef struct {
     u8 pad_00[0xA];
-    s16 unk_0A;
+    s16 lift;
     u8 pad_0C[4];
-    u16 unk_10;
-    u16 unk_12;
-} func_8007E088_t;
-void func_80020D80();
-extern u8 D_80079C58[];
-extern s16 D_80080CD0;
+    u16 windDir;
+    u16 kiteDir;
+} KiteFlightDriftView;
+void Pad_StartVibSequence();
+extern u8 g_kitePullVib[];
+extern s16 g_kitePullVibTimer;
 typedef struct {
     u8 pad_00[0x12];
-    s16 unk_12;
+    s16 kiteDir;
     u8 pad_14[2];
-    u8 unk_16;
+    u8 action;
     u8 pad_17;
-    u8 unk_18;
+    u8 goalState;
     u8 pad_19[0x1F];
-    s32 unk_38;
-} func_8007DF60_t;
+    s32 kiteDirPrev;
+} KiteFlightTurnView;
 typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-    s16 unk_08;
-    s16 unk_0A;
-    s16 unk_0C;
-    s16 unk_0E;
-    s16 unk_10;
-    s16 unk_12;
-    s16 unk_14;
-    u8 unk_16;
-    u8 unk_17;
-    u8 unk_18;
-    u8 unk_19;
-    s16 unk_1A;
-    s16 unk_1C;
+    s16 lineLength;
+    s16 altitude;
+    s16 altitudeTarget;
+    s16 windSpeed;
+    s16 windSpeedTarget;
+    s16 lift;
+    s16 liftFull;
+    s16 windDirTarget;
+    s16 windDir;
+    s16 kiteDir;
+    s16 viewDir;
+    u8 action;
+    u8 actionTimer;
+    u8 goalState;
+    u8 goalAnimStarted;
+    s16 unused1A;
+    s16 viewLag;
     u8 pad_1E[2];
-    s32 unk_20;
-    s32 unk_24;
-    s16 unk_28;
-    u8 unk_2A;
-    u8 unk_2B;
-    u8 unk_2C;
+    s32 lineAngle;
+    s32 groundDist;
+    s16 climb;
+    u8 sinking;
+    u8 reelStage;
+    u8 reelFrame;
     u8 pad_2D;
-    s16 unk_2E;
-    s16 unk_30;
-    s16 unk_32;
-    s16 unk_34;
+    s16 flightFrames;
+    s16 exitFadeStarted;
+    s16 unused32;
+    s16 unused34;
     u8 pad_36[2];
-    s32 unk_38;
-} func_8007B43C_t;
+    s32 kiteDirPrev;
+} KiteFlightResetView;
 typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-} func_8007B43C_s;
-extern s16 D_8008120C;
-extern s16 D_80081212;
-extern s16 D_80081210;
-extern s16 D_8008120E;
-extern s32 D_80081258;
-extern u16 D_80079C8C[];
-extern u16 D_80079C9C[];
-extern s32 D_80079CAC[];
-extern u16 D_80079CCC[];
-extern u16 D_80079CDC[];
-extern u16 D_80079CEC[];
-extern s32 D_80079CFC[];
-extern s32 D_80079D1C[];
-extern s32 D_80079D3C[];
-extern s32 D_80079D5C[];
-extern s32 D_80079D7C[];
+    s16 target;
+    s16 now;
+    s16 pad_04;
+    s16 pad_06;
+} KiteDepthInit;
+extern s16 g_lullRoll;
+extern s16 g_lullCooldown;
+extern s16 g_lullFrame;
+extern s16 g_lullLength;
+extern s32 g_kiteRollStep;
+extern u16 g_kiteTurnSpeedTable[];
+extern u16 g_kiteTurnDecelTable[];
+extern s32 g_kiteTiltTable[];
+extern u16 g_kiteFollowDelayTable[];
+extern u16 g_kiteUpBoostTable[];
+extern u16 g_kiteDownBoostTable[];
+extern s32 g_kiteWindScaleTable[];
+extern s32 g_kiteClimbRateTable[];
+extern s32 g_kiteSinkRateTable[];
+extern s32 g_kiteClimbLimitTable[];
+extern s32 g_kiteSinkLimitTable[];
 typedef struct {
-    s16 unk_00;
-    u16 unk_02;
-    u16 unk_04;
-} func_8007CEAC_t;
+    s16 lineLength;
+    u16 altitude;
+    u16 altitudeTarget;
+} KiteFlightTargetView;
 typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-} Struct_8007CA90_2;
+    u8 grey;
+    u8 pad;
+} LineShade;
 typedef struct {
-    Struct_8007CA90_2 unk_00[8];
-} D_80079E50_t;
+    LineShade shades[8];
+} TrainLineShades;
 typedef struct {
     u8 pad_00[3];
-    u8 unk_03;
-    u8 unk_04;
-    u8 unk_05;
-    u8 unk_06;
-    u8 unk_07;
-    s16 unk_08;
-    s16 unk_0A;
-    u8 unk_0C;
-    u8 unk_0D;
-    u8 unk_0E;
+    u8 len;
+    s32 code;
+} KiteLineTPage;
+typedef struct {
+    u8 pad_00[3];
+    u8 len;
+    u8 r0;
+    u8 g0;
+    u8 b0;
+    u8 code;
+    s16 x0;
+    s16 y0;
+    u8 r1;
+    u8 g1;
+    u8 b1;
     u8 pad_0F;
-    s16 unk_10;
-    s16 unk_12;
-    u8 pad_14[3];
-    u8 unk_17;
-    s32 unk_18;
-} Struct_8007CA90;
+    s16 x1;
+    s16 y1;
+    KiteLineTPage tpage;
+} KiteLineG2;
+extern TrainLineShades g_trainLineShades;
+s32 Tako_GetCarpLinePoint(void);
 typedef struct {
-    u8 pad_00[3];
-    u8 unk_03;
-    s32 unk_04;
-} Struct_8007CA90_3;
-typedef struct {
-    u8 pad_00[0x20];
-    s16 unk_20;
-    s16 unk_22;
-    u8 pad_24[0x50];
-} Struct_8007CA90_4;
-extern D_80079E50_t D_80079E50;
-s32 func_8007BB4C(void);
-typedef struct {
-    char *unk_00[8];
-} D_80079EA8_t;
-extern D_80079EA8_t D_80079EA8;
-extern char D_80079EC8[];
-extern char D_80079ED8[];
-extern char D_80079EE8[];
-extern char D_80079EF8[];
-extern char D_80079F08[];
-extern char D_80079F18[];
-extern char D_80079F28[];
-extern char D_80079F38[];
-extern char D_80079F4C[];
-extern char D_80079F60[];
-extern char D_80079F7C[];
-extern char D_80079F98[];
-extern char D_80079FAC[];
-extern char D_80079FC0[];
+    char *names[8];
+} KiteNameTable;
+extern KiteNameTable g_tuneKiteNames;
+extern char g_tuneInitSpdFormat[];
+extern char g_tuneBackSpdFormat[];
+extern char g_tuneKatamukiFormat[];
+extern char g_tuneTakoFrmFormat[];
+extern char g_tuneUpMaxFormat[];
+extern char g_tuneDownMaxFormat[];
+extern char g_tuneKihonWFormat[];
+extern char g_tuneTspdUpFormat[];
+extern char g_tuneTspdDownFormat[];
+extern char g_tuneLimUpFormat[];
+extern char g_tuneLimDownFormat[];
+extern char g_tuneBaseLiftFormat[];
+extern char g_tuneCatchUpSpeedFormat[];
+extern char g_tuneStabilityFormat[];
 typedef struct {
     u8 pad_00[0xA];
-    s16 unk_0A;
+    s16 polyCount;
     u8 pad_0C[8];
-} func_8008084C_ent_t;
+} KiteUvGroup;
 typedef struct {
-    s16 unk_00;
+    s16 groupCount;
     u8 pad_02[0xA];
-    s32 unk_0C;
-    func_8008084C_ent_t unk_10[1];
-} func_8008084C_t;
+    s32 polyOffset;
+    KiteUvGroup groups[1];
+} KiteUvModel;
 typedef struct {
-    s16 unk_00;
-    u8 unk_02;
-} func_8008084C_arg2_t;
-void func_8008084C(func_8008084C_t *arg0, u8 *arg1, func_8008084C_arg2_t *arg2);
+    s16 x;
+    u8 y;
+} UvPlace;
+void Tako_OffsetKiteUvs(KiteUvModel *model, u8 *texParts, UvPlace *place);
 typedef struct {
     u8 pad_00[0x4];
-    s32 unk_04;
-} func_8007BB4C_t1;
+    s32 vertexOffset;
+} KiteModelHead;
 typedef struct {
     u8 pad_00[0x8];
-    s16 unk_08;
-    s16 unk_0A;
-    s16 unk_0C;
-} func_8007BB4C_t2;
-void func_8001A2EC();
+    s16 vert1X;
+    s16 vert1Y;
+    s16 vert1Z;
+} KiteModelVerts;
+void Model_WalkJoints();
 typedef struct {
-    s32 unk_00;
-    s32 unk_04;
-    s32 unk_08;
+    s32 x;
+    s32 y;
+    s32 z;
     u8 pad_0C[4];
-    s16 unk_10;
+    s16 dir;
     u8 pad_12[6];
-    s16 unk_18;
-    s16 unk_1A;
-    s16 unk_1C;
+    s16 viewX;
+    s16 viewY;
+    s16 viewZ;
     u8 pad_1E[2];
-    s32 unk_20;
-} func_8007F8B4_t;
+    s32 screenXY;
+} KiteDrawActor; /* A view of Actor (actor.h): screenX and screenY as one s32 word. */
+extern SinCosEntry g_sinCosTable[];
 typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-} D_8006B080_t;
-extern D_8006B080_t D_8006B080[];
-typedef struct {
-    s16 unk_00;
+    s16 groupCount;
     u8 pad_02[2];
-    s32 unk_04;
-    s32 unk_08;
-    s32 unk_0C;
-} Struct_8007FAC0_2;
-typedef struct {
-    u8 pad_00[0x24];
-    Struct_8007FAC0_2 *unk_24;
-    s32 *unk_28;
-    s16 unk_2C;
-    s16 unk_2E;
-    s16 unk_30;
-    s16 unk_32;
-    s16 unk_34;
-    s16 unk_36;
-    u8 pad_38[4];
-    s32 *unk_3C;
-} Struct_8007FAC0;
-u8 *func_8007FAC0(Struct_8007FAC0 *arg0, u32 *arg1, s16 arg2, s16 arg3);
+    s32 vertexOffset;
+    s32 pad_08;
+    s32 polyOffset;
+} KiteModel;
+u8 *Tako_AddKitePolys(Actor *actor, u32 *prim, s16 kite, s16 segment);
 typedef struct {
     u8 pad_00[0xA];
-    s16 unk_0A;
+    s16 lift;
     u8 pad_0C[0xA];
-    u8 unk_16;
-    u8 unk_17;
-    u8 unk_18;
-} func_8007DC0C_t;
+    u8 action;
+    u8 actionTimer;
+    u8 goalState;
+} KiteFlightBoostView;
 /* src/ovl/tako/tako.c: 14 of 298 declarations, in unit order (types first) */
 typedef struct {
     u8 pad_00[6];
-    s16 unk_06;
+    s16 windSpeed;
     u8 pad_08[2];
-    s16 unk_0A;
-    s16 unk_0C;
+    s16 lift;
+    s16 liftFull;
     u8 pad_0E[2];
-    s16 unk_10;
-    s16 unk_12;
-} func_8007D7A0_t;
-extern s32 D_80080BE4;
+    s16 windDir;
+    s16 kiteDir;
+} KiteFlightLiftView;
+extern s32 g_kiteGroundDist;
 typedef struct {
-    s16 unk_00;
-    u16 unk_02;
+    s16 lineLength;
+    u16 altitude;
     u8 pad_04[0xE];
-    u16 unk_12;
-    u16 unk_14;
+    u16 kiteDir;
+    u16 viewDir;
     u8 pad_16[0xA];
-    s32 unk_20;
+    s32 lineAngle;
     u8 pad_24[0x14];
-    s32 unk_38;
-} func_8007BEC8_t;
+    s32 kiteDirPrev;
+} KiteFlightPlaceView;
 typedef struct {
-    u8 pad_00[0x20];
-    s16 unk_20;
-    s16 unk_22;
-    u8 pad_24[0x50];
-} func_8007BEC8_t2;
-typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-} func_8007BEC8_t3;
-extern s16 D_80081122;
-extern s16 D_80081162;
-extern s16 D_80081124;
-extern s32 D_8008124C;
-extern s32 D_80081250;
-extern s32 D_80081254;
+    s16 target;
+    s16 now;
+    s16 pad_04;
+    s16 pad_06;
+} KiteDepth;
+extern s16 g_kiteYaw;
+extern s16 g_kiteDepthNow;
+extern s16 g_kiteRoll;
+extern s32 g_kiteRollTarget;
+extern s32 g_kiteRollPrev;
+extern s32 g_kiteRollNow;
 typedef struct {
     u8 pad_00[6];
-    u8 unk_06;
-    u8 unk_07;
-} D_80079AD0_t;
+    u8 u;
+    u8 v;
+} ReelSprite;
 typedef struct {
-    s16 unk_00[5][4];
-} func_8007AA80_a;
-extern D_80079AD0_t D_80079AD0;
-extern func_8007AA80_a D_80079DC8;
-extern func_8007AA80_a D_80079DF0;
-typedef struct {
-    s32 unk_00;
-    s32 unk_04;
-    s32 unk_08;
-    u8 pad_0C[8];
-} Struct_8007FAC0_3;
-typedef struct {
-    u32 unk_00 : 24;
-    u32 unk_03 : 8;
-} Struct_8007FAC0_4;
-typedef struct {
-    s16 unk_00[9];
-    u8 pad_12[2];
-    s32 unk_14[3];
-} Struct_1F800000;
+    s16 frames[5][4];
+} ReelFrameTable;
+extern ReelSprite g_reelSprite;
+extern ReelFrameTable g_reelFrameU;
+extern ReelFrameTable g_reelFrameV;
 
-void func_8007A100(void) {
+void Tako_OvlInit(void) {
     s32 temp;
     s32 temp2;
 
-    D_80080BC0.unk_00 = 0;
-    D_80080BC0.unk_02 = 0;
-    ((func_8007A100_t *)&D_80080BC0)->unk_04 = 0;
-    ((func_8007A100_t *)&D_80080BC0)->unk_06 = 0;
-    ((func_8007A100_t *)&D_80080BC0)->unk_08 = 0;
-    ((func_8007A100_t *)&D_80080BC0)->unk_0A = 0;
-    ((func_8007A100_t *)&D_80080BC0)->unk_0C = 0;
-    ((func_8007A100_t *)&D_80080BC0)->unk_0E = 0;
-    ((func_8007A100_t *)&D_80080BC0)->unk_10 = 0;
-    ((func_8007A100_t *)&D_80080BC0)->unk_12 = 0;
-    ((func_8007A100_t *)&D_80080BC0)->unk_14 = 0;
-    ((func_8007A100_t *)&D_80080BC0)->unk_16 = 0;
-    ((func_8007A100_t *)&D_80080BC0)->unk_17 = 0;
-    ((func_8007A100_t *)&D_80080BC0)->unk_18 = 0;
-    ((func_8007A100_t *)&D_80080BC0)->unk_19 = 0;
-    ((func_8007A100_t *)&D_80080BC0)->unk_1A = 0;
-    ((func_8007A100_t *)&D_80080BC0)->unk_1C = 0;
-    D_80080BC0.unk_20 = 0;
-    D_80080BC0.unk_24 = 0;
-    ((func_8007A100_t *)&D_80080BC0)->unk_28 = 0;
-    ((func_8007A100_t *)&D_80080BC0)->unk_2A = 0;
-    ((func_8007A100_t *)&D_80080BC0)->unk_2B = 0;
-    ((func_8007A100_t *)&D_80080BC0)->unk_2C = 0;
-    ((func_8007A100_t *)&D_80080BC0)->unk_2E = 0;
-    D_80080BC0.unk_30 = 0;
-    ((func_8007A100_t *)&D_80080BC0)->unk_32 = 0;
-    ((func_8007A100_t *)&D_80080BC0)->unk_34 = 0;
-    ((func_8007A100_t *)&D_80080BC0)->unk_3C = 0;
-    ((func_8007A100_t *)&D_80080BC0)->unk_3D = 0;
-    D_800237EC = 2;
-    temp = D_800258E0;
-    temp2 = D_80028FC1 >= 0xF;
-    D_8003E04C = temp;
-    D_80080BBC = temp;
-    func_800129E0(temp2 | 0xF0, temp);
-    func_8007F800((func_8007F800_arg0_t *)D_80080BBC);
-    D_800258E0 = temp;
-    D_8003DE10 = 0;
-    func_8007B7C4();
-    func_8007B99C();
-    func_8007B43C();
-    D_80080BA0[0] = 0x49;
-    D_80080BA0[1] = 0x6A;
-    D_80080BA0[2] = 0x63;
-    D_80080BA0[3] = 0x5A;
-    func_80013EA4(1, 0x10);
-    func_80053340(1);
-    func_8002B560();
+    g_kite.lineLength = 0;
+    g_kite.altitude = 0;
+    ((KiteFlightInitView *)&g_kite)->altitudeTarget = 0;
+    ((KiteFlightInitView *)&g_kite)->windSpeed = 0;
+    ((KiteFlightInitView *)&g_kite)->windSpeedTarget = 0;
+    ((KiteFlightInitView *)&g_kite)->lift = 0;
+    ((KiteFlightInitView *)&g_kite)->liftFull = 0;
+    ((KiteFlightInitView *)&g_kite)->windDirTarget = 0;
+    ((KiteFlightInitView *)&g_kite)->windDir = 0;
+    ((KiteFlightInitView *)&g_kite)->kiteDir = 0;
+    ((KiteFlightInitView *)&g_kite)->viewDir = 0;
+    ((KiteFlightInitView *)&g_kite)->action = 0;
+    ((KiteFlightInitView *)&g_kite)->actionTimer = 0;
+    ((KiteFlightInitView *)&g_kite)->goalState = 0;
+    ((KiteFlightInitView *)&g_kite)->goalAnimStarted = 0;
+    ((KiteFlightInitView *)&g_kite)->unused1A = 0;
+    ((KiteFlightInitView *)&g_kite)->viewLag = 0;
+    g_kite.lineAngle = 0;
+    g_kite.groundDist = 0;
+    ((KiteFlightInitView *)&g_kite)->climb = 0;
+    ((KiteFlightInitView *)&g_kite)->sinking = 0;
+    ((KiteFlightInitView *)&g_kite)->reelStage = 0;
+    ((KiteFlightInitView *)&g_kite)->reelFrame = 0;
+    ((KiteFlightInitView *)&g_kite)->flightFrames = 0;
+    g_kite.exitFadeStarted = 0;
+    ((KiteFlightInitView *)&g_kite)->unused32 = 0;
+    ((KiteFlightInitView *)&g_kite)->unused34 = 0;
+    ((KiteFlightInitView *)&g_kite)->inputArmed = 0;
+    ((KiteFlightInitView *)&g_kite)->unused3D = 0;
+    g_vsyncWait = 2;
+    temp = g_modeBuffer;
+    temp2 = g_entryClockHour >= 0xF;
+    g_savedModeBuffer = temp;
+    g_takoBgFile = temp;
+    File_Load(temp2 | 0xF0, temp);
+    Tako_LoadBgTims((BgFile *)g_takoBgFile);
+    g_modeBuffer = temp;
+    g_ovlScreen = 0;
+    Tako_LoadBoy();
+    Tako_LoadKite();
+    Tako_ResetFlight();
+    g_takoUnusedInit[0] = 0x49;
+    g_takoUnusedInit[1] = 0x6A;
+    g_takoUnusedInit[2] = 0x63;
+    g_takoUnusedInit[3] = 0x5A;
+    Fade_Start(1, 0x10);
+    SetDispMask(1);
+    Xa_FadeOut();
 }
 
-void func_8007A258(void) {
+void Tako_DrawFlight(void) {
     RECT rect;
     s16 b;
     s16 a;
     s32 c;
     u8 *temp;
 
-    if (D_80080BC0.unk_00 < 0) {
+    if (g_kite.lineLength < 0) {
         a = 0;
     } else {
-        a = D_80080BC0.unk_00;
+        a = g_kite.lineLength;
     }
-    c = (s16)D_80080BC0.unk_02 >> 5;
+    c = (s16)g_kite.altitude >> 5;
     b = 0;
     if (c > 0) {
         b = c;
     }
-    func_8007BDD8();
-    func_8007AC60();
-    func_8007C75C();
-    func_8007A480();
-    func_8007A510();
-    func_8007A814((s16)(((func_8007A258_t *)&D_80080BC0)->unk_10 - ((func_8007A258_t *)&D_80080BC0)->unk_14));
-    func_8007A5A0((s16)(0x800 - ((func_8007A258_t *)&D_80080BC0)->unk_14));
-    func_8007AA80(((func_8007A258_t *)&D_80080BC0)->unk_2B, ((func_8007A258_t *)&D_80080BC0)->unk_2C);
-    func_8007ADBC((s16)a, ((func_8007A258_t *)&D_80080BC0)->unk_06, (s16)b, D_80080BB0);
-    temp = D_800258F0;
-    rect.unk_00 = 0;
-    rect.unk_02 = D_80025940 * 0x110;
-    rect.unk_04 = 0x140;
-    rect.unk_06 = 0xF0;
-    D_800258F0 += 0xC;
-    func_80054164(temp, &rect);
-    func_800560FC(D_8002593C + 0x2EE0, temp);
-    func_8007B358(((func_8007A258_t *)&D_80080BC0)->unk_14);
-    func_8007C384();
-    func_8007CA90();
-    temp = D_800258F0;
-    rect.unk_00 = 0x64;
-    rect.unk_02 = D_80025940 * 0x110;
-    rect.unk_04 = 0xDC;
-    rect.unk_06 = 0xF0;
-    D_800258F0 += 0xC;
-    func_80054164(temp, &rect);
-    func_800560FC(D_8002593C + 0x7FFC, temp);
+    Tako_DrawBoy();
+    Tako_DrawGroundPanel();
+    Tako_DrawHandLine();
+    Tako_DrawHudUnits();
+    Tako_DrawHudLabels();
+    Tako_DrawWindArrow((s16)(((KiteFlightDrawView *)&g_kite)->windDir - ((KiteFlightDrawView *)&g_kite)->viewDir));
+    Tako_DrawCompassDial((s16)(0x800 - ((KiteFlightDrawView *)&g_kite)->viewDir));
+    Tako_DrawReel(((KiteFlightDrawView *)&g_kite)->reelStage, ((KiteFlightDrawView *)&g_kite)->reelFrame);
+    Tako_DrawHudNumbers((s16)a, ((KiteFlightDrawView *)&g_kite)->windSpeed, (s16)b, g_hudBlink);
+    temp = g_primNext;
+    rect.x = 0;
+    rect.y = g_bufferIndex * 0x110;
+    rect.w = 0x140;
+    rect.h = 0xF0;
+    g_primNext += 0xC;
+    SetDrawArea(temp, &rect);
+    AddPrim(g_ot + 0x2EE0, temp);
+    Tako_DrawSky(((KiteFlightDrawView *)&g_kite)->viewDir);
+    Tako_DrawKites();
+    Tako_DrawKiteLines();
+    temp = g_primNext;
+    rect.x = 0x64;
+    rect.y = g_bufferIndex * 0x110;
+    rect.w = 0xDC;
+    rect.h = 0xF0;
+    g_primNext += 0xC;
+    SetDrawArea(temp, &rect);
+    AddPrim(g_ot + 0x7FFC, temp);
 }
 
-void func_8007A41C(void) {
-    if (D_8003DE10 < 5) {
-        func_8007A258();
+void Tako_OvlUpdate(void) {
+    if (g_ovlScreen < 5) {
+        Tako_DrawFlight();
     }
-    func_8002B598();
-    D_80079A2C[D_8003DE10]();
+    Xa_Update();
+    g_takoScreens[g_ovlScreen]();
 }
 
-void func_8007A480(void) {
+void Tako_DrawHudUnits(void) {
     s16 i;
-    s32 temp = D_8002593C + 0xC;
+    s32 temp = g_ot + 0xC;
 
     for (i = 0; i < 3; i++) {
-        func_800368C8(temp, &D_80079A48[i], 0, 0);
+        Sprite_Draw(temp, &g_hudUnitSprites[i], 0, 0);
     }
 }
 
-void func_8007A510(void) {
+void Tako_DrawHudLabels(void) {
     s16 temp;
-    s32 temp2 = D_8002593C + 0xC;
+    s32 temp2 = g_ot + 0xC;
 
     for (temp = 0; temp < 3; temp++) {
-        func_800368C8(temp2, &D_80079A8C[temp], 0, 0);
+        Sprite_Draw(temp2, &g_hudLabelSprites[temp], 0, 0);
     }
 }
 
-void func_8007A5A0(s16 arg0) {
-    func_8007A5A0_a sp10;
-    func_8007A5A0_a sp18;
-    s16 sp20[4];
-    s16 sp28[4];
+void Tako_DrawCompassDial(s16 angle) {
+    CornerOffsets cornerX;
+    CornerOffsets cornerY;
+    s16 rotX[4];
+    s16 rotY[4];
     s32 temp;
-    func_8007A5A0_p *p;
+    DialPoly *p;
     s16 i;
 
-    sp10 = D_80079DA8;
-    sp18 = D_80079DB0;
-    D_80080C60 = arg0;
-    temp = D_8002593C + 12;
-    p = &D_80080C10[D_80025940];
+    cornerX = g_dialCornerX;
+    cornerY = g_dialCornerY;
+    g_dialAngle = angle;
+    temp = g_ot + 12;
+    p = &g_dialPolys[g_bufferIndex];
     for (i = 0; i < 4; i++) {
-        sp20[i] = (sp10.unk_00[i] * func_8005289C(D_80080C60) - sp18.unk_00[i] * func_800527CC(D_80080C60)) >> 12;
-        sp28[i] = (sp10.unk_00[i] * func_800527CC(D_80080C60) + sp18.unk_00[i] * func_8005289C(D_80080C60)) >> 12;
+        rotX[i] = (cornerX.v[i] * rcos(g_dialAngle) - cornerY.v[i] * rsin(g_dialAngle)) >> 12;
+        rotY[i] = (cornerX.v[i] * rsin(g_dialAngle) + cornerY.v[i] * rcos(g_dialAngle)) >> 12;
     }
-    p->unk_03 = 9;
-    p->unk_07 = 0x2C;
-    p->unk_04 = 0x80;
-    p->unk_05 = 0x80;
-    p->unk_06 = 0x80;
-    p->unk_0C = 0;
-    p->unk_0D = 0x98;
-    p->unk_14 = 0x1F;
-    p->unk_15 = 0x98;
-    p->unk_1C = 0;
-    p->unk_1D = 0xB7;
-    p->unk_24 = 0x1F;
-    p->unk_25 = 0xB7;
-    p->unk_08 = sp20[0] + 0x7E;
-    p->unk_0A = sp28[0] + 0xD6;
-    p->unk_10 = sp20[1] + 0x7E;
-    p->unk_12 = sp28[1] + 0xD6;
-    p->unk_18 = sp20[2] + 0x7E;
-    p->unk_1A = sp28[2] + 0xD6;
-    p->unk_20 = sp20[3] + 0x7E;
-    p->unk_22 = sp28[3] + 0xD6;
-    p->unk_16 = 0x26;
-    p->unk_0E = 0x3C11;
-    func_800560FC(temp, p);
+    p->len = 9;
+    p->code = 0x2C;
+    p->r0 = 0x80;
+    p->g0 = 0x80;
+    p->b0 = 0x80;
+    p->u0 = 0;
+    p->v0 = 0x98;
+    p->u1 = 0x1F;
+    p->v1 = 0x98;
+    p->u2 = 0;
+    p->v2 = 0xB7;
+    p->u3 = 0x1F;
+    p->v3 = 0xB7;
+    p->x0 = rotX[0] + 0x7E;
+    p->y0 = rotY[0] + 0xD6;
+    p->x1 = rotX[1] + 0x7E;
+    p->y1 = rotY[1] + 0xD6;
+    p->x2 = rotX[2] + 0x7E;
+    p->y2 = rotY[2] + 0xD6;
+    p->x3 = rotX[3] + 0x7E;
+    p->y3 = rotY[3] + 0xD6;
+    p->tpage = 0x26;
+    p->clut = 0x3C11;
+    AddPrim(temp, p);
 }
 
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079A08);
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079A0C);
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079A2C);
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079A48);
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079A8C);
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079AD0);
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079AE8);
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079B00);
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079B14);
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079B1C);
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079BF8);
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079C00);
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079C58);
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079C5C);
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079C8C);
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079C9C);
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079CAC);
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079CCC);
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079CDC);
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079CEC);
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079CFC);
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079D1C);
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079D3C);
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079D5C);
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079D7C);
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079D9C);
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079DA0);
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079DA4);
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079DA8);
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079DB0);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_takoUnusedTab);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_textStopOrChangeKite);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_takoScreens);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_hudUnitSprites);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_hudLabelSprites);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_reelSprite);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_groundPanelSprite);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_hudDigitU);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_hudNumberX);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_hudDigitSprites);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_skyPieceX);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_skySprites);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_kitePullVib);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_kiteBaseParams);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_kiteTurnSpeedTable);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_kiteTurnDecelTable);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_kiteTiltTable);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_kiteFollowDelayTable);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_kiteUpBoostTable);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_kiteDownBoostTable);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_kiteWindScaleTable);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_kiteClimbRateTable);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_kiteSinkRateTable);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_kiteClimbLimitTable);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_kiteSinkLimitTable);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_windHoldTimer);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_windHoldOdds);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_windHoldSeconds);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_dialCornerX);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_dialCornerY);
 
-void func_8007A814(s16 arg0) {
-    s16 sp10[4] = { -4, 4, -4, 4 };
-    s16 sp18[4] = { -24, -24, 0, 0 };
-    s16 sp20[4];
-    s16 sp28[4];
-    D_80080C70_t *temp_a1;
-    s32 temp_s6;
+void Tako_DrawWindArrow(s16 angle) {
+    s16 cornerX[4] = { -4, 4, -4, 4 };
+    s16 cornerY[4] = { -24, -24, 0, 0 };
+    s16 rotX[4];
+    s16 rotY[4];
+    WindArrowPoly *poly;
+    s32 ot;
     s16 i;
 
-    temp_s6 = D_8002593C + 0xC;
+    ot = g_ot + 0xC;
     for (i = 0; i < 4; i++) {
-        sp20[i] = (sp10[i] * func_8005289C(arg0) - sp18[i] * func_800527CC(arg0)) >> 12;
-        sp28[i] = (sp10[i] * func_800527CC(arg0) + sp18[i] * func_8005289C(arg0)) >> 12;
+        rotX[i] = (cornerX[i] * rcos(angle) - cornerY[i] * rsin(angle)) >> 12;
+        rotY[i] = (cornerX[i] * rsin(angle) + cornerY[i] * rcos(angle)) >> 12;
     }
-    temp_a1 = &D_80080C70[D_80025940];
-    temp_a1->unk_03 = 9;
-    temp_a1->unk_07 = 0x2C;
-    temp_a1->unk_04 = 0x80;
-    temp_a1->unk_05 = 0x80;
-    temp_a1->unk_06 = 0x80;
-    temp_a1->unk_0C = 0x20;
-    temp_a1->unk_0D = 0x98;
-    temp_a1->unk_14 = 0x26;
-    temp_a1->unk_15 = 0x98;
-    temp_a1->unk_1C = 0x20;
-    temp_a1->unk_1D = 0xB0;
-    temp_a1->unk_24 = 0x26;
-    temp_a1->unk_25 = 0xB0;
-    temp_a1->unk_08 = sp20[0] + 0x7E;
-    temp_a1->unk_0A = sp28[0] + 0xD6;
-    temp_a1->unk_10 = sp20[1] + 0x7E;
-    temp_a1->unk_12 = sp28[1] + 0xD6;
-    temp_a1->unk_18 = sp20[2] + 0x7E;
-    temp_a1->unk_1A = sp28[2] + 0xD6;
-    temp_a1->unk_20 = sp20[3] + 0x7E;
-    temp_a1->unk_22 = sp28[3] + 0xD6;
-    temp_a1->unk_16 = 0x26;
-    temp_a1->unk_0E = 0x3C11;
+    poly = &g_windArrowPolys[g_bufferIndex];
+    poly->len = 9;
+    poly->code = 0x2C;
+    poly->r0 = 0x80;
+    poly->g0 = 0x80;
+    poly->b0 = 0x80;
+    poly->u0 = 0x20;
+    poly->v0 = 0x98;
+    poly->u1 = 0x26;
+    poly->v1 = 0x98;
+    poly->u2 = 0x20;
+    poly->v2 = 0xB0;
+    poly->u3 = 0x26;
+    poly->v3 = 0xB0;
+    poly->x0 = rotX[0] + 0x7E;
+    poly->y0 = rotY[0] + 0xD6;
+    poly->x1 = rotX[1] + 0x7E;
+    poly->y1 = rotY[1] + 0xD6;
+    poly->x2 = rotX[2] + 0x7E;
+    poly->y2 = rotY[2] + 0xD6;
+    poly->x3 = rotX[3] + 0x7E;
+    poly->y3 = rotY[3] + 0xD6;
+    poly->tpage = 0x26;
+    poly->clut = 0x3C11;
 
-    func_800560FC(temp_s6, temp_a1);
+    AddPrim(ot, poly);
 }
 
-void func_8007AA80(s16 arg0, s16 arg1) {
-    func_8007AA80_a sp10;
-    func_8007AA80_a sp38;
+void Tako_DrawReel(s16 stage, s16 frame) {
+    ReelFrameTable frameU;
+    ReelFrameTable frameV;
     s32 temp;
 
-    sp10 = D_80079DC8;
-    sp38 = D_80079DF0;
-    temp = D_8002593C + 0xC;
-    D_80079AD0.unk_06 = sp10.unk_00[arg0][arg1];
-    D_80079AD0.unk_07 = sp38.unk_00[arg0][arg1];
-    func_800368C8(temp, &D_80079AD0, 0, 0);
+    frameU = g_reelFrameU;
+    frameV = g_reelFrameV;
+    temp = g_ot + 0xC;
+    g_reelSprite.u = frameU.frames[stage][frame];
+    g_reelSprite.v = frameV.frames[stage][frame];
+    Sprite_Draw(temp, &g_reelSprite, 0, 0);
 }
 
-void func_8007AC60(void) {
-    func_800368C8(D_8002593C + 0xAF0, &D_80079AE8, 0, 0);
+void Tako_DrawGroundPanel(void) {
+    Sprite_Draw(g_ot + 0xAF0, &g_groundPanelSprite, 0, 0);
 }
 
-void func_8007AC98(s16 arg0, s16 arg1) {
-    Struct_8007AC98 *temp;
-    s32 temp_s2;
+void Tako_DrawDecimalPoint(s16 x, s16 y) {
+    DotTile *temp;
+    s32 ot;
 
-    temp = (Struct_8007AC98 *)D_800258F0;
-    temp_s2 = D_8002593C + 0xC;
-    func_800561CC(temp);
-    temp->unk_04 = 0xFF;
-    temp->unk_05 = 0xFF;
-    temp->unk_06 = 0xFF;
-    temp->unk_08 = arg0 + 1;
-    temp->unk_0A = arg1 + 1;
-    temp->unk_0C = 2;
-    temp->unk_0E = 2;
-    func_800560FC(temp_s2, temp);
+    temp = (DotTile *)g_primNext;
+    ot = g_ot + 0xC;
+    SetTile(temp);
+    temp->r0 = 0xFF;
+    temp->g0 = 0xFF;
+    temp->b0 = 0xFF;
+    temp->x0 = x + 1;
+    temp->y0 = y + 1;
+    temp->w = 2;
+    temp->h = 2;
+    AddPrim(ot, temp);
     temp++;
-    func_800561CC(temp);
-    temp->unk_0A = arg1 + 1;
-    temp->unk_04 = 0;
-    temp->unk_05 = 0;
-    temp->unk_06 = 0;
-    temp->unk_08 = arg0;
-    temp->unk_0C = 4;
-    temp->unk_0E = 2;
-    func_800560FC(temp_s2, temp);
+    SetTile(temp);
+    temp->y0 = y + 1;
+    temp->r0 = 0;
+    temp->g0 = 0;
+    temp->b0 = 0;
+    temp->x0 = x;
+    temp->w = 4;
+    temp->h = 2;
+    AddPrim(ot, temp);
     temp++;
-    func_800561CC(temp);
-    temp->unk_04 = 0;
-    temp->unk_05 = 0;
-    temp->unk_06 = 0;
-    temp->unk_08 = arg0 + 1;
-    temp->unk_0A = arg1;
-    temp->unk_0C = 2;
-    temp->unk_0E = 4;
-    func_800560FC(temp_s2, temp);
+    SetTile(temp);
+    temp->r0 = 0;
+    temp->g0 = 0;
+    temp->b0 = 0;
+    temp->x0 = x + 1;
+    temp->y0 = y;
+    temp->w = 2;
+    temp->h = 4;
+    AddPrim(ot, temp);
     temp++;
-    D_800258F0 = (u8 *)temp;
+    g_primNext = (u8 *)temp;
 }
 
-void func_8007ADBC(arg0, arg1, arg2, arg3)
-    s16 arg0;
-    s16 arg1;
-    s16 arg2;
-    Struct_8007ADBC *arg3;
+void Tako_DrawHudNumbers(lineLength, windSpeed, altitude, blink)
+    s16 lineLength;
+    s16 windSpeed;
+    s16 altitude;
+    HudBlink *blink;
 {
-    s16 sp20[9];
+    s16 digits[9];
     s16 i;
     s16 temp;
     u16 x;
     u16 y;
-    Struct_80079B1C *p;
+    DigitSprite *p;
     s32 base;
 
     for (i = 0; i < 3; i++) {
         switch (i) {
         case 0:
-            sp20[0] = arg0 / 100;
-            sp20[1] = (arg0 - sp20[0] * 100) / 10;
-            sp20[2] = arg0 - (sp20[0] * 100 + sp20[1] * 10);
+            digits[0] = lineLength / 100;
+            digits[1] = (lineLength - digits[0] * 100) / 10;
+            digits[2] = lineLength - (digits[0] * 100 + digits[1] * 10);
             break;
         case 1:
-            arg1 *= 10;
-            temp = arg1 >> 4;
-            sp20[3] = temp / 100;
-            sp20[4] = (temp - sp20[3] * 100) / 10;
-            sp20[5] = temp - (sp20[3] * 100 + sp20[4] * 10);
-            func_8007AC98(0xB7, 0xD9);
+            windSpeed *= 10;
+            temp = windSpeed >> 4;
+            digits[3] = temp / 100;
+            digits[4] = (temp - digits[3] * 100) / 10;
+            digits[5] = temp - (digits[3] * 100 + digits[4] * 10);
+            Tako_DrawDecimalPoint(0xB7, 0xD9);
             break;
         case 2:
-            sp20[6] = arg2 / 100;
-            sp20[7] = (arg2 - sp20[6] * 100) / 10;
-            sp20[8] = arg2 - (sp20[6] * 100 + sp20[7] * 10);
-            if (sp20[8] < 0) {
-                sp20[8] = 0;
+            digits[6] = altitude / 100;
+            digits[7] = (altitude - digits[6] * 100) / 10;
+            digits[8] = altitude - (digits[6] * 100 + digits[7] * 10);
+            if (digits[8] < 0) {
+                digits[8] = 0;
             }
             break;
         }
     }
 
     for (i = 0; i < 9; i += 3) {
-        if (sp20[i] == 0) {
-            if (sp20[i + 1] == 0 && i + 1 != 4) {
-                sp20[i] = 0xFF;
-                sp20[i + 1] = 0xFF;
+        if (digits[i] == 0) {
+            if (digits[i + 1] == 0 && i + 1 != 4) {
+                digits[i] = 0xFF;
+                digits[i + 1] = 0xFF;
             } else {
-                sp20[i] = 0xFF;
+                digits[i] = 0xFF;
             }
         }
     }
 
-    if (arg3->unk_00 == 0) {
-        if (arg3->unk_06 < 120) {
-            arg3->unk_06 += 8;
+    if (blink->redFalling == 0) {
+        if (blink->redLevel < 120) {
+            blink->redLevel += 8;
         } else {
-            arg3->unk_00 = 1;
+            blink->redFalling = 1;
         }
     } else {
-        if (arg3->unk_06 > 0) {
-            arg3->unk_06 -= 8;
+        if (blink->redLevel > 0) {
+            blink->redLevel -= 8;
         } else {
-            arg3->unk_00 = 0;
+            blink->redFalling = 0;
         }
     }
-    if (arg3->unk_02 == 0) {
-        if (arg3->unk_08 < 112) {
-            arg3->unk_08 += 16;
-        } else if (arg3->unk_04 < 10) {
-            arg3->unk_04++;
+    if (blink->whiteFalling == 0) {
+        if (blink->whiteLevel < 112) {
+            blink->whiteLevel += 16;
+        } else if (blink->whiteHold < 10) {
+            blink->whiteHold++;
         } else {
-            arg3->unk_04 = 0;
-            arg3->unk_02 = 1;
+            blink->whiteHold = 0;
+            blink->whiteFalling = 1;
         }
     } else {
-        if (arg3->unk_08 >= -95) {
-            arg3->unk_08 -= 16;
+        if (blink->whiteLevel >= -95) {
+            blink->whiteLevel -= 16;
         } else {
-            arg3->unk_02 = 0;
+            blink->whiteFalling = 0;
         }
     }
 
-    base = D_8002593C + 0xC;
+    base = g_ot + 0xC;
     for (i = 0; i < 9; i++) {
-        if (sp20[i] != 0xFF) {
+        if (digits[i] != 0xFF) {
             if (i < 3) {
-                if (arg0 == 200) {
-                    x = arg3->unk_06;
+                if (lineLength == 200) {
+                    x = blink->redLevel;
                     y = 0;
                 } else {
                     x = 0;
@@ -1215,256 +1125,256 @@ void func_8007ADBC(arg0, arg1, arg2, arg3)
             }
             if (i >= 6) {
                 x = 0;
-                if (arg2 >= 120) {
-                    x = arg3->unk_06;
+                if (altitude >= 120) {
+                    x = blink->redLevel;
                 }
                 y = 0;
-                if (arg2 < 20) {
-                    y = arg3->unk_08;
+                if (altitude < 20) {
+                    y = blink->whiteLevel;
                 }
             }
-            p = &D_80079B1C[i];
-            p->unk_02 = D_80079B14[i / 3] + (s16)(i % 3) * 14;
+            p = &g_hudDigitSprites[i];
+            p->x = g_hudNumberX[i / 3] + (s16)(i % 3) * 14;
             if (i == 4) {
-                p->unk_02 -= 4;
+                p->x -= 4;
             }
-            p->unk_06 = D_80079B00[sp20[i]][0];
-            func_80036A3C(base, p, 0, 0, y, y - x, y - x, 1);
+            p->u = g_hudDigitU[digits[i]][0];
+            Sprite_DrawDesc(base, p, 0, 0, y, y - x, y - x, 1);
         }
     }
 }
 
-void func_8007B358(s16 arg0) {
+void Tako_DrawSky(s16 viewDir) {
     s16 i;
     s32 temp;
     s16 temp2;
 
-    temp = D_8002593C + 0x7FFC;
-    temp2 = 0xCA - arg0 / 5;
+    temp = g_ot + 0x7FFC;
+    temp2 = 0xCA - viewDir / 5;
     for (i = 0; i < 4; i++) {
-        D_80079C00[i].unk_02 = D_80079BF8[i] + temp2;
-        func_800368C8(temp, &D_80079C00[i], 0, 0);
+        g_skySprites[i].x = g_skyPieceX[i] + temp2;
+        Sprite_Draw(temp, &g_skySprites[i], 0, 0);
     }
 }
 
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079DC8);
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079DF0);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_reelFrameU);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_reelFrameV);
 
-void func_8007B43C(void) {
+void Tako_ResetFlight(void) {
     s16 i;
 
-    D_800810C8[0] = 0x1B8;
-    D_800810C8[1] = -0xB4;
-    D_800810C8[2] = -0x1040;
-    D_800810D0[0] = 0x15E;
-    D_800810D0[1] = -0x190;
-    D_800810D0[2] = 0;
-    D_80080BC0.unk_00 = -0x28;
-    ((func_8007B43C_t *)&D_80080BC0)->unk_02 = -0x320;
-    ((func_8007B43C_t *)&D_80080BC0)->unk_06 = 0x40;
-    ((func_8007B43C_t *)&D_80080BC0)->unk_08 = 0x40;
-    ((func_8007B43C_t *)&D_80080BC0)->unk_0E = 0x400;
-    ((func_8007B43C_t *)&D_80080BC0)->unk_10 = 0x400;
-    ((func_8007B43C_t *)&D_80080BC0)->unk_12 = 0x400;
-    ((func_8007B43C_t *)&D_80080BC0)->unk_14 = 0x400;
-    ((func_8007B43C_t *)&D_80080BC0)->unk_38 = 0x400;
-    D_80080BC0.unk_24 = 0x28;
-    ((func_8007B43C_t *)&D_80080BC0)->unk_04 = 0;
-    ((func_8007B43C_t *)&D_80080BC0)->unk_0A = 0;
-    ((func_8007B43C_t *)&D_80080BC0)->unk_0C = 0;
-    ((func_8007B43C_t *)&D_80080BC0)->unk_16 = 0;
-    ((func_8007B43C_t *)&D_80080BC0)->unk_17 = 0;
-    ((func_8007B43C_t *)&D_80080BC0)->unk_18 = 0;
-    ((func_8007B43C_t *)&D_80080BC0)->unk_19 = 0;
-    ((func_8007B43C_t *)&D_80080BC0)->unk_1A = 0;
-    ((func_8007B43C_t *)&D_80080BC0)->unk_1C = 0;
-    D_80080BC0.unk_20 = 0;
-    ((func_8007B43C_t *)&D_80080BC0)->unk_28 = 0;
-    ((func_8007B43C_t *)&D_80080BC0)->unk_2A = 0;
-    ((func_8007B43C_t *)&D_80080BC0)->unk_2B = 0;
-    ((func_8007B43C_t *)&D_80080BC0)->unk_2C = 0;
-    ((func_8007B43C_t *)&D_80080BC0)->unk_2E = 0;
-    D_80080BC0.unk_30 = 0;
-    ((func_8007B43C_t *)&D_80080BC0)->unk_32 = 0;
-    ((func_8007B43C_t *)&D_80080BC0)->unk_34 = 0;
-    D_8008125C = 0x35;
-    D_8008120C = 0x64;
-    D_80081212 = 0;
-    D_80081210 = 0;
-    D_8008120E = 0;
-    D_8008123C = 0;
-    D_8008123E = 0;
-    D_80081240 = 0;
+    g_boyCamPos[0] = 0x1B8;
+    g_boyCamPos[1] = -0xB4;
+    g_boyCamPos[2] = -0x1040;
+    g_boyCamAngles[0] = 0x15E;
+    g_boyCamAngles[1] = -0x190;
+    g_boyCamAngles[2] = 0;
+    g_kite.lineLength = -0x28;
+    ((KiteFlightResetView *)&g_kite)->altitude = -0x320;
+    ((KiteFlightResetView *)&g_kite)->windSpeed = 0x40;
+    ((KiteFlightResetView *)&g_kite)->windSpeedTarget = 0x40;
+    ((KiteFlightResetView *)&g_kite)->windDirTarget = 0x400;
+    ((KiteFlightResetView *)&g_kite)->windDir = 0x400;
+    ((KiteFlightResetView *)&g_kite)->kiteDir = 0x400;
+    ((KiteFlightResetView *)&g_kite)->viewDir = 0x400;
+    ((KiteFlightResetView *)&g_kite)->kiteDirPrev = 0x400;
+    g_kite.groundDist = 0x28;
+    ((KiteFlightResetView *)&g_kite)->altitudeTarget = 0;
+    ((KiteFlightResetView *)&g_kite)->lift = 0;
+    ((KiteFlightResetView *)&g_kite)->liftFull = 0;
+    ((KiteFlightResetView *)&g_kite)->action = 0;
+    ((KiteFlightResetView *)&g_kite)->actionTimer = 0;
+    ((KiteFlightResetView *)&g_kite)->goalState = 0;
+    ((KiteFlightResetView *)&g_kite)->goalAnimStarted = 0;
+    ((KiteFlightResetView *)&g_kite)->unused1A = 0;
+    ((KiteFlightResetView *)&g_kite)->viewLag = 0;
+    g_kite.lineAngle = 0;
+    ((KiteFlightResetView *)&g_kite)->climb = 0;
+    ((KiteFlightResetView *)&g_kite)->sinking = 0;
+    ((KiteFlightResetView *)&g_kite)->reelStage = 0;
+    ((KiteFlightResetView *)&g_kite)->reelFrame = 0;
+    ((KiteFlightResetView *)&g_kite)->flightFrames = 0;
+    g_kite.exitFadeStarted = 0;
+    ((KiteFlightResetView *)&g_kite)->unused32 = 0;
+    ((KiteFlightResetView *)&g_kite)->unused34 = 0;
+    g_handLineEndY = 0x35;
+    g_lullRoll = 0x64;
+    g_lullCooldown = 0;
+    g_lullFrame = 0;
+    g_lullLength = 0;
+    g_launchFrames = 0;
+    g_crashFrames = 0;
+    g_crashBoxTimer = 0;
     for (i = 0; i < 7; i++) {
-        D_800810E0[i][1] = -0x12C;
-        D_800810E0[i][2] = -0xFA0;
-        ((func_8007B43C_s *)D_80081160)[i].unk_02 = -0xFA0;
-        ((func_8007B43C_s *)D_80081160)[i].unk_00 = -0xFA0;
-        D_80081198[0] = 0;
-        D_80081198[1] = 0;
-        D_80081198[2] = 0;
-        switch (D_8003DD18) {
+        g_kiteCamPos[i][1] = -0x12C;
+        g_kiteCamPos[i][2] = -0xFA0;
+        ((KiteDepthInit *)g_kiteDepths)[i].now = -0xFA0;
+        ((KiteDepthInit *)g_kiteDepths)[i].target = -0xFA0;
+        g_kiteAngleOffset[0] = 0;
+        g_kiteAngleOffset[1] = 0;
+        g_kiteAngleOffset[2] = 0;
+        switch (g_selectedKite) {
         case 0:
         case 1:
         case 2:
         case 6:
         case 7:
-            D_80081120[i][0] = 0x200;
+            g_kiteCamAngles[i][0] = 0x200;
             break;
         case 3:
-            D_80081120[i][0] = 0x320;
+            g_kiteCamAngles[i][0] = 0x320;
             break;
         case 4:
-            D_80081120[i][0] = 0x280;
+            g_kiteCamAngles[i][0] = 0x280;
             break;
         case 5:
-            D_80081198[0] = 0xFF;
-            D_80081198[1] = 0x800;
-            D_80081198[2] = 0x800;
-            D_80081120[i][0] = -0x800;
+            g_kiteAngleOffset[0] = 0xFF;
+            g_kiteAngleOffset[1] = 0x800;
+            g_kiteAngleOffset[2] = 0x800;
+            g_kiteCamAngles[i][0] = -0x800;
             break;
         }
     }
-    D_800811C8 = 0;
-    D_800811C6 = D_80079C8C[D_8003DD18];
-    D_800811CA = D_80079C9C[D_8003DD18];
-    D_800811B8 = D_80079CAC[D_8003DD18];
-    D_800811C4 = D_80079CCC[D_8003DD18];
-    D_800811CC = D_80079CDC[D_8003DD18];
-    D_800811CE = D_80079CEC[D_8003DD18];
-    D_800811AC = D_80079CFC[D_8003DD18];
-    D_800811B0 = D_80079D1C[D_8003DD18];
-    D_800811B4 = D_80079D3C[D_8003DD18];
-    D_800811BC = D_80079D5C[D_8003DD18];
-    D_800811C0 = D_80079D7C[D_8003DD18];
+    g_kiteSideSpeed = 0;
+    g_kiteTurnSpeed = g_kiteTurnSpeedTable[g_selectedKite];
+    g_kiteTurnDecel = g_kiteTurnDecelTable[g_selectedKite];
+    g_kiteTilt = g_kiteTiltTable[g_selectedKite];
+    g_kiteFollowDelay = g_kiteFollowDelayTable[g_selectedKite];
+    g_kiteUpBoost = g_kiteUpBoostTable[g_selectedKite];
+    g_kiteDownBoost = g_kiteDownBoostTable[g_selectedKite];
+    g_kiteWindScale = g_kiteWindScaleTable[g_selectedKite];
+    g_kiteClimbRate = g_kiteClimbRateTable[g_selectedKite];
+    g_kiteSinkRate = g_kiteSinkRateTable[g_selectedKite];
+    g_kiteClimbLimit = g_kiteClimbLimitTable[g_selectedKite];
+    g_kiteSinkLimit = g_kiteSinkLimitTable[g_selectedKite];
     for (i = 0; i < 30; i++) {
-        D_800811D0[i] = 0x400;
+        g_kiteDirHistory[i] = 0x400;
     }
-    D_80081258 = 0x28;
+    g_kiteRollStep = 0x28;
 }
 
-void func_8007B7C4(void) {
-    func_8007B7C4_r r;
-    D_80080CE0_t *a;
-    func_8007B7C4_c *c;
+void Tako_LoadBoy(void) {
+    TimPlace r;
+    Actor *a;
+    TexPartPos *c;
     u8 *temp;
     u8 idx;
     s16 i;
 
-    temp = (u8 *)D_800258E0;
-    D_80080D74 = (s32)temp;
-    func_800129E0(5, temp);
-    temp += func_80012D64(5) + 4;
-    D_80080D60.unk_00 = &D_80080CE0;
-    D_80080D60.unk_08 = 0x3C0;
-    D_80080D60.unk_0A = 0x100;
-    D_80080D60.unk_0C = 0x1C0;
-    D_80080D60.unk_0E = 0xF6;
-    D_80080D60.unk_10 = 0;
-    D_80080D60.unk_04 = D_800258C4;
-    func_800150D4(D_80080D74, &D_80080D60);
-    a = &D_80080CE0;
-    r.unk_00 = 0x240;
-    r.unk_02 = 0;
-    r.unk_04 = 0x230;
-    r.unk_06 = 0;
-    idx = a->unk_68;
-    a->unk_2C = func_8005609C(0, 0, 0x240, 0);
-    a->unk_2E = func_800560DC(r.unk_04, r.unk_06);
-    c = D_800277CC;
+    temp = (u8 *)g_modeBuffer;
+    g_boyModelFile = (s32)temp;
+    File_Load(5, temp);
+    temp += File_GetSize(5) + 4;
+    g_boyModelArgs.actor = &g_boy;
+    g_boyModelArgs.x = 0x3C0;
+    g_boyModelArgs.y = 0x100;
+    g_boyModelArgs.clutX = 0x1C0;
+    g_boyModelArgs.clutY = 0xF6;
+    g_boyModelArgs.uvsDone = 0;
+    g_boyModelArgs.vertexBuf = g_scratch2k;
+    Model_Setup(g_boyModelFile, &g_boyModelArgs);
+    a = &g_boy;
+    r.texX = 0x240;
+    r.texY = 0;
+    r.clutX = 0x230;
+    r.clutY = 0;
+    idx = a->character;
+    a->tpage = GetTPage(0, 0, 0x240, 0);
+    a->clut = GetClut(r.clutX, r.clutY);
+    c = g_actorTexPartPos;
     for (i = 0; i < 4; i++, c++) {
-        c->unk_00 = D_80024940[idx][i][0];
-        c->unk_02 = D_80024940[idx][i][1];
+        c->x = g_charTexPartPos[idx][i][0];
+        c->y = g_charTexPartPos[idx][i][1];
     }
-    func_8001521C(a, 0);
-    temp = (u8 *)func_800159F8(a, temp);
-    func_80015DA4();
-    D_800258E0 = (s32)temp;
+    Actor_StartAnim(a, 0);
+    temp = (u8 *)Actor_SetPoseBuffers(a, temp);
+    Camera_Reset();
+    g_modeBuffer = (s32)temp;
 }
 
-void func_8007B934(s16 arg0) {
-    D_800810B0.unk_00 = &D_80080D80[arg0];
-    D_800810B0.unk_08 = 0x3C0;
-    D_800810B0.unk_0A = 0x160;
-    D_800810B0.unk_0C = 0x1D0;
-    D_800810B0.unk_0E = 0xF6;
-    D_800810B0.unk_10 = arg0;
-    D_800810B0.unk_04 = D_800258C4;
+void Tako_SetKiteModelArgs(s16 segment) {
+    g_kiteModelArgs.actor = &g_kiteActors[segment];
+    g_kiteModelArgs.x = 0x3C0;
+    g_kiteModelArgs.y = 0x160;
+    g_kiteModelArgs.clutX = 0x1D0;
+    g_kiteModelArgs.clutY = 0xF6;
+    g_kiteModelArgs.uvsDone = segment;
+    g_kiteModelArgs.vertexBuf = g_scratch2k;
 }
 
-void func_8007B99C(void) {
-    func_8007B99C_t buf;
+void Tako_LoadKite(void) {
+    TrainClutRows buf;
     s16 i;
     s32 temp;
     s16 val;
 
-    buf = D_80079E38;
-    D_80080CC0 = 0;
-    if (D_8003DD18 != 6) {
-        D_80080CC0 = 1;
+    buf = g_trainKiteClutRows;
+    g_kiteSegmentCount = 0;
+    if (g_selectedKite != 6) {
+        g_kiteSegmentCount = 1;
     } else {
-        D_80080CC0 = 7;
+        g_kiteSegmentCount = 7;
     }
-    temp = D_800258E0;
-    D_800810C4 = temp;
-    func_800129E0(D_8003DD18 + 0xE7, temp);
-    temp = (s32)((u8 *)temp + (func_80012D64(0xE8) + 4));
-    for (i = 0; i < D_80080CC0; i++) {
-        func_8007B934(i);
-        if (D_8003DD18 == 6) {
-            val = buf.unk_00[i];
+    temp = g_modeBuffer;
+    g_kiteModelFile = temp;
+    File_Load(g_selectedKite + 0xE7, temp);
+    temp = (s32)((u8 *)temp + (File_GetSize(0xE8) + 4));
+    for (i = 0; i < g_kiteSegmentCount; i++) {
+        Tako_SetKiteModelArgs(i);
+        if (g_selectedKite == 6) {
+            val = buf.rows[i];
         } else {
             val = 0;
         }
-        func_80080A6C(D_800810C4, &D_800810B0, val);
-        func_8001521C(&D_80080D80[i], 0);
-        func_80015DA4();
+        Tako_SetupKiteModel(g_kiteModelFile, &g_kiteModelArgs, val);
+        Actor_StartAnim(&g_kiteActors[i], 0);
+        Camera_Reset();
     }
-    D_800258E0 = temp;
-    func_80053340(1);
+    g_modeBuffer = temp;
+    SetDispMask(1);
 }
 
-s32 func_8007BB4C(void) {
-    func_8007BB4C_t1 *temp;
-    func_8007BB4C_t2 *temp2;
-    s32 temp_s0;
-    s32 temp_s1;
-    s32 temp_s2;
+s32 Tako_GetCarpLinePoint(void) {
+    KiteModelHead *temp;
+    KiteModelVerts *temp2;
+    s32 x;
+    s32 y;
+    s32 z;
     s32 ret;
-    D_80080D80_t *p;
+    Actor *p;
 
-    p = D_80080D80;
-    temp = *(func_8007BB4C_t1 **) ((u8 *) p + 0x24);
-    temp2 = (func_8007BB4C_t2 *) (temp->unk_04 + (s32) temp);
-    temp_s0 = temp2->unk_08;
-    temp_s1 = temp2->unk_0A;
-    temp_s2 = temp2->unk_0C;
-    func_8001A2EC(p, 0);
-    gte_mtc2(temp_s0, 9);
-    gte_mtc2(temp_s1, 10);
-    gte_mtc2(temp_s2, 11);
+    p = g_kiteActors;
+    temp = *(KiteModelHead **) ((u8 *) p + 0x24);
+    temp2 = (KiteModelVerts *) (temp->vertexOffset + (s32) temp);
+    x = temp2->vert1X;
+    y = temp2->vert1Y;
+    z = temp2->vert1Z;
+    Model_WalkJoints(p, 0);
+    gte_mtc2(x, 9);
+    gte_mtc2(y, 10);
+    gte_mtc2(z, 11);
     gte_rtirtr();
-    gte_mfc2(temp_s0, 9);
-    gte_mfc2(temp_s1, 10);
-    gte_mfc2(temp_s2, 11);
-    gte_SetRotMatrix(&D_80026B80);
-    gte_SetTransMatrix(&D_80026B80);
-    temp_s0 = (temp_s1 << 16) | (temp_s0 & 0xFFFF);
-    gte_mtc2(temp_s0, 0);
-    gte_mtc2(temp_s2, 1);
+    gte_mfc2(x, 9);
+    gte_mfc2(y, 10);
+    gte_mfc2(z, 11);
+    gte_SetRotMatrix(&g_camera);
+    gte_SetTransMatrix(&g_camera);
+    x = (y << 16) | (x & 0xFFFF);
+    gte_mtc2(x, 0);
+    gte_mtc2(z, 1);
     gte_rtps();
     gte_mfc2(ret, 15);
     return ret;
 }
 
-void func_8007BC40(void) {
+void Tako_ProjectBoyLinePoints(void) {
     s32 temp;
     s32 temp2;
     s32 temp3;
     s32 temp4;
     s32 *temp5;
 
-    func_8001A2EC(&D_80080CE0, 0x11);
+    Model_WalkJoints(&g_boy, 0x11);
     temp3 = 0;
     temp4 = 40;
     temp = 10;
@@ -1475,8 +1385,8 @@ void func_8007BC40(void) {
     gte_mfc2(temp2, 9);
     gte_mfc2(temp3, 10);
     gte_mfc2(temp4, 11);
-    gte_SetRotMatrix(&D_80026B80);
-    gte_SetTransMatrix(&D_80026B80);
+    gte_SetRotMatrix(&g_camera);
+    gte_SetTransMatrix(&g_camera);
     temp2 = (temp3 << 16) | (temp2 & 0xFFFF);
     gte_mtc2(temp2, 0);
     gte_mtc2(temp4, 1);
@@ -1484,15 +1394,15 @@ void func_8007BC40(void) {
     gte_stSXY2(temp2);
     temp3 = temp2 >> 16;
     temp = temp2 << 16;
-    temp5 = (s32 *) &D_80080C00;
+    temp5 = (s32 *) &g_boyLinePoints;
     temp5[0] = temp >> 16;
     temp5[1] = temp3;
-    func_8001A2EC(&D_80080CE0, 0x16);
+    Model_WalkJoints(&g_boy, 0x16);
     gte_cfc2(temp2, 5);
     gte_cfc2(temp3, 6);
     gte_cfc2(temp4, 7);
-    gte_SetRotMatrix(&D_80026B80);
-    gte_SetTransMatrix(&D_80026B80);
+    gte_SetRotMatrix(&g_camera);
+    gte_SetTransMatrix(&g_camera);
     temp2 = (temp3 << 16) | (temp2 & 0xFFFF);
     gte_mtc2(temp2, 0);
     gte_mtc2(temp4, 1);
@@ -1503,244 +1413,246 @@ void func_8007BC40(void) {
     temp5[3] = temp3;
 }
 
-void func_8007BDD8(void) {
-    u8 *p = (u8 *)&D_80080CE0;
+void Tako_DrawBoy(void) {
+    u8 *p = (u8 *)&g_boy;
 
-    D_80026B80.unk_3A = 0xA0;
-    D_80026B80.unk_3C = 0x78;
-    D_80026B80.unk_38 = 0x400;
-    D_80026B80.unk_20 = D_800810C8[0];
-    D_80026B80.unk_24 = D_800810C8[1];
-    D_80026B80.unk_28 = D_800810C8[2];
-    D_80026B80.unk_30 = D_800810D0[0];
-    D_80026B80.unk_32 = D_800810D0[1];
-    D_80026B80.unk_34 = D_800810D0[2];
-    func_80015A24();
-    D_8002593C -= 0x1770;
-    D_800258F0 = (u8 *)func_80015DE4(p, D_800258F0);
-    D_800258F0 = (u8 *)func_80016C98(p, D_800258F0);
-    D_8002593C += 0x1770;
-    func_80015900(p);
-    func_8001EA38(0);
-    func_8007BC40();
+    g_camera.offsetX = 0xA0;
+    g_camera.offsetY = 0x78;
+    g_camera.screenDist = 0x400;
+    g_camera.posX = g_boyCamPos[0];
+    g_camera.posY = g_boyCamPos[1];
+    g_camera.posZ = g_boyCamPos[2];
+    g_camera.angleX = g_boyCamAngles[0];
+    g_camera.angleY = g_boyCamAngles[1];
+    g_camera.angleZ = g_boyCamAngles[2];
+    Camera_BuildMatrix();
+    g_ot -= 0x1770;
+    g_primNext = (u8 *)Model_Draw(p, g_primNext);
+    g_primNext = (u8 *)Model_DrawShadow(p, g_primNext);
+    g_ot += 0x1770;
+    Model_StepAnim(p);
+    Actor_AnimateFace(0);
+    Tako_ProjectBoyLinePoints();
 }
 
-void func_8007BEC8(void) {
-    s16 var_s2;
-    s16 temp;
+void Tako_PlaceKites(void) {
+    s16 seg;
+    s16 segLine;
     s32 temp2;
-    s32 temp_a0;
-    s32 temp_a1;
-    s32 var_v0;
-    s32 var_s0;
-    s32 temp_v0;
-    s32 temp_a0_2;
-    s32 temp_a1_2;
-    u16 temp_v1;
-    u16 temp_v1_2;
-    s32 temp_v0_4;
-    s32 temp_v0_2;
-    s16 temp_v0_3;
-    s32 temp_a0_3;
-    s32 var_v0_2;
-    s32 var_a0;
-    s32 var_v1;
-    s32 temp_s0;
-    s32 temp_a2;
-    s32 var_s0_2;
-    s32 var_s0_3;
-    s32 temp_s0_2;
-    func_8007BEC8_t3 *var_a0_2;
-    func_8007BEC8_t3 *p0;
+    s32 dy;
+    s32 dx;
+    s32 depthGap2;
+    s32 screenX;
+    s32 yaw;
+    s32 rollDelta;
+    s32 rollStep;
+    u16 depthNow;
+    u16 depthNow2;
+    s32 yaw2;
+    s32 roll;
+    s16 segDepth;
+    s32 screenY;
+    s32 depthGap;
+    s32 unusedA;
+    s32 unusedB;
+    s32 leftOfLine;
+    s32 unusedC;
+    s32 offX;
+    s32 offX2;
+    s32 leftOfLine2;
+    KiteDepth *depth;
+    KiteDepth *p0;
 
-    D_80081160[0] = -(D_80080BE4 * 100);
-    p0 = (func_8007BEC8_t3 *)D_80081160;
-    var_v0_2 = abs(p0->unk_00 - p0->unk_02);
-    temp_v1 = p0->unk_02;
-    if (var_v0_2 > 10) {
-        if (p0->unk_00 < p0->unk_02) {
-            p0->unk_02 = temp_v1 - 8;
+    g_kiteDepths[0] = -(g_kiteGroundDist * 100);
+    p0 = (KiteDepth *)g_kiteDepths;
+    depthGap = abs(p0->target - p0->now);
+    depthNow = p0->now;
+    if (depthGap > 10) {
+        if (p0->target < p0->now) {
+            p0->now = depthNow - 8;
         } else {
-            p0->unk_02 = temp_v1 + 8;
+            p0->now = depthNow + 8;
         }
     }
-    D_800810E0[0][0] = ((func_8007BEC8_t *)&D_80080BC0)->unk_14 - ((func_8007BEC8_t *)&D_80080BC0)->unk_12;
-    D_800810E0[0][1] = (s16)((func_8007BEC8_t *)&D_80080BC0)->unk_02 >> 1;
-    D_800810E0[0][2] = D_80081162;
-    if (D_8003DE10 != 0) {
-        temp_a0_3 = ((func_8007BEC8_t2 *)D_80080D80)->unk_22;
-        var_s0 = ((func_8007BEC8_t2 *)D_80080D80)->unk_20;
-        temp_a0 = (s16)abs(temp_a0_3 - 0xF0);
-        var_s0_2 = var_s0 - 0xD2;
-        temp_a1 = (s16)abs(var_s0_2);
-        temp_s0 = var_s0_2 < 1;
-        temp_v0 = func_80052DAC(temp_a0, temp_a1);
-        if (!temp_s0) {
-            D_80081122 = 0x400 - temp_v0;
+    g_kiteCamPos[0][0] = ((KiteFlightPlaceView *)&g_kite)->viewDir - ((KiteFlightPlaceView *)&g_kite)->kiteDir;
+    g_kiteCamPos[0][1] = (s16)((KiteFlightPlaceView *)&g_kite)->altitude >> 1;
+    g_kiteCamPos[0][2] = g_kiteDepthNow;
+    if (g_ovlScreen != 0) {
+        screenY = ((Actor *)g_kiteActors)->screenY;
+        screenX = ((Actor *)g_kiteActors)->screenX;
+        dy = (s16)abs(screenY - 0xF0);
+        offX = screenX - 0xD2;
+        dx = (s16)abs(offX);
+        leftOfLine = offX < 1;
+        yaw = ratan2(dy, dx);
+        if (!leftOfLine) {
+            g_kiteYaw = 0x400 - yaw;
         } else {
-            D_80081122 = temp_v0 - 0x400;
+            g_kiteYaw = yaw - 0x400;
         }
     } else {
-        D_80081122 = 0;
+        g_kiteYaw = 0;
     }
-    D_8008124C = ((s16)((func_8007BEC8_t *)&D_80080BC0)->unk_12 - ((func_8007BEC8_t *)&D_80080BC0)->unk_38) * 8;
-    if (D_8008124C < -0x200) {
-        D_8008124C = -0x200;
+    g_kiteRollTarget = ((s16)((KiteFlightPlaceView *)&g_kite)->kiteDir - ((KiteFlightPlaceView *)&g_kite)->kiteDirPrev) * 8;
+    if (g_kiteRollTarget < -0x200) {
+        g_kiteRollTarget = -0x200;
     }
-    if (D_8008124C > 0x200) {
-        D_8008124C = 0x200;
+    if (g_kiteRollTarget > 0x200) {
+        g_kiteRollTarget = 0x200;
     }
-    temp_a1_2 = D_80081258;
-    temp_a0_2 = D_8008124C - D_80081250;
-    if (temp_a1_2 < abs(temp_a0_2)) {
-        if (temp_a0_2 < 0) {
-            D_80081254 = D_80081250 - temp_a1_2;
+    rollStep = g_kiteRollStep;
+    rollDelta = g_kiteRollTarget - g_kiteRollPrev;
+    if (rollStep < abs(rollDelta)) {
+        if (rollDelta < 0) {
+            g_kiteRollNow = g_kiteRollPrev - rollStep;
         } else {
-            D_80081254 = D_80081250 + temp_a1_2;
+            g_kiteRollNow = g_kiteRollPrev + rollStep;
         }
     } else {
-        D_80081254 += temp_a0_2;
+        g_kiteRollNow += rollDelta;
     }
-    if (D_8003DD18 == 5) {
-        temp_v0_2 = D_80081254;
-        D_80081124 = -temp_v0_2;
+    if (g_selectedKite == 5) {
+        roll = g_kiteRollNow;
+        g_kiteRoll = -roll;
     } else {
-        D_80081124 = D_80081254;
+        g_kiteRoll = g_kiteRollNow;
     }
-    D_80081250 = D_80081254;
-    if (D_8003DD18 == 6) {
-        if (D_800811A4 == 1 || D_8003DE10 == 3) {
-            func_8007CE04();
+    g_kiteRollPrev = g_kiteRollNow;
+    if (g_selectedKite == 6) {
+        if (g_kiteTuneMode == 1 || g_ovlScreen == 3) {
+            Tako_UpdateLineAngle();
         }
-        for (var_s2 = 1; var_s2 < 7; var_s2++) {
-            temp2 = var_s2 * 4;
-            temp2 += var_s2;
-            temp = ((func_8007BEC8_t *)&D_80080BC0)->unk_00 - temp2 * 4;
+        for (seg = 1; seg < 7; seg++) {
+            temp2 = seg * 4;
+            temp2 += seg;
+            segLine = ((KiteFlightPlaceView *)&g_kite)->lineLength - temp2 * 4;
             temp2 *= 16;
-            temp2 = (temp * ((s32 (*)())func_800527CC)(((func_8007BEC8_t *)&D_80080BC0)->unk_20) >> 8) - temp2;
-            temp_v0_3 = -((s16)(temp * ((s32 (*)())func_8005289C)(((func_8007BEC8_t *)&D_80080BC0)->unk_20) >> 12) * 100);
-            var_a0_2 = &((func_8007BEC8_t3 *)D_80081160)[var_s2];
-            var_a0_2->unk_00 = temp_v0_3;
-            var_v0 = abs(var_a0_2->unk_00 - var_a0_2->unk_02);
-            temp_v1_2 = var_a0_2->unk_02;
-            if (var_v0 > 10) {
-                if (var_a0_2->unk_00 < var_a0_2->unk_02) {
-                    var_a0_2->unk_02 = temp_v1_2 - 8;
+            temp2 = (segLine * ((s32 (*)())rsin)(((KiteFlightPlaceView *)&g_kite)->lineAngle) >> 8) - temp2;
+            segDepth = -((s16)(segLine * ((s32 (*)())rcos)(((KiteFlightPlaceView *)&g_kite)->lineAngle) >> 12) * 100);
+            depth = &((KiteDepth *)g_kiteDepths)[seg];
+            depth->target = segDepth;
+            depthGap2 = abs(depth->target - depth->now);
+            depthNow2 = depth->now;
+            if (depthGap2 > 10) {
+                if (depth->target < depth->now) {
+                    depth->now = depthNow2 - 8;
                 } else {
-                    var_a0_2->unk_02 = temp_v1_2 + 8;
+                    depth->now = depthNow2 + 8;
                 }
             }
-            if (D_8003DE10 != 0) {
-                temp_a0_3 = ((func_8007BEC8_t2 *)D_80080D80)[var_s2].unk_22;
-                var_s0 = ((func_8007BEC8_t2 *)D_80080D80)[var_s2].unk_20;
-                temp_a0 = (s16)abs(temp_a0_3 - 0xF0);
-                var_s0_3 = var_s0 - 0xD2;
-                temp_a1 = (s16)abs(var_s0_3);
-                temp_s0_2 = var_s0_3 < 1;
-                temp_v0_4 = func_80052DAC(temp_a0, temp_a1);
-                if (!temp_s0_2) {
-                    D_80081120[0][1] = 0x400 - temp_v0_4;
+            if (g_ovlScreen != 0) {
+                screenY = ((Actor *)g_kiteActors)[seg].screenY;
+                screenX = ((Actor *)g_kiteActors)[seg].screenX;
+                dy = (s16)abs(screenY - 0xF0);
+                offX2 = screenX - 0xD2;
+                dx = (s16)abs(offX2);
+                leftOfLine2 = offX2 < 1;
+                yaw2 = ratan2(dy, dx);
+                /* follower yaw goes to entry 0 (the lead kite), entry seg keeps its old value */
+                if (!leftOfLine2) {
+                    g_kiteCamAngles[0][1] = 0x400 - yaw2;
                 } else {
-                    D_80081120[0][1] = temp_v0_4 - 0x400;
+                    g_kiteCamAngles[0][1] = yaw2 - 0x400;
                 }
             } else {
-                D_80081120[var_s2][1] = 0;
+                g_kiteCamAngles[seg][1] = 0;
             }
-            D_800810E0[var_s2][0] = ((s16)((func_8007BEC8_t *)&D_80080BC0)->unk_14 - (s16)((func_8007BEC8_t *)&D_80080BC0)->unk_12) / (var_s2 * 2);
-            D_800810E0[var_s2][1] = temp2;
-            D_800810E0[var_s2][2] = ((func_8007BEC8_t3 *)D_80081160)[var_s2].unk_02;
-            D_80081120[var_s2][2] = D_80081254;
+            g_kiteCamPos[seg][0] = ((s16)((KiteFlightPlaceView *)&g_kite)->viewDir - (s16)((KiteFlightPlaceView *)&g_kite)->kiteDir) / (seg * 2);
+            g_kiteCamPos[seg][1] = temp2;
+            g_kiteCamPos[seg][2] = ((KiteDepth *)g_kiteDepths)[seg].now;
+            g_kiteCamAngles[seg][2] = g_kiteRollNow;
         }
     }
 }
 
-void func_8007C384(void) {
-    u16 var_s5;
+void Tako_DrawKites(void) {
+    u16 count;
     s16 i;
 
-    var_s5 = 7;
-    if (D_8003DD18 != 6) {
-        var_s5 = 1;
+    count = 7;
+    if (g_selectedKite != 6) {
+        count = 1;
     }
     i = 0;
-    func_8007BEC8();
-    for (; i < var_s5; i++) {
-        D_80026B80.unk_20 = D_800810E0[i][0];
-        D_80026B80.unk_24 = D_800810E0[i][1];
-        D_80026B80.unk_28 = D_800810E0[i][2];
-        D_80026B80.unk_30 = D_80081120[i][0] + D_80081198[0];
-        D_80026B80.unk_32 = D_80081120[i][1] + D_80081198[1];
-        D_80026B80.unk_34 = D_80081120[i][2] + D_80081198[2];
-        D_80026B80.unk_3A = 0xD2;
-        D_80026B80.unk_3C = 0xF0;
-        D_80026B80.unk_38 = 0x400;
-        func_80015A24();
-        if (D_8003DD18 == 6) {
-            D_800258F0 = func_8007F8B4(&D_80080D80[i], D_800258F0, D_8003DD18, i);
-            func_80015900(&D_80080D80[i]);
-            if (D_8003E044 < 0x1F40) {
-                D_80081220[i] = (s32)((s32 *)D_8002593C + (D_8003E044 - 1));
+    Tako_PlaceKites();
+    for (; i < count; i++) {
+        g_camera.posX = g_kiteCamPos[i][0];
+        g_camera.posY = g_kiteCamPos[i][1];
+        g_camera.posZ = g_kiteCamPos[i][2];
+        g_camera.angleX = g_kiteCamAngles[i][0] + g_kiteAngleOffset[0];
+        g_camera.angleY = g_kiteCamAngles[i][1] + g_kiteAngleOffset[1];
+        g_camera.angleZ = g_kiteCamAngles[i][2] + g_kiteAngleOffset[2];
+        g_camera.offsetX = 0xD2;
+        g_camera.offsetY = 0xF0;
+        g_camera.screenDist = 0x400;
+        Camera_BuildMatrix();
+        if (g_selectedKite == 6) {
+            g_primNext = Tako_DrawKiteModel(&g_kiteActors[i], g_primNext, g_selectedKite, i);
+            Model_StepAnim(&g_kiteActors[i]);
+            if (g_kiteNearDepth < 0x1F40) {
+                g_kiteOtEntries[i] = (s32)((s32 *)g_ot + (g_kiteNearDepth - 1));
             } else {
-                D_80081220[i] = D_8002593C + 0x8000;
+                g_kiteOtEntries[i] = g_ot + 0x8000;
             }
         } else {
-            D_800258F0 = func_8007F8B4(D_80080D80, D_800258F0, D_8003DD18, 0);
-            func_80015900(D_80080D80);
-            D_80081220[0] = (s32)((s32 *)D_8002593C + (D_8003E044 - 1));
+            g_primNext = Tako_DrawKiteModel(g_kiteActors, g_primNext, g_selectedKite, 0);
+            Model_StepAnim(g_kiteActors);
+            g_kiteOtEntries[0] = (s32)((s32 *)g_ot + (g_kiteNearDepth - 1));
         }
     }
 }
 
-void func_8007C5B0(void) {
-    s32 temp_s2;
-    Struct_8007C5B0 *temp_s0;
+void Tako_DrawCrashBox(void) {
+    s32 ot;
+    CrashBoxTile *tile;
 
-    temp_s2 = D_8002593C + 0xF80;
-    if (D_80081240 < 0x40) {
-        D_80081240 += 4;
+    ot = g_ot + 0xF80;
+    if (g_crashBoxTimer < 0x40) {
+        g_crashBoxTimer += 4;
     }
-    temp_s0 = (Struct_8007C5B0 *)D_800258F0;
-    func_800561CC(temp_s0);
-    func_8005617C(temp_s0, 1);
-    temp_s0->unk_08 = 0x7D;
-    temp_s0->unk_0A = 0x42;
-    temp_s0->unk_0C = 0x46;
-    temp_s0->unk_04 = 0;
-    temp_s0->unk_05 = 0;
-    temp_s0->unk_06 = 0;
-    temp_s0->unk_0E = 0x6C;
-    func_800560FC(temp_s2, temp_s0);
-    temp_s0 = (Struct_8007C5B0 *)((u8 *)temp_s0 + 0x10);
-    func_8005620C(temp_s0, 0, 1, 0);
-    func_800560FC(temp_s2, temp_s0);
-    D_800258F0 = (u8 *)temp_s0 + 8;
+    tile = (CrashBoxTile *)g_primNext;
+    SetTile(tile);
+    SetSemiTrans(tile, 1);
+    tile->x0 = 0x7D;
+    tile->y0 = 0x42;
+    tile->w = 0x46;
+    tile->r0 = 0;
+    tile->g0 = 0;
+    tile->b0 = 0;
+    tile->h = 0x6C;
+    AddPrim(ot, tile);
+    tile = (CrashBoxTile *)((u8 *)tile + 0x10);
+    SetDrawTPage(tile, 0, 1, 0);
+    AddPrim(ot, tile);
+    g_primNext = (u8 *)tile + 8;
 }
 
-void func_8007C684(void) {
-    D_80079E48_t sp10;
+void Tako_DrawCrashText(void) {
+    CrashGlyphs glyphs;
     s16 i;
     s32 j;
     s16 k;
 
-    sp10 = D_80079E48;
+    glyphs = g_crashGlyphs;
     j = 0;
+    /* leftover: k is overwritten in the glyph loop */
     for (i = 0; i < 3; i++) {
-        if (D_8003E052[i] == 1) {
+        if (g_jizoStates[i] == 1) {
             k = i;
         }
     }
     for (i = 0; i < 4; i++) {
-        k = sp10.unk_00[i];
-        func_8002BA2C(k, 0x9A, (s16)j + 0x56);
+        k = glyphs.codes[i];
+        Text_DrawGlyph(k, 0x9A, (s16)j + 0x56);
         j += 0x1C;
     }
-    func_8002B95C();
+    Text_AddFontTPage();
 }
 
-void func_8007C75C(void) {
-    func_8007C75C_s1 *p;
-    func_8007C75C_s2 *q;
-    func_8007C75C_s3 *m;
+void Tako_DrawHandLine(void) {
+    HandLineG2 *p;
+    HandLineF2 *q;
+    HandLineTPage *m;
     s32 ot;
     s32 a;
     s32 b;
@@ -1748,21 +1660,21 @@ void func_8007C75C(void) {
     s32 c;
     s32 temp;
 
-    p = (func_8007C75C_s1 *)D_800258F0;
-    m = (func_8007C75C_s3 *)(D_800258F0 + 0x14);
-    D_800258F0 += 0x1C;
-    ot = D_8002593C + 0x28;
-    if (D_8003DE10 == 0) {
-        c = (s16)D_80080BC0.unk_02 >> 5;
+    p = (HandLineG2 *)g_primNext;
+    m = (HandLineTPage *)(g_primNext + 0x14);
+    g_primNext += 0x1C;
+    ot = g_ot + 0x28;
+    if (g_ovlScreen == 0) {
+        c = (s16)g_kite.altitude >> 5;
         temp = 1;
         if (c > 0) {
             temp = c;
         }
         b = 3;
-        if (D_80080BC0.unk_00 >= 3) {
-            b = D_80080BC0.unk_00;
+        if (g_kite.lineLength >= 3) {
+            b = g_kite.lineLength;
         }
-        r = func_80052CCC(b * b - temp * temp);
+        r = SquareRoot0(b * b - temp * temp);
         a = temp;
         if (r == 0) {
             r = 1;
@@ -1770,166 +1682,166 @@ void func_8007C75C(void) {
         if (temp == 0) {
             a = 1;
         }
-        temp = 0x5A - (func_80052DAC(a, r) >> 3);
+        temp = 0x5A - (ratan2(a, r) >> 3);
     } else {
-        temp = 0x5A - (D_80080BE0 >> 3);
+        temp = 0x5A - (g_kiteLineAngle >> 3);
     }
-    temp += (func_800527CC(D_80080CC2) * 2) >> 11;
-    if (D_8003DE10 == 0) {
-        D_8008125C += (temp - D_8008125C) >> 2;
+    temp += (rsin(g_lineSwayAngle) * 2) >> 11;
+    if (g_ovlScreen == 0) {
+        g_handLineEndY += (temp - g_handLineEndY) >> 2;
     } else {
-        D_8008125C = temp;
+        g_handLineEndY = temp;
     }
-    D_80080CC2 = (D_80080CC2 + 0x70) & 0xFFF;
-    if (D_8008125C > 0x5A) {
-        D_8008125C = 0x5A;
+    g_lineSwayAngle = (g_lineSwayAngle + 0x70) & 0xFFF;
+    if (g_handLineEndY > 0x5A) {
+        g_handLineEndY = 0x5A;
     }
-    if (D_8008125C < 0x14) {
-        D_8008125C = 0x14;
+    if (g_handLineEndY < 0x14) {
+        g_handLineEndY = 0x14;
     }
-    p->unk_03 = 4;
-    p->unk_07 = 0x50;
-    func_8005617C(p, 1);
-    if (D_80080CE0.unk_4A == 6 && (D_80080CE0.unk_4E < 4 || D_80080CE0.unk_4E >= 7)) {
-        p->unk_08 = D_80080C00.unk_08;
-        p->unk_0A = D_80080C00.unk_0C;
-        p->unk_10 = 0x63;
-        p->unk_12 = D_8008125C;
+    p->len = 4;
+    p->code = 0x50;
+    SetSemiTrans(p, 1);
+    if (g_boy.animIndex == 6 && (g_boy.frame < 4 || g_boy.frame >= 7)) {
+        p->x0 = g_boyLinePoints.joint22X;
+        p->y0 = g_boyLinePoints.joint22Y;
+        p->x1 = 0x63;
+        p->y1 = g_handLineEndY;
     } else {
-        p->unk_08 = D_80080C00.unk_00;
-        p->unk_0A = D_80080C00.unk_04;
-        p->unk_10 = 0x63;
-        p->unk_12 = D_8008125C;
+        p->x0 = g_boyLinePoints.joint17X;
+        p->y0 = g_boyLinePoints.joint17Y;
+        p->x1 = 0x63;
+        p->y1 = g_handLineEndY;
     }
-    p->unk_04 = 0x55;
-    p->unk_05 = 0x55;
-    p->unk_06 = 0x55;
-    p->unk_0C = 0xFF;
-    p->unk_0D = 0xFF;
-    p->unk_0E = 0xFF;
-    m->unk_03 = 1;
-    m->unk_04 = 0xE1000220;
-    func_800560FC(ot, p);
-    func_800560FC(ot, m);
-    if (!(D_80080CE0.unk_4A == 6 && (D_80080CE0.unk_4E < 4 || D_80080CE0.unk_4E >= 7))) {
-        q = (func_8007C75C_s2 *)D_800258F0;
-        D_800258F0 += 0x18;
-        q->unk_03 = 3;
-        q->unk_07 = 0x40;
-        func_8005617C(q, 1);
-        m = (func_8007C75C_s3 *)((u8 *)q + 0x10);
-        q->unk_08 = D_80080C00.unk_00;
-        q->unk_0A = D_80080C00.unk_04;
-        q->unk_0C = D_80080C00.unk_08;
-        q->unk_0E = D_80080C00.unk_0C;
-        q->unk_04 = 0x33;
-        q->unk_05 = 0x33;
-        q->unk_06 = 0x33;
-        m->unk_03 = 1;
-        m->unk_04 = 0xE1000220;
-        func_800560FC(ot, q);
-        func_800560FC(ot, m);
+    p->r0 = 0x55;
+    p->g0 = 0x55;
+    p->b0 = 0x55;
+    p->r1 = 0xFF;
+    p->g1 = 0xFF;
+    p->b1 = 0xFF;
+    m->len = 1;
+    m->code = 0xE1000220;
+    AddPrim(ot, p);
+    AddPrim(ot, m);
+    if (!(g_boy.animIndex == 6 && (g_boy.frame < 4 || g_boy.frame >= 7))) {
+        q = (HandLineF2 *)g_primNext;
+        g_primNext += 0x18;
+        q->len = 3;
+        q->code = 0x40;
+        SetSemiTrans(q, 1);
+        m = (HandLineTPage *)((u8 *)q + 0x10);
+        q->x0 = g_boyLinePoints.joint17X;
+        q->y0 = g_boyLinePoints.joint17Y;
+        q->x1 = g_boyLinePoints.joint22X;
+        q->y1 = g_boyLinePoints.joint22Y;
+        q->r0 = 0x33;
+        q->g0 = 0x33;
+        q->b0 = 0x33;
+        m->len = 1;
+        m->code = 0xE1000220;
+        AddPrim(ot, q);
+        AddPrim(ot, m);
     }
 }
 
-void func_8007CA90(void) {
-    D_80079E50_t temp = D_80079E50;
-    s16 var_a0;
-    s32 var_s7;
-    s16 var_s4;
-    s16 temp_s6;
-    s16 var_s2;
-    s32 temp_v0;
-    Struct_8007CA90_3 *temp_s1;
-    s32 temp_s3;
-    Struct_8007CA90 *temp_s0;
+void Tako_DrawKiteLines(void) {
+    TrainLineShades temp = g_trainLineShades;
+    s16 count;
+    s32 count2;
+    s16 seg;
+    s16 lineLength;
+    s16 last;
+    s32 next;
+    KiteLineTPage *tpage;
+    s32 ot;
+    KiteLineG2 *line;
 
-    var_a0 = 7;
-    if (D_8003DD18 != 6) {
-        var_a0 = 1;
+    count = 7;
+    if (g_selectedKite != 6) {
+        count = 1;
     }
-    temp_s6 = D_80080BC0.unk_00;
-    var_s4 = 0;
-    if (var_a0 != 0) {
-        var_s7 = var_a0;
-        var_s2 = var_s7 - 1;
+    lineLength = g_kite.lineLength;
+    seg = 0;
+    if (count != 0) {
+        count2 = count;
+        last = count2 - 1;
         do {
-            temp_s0 = (Struct_8007CA90 *)D_800258F0;
-            D_800258F0 = (u8 *)temp_s0 + 0x1C;
-            temp_s3 = D_80081220[var_s4];
-            temp_s0->unk_03 = 4;
-            temp_s1 = (Struct_8007CA90_3 *)&temp_s0->pad_14;
-            temp_s0->unk_07 = 0x50;
-            func_8005617C(temp_s0, 1);
-            if (var_s4 == var_s2) {
-                if (D_8003DD18 == 4) {
-                    *(s32 *)&temp_s0->unk_08 = func_8007BB4C();
-                    *(s32 *)&temp_s0->unk_10 = 0xF000D2;
+            line = (KiteLineG2 *)g_primNext;
+            g_primNext = (u8 *)line + 0x1C;
+            ot = g_kiteOtEntries[seg];
+            line->len = 4;
+            tpage = &line->tpage;
+            line->code = 0x50;
+            SetSemiTrans(line, 1);
+            if (seg == last) {
+                if (g_selectedKite == 4) {
+                    *(s32 *)&line->x0 = Tako_GetCarpLinePoint();
+                    *(s32 *)&line->x1 = 0xF000D2;
                 } else {
-                    temp_s0->unk_08 = ((Struct_8007CA90_4 *)D_80080D80)[var_s2].unk_20;
-                    temp_s0->unk_0A = ((Struct_8007CA90_4 *)D_80080D80)[var_s2].unk_22;
-                    temp_s0->unk_10 = 0xD2;
-                    temp_s0->unk_12 = 0xF0;
+                    line->x0 = ((Actor *)g_kiteActors)[last].screenX;
+                    line->y0 = ((Actor *)g_kiteActors)[last].screenY;
+                    line->x1 = 0xD2;
+                    line->y1 = 0xF0;
                 }
             } else {
-                temp_s0->unk_08 = ((Struct_8007CA90_4 *)D_80080D80)[var_s4].unk_20;
-                temp_s0->unk_0A = ((Struct_8007CA90_4 *)D_80080D80)[var_s4].unk_22;
-                temp_v0 = var_s4 + 1;
-                temp_s0->unk_10 = ((Struct_8007CA90_4 *)D_80080D80)[temp_v0].unk_20;
-                temp_s0->unk_12 = ((Struct_8007CA90_4 *)D_80080D80)[temp_v0].unk_22;
+                line->x0 = ((Actor *)g_kiteActors)[seg].screenX;
+                line->y0 = ((Actor *)g_kiteActors)[seg].screenY;
+                next = seg + 1;
+                line->x1 = ((Actor *)g_kiteActors)[next].screenX;
+                line->y1 = ((Actor *)g_kiteActors)[next].screenY;
             }
-            if (D_8003DD18 != 6) {
-                temp_s0->unk_04 = 0x11;
-                temp_s0->unk_05 = 0x11;
-                temp_s0->unk_06 = 0x11;
-                temp_s0->unk_0C = 0xFF;
-                temp_s0->unk_0D = 0xFF;
-                temp_s0->unk_0E = 0xFF;
-            } else if (var_s4 == var_s2) {
-                u8 *temp_a0 = (u8 *)&temp + (temp_s6 - var_s4 * 10) / 25 * 2;
-                temp_s0->unk_04 = *temp_a0;
-                temp_s0->unk_05 = *temp_a0;
-                temp_s0->unk_06 = *temp_a0;
-                temp_s0->unk_0C = 0xFF;
-                temp_s0->unk_0D = 0xFF;
-                temp_s0->unk_0E = 0xFF;
+            if (g_selectedKite != 6) {
+                line->r0 = 0x11;
+                line->g0 = 0x11;
+                line->b0 = 0x11;
+                line->r1 = 0xFF;
+                line->g1 = 0xFF;
+                line->b1 = 0xFF;
+            } else if (seg == last) {
+                u8 *shade = &temp.shades[(lineLength - seg * 10) / 25].grey;
+                line->r0 = *shade;
+                line->g0 = *shade;
+                line->b0 = *shade;
+                line->r1 = 0xFF;
+                line->g1 = 0xFF;
+                line->b1 = 0xFF;
             } else {
-                u8 *temp_a0 = (u8 *)&temp + (temp_s6 - var_s4 * 10) / 25 * 2;
-                temp_s0->unk_04 = *temp_a0;
-                temp_s0->unk_05 = *temp_a0;
-                temp_s0->unk_06 = *temp_a0;
-                temp_s0->unk_0C = *temp_a0;
-                temp_s0->unk_0D = *temp_a0;
-                temp_s0->unk_0E = *temp_a0;
+                u8 *shade = &temp.shades[(lineLength - seg * 10) / 25].grey;
+                line->r0 = *shade;
+                line->g0 = *shade;
+                line->b0 = *shade;
+                line->r1 = *shade;
+                line->g1 = *shade;
+                line->b1 = *shade;
             }
-            temp_s1->unk_03 = 1;
-            temp_s1->unk_04 = 0xE1000220;
-            func_800560FC(temp_s3, temp_s0);
-            func_800560FC(temp_s3, temp_s1);
-            var_s4++;
-        } while (var_s4 < var_s7);
+            tpage->len = 1;
+            tpage->code = 0xE1000220;
+            AddPrim(ot, line);
+            AddPrim(ot, tpage);
+            seg++;
+        } while (seg < count2);
     }
 }
 
-s32 func_8007CE04(void) {
-    D_80080BC0_t *temp3 = &D_80080BC0;
+s32 Tako_UpdateLineAngle(void) {
+    KiteFlight *temp3 = &g_kite;
     s32 temp;
     s32 temp2;
     s32 temp4;
     u16 temp5;
 
-    temp = (s16)temp3->unk_02 >> 5;
-    temp3->unk_24 = func_80052CCC(temp3->unk_00 * temp3->unk_00 - temp * temp);
-    temp2 = func_80052DAC(temp, temp3->unk_24);
-    temp3->unk_20 = temp2;
-    temp5 = temp3->unk_02;
+    temp = (s16)temp3->altitude >> 5;
+    temp3->groundDist = SquareRoot0(temp3->lineLength * temp3->lineLength - temp * temp);
+    temp2 = ratan2(temp, temp3->groundDist);
+    temp3->lineAngle = temp2;
+    temp5 = temp3->altitude;
     if (((s16)temp5 >> 5) < 0x50) {
         temp4 = temp2 < 0x1C0;
     } else {
         temp4 = temp2 < 0x200;
     }
     if (temp4 == 0) {
-        temp3->unk_02 = temp5 - 1;
+        temp3->altitude = temp5 - 1;
         temp4 = 1;
     } else {
         temp4 = 0;
@@ -1937,17 +1849,17 @@ s32 func_8007CE04(void) {
     return temp4;
 }
 
-s32 func_8007CEAC(void) {
+s32 Tako_LimitTargetAngle(void) {
     s32 temp;
     s32 temp2;
     s32 temp3;
     s32 temp4;
-    func_8007CEAC_t *temp5 = (func_8007CEAC_t *)&D_80080BC0;
+    KiteFlightTargetView *temp5 = (KiteFlightTargetView *)&g_kite;
 
-    temp = (s16)temp5->unk_04 >> 5;
-    temp4 = func_80052CCC(D_80080BC0.unk_00 * D_80080BC0.unk_00 - temp * temp);
-    temp2 = func_80052DAC(temp, temp4);
-    temp4 = temp5->unk_04;
+    temp = (s16)temp5->altitudeTarget >> 5;
+    temp4 = SquareRoot0(g_kite.lineLength * g_kite.lineLength - temp * temp);
+    temp2 = ratan2(temp, temp4);
+    temp4 = temp5->altitudeTarget;
     if (((s16)temp4 >> 5) < 80) {
         temp3 = temp2 < 448;
     } else {
@@ -1956,1096 +1868,1100 @@ s32 func_8007CEAC(void) {
     if (temp3) {
         return 0;
     }
-    temp5->unk_04 = temp4 - 8;
+    temp5->altitudeTarget = temp4 - 8;
     return 1;
 }
 
-void func_8007CF48(void) {
+void Tako_ReadPad(void) {
     u16 b;
     u16 a;
     u8 *temp;
 
-    b = D_80072760.unk_06;
-    a = D_80072760.unk_02;
-    if (b == 0 && D_80080BFC != 1) {
+    b = g_pads.pressed;
+    a = g_pads.held;
+    if (b == 0 && g_kiteInputArmed != 1) {
         return;
     }
-    temp = (u8 *)&D_80080BC0;
+    temp = (u8 *)&g_kite;
     temp[0x3C] = 1;
     if (temp[0x16] != 0) {
         return;
     }
-    if (D_80080CE0.unk_60 != D_80080CE0.unk_62) {
+    if (g_boy.blendFrames != g_boy.blendFrame) {
         return;
     }
     if (b & 0x90) {
-        D_8003DE10 = 3;
+        g_ovlScreen = 3;
         return;
     }
     if (a & 0x1000) {
         if (temp[0x18] != 1) {
             temp[0x16] = 1;
             temp[0x17] = 0;
-            func_800153A8(&D_80080CE0, 1, 8);
+            Actor_BlendAnimLoop(&g_boy, 1, 8);
         }
     } else if (a & 0x4000) {
         if (temp[0x18] != 1) {
             temp[0x16] = 2;
             temp[0x17] = 0;
-            func_800153A8(&D_80080CE0, 3, 8);
+            Actor_BlendAnimLoop(&g_boy, 3, 8);
         }
     } else if (a & 0x8000) {
         if (temp[0x18] != 1) {
             temp[0x16] = 3;
-            D_800811C8 = D_800811C6 * -1;
-            func_800153A8(&D_80080CE0, 4, 8);
+            g_kiteSideSpeed = g_kiteTurnSpeed * -1;
+            Actor_BlendAnimLoop(&g_boy, 4, 8);
         }
     } else if (a & 0x2000) {
         if (temp[0x18] != 1) {
             temp[0x16] = 4;
-            D_800811C8 = D_800811C6;
-            func_800153A8(&D_80080CE0, 2, 8);
+            g_kiteSideSpeed = g_kiteTurnSpeed;
+            Actor_BlendAnimLoop(&g_boy, 2, 8);
         }
     } else if (a & 0x20) {
-        if (D_80080BC0.unk_00 < 200) {
+        if (g_kite.lineLength < 200) {
             *(s16 *)(temp + 0xA) -= 0x20;
             if (temp[0x18] != 1) {
                 temp[0x16] = 5;
                 if (*(s16 *)(temp + 0x6) < 0x30) {
-                    D_80080BC0.unk_00++;
+                    g_kite.lineLength++;
                 } else {
-                    D_80080BC0.unk_00 += 1 + (((*(s16 *)(temp + 0x6) - 0x30) * 2) / 5 >> 4);
+                    g_kite.lineLength += 1 + (((*(s16 *)(temp + 0x6) - 0x30) * 2) / 5 >> 4);
                 }
-                if (D_80080BC0.unk_00 > 200) {
-                    D_80080BC0.unk_00 = 200;
+                if (g_kite.lineLength > 200) {
+                    g_kite.lineLength = 200;
                 }
-                func_800153A8(&D_80080CE0, 6, 4);
+                Actor_BlendAnimLoop(&g_boy, 6, 4);
             }
         } else {
-            D_80080BC0.unk_00 = 200;
+            g_kite.lineLength = 200;
         }
     } else if (a & 0x40) {
-        if (D_80080BC0.unk_00 > 0) {
-            if (func_8007CE04() == 0) {
+        if (g_kite.lineLength > 0) {
+            if (Tako_UpdateLineAngle() == 0) {
                 *(s16 *)(temp + 0xA) += 0x10;
             }
             if (temp[0x18] != 1) {
                 temp[0x16] = 6;
-                D_80080BC0.unk_00--;
-                func_800153A8(&D_80080CE0, 7, 8);
+                g_kite.lineLength--;
+                Actor_BlendAnimLoop(&g_boy, 7, 8);
             }
         }
     }
 }
 
-s32 func_8007D1FC(s32 arg0, s32 arg1) {
+s32 Tako_RandAvoidingWindTarget(s32 min, s32 max) {
     s32 lo;
     s32 hi;
     s32 temp;
     s32 temp2;
 
-    lo = D_80080BC8 - 8;
-    hi = D_80080BC8 + 8;
-    if (hi < arg0 || arg1 < lo) {
-        return func_8004A56C() % (arg1 - arg0) + arg0;
+    lo = g_kiteWindTarget - 8;
+    hi = g_kiteWindTarget + 8;
+    if (hi < min || max < lo) {
+        return rand() % (max - min) + min;
     }
-    if (arg0 < hi && lo < arg0) {
-        return func_8004A56C() % (arg1 - hi) + hi;
+    if (min < hi && lo < min) {
+        return rand() % (max - hi) + hi;
     }
-    if (lo < arg1 && arg1 < hi) {
-        return func_8004A56C() % (lo - arg0) + arg0;
+    if (lo < max && max < hi) {
+        return rand() % (lo - min) + min;
     }
-    temp2 = arg1 - 0x10;
-    temp = func_8004A56C() % (temp2 - arg0) + arg0;
+    temp2 = max - 0x10;
+    temp = rand() % (temp2 - min) + min;
     if (lo < temp) {
         temp += 0x10;
     }
     return temp;
 }
 
-void func_8007D368(void) {
+void Tako_UpdateWindSpeed(void) {
     u8 *temp;
-    u8 *temp_v0;
-    u8 *temp_v1;
+    u8 *kite;
+    u8 *kite2;
     s32 t;
     s32 i;
 
-    if (D_80080CC4 == 0) {
-        temp = (u8 *)&D_80080BC0;
-        D_80080CC4 = 1;
-        t = (s16)D_80080BC0.unk_02 >> 5;
+    if (g_windTargetSet == 0) {
+        temp = (u8 *)&g_kite;
+        g_windTargetSet = 1;
+        t = (s16)g_kite.altitude >> 5;
         if (t < 50) {
-            *(s16 *)(temp + 8) = func_8007D1FC(0x30, 0x70);
+            *(s16 *)(temp + 8) = Tako_RandAvoidingWindTarget(0x30, 0x70);
         } else if (t < 100) {
-            *(s16 *)(temp + 8) = func_8004A56C() % 64 + 0x20;
-            *(s16 *)(temp + 8) = func_8007D1FC(0x20, 0x60);
+            /* this rand() pick is overwritten on the next line */
+            *(s16 *)(temp + 8) = rand() % 64 + 0x20;
+            *(s16 *)(temp + 8) = Tako_RandAvoidingWindTarget(0x20, 0x60);
         } else {
-            *(s16 *)(temp + 8) = func_8007D1FC(0, 0x90);
+            *(s16 *)(temp + 8) = Tako_RandAvoidingWindTarget(0, 0x90);
         }
     }
-    if (D_80080CC6 == 30) {
-        D_80080CC6 = 0;
-        t = (s16)D_80080BC0.unk_02 >> 5;
+    if (g_windStepTimer == 30) {
+        g_windStepTimer = 0;
+        t = (s16)g_kite.altitude >> 5;
         if (t < 50) {
-            if (*(s16 *)((u8 *)&D_80080BC0 + 6) != *(s16 *)((u8 *)&D_80080BC0 + 8)) {
-                if (*(s16 *)((u8 *)&D_80080BC0 + 8) < *(s16 *)((u8 *)&D_80080BC0 + 6)) {
-                    *(s16 *)((u8 *)&D_80080BC0 + 6) -= 4;
+            if (g_kite.windSpeed != g_kite.windSpeedTarget) {
+                if (g_kite.windSpeedTarget < g_kite.windSpeed) {
+                    g_kite.windSpeed -= 4;
                 } else {
-                    *(s16 *)((u8 *)&D_80080BC0 + 6) += 4;
+                    g_kite.windSpeed += 4;
                 }
             }
         } else if (t < 100) {
-            if (*(s16 *)((u8 *)&D_80080BC0 + 6) != *(s16 *)((u8 *)&D_80080BC0 + 8)) {
-                if (*(s16 *)((u8 *)&D_80080BC0 + 8) < *(s16 *)((u8 *)&D_80080BC0 + 6)) {
-                    *(s16 *)((u8 *)&D_80080BC0 + 6) -= 4;
+            if (g_kite.windSpeed != g_kite.windSpeedTarget) {
+                if (g_kite.windSpeedTarget < g_kite.windSpeed) {
+                    g_kite.windSpeed -= 4;
                 } else {
-                    *(s16 *)((u8 *)&D_80080BC0 + 6) += 4;
+                    g_kite.windSpeed += 4;
                 }
             }
         } else {
-            if (*(s16 *)((u8 *)&D_80080BC0 + 6) != *(s16 *)((u8 *)&D_80080BC0 + 8)) {
-                if (*(s16 *)((u8 *)&D_80080BC0 + 8) < *(s16 *)((u8 *)&D_80080BC0 + 6)) {
-                    *(s16 *)((u8 *)&D_80080BC0 + 6) -= 4;
+            if (g_kite.windSpeed != g_kite.windSpeedTarget) {
+                if (g_kite.windSpeedTarget < g_kite.windSpeed) {
+                    g_kite.windSpeed -= 4;
                 } else {
-                    *(s16 *)((u8 *)&D_80080BC0 + 6) += 4;
+                    g_kite.windSpeed += 4;
                 }
             }
         }
     } else {
-        D_80080CC6++;
+        g_windStepTimer++;
     }
-    if (D_80079D9C >= 2) {
-        D_80079D9C--;
-        D_80080CC6 = 0;
-    } else if (D_80079D9C == 1) {
-        D_80080CC4 = 0;
-        D_80079D9C--;
+    if (g_windHoldTimer >= 2) {
+        g_windHoldTimer--;
+        g_windStepTimer = 0;
+    } else if (g_windHoldTimer == 1) {
+        g_windTargetSet = 0;
+        g_windHoldTimer--;
     } else {
-        temp_v0 = (u8 *)&D_80080BC0;
-        t = *(s16 *)(temp_v0 + 6) - *(s16 *)(temp_v0 + 8);
+        kite = (u8 *)&g_kite;
+        t = *(s16 *)(kite + 6) - *(s16 *)(kite + 8);
         if (t < 0) {
             t = -t;
         }
         t = t < 4;
         if (t) {
-            D_80079D9C = func_8004A56C() % 100;
+            g_windHoldTimer = rand() % 100;
             for (i = 0; i < 4; i++) {
-                if (D_80079D9C < D_80079DA0[i]) {
-                    D_80079D9C = D_80079DA4[i] * 30;
+                if (g_windHoldTimer < g_windHoldOdds[i]) {
+                    g_windHoldTimer = g_windHoldSeconds[i] * 30;
                     break;
                 }
             }
-            D_80080CC6 = 0;
-            temp_v1 = (u8 *)&D_80080BC0;
-            *(s16 *)(temp_v1 + 6) = *(s16 *)(temp_v1 + 8);
+            g_windStepTimer = 0;
+            kite2 = (u8 *)&g_kite;
+            *(s16 *)(kite2 + 6) = *(s16 *)(kite2 + 8);
         }
     }
-    t = (s16)D_80080BC0.unk_02 >> 5;
+    t = (s16)g_kite.altitude >> 5;
     if (t < 50) {
-        if (*(s16 *)((u8 *)&D_80080BC0 + 8) < 0x30) {
-            *(s16 *)((u8 *)&D_80080BC0 + 8) = 0x30;
+        if (g_kite.windSpeedTarget < 0x30) {
+            g_kite.windSpeedTarget = 0x30;
         }
     } else if (t < 100) {
-        if (*(s16 *)((u8 *)&D_80080BC0 + 8) < 0x20) {
-            *(s16 *)((u8 *)&D_80080BC0 + 8) = 0x20;
+        if (g_kite.windSpeedTarget < 0x20) {
+            g_kite.windSpeedTarget = 0x20;
         }
     }
 }
 
-void func_8007D640(void) {
-    s32 n;
+void Tako_UpdateWindDir(void) {
+    s32 holdSeconds;
 
-    if (D_8003DD1D == 3) {
-        n = 0xF;
-    } else if (!(D_80028FA0 & 1)) {
-        n = 3;
+    if (g_luck == 3) {
+        holdSeconds = 0xF;
+    } else if (!(g_clock & 1)) {
+        holdSeconds = 3;
     } else {
-        n = 6;
+        holdSeconds = 6;
     }
-    if (D_80080CC8 == 0) {
-        D_80080CC8 = 1;
-        ((func_8007D640_s *)&D_80080BC0)->unk_0E = (func_8004A56C() % 64) * 16 + 0x200;
-        if (((func_8007D640_s *)&D_80080BC0)->unk_0E < 0x200) {
-            ((func_8007D640_s *)&D_80080BC0)->unk_0E = 0x200;
+    if (g_windDirTargetSet == 0) {
+        g_windDirTargetSet = 1;
+        ((KiteFlightWindDirView *)&g_kite)->windDirTarget = (rand() % 64) * 16 + 0x200;
+        if (((KiteFlightWindDirView *)&g_kite)->windDirTarget < 0x200) {
+            ((KiteFlightWindDirView *)&g_kite)->windDirTarget = 0x200;
         }
     }
-    if (((func_8007D640_s *)&D_80080BC0)->unk_0E > ((func_8007D640_s *)&D_80080BC0)->unk_10) {
-        ((func_8007D640_s *)&D_80080BC0)->unk_10 += 0x10;
-    } else if (((func_8007D640_s *)&D_80080BC0)->unk_10 > ((func_8007D640_s *)&D_80080BC0)->unk_0E) {
-        ((func_8007D640_s *)&D_80080BC0)->unk_10 -= 0x10;
-    } else if (D_80080CCA == n * 30) {
-        D_80080CCA = 0;
-        D_80080CC8 = 0;
+    if (((KiteFlightWindDirView *)&g_kite)->windDirTarget > ((KiteFlightWindDirView *)&g_kite)->windDir) {
+        ((KiteFlightWindDirView *)&g_kite)->windDir += 0x10;
+    } else if (((KiteFlightWindDirView *)&g_kite)->windDir > ((KiteFlightWindDirView *)&g_kite)->windDirTarget) {
+        ((KiteFlightWindDirView *)&g_kite)->windDir -= 0x10;
+    } else if (g_windDirHoldTimer == holdSeconds * 30) {
+        g_windDirHoldTimer = 0;
+        g_windDirTargetSet = 0;
     } else {
-        D_80080CCA++;
+        g_windDirHoldTimer++;
     }
-    if (((func_8007D640_s *)&D_80080BC0)->unk_10 < 0x200) {
-        ((func_8007D640_s *)&D_80080BC0)->unk_10 = 0x200;
+    if (((KiteFlightWindDirView *)&g_kite)->windDir < 0x200) {
+        ((KiteFlightWindDirView *)&g_kite)->windDir = 0x200;
     }
-    if (((func_8007D640_s *)&D_80080BC0)->unk_10 > 0x600) {
-        ((func_8007D640_s *)&D_80080BC0)->unk_10 = 0x600;
+    if (((KiteFlightWindDirView *)&g_kite)->windDir > 0x600) {
+        ((KiteFlightWindDirView *)&g_kite)->windDir = 0x600;
     }
 }
 
-void func_8007D7A0(void) {
-    s16 temp;
-    s32 temp2;
-    s16 temp3;
-    s32 temp4;
+void Tako_UpdateLift(void) {
+    s16 stepPercent;
+    s32 steps;
+    s16 regained;
+    s32 angle;
 
-    if (D_8008120C <= D_80079C5C[D_8003DD18].unk_04 && D_8003DD1D != 3 && D_80081212 > 90) {
-        if (D_80081210 < D_8008120E) {
-            temp = D_8008120E / 15;
-            temp = 75 / temp;
-            D_80081210++;
-            temp2 = D_80081210 / 15;
-            temp3 = temp * (s16)temp2;
-            ((func_8007D7A0_t *)&D_80080BC0)->unk_0A = ((func_8007D7A0_t *)&D_80080BC0)->unk_0C - ((func_8007D7A0_t *)&D_80080BC0)->unk_0C * (75 - temp3) / 100;
+    if (g_lullRoll <= g_kiteBaseParams[g_selectedKite].stability && g_luck != 3 && g_lullCooldown > 90) {
+        if (g_lullFrame < g_lullLength) {
+            stepPercent = g_lullLength / 15;
+            stepPercent = 75 / stepPercent;
+            g_lullFrame++;
+            steps = g_lullFrame / 15;
+            regained = stepPercent * (s16)steps;
+            ((KiteFlightLiftView *)&g_kite)->lift = ((KiteFlightLiftView *)&g_kite)->liftFull - ((KiteFlightLiftView *)&g_kite)->liftFull * (75 - regained) / 100;
             return;
         }
-        D_80081210 = 0;
-        D_80081212 = 0;
-        D_8008120C = func_8004A56C() % 100;
-        D_8008120E = func_8004A56C() % 120 + 90;
+        g_lullFrame = 0;
+        g_lullCooldown = 0;
+        g_lullRoll = rand() % 100;
+        g_lullLength = rand() % 120 + 90;
         return;
     }
-    if (D_80081212 < 95) {
-        D_80081212++;
+    if (g_lullCooldown < 95) {
+        g_lullCooldown++;
     }
-    D_8008120C = func_8004A56C() % 100;
-    D_8008120E = func_8004A56C() % 120 + 90;
-    temp4 = abs(((func_8007D7A0_t *)&D_80080BC0)->unk_10 - ((func_8007D7A0_t *)&D_80080BC0)->unk_12);
-    ((func_8007D7A0_t *)&D_80080BC0)->unk_0C = ((func_8007D7A0_t *)&D_80080BC0)->unk_0A = (((func_8007D7A0_t *)&D_80080BC0)->unk_06 * func_8005289C((s16)temp4) >> 12) * D_800811AC >> 12;
+    g_lullRoll = rand() % 100;
+    g_lullLength = rand() % 120 + 90;
+    angle = abs(((KiteFlightLiftView *)&g_kite)->windDir - ((KiteFlightLiftView *)&g_kite)->kiteDir);
+    ((KiteFlightLiftView *)&g_kite)->liftFull = ((KiteFlightLiftView *)&g_kite)->lift = (((KiteFlightLiftView *)&g_kite)->windSpeed * rcos((s16)angle) >> 12) * g_kiteWindScale >> 12;
 }
 
-void func_8007DAA0(void) {
-    u8 *p;
-    u8 temp;
+void Tako_UpdateReelAction(void) {
+    u8 *kite;
+    u8 action;
 
-    p = (u8 *)&D_80080BC0;
-    temp = p[0x16];
-    if ((u8)(temp - 5) < 2) {
-        if (D_80080CCC < 15) {
-            if ((s16)(D_80080CCC % 4) == 1) {
-                if (temp == 5) {
-                    if (D_80080BC0.unk_00 != 200) {
-                        p[0x2C]++;
-                        p[0x2C] = (p[0x2C] + 4) % 4;
+    kite = (u8 *)&g_kite;
+    action = kite[0x16];
+    if ((u8)(action - 5) < 2) {
+        if (g_reelActionTimer < 15) {
+            if ((s16)(g_reelActionTimer % 4) == 1) {
+                if (action == 5) {
+                    if (g_kite.lineLength != 200) {
+                        kite[0x2C]++;
+                        kite[0x2C] = (kite[0x2C] + 4) % 4;
                     }
-                } else if (D_80080BC0.unk_00 >= 21) {
-                    p[0x2C]--;
-                    p[0x2C] = (p[0x2C] + 4) % 4;
+                } else if (g_kite.lineLength >= 21) {
+                    kite[0x2C]--;
+                    kite[0x2C] = (kite[0x2C] + 4) % 4;
                 }
-                if (D_80080BC0.unk_00 == 20) {
-                    ((u8 *)&D_80080BC0)[0x2B] = 0;
-                } else if (D_80080BC0.unk_00 < 80) {
-                    ((u8 *)&D_80080BC0)[0x2B] = 1;
-                } else if (D_80080BC0.unk_00 < 140) {
-                    ((u8 *)&D_80080BC0)[0x2B] = 2;
-                } else if (D_80080BC0.unk_00 < 200) {
-                    ((u8 *)&D_80080BC0)[0x2B] = 3;
+                if (g_kite.lineLength == 20) {
+                    g_kite.reelStage = 0;
+                } else if (g_kite.lineLength < 80) {
+                    g_kite.reelStage = 1;
+                } else if (g_kite.lineLength < 140) {
+                    g_kite.reelStage = 2;
+                } else if (g_kite.lineLength < 200) {
+                    g_kite.reelStage = 3;
                 } else {
-                    ((u8 *)&D_80080BC0)[0x2B] = 4;
+                    g_kite.reelStage = 4;
                 }
             }
-            D_80080CCC++;
+            g_reelActionTimer++;
             return;
         }
-        p[0x16] = 0;
-        D_80080CCC = 0;
-        if (p[0x18] != 1) {
-            func_800153A8(&D_80080CE0, 0, 8);
+        kite[0x16] = 0;
+        g_reelActionTimer = 0;
+        if (kite[0x18] != 1) {
+            Actor_BlendAnimLoop(&g_boy, 0, 8);
         }
     }
 }
 
-void func_8007DC0C(void) {
-    if (((func_8007DC0C_t *)&D_80080BC0)->unk_16 == 1) {
-        if (((func_8007DC0C_t *)&D_80080BC0)->unk_17 < 30) {
-            ((func_8007DC0C_t *)&D_80080BC0)->unk_17++;
-            ((func_8007DC0C_t *)&D_80080BC0)->unk_0A += D_800811CC - D_800811CC * (u8)(((func_8007DC0C_t *)&D_80080BC0)->unk_17 - 1) / 30;
-        } else if (((func_8007DC0C_t *)&D_80080BC0)->unk_18 != 1) {
-            func_800153A8(&D_80080CE0, 0, 0x10);
-            ((func_8007DC0C_t *)&D_80080BC0)->unk_16 = 0;
+void Tako_ApplyPullBoost(void) {
+    if (((KiteFlightBoostView *)&g_kite)->action == 1) {
+        if (((KiteFlightBoostView *)&g_kite)->actionTimer < 30) {
+            ((KiteFlightBoostView *)&g_kite)->actionTimer++;
+            ((KiteFlightBoostView *)&g_kite)->lift += g_kiteUpBoost - g_kiteUpBoost * (u8)(((KiteFlightBoostView *)&g_kite)->actionTimer - 1) / 30;
+        } else if (((KiteFlightBoostView *)&g_kite)->goalState != 1) {
+            Actor_BlendAnimLoop(&g_boy, 0, 0x10);
+            ((KiteFlightBoostView *)&g_kite)->action = 0;
         }
     }
-    if (((func_8007DC0C_t *)&D_80080BC0)->unk_16 == 2) {
-        if (((func_8007DC0C_t *)&D_80080BC0)->unk_17 < 60) {
-            ((func_8007DC0C_t *)&D_80080BC0)->unk_17++;
-            ((func_8007DC0C_t *)&D_80080BC0)->unk_0A += D_800811CE - D_800811CE * (u8)(((func_8007DC0C_t *)&D_80080BC0)->unk_17 - 1) / 60;
-        } else if (((func_8007DC0C_t *)&D_80080BC0)->unk_18 != 1) {
-            func_800153A8(&D_80080CE0, 0, 0x10);
-            ((func_8007DC0C_t *)&D_80080BC0)->unk_16 = 0;
+    if (((KiteFlightBoostView *)&g_kite)->action == 2) {
+        if (((KiteFlightBoostView *)&g_kite)->actionTimer < 60) {
+            ((KiteFlightBoostView *)&g_kite)->actionTimer++;
+            ((KiteFlightBoostView *)&g_kite)->lift += g_kiteDownBoost - g_kiteDownBoost * (u8)(((KiteFlightBoostView *)&g_kite)->actionTimer - 1) / 60;
+        } else if (((KiteFlightBoostView *)&g_kite)->goalState != 1) {
+            Actor_BlendAnimLoop(&g_boy, 0, 0x10);
+            ((KiteFlightBoostView *)&g_kite)->action = 0;
         }
     }
 }
 
-void func_8007DD68(void) {
-    D_80080BC0_t *p = &D_80080BC0;
+void Tako_UpdateClimb(void) {
+    KiteFlight *kite = &g_kite;
     s32 diff;
-    s32 cur = *(s16 *)((u8 *)p + 0xA);
-    s32 tgt = D_80079C5C[D_8003DD18].unk_00;
+    s32 lift = kite->lift;
+    s32 baseLift = g_kiteBaseParams[g_selectedKite].baseLift;
 
-    if (tgt < cur) {
-        diff = (cur - tgt) / 2;
-        *(s16 *)((u8 *)p + 0x28) = ((diff * D_800811B0) >> 12) + (((diff * D_800811B0) >> 11) & 1);
-        *((u8 *)p + 0x2A) = 0;
+    if (baseLift < lift) {
+        diff = (lift - baseLift) / 2;
+        kite->climb = ((diff * g_kiteClimbRate) >> 12) + (((diff * g_kiteClimbRate) >> 11) & 1);
+        kite->sinking = 0;
     } else {
-        diff = (tgt - cur) / 3;
-        *(s16 *)((u8 *)p + 0x28) = ((diff * D_800811B4) >> 12) + (((diff * D_800811B4) >> 11) & 1);
-        *((u8 *)p + 0x2A) = 1;
+        diff = (baseLift - lift) / 3;
+        kite->climb = ((diff * g_kiteSinkRate) >> 12) + (((diff * g_kiteSinkRate) >> 11) & 1);
+        kite->sinking = 1;
     }
 }
 
-void func_8007DE14(void) {
-    D_80080BC0_t *p;
-    D_80080BC0_t *q;
-    s16 temp;
-    s32 temp2;
+void Tako_UpdateAltitude(void) {
+    KiteFlight *kite;
+    KiteFlight *kite2;
+    s16 climb;
+    s32 gap;
 
-    p = &D_80080BC0;
-    if (p->pad_28[2] == 0) {
-        temp = *(s16 *)p->pad_28;
-        if (func_8007CEAC() != 0) {
+    kite = &g_kite;
+    if (kite->sinking == 0) {
+        climb = kite->climb;
+        if (Tako_LimitTargetAngle() != 0) {
             goto end;
         }
-        if (D_800811BC < temp) {
-            *(s16 *)p->pad_04 += D_800811BC;
+        if (g_kiteClimbLimit < climb) {
+            kite->altitudeTarget += g_kiteClimbLimit;
         } else {
-            *(s16 *)p->pad_04 += temp;
+            kite->altitudeTarget += climb;
         }
     } else {
-        if (((s16)p->unk_02 >> 5) < 6) {
+        if (((s16)kite->altitude >> 5) < 6) {
             goto end;
         }
-        temp = *(s16 *)p->pad_28;
-        if (D_800811C0 < *(s16 *)p->pad_28) {
-            *(s16 *)p->pad_04 -= D_800811C0;
+        climb = kite->climb;
+        if (g_kiteSinkLimit < kite->climb) {
+            kite->altitudeTarget -= g_kiteSinkLimit;
         } else {
-            *(s16 *)p->pad_04 -= temp;
+            kite->altitudeTarget -= climb;
         }
     }
 end:
-    q = &D_80080BC0;
-    temp2 = abs(*(s16 *)q->pad_04 - (s16)q->unk_02);
-    if (temp2 >= 6) {
-        if (*(s16 *)q->pad_04 < (s16)q->unk_02) {
-            q->unk_02 -= temp2 / 4;
+    kite2 = &g_kite;
+    gap = abs(kite2->altitudeTarget - (s16)kite2->altitude);
+    if (gap >= 6) {
+        if (kite2->altitudeTarget < (s16)kite2->altitude) {
+            kite2->altitude -= gap / 4;
         } else {
-            q->unk_02 += temp2 / 4;
+            kite2->altitude += gap / 4;
         }
     }
 }
 
-void func_8007DF60(void) {
-    s32 temp;
-    ((func_8007DF60_t *)&D_80080BC0)->unk_38 = ((func_8007DF60_t *)&D_80080BC0)->unk_12;
-    temp = D_800811C8;
-    if ((temp < 0 ? -temp : temp) >= 3) {
-        if (D_800811C8 < 0) {
-            D_800811C8 += D_800811CA;
+void Tako_UpdateTurn(void) {
+    s32 sideSpeed;
+    ((KiteFlightTurnView *)&g_kite)->kiteDirPrev = ((KiteFlightTurnView *)&g_kite)->kiteDir;
+    sideSpeed = g_kiteSideSpeed;
+    if ((sideSpeed < 0 ? -sideSpeed : sideSpeed) >= 3) {
+        if (g_kiteSideSpeed < 0) {
+            g_kiteSideSpeed += g_kiteTurnDecel;
         } else {
-            D_800811C8 -= D_800811CA;
+            g_kiteSideSpeed -= g_kiteTurnDecel;
         }
-    } else if (((func_8007DF60_t *)&D_80080BC0)->unk_16 == 3 || ((func_8007DF60_t *)&D_80080BC0)->unk_16 == 4) {
-        ((func_8007DF60_t *)&D_80080BC0)->unk_16 = 0;
-        if (((func_8007DF60_t *)&D_80080BC0)->unk_18 != 1) {
-            func_800153A8(&D_80080CE0, 0, 8);
+    } else if (((KiteFlightTurnView *)&g_kite)->action == 3 || ((KiteFlightTurnView *)&g_kite)->action == 4) {
+        ((KiteFlightTurnView *)&g_kite)->action = 0;
+        if (((KiteFlightTurnView *)&g_kite)->goalState != 1) {
+            Actor_BlendAnimLoop(&g_boy, 0, 8);
         }
     }
-    if (((func_8007DF60_t *)&D_80080BC0)->unk_12 >= 0x65 && ((func_8007DF60_t *)&D_80080BC0)->unk_12 < 0x76C) {
-        ((func_8007DF60_t *)&D_80080BC0)->unk_12 += D_800811C8;
+    if (((KiteFlightTurnView *)&g_kite)->kiteDir >= 0x65 && ((KiteFlightTurnView *)&g_kite)->kiteDir < 0x76C) {
+        ((KiteFlightTurnView *)&g_kite)->kiteDir += g_kiteSideSpeed;
     }
-    if (((func_8007DF60_t *)&D_80080BC0)->unk_12 < 0x64) {
-        ((func_8007DF60_t *)&D_80080BC0)->unk_12 = 0x64;
-        D_800811C8 = 0;
+    if (((KiteFlightTurnView *)&g_kite)->kiteDir < 0x64) {
+        ((KiteFlightTurnView *)&g_kite)->kiteDir = 0x64;
+        g_kiteSideSpeed = 0;
     }
-    if (((func_8007DF60_t *)&D_80080BC0)->unk_12 >= 0x76D) {
-        ((func_8007DF60_t *)&D_80080BC0)->unk_12 = 0x76C;
-        D_800811C8 = 0;
+    if (((KiteFlightTurnView *)&g_kite)->kiteDir >= 0x76D) {
+        ((KiteFlightTurnView *)&g_kite)->kiteDir = 0x76C;
+        g_kiteSideSpeed = 0;
     }
 }
 
-void func_8007E088(void) {
-    func_8007E088_t *temp;
-    s16 temp2;
-    s32 temp3;
-    s32 temp4;
+void Tako_DriftWithWind(void) {
+    KiteFlightDriftView *kite;
+    s16 angle;
+    s32 drift;
+    s32 driftAbs;
 
-    temp = (func_8007E088_t *)&D_80080BC0;
-    temp2 = temp->unk_10 - temp->unk_12;
-    temp3 = temp2 * D_80079C5C[D_8003DD18].unk_02 * temp->unk_0A / D_800811B8;
-    temp4 = (s16)temp3;
-    if (temp4 < 0) {
-        temp4 = -temp4;
+    kite = (KiteFlightDriftView *)&g_kite;
+    angle = kite->windDir - kite->kiteDir;
+    drift = angle * g_kiteBaseParams[g_selectedKite].catchUpSpeed * kite->lift / g_kiteTilt;
+    driftAbs = (s16)drift;
+    if (driftAbs < 0) {
+        driftAbs = -driftAbs;
     }
-    if (temp4 >= 3) {
-        if ((&D_80080CCC)[1] < D_800811C4) {
-            (&D_80080CCC)[1]++;
+    if (driftAbs >= 3) {
+        /* (&g_reelActionTimer)[1] is the next halfword, 0x80080CCE: the drift delay counter */
+        if ((&g_reelActionTimer)[1] < g_kiteFollowDelay) {
+            (&g_reelActionTimer)[1]++;
         } else {
-            temp->unk_12 += temp3;
+            kite->kiteDir += drift;
         }
-        if (D_80080CD0 >= 0x10) {
-            func_80020D80(D_80079C58);
-            D_80080CD0 = 0;
+        if (g_kitePullVibTimer >= 0x10) {
+            Pad_StartVibSequence(g_kitePullVib);
+            g_kitePullVibTimer = 0;
         } else {
-            D_80080CD0++;
+            g_kitePullVibTimer++;
         }
     } else {
-        if (temp2 != 0) {
-            if (temp2 < 0) {
-                temp->unk_12--;
+        if (angle != 0) {
+            if (angle < 0) {
+                kite->kiteDir--;
             } else {
-                temp->unk_12++;
+                kite->kiteDir++;
             }
         }
-        (&D_80080CCC)[1] = 0;
-        D_80080CD0 = 0;
+        (&g_reelActionTimer)[1] = 0;
+        g_kitePullVibTimer = 0;
     }
 }
 
-void func_8007E1E4(void) {
-    D_80080BC0_t *p;
+void Tako_UpdateViewDir(void) {
+    KiteFlight *kite;
     s16 i;
-    s16 temp;
+    s16 lag;
 
     for (i = 1; i < 30; i++) {
-        D_800811D0[i - 1] = D_800811D0[i];
+        g_kiteDirHistory[i - 1] = g_kiteDirHistory[i];
     }
-    temp = D_800811D0[0];
-    p = &D_80080BC0;
-    temp = temp - *(s16 *)&p->pad_04[0x10];
-    D_800811D0[29] = *(s16 *)&p->pad_04[0xE];
-    *(s16 *)&p->pad_04[0x18] = temp;
-    if (abs(temp) >= 9) {
-        if (temp < 0) {
-            *(s16 *)&p->pad_04[0x10] -= 2;
+    lag = g_kiteDirHistory[0];
+    kite = &g_kite;
+    lag = lag - kite->viewDir;
+    g_kiteDirHistory[29] = kite->kiteDir;
+    kite->viewLag = lag;
+    if (abs(lag) >= 9) {
+        if (lag < 0) {
+            kite->viewDir -= 2;
             return;
         }
-        if (*(s16 *)&p->pad_04[0x10] < 0x5FF) {
-            *(s16 *)&p->pad_04[0x10] += 2;
+        if (kite->viewDir < 0x5FF) {
+            kite->viewDir += 2;
         }
     } else {
-        D_80080CD2 = 0;
+        g_viewFollowUnused = 0;
     }
 }
 
-void func_8007E2AC(void) {
-    func_8001EA04(0, 0, D_80081244 * 3);
-    if ((0x5A - D_80081244 * 0x55) < D_80081245) {
-        D_80081245 = 0;
-        D_80081244 ^= 1;
+void Tako_UpdateBoyBlink(void) {
+    Actor_SetFaceAndMouth(0, 0, g_boyEyesClosed * 3);
+    if ((0x5A - g_boyEyesClosed * 0x55) < g_boyBlinkTimer) {
+        g_boyBlinkTimer = 0;
+        g_boyEyesClosed ^= 1;
     } else {
-        D_80081245++;
+        g_boyBlinkTimer++;
     }
 }
 
-void func_8007E328(void) {
-    if (D_80080CD4 > 20) {
-        D_80080CD4 = 0;
-        func_8001EA04(0, 1, func_8004A56C() % 3);
+void Tako_UpdateGoalFace(void) {
+    if (g_goalFaceTimer > 20) {
+        g_goalFaceTimer = 0;
+        Actor_SetFaceAndMouth(0, 1, rand() % 3);
     } else {
-        D_80080CD4++;
+        g_goalFaceTimer++;
     }
 }
 
-void func_8007E39C(void) {
-    if ((&D_80080CD4)[1] > 0x14) {
-        (&D_80080CD4)[1] = 0;
-        func_8001EA04(0, 2, func_8004A56C() % 3);
+void Tako_UpdateCrashFace(void) {
+    /* (&g_goalFaceTimer)[1] is the next halfword, 0x80080CD6: the crash face timer */
+    if ((&g_goalFaceTimer)[1] > 0x14) {
+        (&g_goalFaceTimer)[1] = 0;
+        Actor_SetFaceAndMouth(0, 2, rand() % 3);
     } else {
-        (&D_80080CD4)[1]++;
+        (&g_goalFaceTimer)[1]++;
     }
 }
 
-void func_8007E410(void) {
-    u8 *temp;
-    D_80080CE0_t *temp2;
-    u8 temp3;
-    s32 temp4;
+void Tako_UpdateGoal(void) {
+    u8 *kite;
+    Actor *boy;
+    u8 goalState;
+    s32 flownBefore;
 
-    temp = (u8 *)&D_80080BC0;
-    if ((s16)((D_80080BC0_t *)temp)->unk_02 >> 5 >= 0x78 && temp[0x18] == 0) {
-        func_800153A8(&D_80080CE0, 5, 8);
-        temp4 = (D_8003E094 >> D_8003DD18) & 1;
-        temp[0x18] = 1;
-        if (!temp4) {
-            D_80035E48[0xF6] = 0;
-            D_80035E48[0xF4] = 1;
+    kite = (u8 *)&g_kite;
+    if ((s16)((KiteFlight *)kite)->altitude >> 5 >= 0x78 && kite[0x18] == 0) {
+        Actor_BlendAnimLoop(&g_boy, 5, 8);
+        flownBefore = (g_kitesFlown >> g_selectedKite) & 1;
+        kite[0x18] = 1;
+        if (!flownBefore) {
+            g_eventVars[0xF6] = 0;
+            g_eventVars[0xF4] = 1;
         }
-        D_8003E094 |= 1 << D_8003DD18;
-        func_8002B4E4(0x21, D_8003DD18);
+        g_kitesFlown |= 1 << g_selectedKite;
+        Xa_Play(0x21, g_selectedKite);
     }
-    temp = (u8 *)&D_80080BC0;
-    temp3 = temp[0x18];
-    if (temp3 == 1) {
-        func_8007E328();
-        temp2 = &D_80080CE0;
-        if (temp2->unk_4A == 5 && temp2->unk_62 == temp2->unk_60) {
-            if (temp[0x19] == 0) {
-                temp2->unk_4E = 0;
-                temp[0x19] = temp3;
+    kite = (u8 *)&g_kite;
+    goalState = kite[0x18];
+    if (goalState == 1) {
+        Tako_UpdateGoalFace();
+        boy = &g_boy;
+        if (boy->animIndex == 5 && boy->blendFrame == boy->blendFrames) {
+            if (kite[0x19] == 0) {
+                boy->frame = 0;
+                kite[0x19] = goalState;
             }
-            if (temp2->unk_4E == 0x4E) {
-                temp[0x18] = 2;
-                func_800153A8(temp2, 0, 4);
+            if (boy->frame == 0x4E) {
+                kite[0x18] = 2;
+                Actor_BlendAnimLoop(boy, 0, 4);
             }
         }
     } else {
-        func_8007E2AC();
+        Tako_UpdateBoyBlink();
     }
 }
 
-void func_8007E564(void) {
-    s32 temp2;
+void Tako_LaunchScreen(void) {
+    s32 len;
 
-    if (D_80025B54 != 1) {
-        if (D_8008123C & 0xF) {
-            temp2 = (u16)D_80080BC0.unk_00;
-            if (D_80080BC0.unk_00 < 0x32) {
-                if (abs(D_80081160[0] - D_80081160[1]) < 0xA) {
-                    D_80080BC0.unk_00 = temp2 + 1;
-                    D_80080BC0.unk_02 = (temp2 + 1) * 0x10;
+    if (g_fadeFlags != 1) {
+        if (g_launchFrames & 0xF) {
+            len = (u16)g_kite.lineLength;
+            if (g_kite.lineLength < 0x32) {
+                if (abs(g_kiteDepths[0] - g_kiteDepths[1]) < 0xA) {
+                    g_kite.lineLength = len + 1;
+                    g_kite.altitude = (len + 1) * 0x10;
                 }
             } else {
-                D_8003DE10 = 1;
-                D_800811A0 = D_8003DD18;
-                *(s16 *)D_80080BC0.pad_04 = D_80080BC0.unk_02;
-                func_8007CE04();
+                g_ovlScreen = 1;
+                g_tuneKite = g_selectedKite;
+                g_kite.altitudeTarget = g_kite.altitude;
+                Tako_UpdateLineAngle();
             }
         }
-        D_8008123C++;
+        g_launchFrames++;
     }
-    func_8007E2AC();
+    Tako_UpdateBoyBlink();
 }
 
-void func_8007E638(void) {
-    D_80079EA8_t sp18;
+void Tako_DebugDrawParams(void) {
+    KiteNameTable kiteNames;
     s32 temp;
     s32 t;
-    s32 temp_lo;
-    s32 temp_lo_2;
-    s32 temp_s0;
-    s32 temp_s1;
+    s32 climbProduct;
+    s32 sinkProduct;
+    s32 climbMax;
+    s32 sinkMax;
 
-    sp18 = D_80079EA8;
-    temp = ((D_800811AC << 7) >> 12) - D_80079C5C[D_8003DD18].unk_00;
+    kiteNames = g_tuneKiteNames;
+    temp = ((g_kiteWindScale << 7) >> 12) - g_kiteBaseParams[g_selectedKite].baseLift;
     t = temp / 2;
-    temp_lo = t * D_800811B0;
-    t = (s16)(D_80079C5C[D_8003DD18].unk_00 / 3);
-    temp_lo_2 = t * D_800811B4;
-    temp_s0 = (temp_lo >> 12) + ((temp_lo >> 11) & 1);
-    temp_s1 = (temp_lo_2 >> 12) + ((temp_lo_2 >> 11) & 1);
-    func_800221AC(0x80, 0x80, 0x80);
-    func_80022C38(3, 8, D_80079EC8, D_800811C6);
-    func_80022C38(3, 9, D_80079ED8, D_800811CA);
-    func_80022C38(3, 0xA, D_80079EE8, D_800811B8);
-    func_80022C38(3, 0xB, D_80079EF8, D_800811C4);
-    func_80022C38(3, 0xC, D_80079F08, D_800811CC);
-    func_80022C38(3, 0xD, D_80079F18, D_800811CE);
-    func_80022C38(3, 0xE, D_80079F28, D_800811AC);
-    func_80022C38(3, 0xF, D_80079F38, D_800811B0, D_800811B0);
-    func_80022C38(3, 0x10, D_80079F4C, D_800811B4, D_800811B4);
-    func_80022C38(3, 0x11, D_80079F60, D_800811BC, temp_s0);
-    func_80022C38(3, 0x12, D_80079F7C, D_800811C0, temp_s1);
-    func_80022C38(3, 0x13, D_80079F98, D_80079C5C[D_8003DD18].unk_00);
-    func_80022C38(3, 0x14, D_80079FAC, D_80079C5C[D_8003DD18].unk_02);
-    func_80022C38(3, 0x15, D_80079FC0, D_80079C5C[D_8003DD18].unk_04);
-    func_80022C38(0xF, 0x17, sp18.unk_00[D_800811A0]);
+    climbProduct = t * g_kiteClimbRate;
+    t = (s16)(g_kiteBaseParams[g_selectedKite].baseLift / 3);
+    sinkProduct = t * g_kiteSinkRate;
+    climbMax = (climbProduct >> 12) + ((climbProduct >> 11) & 1);
+    sinkMax = (sinkProduct >> 12) + ((sinkProduct >> 11) & 1);
+    Debug_SetTextColor(0x80, 0x80, 0x80);
+    Debug_PrintCell(3, 8, g_tuneInitSpdFormat, g_kiteTurnSpeed);
+    Debug_PrintCell(3, 9, g_tuneBackSpdFormat, g_kiteTurnDecel);
+    Debug_PrintCell(3, 0xA, g_tuneKatamukiFormat, g_kiteTilt);
+    Debug_PrintCell(3, 0xB, g_tuneTakoFrmFormat, g_kiteFollowDelay);
+    Debug_PrintCell(3, 0xC, g_tuneUpMaxFormat, g_kiteUpBoost);
+    Debug_PrintCell(3, 0xD, g_tuneDownMaxFormat, g_kiteDownBoost);
+    Debug_PrintCell(3, 0xE, g_tuneKihonWFormat, g_kiteWindScale);
+    Debug_PrintCell(3, 0xF, g_tuneTspdUpFormat, g_kiteClimbRate, g_kiteClimbRate);
+    Debug_PrintCell(3, 0x10, g_tuneTspdDownFormat, g_kiteSinkRate, g_kiteSinkRate);
+    Debug_PrintCell(3, 0x11, g_tuneLimUpFormat, g_kiteClimbLimit, climbMax);
+    Debug_PrintCell(3, 0x12, g_tuneLimDownFormat, g_kiteSinkLimit, sinkMax);
+    Debug_PrintCell(3, 0x13, g_tuneBaseLiftFormat, g_kiteBaseParams[g_selectedKite].baseLift);
+    Debug_PrintCell(3, 0x14, g_tuneCatchUpSpeedFormat, g_kiteBaseParams[g_selectedKite].catchUpSpeed);
+    Debug_PrintCell(3, 0x15, g_tuneStabilityFormat, g_kiteBaseParams[g_selectedKite].stability);
+    Debug_PrintCell(0xF, 0x17, kiteNames.names[g_tuneKite]);
 }
 
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079E38);
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079E48);
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079E50);
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079E60);
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079E68);
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079E70);
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079E78);
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079E80);
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079E8C);
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079E94);
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079E9C);
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079EA8);
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079EC8);
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079ED8);
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079EE8);
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079EF8);
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079F08);
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079F18);
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079F28);
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079F38);
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079F4C);
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079F60);
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079F7C);
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079F98);
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079FAC);
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079FC0);
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_80079FD4);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_trainKiteClutRows);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_crashGlyphs);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_trainLineShades);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_tuneNameKakutako);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_tuneNameNinatako);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_tuneNameSemitako);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_tuneNameToritako);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_tuneNameKoinoboritako);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_tuneNameHikoukitako);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_tuneNameRendako);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_tuneNameNigaoedako);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_tuneKiteNames);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_tuneInitSpdFormat);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_tuneBackSpdFormat);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_tuneKatamukiFormat);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_tuneTakoFrmFormat);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_tuneUpMaxFormat);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_tuneDownMaxFormat);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_tuneKihonWFormat);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_tuneTspdUpFormat);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_tuneTspdDownFormat);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_tuneLimUpFormat);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_tuneLimDownFormat);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_tuneBaseLiftFormat);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_tuneCatchUpSpeedFormat);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_tuneStabilityFormat);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_tuneCursorText);
 
-void func_8007E968(void) {
-    u16 held;
+void Tako_DebugTuneParams(void) {
+    u16 repeat;
     u16 pressed;
 
-    pressed = D_80072760.unk_06;
-    held = (&D_80072760.unk_06)[2];
-    if (held & 0x2000) {
-        switch (D_800811A8) {
+    pressed = g_pads.pressed;
+    repeat = (&g_pads.pressed)[2];
+    if (repeat & 0x2000) {
+        switch (g_tuneRow) {
         case 0:
-            D_800811C6 += 1;
+            g_kiteTurnSpeed += 1;
             break;
         case 1:
-            D_800811CA += 1;
+            g_kiteTurnDecel += 1;
             break;
         case 2:
-            D_800811B8 += 1;
+            g_kiteTilt += 1;
             break;
         case 3:
-            D_800811C4 += 1;
+            g_kiteFollowDelay += 1;
             break;
         case 4:
-            D_800811CC += 1;
+            g_kiteUpBoost += 1;
             break;
         case 5:
-            D_800811CE += 1;
+            g_kiteDownBoost += 1;
             break;
         case 6:
-            D_800811AC += 1;
+            g_kiteWindScale += 1;
             break;
         case 7:
-            D_800811B0 += 1;
+            g_kiteClimbRate += 1;
             break;
         case 8:
-            D_800811B4 += 1;
+            g_kiteSinkRate += 1;
             break;
         case 9:
-            D_800811BC += 1;
+            g_kiteClimbLimit += 1;
             break;
         case 10:
-            D_800811C0 += 1;
+            g_kiteSinkLimit += 1;
             break;
         case 11:
-            D_80079C5C[D_8003DD18].unk_00 += 1;
+            g_kiteBaseParams[g_selectedKite].baseLift += 1;
             break;
         case 12:
-            D_80079C5C[D_8003DD18].unk_02 += 1;
+            g_kiteBaseParams[g_selectedKite].catchUpSpeed += 1;
             break;
         case 13:
-            D_80079C5C[D_8003DD18].unk_04 += 1;
+            g_kiteBaseParams[g_selectedKite].stability += 1;
             break;
         }
-    } else if (held & 0x8000) {
-        switch (D_800811A8) {
+    } else if (repeat & 0x8000) {
+        switch (g_tuneRow) {
         case 0:
-            D_800811C6 -= 1;
+            g_kiteTurnSpeed -= 1;
             break;
         case 1:
-            D_800811CA -= 1;
+            g_kiteTurnDecel -= 1;
             break;
         case 2:
-            D_800811B8 -= 1;
+            g_kiteTilt -= 1;
             break;
         case 3:
-            D_800811C4 -= 1;
+            g_kiteFollowDelay -= 1;
             break;
         case 4:
-            D_800811CC -= 1;
+            g_kiteUpBoost -= 1;
             break;
         case 5:
-            D_800811CE -= 1;
+            g_kiteDownBoost -= 1;
             break;
         case 6:
-            D_800811AC -= 1;
+            g_kiteWindScale -= 1;
             break;
         case 7:
-            D_800811B0 -= 1;
+            g_kiteClimbRate -= 1;
             break;
         case 8:
-            D_800811B4 -= 1;
+            g_kiteSinkRate -= 1;
             break;
         case 9:
-            D_800811BC -= 1;
+            g_kiteClimbLimit -= 1;
             break;
         case 10:
-            D_800811C0 -= 1;
+            g_kiteSinkLimit -= 1;
             break;
         case 11:
-            D_80079C5C[D_8003DD18].unk_00 -= 1;
+            g_kiteBaseParams[g_selectedKite].baseLift -= 1;
             break;
         case 12:
-            D_80079C5C[D_8003DD18].unk_02 -= 1;
+            g_kiteBaseParams[g_selectedKite].catchUpSpeed -= 1;
             break;
         case 13:
-            D_80079C5C[D_8003DD18].unk_04 -= 1;
+            g_kiteBaseParams[g_selectedKite].stability -= 1;
             break;
         }
-    } else if (held & 0x8) {
-        switch (D_800811A8) {
+    } else if (repeat & 0x8) {
+        switch (g_tuneRow) {
         case 0:
-            D_800811C6 += 10;
+            g_kiteTurnSpeed += 10;
             break;
         case 1:
-            D_800811CA += 10;
+            g_kiteTurnDecel += 10;
             break;
         case 2:
-            D_800811B8 += 10;
+            g_kiteTilt += 10;
             break;
         case 3:
-            D_800811C4 += 10;
+            g_kiteFollowDelay += 10;
             break;
         case 4:
-            D_800811CC += 10;
+            g_kiteUpBoost += 10;
             break;
         case 5:
-            D_800811CE += 10;
+            g_kiteDownBoost += 10;
             break;
         case 6:
-            D_800811AC += 10;
+            g_kiteWindScale += 10;
             break;
         case 7:
-            D_800811B0 += 10;
+            g_kiteClimbRate += 10;
             break;
         case 8:
-            D_800811B4 += 10;
+            g_kiteSinkRate += 10;
             break;
         case 9:
-            D_800811BC += 10;
+            g_kiteClimbLimit += 10;
             break;
         case 10:
-            D_800811C0 += 10;
+            g_kiteSinkLimit += 10;
             break;
         case 11:
-            D_80079C5C[D_8003DD18].unk_00 += 10;
+            g_kiteBaseParams[g_selectedKite].baseLift += 10;
             break;
         case 12:
-            D_80079C5C[D_8003DD18].unk_02 += 10;
+            g_kiteBaseParams[g_selectedKite].catchUpSpeed += 10;
             break;
         case 13:
-            D_80079C5C[D_8003DD18].unk_04 += 10;
+            g_kiteBaseParams[g_selectedKite].stability += 10;
             break;
         }
-    } else if (held & 0x4) {
-        switch (D_800811A8) {
+    } else if (repeat & 0x4) {
+        switch (g_tuneRow) {
         case 0:
-            D_800811C6 -= 10;
+            g_kiteTurnSpeed -= 10;
             break;
         case 1:
-            D_800811CA -= 10;
+            g_kiteTurnDecel -= 10;
             break;
         case 2:
-            D_800811B8 -= 10;
+            g_kiteTilt -= 10;
             break;
         case 3:
-            D_800811C4 -= 10;
+            g_kiteFollowDelay -= 10;
             break;
         case 4:
-            D_800811CC -= 10;
+            g_kiteUpBoost -= 10;
             break;
         case 5:
-            D_800811CE -= 10;
+            g_kiteDownBoost -= 10;
             break;
         case 6:
-            D_800811AC -= 10;
+            g_kiteWindScale -= 10;
             break;
         case 7:
-            D_800811B0 -= 10;
+            g_kiteClimbRate -= 10;
             break;
         case 8:
-            D_800811B4 -= 10;
+            g_kiteSinkRate -= 10;
             break;
         case 9:
-            D_800811BC -= 10;
+            g_kiteClimbLimit -= 10;
             break;
         case 10:
-            D_800811C0 -= 10;
+            g_kiteSinkLimit -= 10;
             break;
         case 11:
-            D_80079C5C[D_8003DD18].unk_00 -= 10;
+            g_kiteBaseParams[g_selectedKite].baseLift -= 10;
             break;
         case 12:
-            D_80079C5C[D_8003DD18].unk_02 -= 10;
+            g_kiteBaseParams[g_selectedKite].catchUpSpeed -= 10;
             break;
         case 13:
-            D_80079C5C[D_8003DD18].unk_04 -= 10;
+            g_kiteBaseParams[g_selectedKite].stability -= 10;
             break;
         }
     } else if (pressed & 1) {
-        D_800811A0--;
+        g_tuneKite--;
     } else if (pressed & 2) {
-        D_800811A0++;
+        g_tuneKite++;
     }
-    if (held & 0x1000) {
-        D_800811A8--;
+    if (repeat & 0x1000) {
+        g_tuneRow--;
     }
-    if (held & 0x4000) {
-        D_800811A8++;
+    if (repeat & 0x4000) {
+        g_tuneRow++;
     }
-    D_800811A0 = (D_800811A0 + 8) % 8;
-    D_800811A8 = (D_800811A8 + 14) % 14;
-    func_800221AC(0x80, 0, 0);
-    func_80022C38(2, D_800811A8 + 8, D_80079FD4);
-    func_8007E638();
-    if ((pressed & 0x20) && D_8003DD18 != D_800811A0) {
-        D_8003DD18 = D_800811A0;
-        D_8003DE10 = 6;
-        D_800258E0 = D_8003E04C;
+    g_tuneKite = (g_tuneKite + 8) % 8;
+    g_tuneRow = (g_tuneRow + 14) % 14;
+    Debug_SetTextColor(0x80, 0, 0);
+    Debug_PrintCell(2, g_tuneRow + 8, g_tuneCursorText);
+    Tako_DebugDrawParams();
+    if ((pressed & 0x20) && g_selectedKite != g_tuneKite) {
+        g_selectedKite = g_tuneKite;
+        g_ovlScreen = 6;
+        g_modeBuffer = g_savedModeBuffer;
     }
 }
 
-void func_8007F264(void) {
-    u16 temp_s1;
+void Tako_FlightScreen(void) {
+    u16 pressed;
 
-    temp_s1 = D_80072766;
-    if (D_80025938 == 1) {
-        if (temp_s1 & 0x800) {
-            D_800811A4 ^= 1;
+    pressed = g_pad1Pressed;
+    if (g_debugKeys == 1) {
+        if (pressed & 0x800) {
+            g_kiteTuneMode ^= 1;
         }
-        func_80022C38(3, 5, D_8007A0C8, ((func_8007F264_t *)&D_80080BC0)->unk_06 << 8);
-        func_80022C38(3, 6, D_8007A0D4, ((func_8007F264_t *)&D_80080BC0)->unk_08 << 8, (D_80079D9C + 0x1D) / 30);
+        Debug_PrintCell(3, 5, g_windSpeedFormat, ((KiteFlightUpdateView *)&g_kite)->windSpeed << 8);
+        Debug_PrintCell(3, 6, g_windTargetFormat, ((KiteFlightUpdateView *)&g_kite)->windSpeedTarget << 8, (g_windHoldTimer + 0x1D) / 30);
     }
-    if (D_800811A4 == 1) {
-        func_8007E968();
+    if (g_kiteTuneMode == 1) {
+        Tako_DebugTuneParams();
         return;
     }
-    func_8007CE04();
-    func_8007D368();
-    func_8007D640();
-    func_8007DAA0();
-    func_8007DF60();
-    func_8007E088();
-    func_8007E1E4();
-    func_8007D7A0();
-    func_8007CF48();
-    func_8007DC0C();
-    func_8007DD68();
-    func_8007DE14();
-    func_8007CE04();
-    func_8007E410();
-    if (((func_8007F264_t *)&D_80080BC0)->unk_2E < 0x96) {
-        ((func_8007F264_t *)&D_80080BC0)->unk_2E++;
-    } else if ((s16)((func_8007F264_t *)&D_80080BC0)->unk_02 >> 5 < 10) {
-        D_8003DE10 = 2;
+    Tako_UpdateLineAngle();
+    Tako_UpdateWindSpeed();
+    Tako_UpdateWindDir();
+    Tako_UpdateReelAction();
+    Tako_UpdateTurn();
+    Tako_DriftWithWind();
+    Tako_UpdateViewDir();
+    Tako_UpdateLift();
+    Tako_ReadPad();
+    Tako_ApplyPullBoost();
+    Tako_UpdateClimb();
+    Tako_UpdateAltitude();
+    Tako_UpdateLineAngle();
+    Tako_UpdateGoal();
+    if (((KiteFlightUpdateView *)&g_kite)->flightFrames < 0x96) {
+        ((KiteFlightUpdateView *)&g_kite)->flightFrames++;
+    } else if ((s16)((KiteFlightUpdateView *)&g_kite)->altitude >> 5 < 10) {
+        g_ovlScreen = 2;
     }
-    if (((func_8007F264_t *)&D_80080BC0)->unk_14 < 0x200) {
-        ((func_8007F264_t *)&D_80080BC0)->unk_14 = 0x200;
-    } else if (((func_8007F264_t *)&D_80080BC0)->unk_14 > 0x600) {
-        ((func_8007F264_t *)&D_80080BC0)->unk_14 = 0x600;
+    if (((KiteFlightUpdateView *)&g_kite)->viewDir < 0x200) {
+        ((KiteFlightUpdateView *)&g_kite)->viewDir = 0x200;
+    } else if (((KiteFlightUpdateView *)&g_kite)->viewDir > 0x600) {
+        ((KiteFlightUpdateView *)&g_kite)->viewDir = 0x600;
     }
-    D_800810D2 = ((s16)D_80080BD4 >> 2) - 0x290;
-    if (D_80025938 == 1) {
-        if (temp_s1 & 1) {
-            D_800811A2 ^= 1;
+    g_boyCamYaw = ((s16)g_kiteViewDir >> 2) - 0x290;
+    if (g_debugKeys == 1) {
+        if (pressed & 1) {
+            g_tuneValuesShown ^= 1;
         }
-        if (D_800811A2 != 0) {
-            func_8007E638();
+        if (g_tuneValuesShown != 0) {
+            Tako_DebugDrawParams();
         }
     }
 }
 
-void func_8007F49C(void) {
-    if (D_8008123E >= 0x97) {
-        D_8003DE10 = 4;
-        D_8008123E = 0;
-        D_80081240 = 0;
+void Tako_CrashScreen(void) {
+    if (g_crashFrames >= 0x97) {
+        g_ovlScreen = 4;
+        g_crashFrames = 0;
+        g_crashBoxTimer = 0;
     } else {
-        D_8008123E++;
-        func_8007E39C();
-        if (D_8008123E >= 0x1F) {
-            func_8007C5B0();
-            if (D_80081240 >= 0x3D) {
-                func_8002BCAC(1);
-                func_8007C684();
+        g_crashFrames++;
+        Tako_UpdateCrashFace();
+        if (g_crashFrames >= 0x1F) {
+            Tako_DrawCrashBox();
+            if (g_crashBoxTimer >= 0x3D) {
+                Text_SetLight(1);
+                Tako_DrawCrashText();
             }
         }
     }
 }
 
-void func_8007F538(void) {
-    u16 temp;
-    u8 ret;
+void Tako_MenuScreen(void) {
+    u16 pressed;
+    u8 choice;
 
-    temp = D_80072766;
-    ret = func_8002D10C(D_80079A0C, 2, 1, 1);
-    switch (ret) {
+    pressed = g_pad1Pressed;
+    choice = Text_RunChoice(g_textStopOrChangeKite, 2, 1, 1);
+    switch (choice) {
     case 0:
-        func_8001CF94(0, 0, 2);
-        D_8003DE10 = 4;
+        Snd_PlaySe(0, 0, 2);
+        g_ovlScreen = 4;
         break;
     case 1:
-        func_8001CF94(0, 0, 2);
-        D_8003DE10 = 5;
-        func_80013EA4(2, 0x10);
+        Snd_PlaySe(0, 0, 2);
+        g_ovlScreen = 5;
+        Fade_Start(2, 0x10);
         break;
     }
-    if (temp & 0x40) {
-        func_8001CF94(0, 0, 2);
-        D_8003DE10 = 1;
-        D_80080BFC = 0;
+    if (pressed & 0x40) {
+        Snd_PlaySe(0, 0, 2);
+        g_ovlScreen = 1;
+        g_kiteInputArmed = 0;
     }
 }
 
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_8007A0C8);
-INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", D_8007A0D4);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_windSpeedFormat);
+INCLUDE_RODATA("asm/ovl/tako/nonmatchings/tako", g_windTargetFormat);
 
-void func_8007F604(void) {
-    s32 temp;
+void Tako_ChangeKiteScreen(void) {
+    s32 result;
 
-    switch (D_80080CDA) {
+    switch (g_kiteSwapState) {
     case 0:
-        if (D_80025B54 != 2) {
-            D_80080CDA = 1;
-            D_80081248 = D_800258E0;
+        if (g_fadeFlags != 2) {
+            g_kiteSwapState = 1;
+            g_kiteSwapBufferUnused = g_modeBuffer;
         }
         break;
     case 1:
-        func_80043608();
-        func_800425F4();
-        func_80013EA4(1, 0x10);
-        D_80080CDA = 2;
+        Menu_SaveAreaMap();
+        Menu_KitesInit();
+        Fade_Start(1, 0x10);
+        g_kiteSwapState = 2;
         break;
     case 2:
-        temp = func_8004258C();
-        D_80080CDE = temp;
-        if ((s16)temp == 1) {
-            D_80080CDA = 3;
+        result = Menu_KitesUpdate();
+        g_kiteSwapResult = result;
+        if ((s16)result == 1) {
+            g_kiteSwapState = 3;
         }
         break;
     case 3:
-        func_80014E60(D_800258E0);
-        func_800436EC();
-        func_80013EA4(2, 0x10);
-        D_80080CDA = 4;
+        Tim_LoadSubTim(g_modeBuffer);
+        Menu_RestoreAreaMap();
+        Fade_Start(2, 0x10);
+        g_kiteSwapState = 4;
         break;
     case 4:
-        D_80080CDA = 5;
-        D_800258E0 = D_8003E04C;
+        g_kiteSwapState = 5;
+        g_modeBuffer = g_savedModeBuffer;
         break;
     case 5:
-        if (D_80025B54 != 2) {
-            D_80080CDA = 0;
-            D_80080CDC = 0;
-            D_80080CDE = 0;
-            D_8003DE10 = 6;
+        if (g_fadeFlags != 2) {
+            g_kiteSwapState = 0;
+            g_kiteSwapUnused = 0;
+            g_kiteSwapResult = 0;
+            g_ovlScreen = 6;
         }
         break;
     }
 }
 
-void func_8007F760(void) {
-    D_80080BC0_t *temp = &D_80080BC0;
+void Tako_ExitScreen(void) {
+    KiteFlight *kite = &g_kite;
 
-    if (temp->unk_30 == 0) {
-        func_80013EA4(2, 0x10);
-        temp->unk_30 = 1;
-    } else if (D_80025B54 != 2) {
-        func_80014E60(D_800258E0);
-        D_800258E0 = D_8003E04C;
-        func_80013EA4(1, 0x10);
-        func_80011A98(D_800237E5);
+    if (kite->exitFadeStarted == 0) {
+        Fade_Start(2, 0x10);
+        kite->exitFadeStarted = 1;
+    } else if (g_fadeFlags != 2) {
+        Tim_LoadSubTim(g_modeBuffer);
+        g_modeBuffer = g_savedModeBuffer;
+        Fade_Start(1, 0x10);
+        Game_SetMode(g_prevMode);
     }
 }
 
-void func_8007F7F0(void) {
-    D_800237E1 = 2;
+void Tako_RestartScreen(void) {
+    /* last-frame mode 2, not TAKO's 6: Game_BeginFrame runs the mode's init again */
+    g_lastFrameMode = 2;
 }
 
-void func_8007F800(func_8007F800_arg0_t *arg0) {
-    func_8007F800_sp10_t sp10[3];
-    u8 *temp;
-    u8 *temp2;
-    u8 *temp3;
-    s32 temp4;
+void Tako_LoadBgTims(BgFile *file) {
+    BgTimPlace places[3];
+    u8 *tim0;
+    u8 *tim1;
+    u8 *tim2;
+    s32 off;
 
-    temp4 = arg0->unk_04;
-    temp = (u8 *)arg0 + temp4;
-    temp4 = arg0->unk_0C;
-    temp2 = (u8 *)arg0 + temp4;
-    temp4 = arg0->unk_14;
-    temp3 = (u8 *)arg0 + temp4;
-    sp10[0].unk_00 = 0x140;
-    sp10[0].unk_02 = 0;
-    sp10[0].unk_04 = 0x100;
-    sp10[0].unk_06 = 0xF0;
-    sp10[1].unk_00 = 0x340;
-    sp10[1].unk_02 = 0;
-    sp10[1].unk_04 = 0x100;
-    sp10[1].unk_06 = 0xF4;
-    sp10[2].unk_00 = 0x140;
-    sp10[2].unk_02 = 0x110;
-    sp10[2].unk_04 = 0x100;
-    sp10[2].unk_06 = 0xF2;
-    func_80014C98(temp, &sp10[0]);
-    func_80014C98(temp2, &sp10[1]);
-    func_80014C98(temp3, &sp10[2]);
-    func_800533D8(0);
+    off = file->tim0Offset;
+    tim0 = (u8 *)file + off;
+    off = file->tim1Offset;
+    tim1 = (u8 *)file + off;
+    off = file->tim2Offset;
+    tim2 = (u8 *)file + off;
+    places[0].x = 0x140;
+    places[0].y = 0;
+    places[0].clutX = 0x100;
+    places[0].clutY = 0xF0;
+    places[1].x = 0x340;
+    places[1].y = 0;
+    places[1].clutX = 0x100;
+    places[1].clutY = 0xF4;
+    places[2].x = 0x140;
+    places[2].y = 0x110;
+    places[2].clutX = 0x100;
+    places[2].clutY = 0xF2;
+    Tim_LoadAt(tim0, &places[0]);
+    Tim_LoadAt(tim1, &places[1]);
+    Tim_LoadAt(tim2, &places[2]);
+    DrawSync(0);
 }
 
-u8 *func_8007F8B4(arg0, arg1, arg2, arg3)
-    func_8007F8B4_t *arg0;
-    s32 arg1;
-    s16 arg2;
-    s16 arg3;
+u8 *Tako_DrawKiteModel(actor, prim, kite, segment)
+    KiteDrawActor *actor;
+    s32 prim;
+    s16 kite;
+    s16 segment;
 {
-    s32 *temp_t1;
-    s32 temp_v0;
-    s32 temp_v1;
-    s32 temp_t0;
-    D_8006B080_t *temp;
-    s32 temp_vx;
-    s32 temp_vy;
-    s32 temp_vz;
-    s32 temp_c;
+    s32 *spad;
+    s32 viewX;
+    s32 viewY;
+    s32 viewZ;
+    SinCosEntry *sinCos;
+    s32 vxy;
+    s32 vy;
+    s32 dir;
+    s32 cos;
 
-    temp_t1 = (s32 *) 0x1F800000;
-    gte_SetRotMatrix(&D_80026B80);
-    gte_SetTransMatrix(&D_80026B80);
-    temp_vx = arg0->unk_00 >> 4;
-    temp_vy = arg0->unk_04 >> 4;
-    temp_vx = (temp_vy << 16) | (temp_vx & 0xFFFF);
-    gte_ldVXYZ0(temp_vx, arg0->unk_08 >> 4);
+    spad = (s32 *) 0x1F800000;
+    gte_SetRotMatrix(&g_camera);
+    gte_SetTransMatrix(&g_camera);
+    vxy = actor->x >> 4;
+    vy = actor->y >> 4;
+    vxy = (vy << 16) | (vxy & 0xFFFF);
+    gte_ldVXYZ0(vxy, actor->z >> 4);
     gte_rtps();
-    gte_stsxy(&arg0->unk_20);
-    gte_stIR123(temp_v0, temp_v1, temp_t0);
-    arg0->unk_18 = temp_v0;
-    gte_ctc2(temp_v0, 5);
-    arg0->unk_1A = temp_v1;
-    gte_ctc2(temp_v1, 6);
-    arg0->unk_1C = temp_t0;
-    gte_ctc2(temp_t0, 7);
-    temp = D_8006B080;
-    temp_vz = arg0->unk_10;
-    temp_vz &= 0xFFF;
-    temp_t0 = temp[temp_vz].unk_00;
-    temp_c = temp[temp_vz].unk_02;
-    temp_t1[2] = 0x1000;
-    temp_t1[1] = temp_t0;
-    temp_t0 = -temp_t0;
-    temp_t1[0] = temp_c;
-    temp_t1[3] = temp_t0;
-    temp_t1[4] = temp_c;
-    gte_ldclmv(temp_t1);
+    gte_stsxy(&actor->screenXY);
+    gte_stIR123(viewX, viewY, viewZ);
+    actor->viewX = viewX;
+    gte_ctc2(viewX, 5);
+    actor->viewY = viewY;
+    gte_ctc2(viewY, 6);
+    actor->viewZ = viewZ;
+    gte_ctc2(viewZ, 7);
+    sinCos = g_sinCosTable;
+    dir = actor->dir;
+    dir &= 0xFFF;
+    viewZ = sinCos[dir].sin;
+    cos = sinCos[dir].cos;
+    spad[2] = 0x1000;
+    spad[1] = viewZ;
+    viewZ = -viewZ;
+    spad[0] = cos;
+    spad[3] = viewZ;
+    spad[4] = cos;
+    gte_ldclmv(spad);
     gte_rtir();
-    gte_stclmv(temp_t1);
+    gte_stclmv(spad);
     gte_ldclmv(0x1F800002);
     gte_rtir();
     gte_stclmv(0x1F800002);
     gte_ldclmv(0x1F800004);
     gte_rtir();
     gte_stclmv(0x1F800004);
-    gte_SetRotMatrix(temp_t1);
-    return (u8 *)(temp_vy = (s32)func_8007FAC0(arg0, arg1, arg2, arg3));
+    gte_SetRotMatrix(spad);
+    return (u8 *)(vy = (s32)Tako_AddKitePolys(actor, prim, kite, segment));
 }
 
-u8 *func_8007FAC0(Struct_8007FAC0 *arg0, u32 *arg1, s16 arg2, s16 arg3) {
+u8 *Tako_AddKitePolys(Actor *actor, u32 *prim, s16 kite, s16 segment) {
     s32 sxy[4];
     s32 sz[4];
     s32 dq;
     s32 count;
     s32 *buf;
-    Struct_8007FAC0_3 *part;
+    ModelGroup *part;
     u32 tpage;
     s32 ofx;
     s32 ofy;
-    Struct_8007FAC0_2 *model;
+    KiteModel *model;
     s32 *rot;
     s32 *vp;
     u32 *face;
@@ -3067,53 +2983,53 @@ u8 *func_8007FAC0(Struct_8007FAC0 *arg0, u32 *arg1, s16 arg2, s16 arg3) {
     s32 x;
     s32 opz;
     s32 *dst;
-    D_8006B080_t *a;
-    D_8006B080_t *b;
-    D_8006B080_t *c;
+    SinCosEntry *a;
+    SinCosEntry *b;
+    SinCosEntry *c;
     s32 cxcy;
     s32 sxsy;
     s32 cxsy;
     s32 sxcy;
-    Struct_1F800000 *spad;
+    MATRIX *spad;
     s32 cx;
     s32 cy;
     s32 sx;
     s32 temp;
     s32 sy;
     s32 snz;
-    Struct_8007FAC0_3 *p;
+    ModelGroup *p;
     s32 *ent;
     u32 uv;
     u32 uv2;
 
-    spad = (Struct_1F800000 *)0x1F800000;
+    spad = (MATRIX *)0x1F800000;
     gte_cfc2_nop(ofx, 24);
     gte_cfc2_nop(ofy, 25);
     ofx >>= 16;
     ofy >>= 16;
     gte_ctc2_zero(24);
     gte_ctc2_zero(25);
-    rot = arg0->unk_3C;
-    model = arg0->unk_24;
-    D_8003E044 = 8000;
-    part = (Struct_8007FAC0_3 *)((u8 *)model + 0x10);
-    dq = arg0->unk_32;
-    vp = (s32 *)((u8 *)model + model->unk_04);
-    face = (u32 *)((u8 *)model + model->unk_0C);
-    tpage = arg0->unk_2C << 16;
-    clut = arg0->unk_2E << 16;
-    buf = arg0->unk_28;
-    ot = (u32 *)D_8002593C;
-    count = model->unk_00;
+    rot = actor->keyframe;
+    model = actor->model;
+    g_kiteNearDepth = 8000;
+    part = (ModelGroup *)((u8 *)model + 0x10);
+    dq = actor->farR;
+    vp = (s32 *)((u8 *)model + model->vertexOffset);
+    face = (u32 *)((u8 *)model + model->polyOffset);
+    tpage = actor->tpage << 16;
+    clut = actor->clut << 16;
+    buf = actor->vertexBuf;
+    ot = (u32 *)g_ot;
+    count = model->groupCount;
     gte_ctc2(dq, 21);
-    dq = arg0->unk_34;
+    dq = actor->farG;
     gte_ctc2(dq, 22);
-    dq = arg0->unk_36;
+    dq = actor->farB;
     gte_ctc2(dq, 23);
-    dq = arg0->unk_30;
+    dq = actor->depthCue;
     for (i = 0; i < count; i++, part++) {
         p = part;
-        flags = p->unk_04;
+        flags = p->vzSlots;
         idx = flags >> 24;
         if (idx) {
             ent = (s32 *)&spad[idx];
@@ -3147,42 +3063,42 @@ u8 *func_8007FAC0(Struct_8007FAC0 *arg0, u32 *arg1, s16 arg2, s16 arg3) {
             gte_mtc2(flags, 1);
             gte_rtv0tr();
         }
-        gte_stlvnl(spad->unk_14);
+        gte_stlvnl(spad->t);
         gte_SetTransMatrix(spad);
-        a = &D_8006B080[(v >> 10) & 0xFFF];
-        b = &D_8006B080[v & 0xFFF];
-        c = &D_8006B080[(u32)v >> 20];
-        flags = a->unk_02;
-        cy = b->unk_02;
-        sy = b->unk_00;
-        col = c->unk_02;
-        temp = a->unk_00;
-        snz = c->unk_00;
+        a = &g_sinCosTable[(v >> 10) & 0xFFF];
+        b = &g_sinCosTable[v & 0xFFF];
+        c = &g_sinCosTable[(u32)v >> 20];
+        flags = a->cos;
+        cy = b->cos;
+        sy = b->sin;
+        col = c->cos;
+        temp = a->sin;
+        snz = c->sin;
         cxcy = flags * cy;
         cxsy = flags * sy;
-        spad->unk_00[2] = (col * temp) >> 12;
-        spad->unk_00[3] = (col * sy) >> 12;
-        spad->unk_00[4] = (col * cy) >> 12;
+        spad->m[0][2] = (col * temp) >> 12;
+        spad->m[1][0] = (col * sy) >> 12;
+        spad->m[1][1] = (col * cy) >> 12;
         sxcy = temp * cy;
         sxsy = temp * sy;
-        spad->unk_00[8] = (col * flags) >> 12;
-        spad->unk_00[5] = -snz;
-        spad->unk_00[0] = (cxcy >> 12) + ((snz * (sxsy >> 12)) >> 12);
-        spad->unk_00[1] = ((snz * (sxcy >> 12)) >> 12) - (cxsy >> 12);
-        spad->unk_00[6] = ((snz * (cxsy >> 12)) >> 12) - (sxcy >> 12);
-        spad->unk_00[7] = (sxsy >> 12) + ((snz * (cxcy >> 12)) >> 12);
+        spad->m[2][2] = (col * flags) >> 12;
+        spad->m[1][2] = -snz;
+        spad->m[0][0] = (cxcy >> 12) + ((snz * (sxsy >> 12)) >> 12);
+        spad->m[0][1] = ((snz * (sxcy >> 12)) >> 12) - (cxsy >> 12);
+        spad->m[2][0] = ((snz * (cxsy >> 12)) >> 12) - (sxcy >> 12);
+        spad->m[2][1] = (sxsy >> 12) + ((snz * (cxcy >> 12)) >> 12);
         rot++;
-        gte_ldclmv(&spad->unk_00[0]);
+        gte_ldclmv(&spad->m[0][0]);
         gte_rtir();
-        gte_stclmv(&spad->unk_00[0]);
-        gte_ldclmv(&spad->unk_00[1]);
+        gte_stclmv(&spad->m[0][0]);
+        gte_ldclmv(&spad->m[0][1]);
         gte_rtir();
-        gte_stclmv(&spad->unk_00[1]);
-        gte_ldclmv(&spad->unk_00[2]);
+        gte_stclmv(&spad->m[0][1]);
+        gte_ldclmv(&spad->m[0][2]);
         gte_rtir();
-        gte_stclmv(&spad->unk_00[2]);
+        gte_stclmv(&spad->m[0][2]);
         gte_SetRotMatrix(spad);
-        n = p->unk_08;
+        n = p->counts;
         nf = n >> 16;
         n &= 0xFFFF;
         for (j = 0; j < n; j++) {
@@ -3237,7 +3153,8 @@ u8 *func_8007FAC0(Struct_8007FAC0 *arg0, u32 *arg1, s16 arg2, s16 arg3) {
             col &= 0xFFFFFF;
             type = flags >> 5;
             flags |= 2;
-            if (arg2 != 6 && i == 0) {
+            /* every kite but the train kite: group 0 is drawn flat grey, semi-transparent */
+            if (kite != 6 && i == 0) {
                 type = 0;
                 flags |= 0xC;
                 col = 0x333333;
@@ -3264,19 +3181,19 @@ u8 *func_8007FAC0(Struct_8007FAC0 *arg0, u32 *arg1, s16 arg2, s16 arg3) {
                     if (z >= 8000) {
                         z = 7999;
                     }
-                    if (z < D_8003E044) {
-                        D_8003E044 = z;
+                    if (z < g_kiteNearDepth) {
+                        g_kiteNearDepth = z;
                     }
                     if (type == 0) {
                         gte_mtc2(col | 0x20000000, 6);
-                        arg1[2] = sxy[0];
+                        prim[2] = sxy[0];
                         gte_dpcs_b();
-                        arg1[3] = sxy[1];
-                        gte_swc2(22, 4, arg1);
-                        arg1[4] = sxy[2];
-                        arg1[0] = ot[z] | 0x04000000;
-                        ot[z] = (u32)arg1 & 0xFFFFFF;
-                        arg1 += 5;
+                        prim[3] = sxy[1];
+                        gte_swc2(22, 4, prim);
+                        prim[4] = sxy[2];
+                        prim[0] = ot[z] | 0x04000000;
+                        ot[z] = (u32)prim & 0xFFFFFF;
+                        prim += 5;
                         face += 2;
                         if (flags & 4) {
                             goto drmode;
@@ -3288,14 +3205,14 @@ u8 *func_8007FAC0(Struct_8007FAC0 *arg0, u32 *arg1, s16 arg2, s16 arg3) {
                         gte_mtc2(col, 20);
                         gte_lwc2(21, 8, face);
                         gte_lwc2(22, 12, face);
-                        arg1[2] = sxy[0];
+                        prim[2] = sxy[0];
                         gte_dpct_b();
-                        arg1[4] = sxy[1];
-                        arg1[6] = sxy[2];
-                        gte_strgb3_g3(arg1);
-                        arg1[0] = ot[z] | 0x06000000;
-                        ot[z] = (u32)arg1 & 0xFFFFFF;
-                        arg1 += 7;
+                        prim[4] = sxy[1];
+                        prim[6] = sxy[2];
+                        gte_strgb3_g3(prim);
+                        prim[0] = ot[z] | 0x06000000;
+                        ot[z] = (u32)prim & 0xFFFFFF;
+                        prim += 7;
                         face += 5;
                         if (flags & 4) {
                             goto drmode;
@@ -3303,20 +3220,20 @@ u8 *func_8007FAC0(Struct_8007FAC0 *arg0, u32 *arg1, s16 arg2, s16 arg3) {
                         continue;
                     } else if (type == 2) {
                         gte_mtc2(col | 0x24000000, 6);
-                        arg1[2] = sxy[0];
+                        prim[2] = sxy[0];
                         gte_dpcs_b();
-                        arg1[4] = sxy[1];
-                        gte_swc2(22, 4, arg1);
-                        arg1[6] = sxy[2];
+                        prim[4] = sxy[1];
+                        gte_swc2(22, 4, prim);
+                        prim[6] = sxy[2];
                         uv = face[2];
                         uv2 = face[3];
                         sx = (uv >> 16) | tp;
-                        arg1[3] = (uv & 0xFFFF) | (clut + (idx << 22));
-                        arg1[5] = sx;
-                        arg1[7] = uv2;
-                        arg1[0] = ot[z] | 0x07000000;
-                        ot[z] = (u32)arg1 & 0xFFFFFF;
-                        arg1 += 8;
+                        prim[3] = (uv & 0xFFFF) | (clut + (idx << 22));
+                        prim[5] = sx;
+                        prim[7] = uv2;
+                        prim[0] = ot[z] | 0x07000000;
+                        ot[z] = (u32)prim & 0xFFFFFF;
+                        prim += 8;
                         face += 4;
                         continue;
                     } else if (type == 3) {
@@ -3325,20 +3242,20 @@ u8 *func_8007FAC0(Struct_8007FAC0 *arg0, u32 *arg1, s16 arg2, s16 arg3) {
                         gte_mtc2(col, 20);
                         gte_lwc2(21, 8, face);
                         gte_lwc2(22, 12, face);
-                        arg1[2] = sxy[0];
+                        prim[2] = sxy[0];
                         gte_dpct();
-                        arg1[5] = sxy[1];
-                        arg1[8] = sxy[2];
-                        gte_strgb3_gt3(arg1);
+                        prim[5] = sxy[1];
+                        prim[8] = sxy[2];
+                        gte_strgb3_gt3(prim);
                         uv = face[5];
                         uv2 = face[6];
                         sx = (uv >> 16) | tp;
-                        arg1[3] = (uv & 0xFFFF) | (clut + (idx << 22));
-                        arg1[6] = sx;
-                        arg1[9] = uv2;
-                        arg1[0] = ot[z] | 0x09000000;
-                        ot[z] = (u32)arg1 & 0xFFFFFF;
-                        arg1 += 10;
+                        prim[3] = (uv & 0xFFFF) | (clut + (idx << 22));
+                        prim[6] = sx;
+                        prim[9] = uv2;
+                        prim[0] = ot[z] | 0x09000000;
+                        ot[z] = (u32)prim & 0xFFFFFF;
+                        prim += 10;
                         face += 7;
                         continue;
                     }
@@ -3371,20 +3288,20 @@ u8 *func_8007FAC0(Struct_8007FAC0 *arg0, u32 *arg1, s16 arg2, s16 arg3) {
                     if (z >= 8000) {
                         z = 7999;
                     }
-                    if (z < D_8003E044) {
-                        D_8003E044 = z;
+                    if (z < g_kiteNearDepth) {
+                        g_kiteNearDepth = z;
                     }
                     if (type == 0) {
                         gte_mtc2(col | 0x28000000, 6);
-                        arg1[2] = sxy[0];
+                        prim[2] = sxy[0];
                         gte_dpcs_b();
-                        arg1[3] = sxy[1];
-                        arg1[4] = sxy[2];
-                        arg1[5] = sxy[3];
-                        gte_swc2(22, 4, arg1);
-                        arg1[0] = ot[z] | 0x05000000;
-                        ot[z] = (u32)arg1 & 0xFFFFFF;
-                        arg1 += 6;
+                        prim[3] = sxy[1];
+                        prim[4] = sxy[2];
+                        prim[5] = sxy[3];
+                        gte_swc2(22, 4, prim);
+                        prim[0] = ot[z] | 0x05000000;
+                        ot[z] = (u32)prim & 0xFFFFFF;
+                        prim += 6;
                         face += 2;
                         if (flags & 4) {
                             goto drmode;
@@ -3393,20 +3310,20 @@ u8 *func_8007FAC0(Struct_8007FAC0 *arg0, u32 *arg1, s16 arg2, s16 arg3) {
                     } else if (type == 1) {
                         col |= 0x38000000;
                         gte_mtc2(col, 6);
-                        arg1[2] = sxy[0];
+                        prim[2] = sxy[0];
                         gte_dpcs_b();
-                        arg1[4] = sxy[1];
-                        gte_swc2(22, 4, arg1);
+                        prim[4] = sxy[1];
+                        gte_swc2(22, 4, prim);
                         gte_lwc2(20, 8, face);
                         gte_lwc2(21, 12, face);
                         gte_lwc2(22, 16, face);
-                        arg1[6] = sxy[2];
+                        prim[6] = sxy[2];
                         gte_dpct_b();
-                        arg1[8] = sxy[3];
-                        gte_strgb3_g4(arg1);
-                        arg1[0] = ot[z] | 0x08000000;
-                        ot[z] = (u32)arg1 & 0xFFFFFF;
-                        arg1 += 9;
+                        prim[8] = sxy[3];
+                        gte_strgb3_g4(prim);
+                        prim[0] = ot[z] | 0x08000000;
+                        ot[z] = (u32)prim & 0xFFFFFF;
+                        prim += 9;
                         face += 5;
                         if (flags & 4) {
                             goto drmode;
@@ -3414,59 +3331,59 @@ u8 *func_8007FAC0(Struct_8007FAC0 *arg0, u32 *arg1, s16 arg2, s16 arg3) {
                         continue;
                     } else if (type == 2) {
                         gte_mtc2(col | 0x2C000000, 6);
-                        arg1[2] = sxy[0];
+                        prim[2] = sxy[0];
                         gte_dpcs_b();
-                        arg1[4] = sxy[1];
-                        arg1[6] = sxy[2];
-                        arg1[8] = sxy[3];
-                        gte_swc2(22, 4, arg1);
+                        prim[4] = sxy[1];
+                        prim[6] = sxy[2];
+                        prim[8] = sxy[3];
+                        gte_swc2(22, 4, prim);
                         uv = face[2];
                         uv2 = face[3];
                         sx = (uv >> 16) | tp;
-                        arg1[3] = (uv & 0xFFFF) | (clut + (idx << 22));
-                        arg1[5] = sx;
-                        arg1[7] = uv2;
-                        arg1[9] = uv2 >> 16;
-                        arg1[0] = ot[z] | 0x09000000;
-                        ot[z] = (u32)arg1 & 0xFFFFFF;
-                        arg1 += 10;
+                        prim[3] = (uv & 0xFFFF) | (clut + (idx << 22));
+                        prim[5] = sx;
+                        prim[7] = uv2;
+                        prim[9] = uv2 >> 16;
+                        prim[0] = ot[z] | 0x09000000;
+                        ot[z] = (u32)prim & 0xFFFFFF;
+                        prim += 10;
                         face += 4;
                         continue;
                     } else if (type == 3) {
                         col |= 0x3C000000;
                         gte_mtc2(col, 6);
-                        arg1[2] = sxy[0];
+                        prim[2] = sxy[0];
                         gte_dpcs_b();
-                        arg1[5] = sxy[1];
-                        gte_swc2(22, 4, arg1);
+                        prim[5] = sxy[1];
+                        gte_swc2(22, 4, prim);
                         gte_lwc2(20, 8, face);
                         gte_lwc2(21, 12, face);
                         gte_lwc2(22, 16, face);
-                        arg1[8] = sxy[2];
+                        prim[8] = sxy[2];
                         gte_dpct_b();
-                        arg1[11] = sxy[3];
-                        gte_strgb3_gt4(arg1);
+                        prim[11] = sxy[3];
+                        gte_strgb3_gt4(prim);
                         uv = face[5];
                         uv2 = face[6];
                         sx = (uv >> 16) | tp;
-                        arg1[3] = (uv & 0xFFFF) | (clut + (idx << 22));
-                        arg1[6] = sx;
-                        arg1[9] = uv2;
-                        arg1[12] = uv2 >> 16;
-                        arg1[0] = ot[z] | 0x0C000000;
-                        ot[z] = (u32)arg1 & 0xFFFFFF;
-                        arg1 += 13;
+                        prim[3] = (uv & 0xFFFF) | (clut + (idx << 22));
+                        prim[6] = sx;
+                        prim[9] = uv2;
+                        prim[12] = uv2 >> 16;
+                        prim[0] = ot[z] | 0x0C000000;
+                        ot[z] = (u32)prim & 0xFFFFFF;
+                        prim += 13;
                         face += 7;
                         continue;
                     }
                 }
             }
         drmode:
-            ((Struct_8007FAC0_4 *)arg1)->unk_03 = 1;
-            arg1[1] = ((tp >> 16) & 0x9FF) | 0xE1000200;
-            ((Struct_8007FAC0_4 *)arg1)->unk_00 = ot[z];
-            ((Struct_8007FAC0_4 *)&ot[z])->unk_00 = (u32)arg1;
-            arg1 += 2;
+            ((PrimTag *)prim)->len = 1;
+            prim[1] = ((tp >> 16) & 0x9FF) | 0xE1000200;
+            ((PrimTag *)prim)->addr = ot[z];
+            ((PrimTag *)&ot[z])->addr = (u32)prim;
+            prim += 2;
             continue;
         cull:
             if (type == 0) {
@@ -3485,106 +3402,106 @@ u8 *func_8007FAC0(Struct_8007FAC0 *arg0, u32 *arg1, s16 arg2, s16 arg3) {
     }
     gte_ctc2(ofx << 16, 24);
     gte_ctc2(ofy << 16, 25);
-    return (u8 *)arg1;
+    return (u8 *)prim;
 }
 
-void func_8008084C(func_8008084C_t *arg0, u8 *arg1, func_8008084C_arg2_t *arg2) {
-    func_8008084C_ent_t *temp;
-    s8 *temp2;
-    u8 *temp3;
+void Tako_OffsetKiteUvs(KiteUvModel *model, u8 *texParts, UvPlace *place) {
+    KiteUvGroup *group;
+    s8 *poly;
+    u8 *part;
     s32 i;
     s32 j;
-    s32 temp4;
-    s32 temp5;
-    s32 temp6;
-    s32 temp7;
-    u8 temp8;
-    u32 temp9;
-    s32 temp10;
+    s32 polyCount;
+    s32 kind;
+    s32 flags;
+    s32 uBase;
+    u8 vBase;
+    u32 partIndex;
+    s32 isQuad;
 
-    temp = arg0->unk_10;
-    temp8 = arg2->unk_02;
-    temp7 = (u8)(arg2->unk_00 * 4);
-    temp2 = (s8 *)arg0 + arg0->unk_0C;
-    arg1 += 4;
-    for (i = 0; i < arg0->unk_00; i++, temp++) {
-        temp4 = temp->unk_0A;
-        for (j = 0; j < temp4; j++) {
-            temp9 = *(u32 *)temp2 >> 28;
-            temp6 = temp2[7];
-            temp5 = (s8)temp6 >> 5;
-            temp3 = arg1 + temp9 * 8;
-            if (temp5 == 0) {
-                temp2 += 8;
+    group = model->groups;
+    vBase = place->y;
+    uBase = (u8)(place->x * 4);
+    poly = (s8 *)model + model->polyOffset;
+    texParts += 4;
+    for (i = 0; i < model->groupCount; i++, group++) {
+        polyCount = group->polyCount;
+        for (j = 0; j < polyCount; j++) {
+            partIndex = *(u32 *)poly >> 28;
+            flags = poly[7];
+            kind = (s8)flags >> 5;
+            part = texParts + partIndex * 8;
+            if (kind == 0) {
+                poly += 8;
             }
-            if (temp5 == 1) {
-                temp2 += 0x14;
+            if (kind == 1) {
+                poly += 0x14;
             }
-            if (temp5 == 2) {
-                temp2[8] += temp3[0] + temp7;
-                temp2[9] += temp3[2] + temp8;
-                temp2[10] += temp3[0] + temp7;
-                temp2[11] += temp3[2] + temp8;
-                temp2[12] += temp3[0] + temp7;
-                temp2[13] += temp3[2] + temp8;
-                do { do { do { temp10 = temp6 & 1; } while (0); } while (0); } while (0);
-                if (temp10) {
-                    temp2[14] += temp3[0] + temp7;
-                    temp2[15] += temp3[2] + temp8;
+            if (kind == 2) {
+                poly[8] += part[0] + uBase;
+                poly[9] += part[2] + vBase;
+                poly[10] += part[0] + uBase;
+                poly[11] += part[2] + vBase;
+                poly[12] += part[0] + uBase;
+                poly[13] += part[2] + vBase;
+                do { do { do { isQuad = flags & 1; } while (0); } while (0); } while (0);
+                if (isQuad) {
+                    poly[14] += part[0] + uBase;
+                    poly[15] += part[2] + vBase;
                 }
-                temp2 += 0x10;
+                poly += 0x10;
             }
-            if (temp5 == 3) {
-                temp2[20] += temp3[0] + temp7;
-                temp2[21] += temp3[2] + temp8;
-                temp2[22] += temp3[0] + temp7;
-                temp2[23] += temp3[2] + temp8;
-                temp2[24] += temp3[0] + temp7;
-                temp2[25] += temp3[2] + temp8;
-                do { do { do { temp10 = temp6 & 1; } while (0); } while (0); } while (0);
-                if (temp10) {
-                    temp2[26] += temp3[0] + temp7;
-                    temp2[27] += temp3[2] + temp8;
+            if (kind == 3) {
+                poly[20] += part[0] + uBase;
+                poly[21] += part[2] + vBase;
+                poly[22] += part[0] + uBase;
+                poly[23] += part[2] + vBase;
+                poly[24] += part[0] + uBase;
+                poly[25] += part[2] + vBase;
+                do { do { do { isQuad = flags & 1; } while (0); } while (0); } while (0);
+                if (isQuad) {
+                    poly[26] += part[0] + uBase;
+                    poly[27] += part[2] + vBase;
                 }
-                temp2 += 0x1C;
+                poly += 0x1C;
             }
         }
     }
 }
 
-void func_80080A6C(func_80080A6C_a0 *arg0, func_80080A6C_a1 *arg1, s32 arg2) {
-    func_80080A6C_sp10 r;
-    func_80080A6C_s2 *temp_s2;
-    u16 *temp_s5;
-    s16 *temp_s3;
-    u8 *temp_s6;
-    u8 *temp_s4;
-    s32 temp_s7;
-    s32 temp;
+void Tako_SetupKiteModel(ModelFileHeader *file, KiteSetupArgs *args, s32 clutRow) {
+    KiteTimPlace place;
+    Actor *actor;
+    u16 *anims;
+    s16 *model;
+    u8 *texParts;
+    u8 *tim;
+    s32 vertexBuf;
+    s32 off;
 
-    temp = arg0->unk_04;
-    temp_s5 = (u16 *)((u8 *)arg0 + temp);
-    temp = arg0->unk_0C;
-    temp_s3 = (s16 *)((u8 *)arg0 + temp);
-    temp = arg0->unk_14;
-    temp_s6 = (u8 *)arg0 + temp;
-    temp = arg0->unk_1C;
-    temp_s4 = (u8 *)arg0 + temp;
-    temp_s2 = arg1->unk_00;
-    temp_s7 = arg1->unk_04;
-    r.unk_00 = arg1->unk_08;
-    r.unk_02 = arg1->unk_0A;
-    r.unk_04 = arg1->unk_0C;
-    r.unk_06 = arg1->unk_0E;
-    temp_s2->unk_2C = func_8005609C(0, 0, r.unk_00, r.unk_02);
-    temp_s2->unk_2E = func_800560DC(r.unk_04, r.unk_06 + (s16)arg2);
-    if (arg1->unk_10 == 0) {
-        func_8008084C(temp_s3, temp_s6, &r);
+    off = file->animOffset;
+    anims = (u16 *)((u8 *)file + off);
+    off = file->modelOffset;
+    model = (s16 *)((u8 *)file + off);
+    off = file->texPartsOffset;
+    texParts = (u8 *)file + off;
+    off = file->timOffset;
+    tim = (u8 *)file + off;
+    actor = args->actor;
+    vertexBuf = args->vertexBuf;
+    place.x = args->texX;
+    place.y = args->texY;
+    place.clutX = args->clutX;
+    place.clutY = args->clutY;
+    actor->tpage = GetTPage(0, 0, place.x, place.y);
+    actor->clut = GetClut(place.clutX, place.clutY + (s16)clutRow);
+    if (args->uvsDone == 0) {
+        Tako_OffsetKiteUvs(model, texParts, &place);
     }
-    func_80014C98(temp_s4, &r);
-    temp_s2->unk_38 = *temp_s3;
-    temp_s2->unk_24 = temp_s3;
-    temp_s2->unk_28 = temp_s7;
-    temp_s2->unk_40 = temp_s5;
-    temp_s2->unk_48 = *temp_s5;
+    Tim_LoadAt(tim, &place);
+    actor->groupCount = *model;
+    actor->model = model;
+    actor->vertexBuf = vertexBuf;
+    actor->animData = anims;
+    actor->animCount = *anims;
 }

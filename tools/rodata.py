@@ -4,11 +4,16 @@
 With `migrate_rodata_to_functions` and a `.rodata` subsegment, the unit's .rodata comes from its C
 object only, in the order the C file emits it. splat moves rodata used by one asm function into that
 function's .s (it comes with its INCLUDE_ASM) and writes the rest as separate files
-(nonmatchings/UNIT/D_X.s, jtbl_X.s). A C function's jump tables are emitted by the compiler.
+(nonmatchings/UNIT/NAME.s: D_X.s, jtbl_X.s, or a name of ours from the symbol file). A C
+function's jump tables are emitted by the compiler.
 
 This script rewrites the unit's INCLUDE_RODATA lines so the emission order follows the addresses:
 before each function that owns rodata, the loose items below that function's first rodata address;
 after the last function, the rest. It refuses when the owners' order disagrees with the file order.
+A label's address is its line in the symbol file splat named it from (config/symbol_addrs.txt for
+the executable, config/ovl/OVL.syms.txt for an overlay), else its `_XXXXXXXX` suffix (D_X, jtbl_X),
+so a label renamed by tools/rename.py is placed where its default name was. It refuses a unit whose
+asm/ still holds a renamed label's old file (run make split first).
 --check prints what would change and exits 1 when the file is out of date.
 """
 import glob, os, re, sys
@@ -16,12 +21,31 @@ import glob, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DLABEL = re.compile(r"^dlabel (\w+)", re.M)
 ADDR = re.compile(r"_([0-9A-F]{8})$")
+SYM_LINE = re.compile(r"^\s*(\w+)\s*=\s*(0x[0-9A-Fa-f]+)\s*;", re.M)
 FUNC_DEF = re.compile(r"^(?!typedef|extern|static\s+\w+\s*\()[A-Za-z_][\w \t\*]*?\b(\w+)\s*\([^;]*\)\s*\{?\s*$")
 INC_ASM = re.compile(r'^INCLUDE_ASM\("([^"]+)",\s*(\w+)\);')
 INC_RO = re.compile(r'^INCLUDE_RODATA\("([^"]+)",\s*(\w+)\);\s*$')
 
 
-def addr(sym):
+def symbol_file(cpath):
+    """The symbol file of its splat config's symbol_addrs_path that names the unit's data labels
+    (the executable's other one, config/symbol_addrs.psyq.txt, holds library code only)."""
+    parts = cpath.split("/")
+    return f"config/ovl/{parts[2]}.syms.txt" if parts[1] == "ovl" else "config/symbol_addrs.txt"
+
+
+def read_syms(path):
+    """name -> address of a symbol file's lines; {} when it does not exist."""
+    p = os.path.join(ROOT, path)
+    if not os.path.exists(p):
+        return {}
+    return {m.group(1): int(m.group(2), 16) for m in SYM_LINE.finditer(open(p, encoding="utf-8").read())}
+
+
+def addr(sym, syms):
+    """SYM's address: its symbol file line (SYMS), else its _XXXXXXXX suffix, else None."""
+    if sym in syms:
+        return syms[sym]
     m = ADDR.search(sym)
     return int(m.group(1), 16) if m else None
 
@@ -81,6 +105,13 @@ def run(unit, check):
     nm = os.path.join(ROOT, apath, "nonmatchings", unit)
     mt = os.path.join(ROOT, apath, "matchings", unit)
     folder = f"{apath}/nonmatchings/{unit}"
+    syms = read_syms(symbol_file(cpath))
+
+    def loose_addr(name):
+        a = addr(name, syms)
+        if a is None:
+            sys.exit(f"rodata.py: {unit}: no address for {name}: no _XXXXXXXX suffix and no line in {symbol_file(cpath)}")
+        return a
 
     loose = {}  # symbol -> address, from files that hold no function
     owned = {}  # asm function -> first rodata address
@@ -88,13 +119,19 @@ def run(unit, check):
         text = open(p, encoding="utf-8").read()
         name = os.path.basename(p)[:-2]
         if "glabel " in text:
-            labs = [addr(s) for s in rodata_labels(p) if addr(s) is not None]
+            labs = [addr(s, syms) for s in rodata_labels(p) if addr(s, syms) is not None]
             if labs:
                 owned[name] = min(labs)
         else:
-            loose[name] = addr(name)
+            loose[name] = loose_addr(name)
 
     lines = open(os.path.join(ROOT, cpath), encoding="utf-8").read().split("\n")
+    # A label renamed since the last split still has its old file: rewriting would bring the old name back.
+    at = {a: s for s, a in loose.items()}
+    for l in lines:
+        m = INC_RO.match(l)
+        if m and m.group(2) not in loose and at.get(addr(m.group(2), syms), m.group(2)) != m.group(2):
+            sys.exit(f"rodata.py: {unit}: {m.group(2)} is {at[addr(m.group(2), syms)]} in asm/: run make split first")
     # Drop the INCLUDE_RODATA lines and the blank line left after each block of them.
     raw, lines, prev_ro = lines, [], False
     for l in raw:
@@ -127,7 +164,7 @@ def run(unit, check):
                     if os.path.exists(ms):
                         stext = open(ms, encoding="utf-8").read()
                         labs = rodata_labels(ms)
-                        refs = set(re.findall(r"%hi\(((?:jtbl|D)_[0-9A-F]{8})\)", stext))
+                        refs = set(re.findall(r"%hi\((\w+)\)", stext))
                         # splat moved the rodata only this function uses into its .s. The compiler
                         # emits what the C does not name (jump tables, string literals, constants);
                         # a label the C names (`extern char D_X[];`) becomes a loose file.
@@ -136,7 +173,7 @@ def run(unit, check):
                             if s.startswith("jtbl_") or not re.search(r"\b" + s + r"\b", text_c):
                                 own.append(s)
                             else:
-                                loose[s] = addr(s)
+                                loose[s] = loose_addr(s)
                                 write_loose(nm, s, stext)
                         # Loose rodata the function uses unnamed is the compiler's too.
                         for s in refs:
@@ -144,7 +181,7 @@ def run(unit, check):
                                 own.append(s)
                                 loose.pop(s)
                         if own:
-                            anchor = min(addr(s) for s in own)
+                            anchor = min(loose_addr(s) for s in own)
                     funcs.append((i, name, anchor))
         depth += l.count("{") - l.count("}")
 

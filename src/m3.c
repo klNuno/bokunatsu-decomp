@@ -1,1151 +1,1001 @@
 #include "common.h"
 #include "gte.h"
+#include "insect.h"
+#include "actor.h"
+#include "gfx.h"
+#include "map.h"
 
-typedef struct { u8 unk_00, unk_01, unk_02; } D_8003DF90_t;
-typedef struct { u8 unk_00; void *unk_04; } func_80037CC8_t;
-extern D_8003DF90_t D_8003DF90[];
-void func_80015900(void *);
-s32 func_80015DE4(void *, s32);
-extern s32 D_800258F0;
-extern s32 D_8003E4A0;
-s32 func_8003AF9C(void *arg0, s32 arg1, void *arg2);
-extern s32 D_8003E308;
-extern u8 D_8003E338;
-extern s32 D_8003E408;
-extern u8 D_8003D2A4[];
-void func_80020D80();
-extern u8 D_8003DB00[];
-extern s16 D_8003E128;
-extern u8 D_8003E12A;
-extern s16 D_8003E12C;
-extern u8 D_8003E348[];
-extern u8 D_8003D27C;
-extern u8 D_8003E0C8[];
-void func_80037F70();
-extern u8 D_8003D278;
-extern s16 D_8003E224;
-extern u8 D_8003E26C;
-void func_800398B8(u8 *arg0, s32 arg1);
-extern u8 D_8003E270;
-extern u8 D_8003E271;
-extern s16 D_8003E272;
-extern s16 D_8003E274;
-extern s16 D_8003E278;
-extern s16 D_8003E27A;
+typedef struct { u8 unused, recordSize, status; } InsectBookEntry;
+typedef struct { u8 kind; void *rec; } RecordHolder;
+extern InsectBookEntry g_insectBook[];
+void Model_StepAnim(void *);
+s32 Model_Draw(void *, s32);
+extern s32 g_primNext;
+extern s32 g_lureActor;
+s32 Model_DrawScaled(void *actor, s32 prim, void *scale);
+extern s32 g_hookedFishScale;
+extern u8 g_hookKind;
+extern s32 g_hookedFishActor;
+extern u8 g_insectPoses[];
+void Pad_StartVibSequence();
+extern u8 g_vibScript[];
+extern s16 g_unusedFadeLevel;
+extern u8 g_unusedFadeStep;
+extern s16 g_unusedFadeRunning;
+extern u8 g_floatActor[];
+extern u8 g_insectRecordsDirty;
+extern u8 g_insectRecordSizesCopy[];
+void Insect_UpdateRecords();
+extern u8 g_sumoLevel;
+extern s16 g_sumoRollRank;
+extern u8 g_sumoFillAt;
+void Sumo_RollOpponent(u8 *rec, s32 tier);
+extern u8 g_jizoStep;
+extern u8 g_jizoMode;
+extern s16 g_jizoTimer;
+extern s16 g_jizoPoseFrames;
+extern s16 g_jizoFlip;
+extern s16 g_jizoFlipCount;
 typedef struct {
-    s32 unk_00;
-    s32 unk_04;
-    s32 unk_08;
-} func_8003BBB0_t;
+    s32 x;
+    s32 y;
+    s32 z;
+} TacklePos;
 s32 rsin();
-extern s32 D_8003E2C4;
-extern s32 D_8003E2D4;
-extern s32 D_8003E2FC;
+extern s32 g_lureBob; /* Alias: element 3 of g_lureOffset. */
+extern s32 g_lureDepth; /* Alias: element 3 of g_lineOffset. */
+extern s32 g_lureWaveAngle;
+void File_Load();
+s32 File_GetSize();
+void Model_Setup();
+void Actor_StartAnim();
+extern s32 g_scratch2k;
+extern u8 *g_modeBuffer;
+extern ModelSetupArgs g_floatModelArgs;
+extern u8 *g_floatModelData;
 typedef struct {
-    u8 *unk_00;
-    s32 unk_04;
-    s16 unk_08;
-    s16 unk_0A;
-    s16 unk_0C;
-    s16 unk_0E;
-    s32 unk_10;
-} D_8003E3C8_t;
-void func_800129E0();
-s32 func_80012D64();
-void func_800150D4();
-void func_8001521C();
-extern s32 D_800258C4;
-extern u8 *D_800258E0;
-extern D_8003E3C8_t D_8003E3C8;
-extern u8 *D_8003E3DC;
+    s16 u;
+    s16 v;
+    s16 texW;
+    s16 texH;
+    s16 x;
+    s16 y;
+    s16 w;
+    s16 h;
+    s16 tpageX;
+    s16 tpageY;
+    s16 clutX;
+    s16 clutY;
+    s32 level;
+} PressStartPulse;
+extern PressStartPulse g_pressStartSprite;
+extern s32 g_vsyncWait;
+void Sprite_DrawPulse();
+extern u8 g_hookedSpecies; /* Alias: byte 9 of g_fishing (the hooked species). */
+extern ModelSetupArgs g_hookedFishModelArgs;
+extern u8 *g_hookedFishModelData;
 typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-    s16 unk_08;
-    s16 unk_0A;
-    s16 unk_0C;
-    s16 unk_0E;
-    s16 unk_10;
-    s16 unk_12;
-    s16 unk_14;
-    s16 unk_16;
-    s32 unk_18;
-} D_8003E108_t;
-extern D_8003E108_t D_8003E108;
-extern s32 D_800237EC;
-void func_80036DE0();
-typedef struct {
-    s32 *unk_00;
-    s32 unk_04;
-    s16 unk_08;
-    s16 unk_0A;
-    s16 unk_0C;
-    s16 unk_0E;
-    s32 unk_10;
-} D_8003E488_t;
-extern u8 D_8003E2A1;
-extern D_8003E488_t D_8003E488;
-extern u8 *D_8003E49C;
-typedef struct {
-    u8 pad_00[2];
-    s16 unk_02;
-    u8 pad_04[0xA];
-    u8 unk_0E;
-    u8 pad_0F[2];
-    u8 unk_11;
-} D_8003E298_t;
-void func_8001526C();
-void func_80018134();
-void func_8003C8D4(void);
-extern s32 D_80027778;
-extern u8 D_8003DE17;
-extern s32 D_8003E04C;
-extern u8 D_8003E104;
-extern u8 D_8003E291;
-extern D_8003E298_t D_8003E298;
-extern s32 D_80046108;
-void func_8002B95C();
-void func_8002BA2C();
-void func_800400F8();
-typedef struct {
-    u8 unk_00;
-    u8 pad_01[0xB];
-} func_80039FD4_t;
-extern u8 D_8003E26D;
+    s16 shade;
+    s16 panelFrames;
+    s16 waitFrames;
+    u8 hookedVibTimer;
+    u8 nibbleVibTimer;
+    u8 waitAnimLoops;
+    u8 hookedSpecies;
+    u8 phase;
+    u8 lineMotion;
+    u8 lineState;
+    u8 lureCast;
+    u8 catchStep;
+    u8 floatSePlayed;
+    u8 pad_10;
+    u8 screen;
+} FishingState;
+void Actor_BlendAnim();
+void Actor_Bind();
+void Fish_RodInit(void);
+extern s32 g_actors;
+extern u8 g_fishLureLoaded;
+extern s32 g_savedModeBuffer;
+extern u8 g_fishLure;
+extern u8 g_catchTimer;
+extern FishingState g_fishing;
+extern s32 g_menuClosing;
+void Text_AddFontTPage();
+void Text_DrawGlyph();
+void Text_DrawNumberShaded();
+extern u8 g_sumoFillBelow;
 s32 rand();
 typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-    s16 unk_08;
-    s16 unk_0A;
-    s16 unk_0C;
-    s16 unk_0E;
-} D_8003E2E8_t;
-extern u8 D_80026C00;
-extern D_8003E2E8_t D_8003E2E8;
+    s16 angleDeg;
+    s16 angle;
+    s16 speed;
+    s16 speedH;
+    s16 speedV;
+    s16 time;
+    s16 startDist;
+    s16 startHeight;
+} CastArc;
+extern u8 g_mapName;
+extern CastArc g_castArc;
 s32 rcos();
-void func_80038780();
+void Sumo_RollSize();
 typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-    s16 unk_02;
-    s16 unk_04;
-} D_8003E0B0_t;
-extern D_8003E0B0_t D_8003E0B0[];
+    u8 bestThird;
+    u8 count;
+    s16 averageSize;
+    s16 maxSize;
+} SizeStats;
+extern SizeStats g_fishRecords[];
 typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-    s16 unk_02;
-} D_8003E2F8_t;
-extern D_8003E2F8_t D_8003E2F8;
+    u8 species;
+    u8 sizeClass;
+    s16 size;
+} FishCatch;
+extern FishCatch g_catch;
 typedef struct {
-    u32 unk_00;
-    u8 unk_04;
-    u8 unk_05;
-    u8 unk_06;
-    u8 unk_07;
-    s16 unk_08;
-    s16 unk_0A;
-    s16 unk_0C;
-    s16 unk_0E;
-} Tile_t;
-extern s32 D_8002593C;
-extern s16 D_8003DA90[];
-extern s16 D_8003E27C;
+    u32 tag;
+    u8 r;
+    u8 g;
+    u8 b;
+    u8 code;
+    s16 x;
+    s16 y;
+    s16 w;
+    s16 h;
+} TilePrim;
+extern s32 g_ot;
+extern s16 g_fortuneBoxRect[];
+extern s16 g_jizoShadeLevel;
 void SetTile();
 void SetSemiTrans();
 void AddPrim();
 void SetDrawTPage();
 u16 GetTPage();
-typedef struct {
-    s32 *unk_00;
-    s32 unk_04;
-    s16 unk_08;
-    s16 unk_0A;
-    s16 unk_0C;
-    s16 unk_0E;
-    s32 unk_10;
-} D_8003E3E8_t;
-extern s16 D_8003DAC0[];
-extern D_8003E3E8_t D_8003E3E8;
-extern u8 *D_8003E3FC;
-extern u8 D_8003E267;
-extern u8 D_8003E26A;
-typedef struct {
-    u8 unk_00;
-    u8 pad_01;
-    u8 unk_02;
-    u8 unk_03;
-    u8 pad_04[8];
-} func_80039BBC_t;
-extern u8 D_8003E266;
-extern u8 D_8003E269;
-typedef struct {
-    u8 unk_00;
-    u8 pad_01;
-    u8 unk_02;
-    u8 unk_03;
-    u8 pad_04[8];
-} func_80039D1C_t;
-extern u16 D_8003DA4C[];
-void func_8002BCAC();
+extern s16 g_lureModelFiles[];
+extern ModelSetupArgs g_lureModelArgs;
+extern u8 *g_lureModelData;
+extern u8 g_sumoCountBelow;
+extern u8 g_sumoSurplusBelow;
+extern u8 g_sumoCountAt;
+extern u8 g_sumoSurplusAt;
+extern u16 g_fishNames[];
+void Text_SetLight();
 typedef struct {
     u8 pad_00[9];
-    u8 unk_09;
-} func_8003C5EC_t;
-extern u8 D_8003E265;
-extern u8 D_8003E268;
-extern u8 D_8003E26B;
+    u8 hookedSpecies;
+} FishingSpeciesView;
+extern u8 g_sumoCountAbove;
+extern u8 g_sumoSurplusAbove;
+extern u8 g_sumoFillAbove;
+extern u8 g_reelAnimLoops;
 typedef struct {
-    u8 unk_00;
-    u8 pad_01;
-    u8 unk_02;
-    u8 unk_03;
-    u8 pad_04[8];
-} Struct_80039E74;
-typedef struct {
-    u8 pad_00[0x4A];
-    s16 unk_4A;
-    s16 unk_4C;
-    s16 unk_4E;
-} func_8003C6D8_t;
-extern u8 D_8003E290;
-typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-} D_8003DAE0_t;
+    s16 x;
+    s16 y;
+    s16 w;
+    s16 h;
+} ShadeRect;
 typedef struct {
     u8 pad_00[4];
-    u8 unk_04;
-    u8 unk_05;
-    u8 unk_06;
+    u8 r;
+    u8 g;
+    u8 b;
     u8 pad_07;
-    s16 unk_08;
-    s16 unk_0A;
-    s16 unk_0C;
-    s16 unk_0E;
-} Struct_8003C4E4;
-extern D_8003DAE0_t D_8003DAE0;
-typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-} func_8003A530_t;
-extern func_8003A530_t *D_80035790;
-extern u8 D_8003E052[];
-extern s16 D_8003E280[];
-typedef struct {
-    u8 unk_00;
-    u8 pad_01;
-    u16 unk_02;
-    u16 unk_04;
-    u8 unk_06;
-    u8 unk_07;
-    u16 unk_08;
-    u16 unk_0A;
-    u16 unk_0C;
-    u8 unk_0E;
-    u8 pad_0F;
-    u16 unk_10;
-    u16 unk_12;
-    u8 unk_14;
-    u8 unk_15;
-} func_800368C8_arg1_t;
+    s16 x;
+    s16 y;
+    s16 w;
+    s16 h;
+} ShadeTile;
+extern ShadeRect g_catchShadeRect;
+extern BgPlacement *g_bgPlacements;
+extern u8 g_jizoStates[];
+extern s16 g_jizoShownStates[];
 typedef struct {
     u8 pad_00[3];
-    u8 unk_03;
-    u8 unk_04;
-    u8 unk_05;
-    u8 unk_06;
-    u8 unk_07;
-    s16 unk_08;
-    s16 unk_0A;
-    u8 unk_0C;
-    u8 unk_0D;
-    u16 unk_0E;
-    u16 unk_10;
-    u16 unk_12;
-} func_800368C8_t;
-typedef struct {
-    s32 unk_00;
-    s32 unk_04;
-    s32 unk_08;
-    u8 pad_0C[6];
-    s16 unk_12;
-} func_8003BC34_t;
-extern s32 D_8003E318[];
-void func_800402D8(s32 arg0, u16 arg1, u16 arg2, u16 arg3, s32 arg4);
-void func_800385C8(void);
-extern u8 D_8003E058[];
-extern u8 D_8003E094;
-extern u8 D_8003DD18;
-extern u8 D_8003DD1C;
-extern s32 D_8003E2C8[];
-extern s32 D_8003E2B8[];
-extern s32 D_8003E2D8;
-extern u8 D_8003E339;
-extern u8 *D_8003E28C;
-void func_80015330();
-void func_8003ADA8(void);
-void func_8003ACB8();
+    u8 len;
+    u8 r;
+    u8 g;
+    u8 b;
+    u8 code;
+    s16 x;
+    s16 y;
+    u8 u;
+    u8 v;
+    u16 clut;
+    u16 w;
+    u16 h;
+} SpritePrim;
+extern s32 g_castTarget[];
+void Text_DrawNumber(s32 arg0, u16 arg1, u16 arg2, u16 arg3, s32 arg4);
+void Insect_ClearAllRecords(void);
+extern u8 g_insectSerials[];
+extern u8 g_kitesFlown;
+extern u8 g_selectedKite;
+extern u8 g_fishingActive;
+extern s32 g_lineOffset[];
+extern s32 g_lureOffset[];
+extern s32 g_lineLength;
+extern u8 g_hookedFishIndex;
+extern u8 *g_fishBufferEnd;
+void Actor_SetAnim();
+void Fish_LoadFloat(void);
+void Fish_LoadLure();
 void SetDispMask();
 typedef struct {
-    s16 unk_00[4][3];
-} func_8003A7A4_t;
-extern u8 D_8003DD1D;
-extern func_8003A7A4_t D_80036750;
+    s16 glyphs[4][3];
+} FortuneGlyphs;
+extern u8 g_luck;
+extern FortuneGlyphs g_fortuneGlyphs;
 typedef struct {
-    s16 unk_00[4];
-} Struct_80037BA8;
-s32 func_800379EC(u16 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4);
-extern Struct_80037BA8 D_80036708;
-extern Struct_80037BA8 D_80036710;
-extern u8 D_8003D2E0[];
+    s16 species[4];
+} SpeciesList4;
+s32 Text_DrawListString(u16 *list, s16 index, s16 x, s16 y, s16 vertical);
+extern SpeciesList4 g_femaleSpecies;
+extern SpeciesList4 g_femaleNameSpecies;
+extern u8 g_insectNames[];
 typedef struct {
-    s16 unk_00[12];
-} func_80038424_t;
+    s16 species[12];
+} SumoSpeciesList;
+void Sumo_NewDay(void);
+extern SumoSpeciesList g_sumoSpecies;
+extern InsectRecord g_insectCage[];
+extern u8 g_sumoKingClosed;
+extern u8 g_sumoGiantOut;
+extern u8 g_sumoTierEmpty;
+extern u8 g_sumoMiddleClosed;
+extern u8 g_sumoNoOpponent;
+extern u8 g_lineMotion; /* Alias: byte 0xB of g_fishing. */
+extern s32 g_lureHeight; /* Alias: element 1 of g_lureOffset. */
 typedef struct {
-    u8 unk_00;
-    u8 pad_01;
-    u8 unk_02;
-    u8 unk_03;
-    u8 pad_04[8];
-} func_80038424_ent_t;
-void func_80038220(void);
-extern func_80038424_t D_80036718;
-extern func_80038424_ent_t D_80045A10[];
-extern u8 D_8003DD1B;
-extern u8 D_8003DE14;
-extern u8 D_8003DE15;
-extern u8 D_8003DF8C;
-extern u8 D_8003E050;
-extern u8 D_8003E2A3;
-extern s32 D_8003E2BC;
-typedef struct {
-    u8 unk_00;
-    u8 pad_01;
-    u8 unk_02;
-} func_80038D04_t;
-typedef struct {
-    s32 unk_00;
-    s32 unk_04;
-    s32 unk_08;
+    s32 x;
+    s32 y;
+    s32 z;
     u8 pad_0C[0x5E];
-    u8 unk_6A;
-    u8 unk_6B;
+    u8 isBig;
+    u8 state;
     u8 pad_6C[8];
-} Struct_80028868;
-extern u8 D_80025054;
-extern Struct_80028868 D_80028868[];
-extern s16 D_8003E288;
-extern u8 D_8003DAB8[];
+} PoolFish;
+extern u8 g_poolFishCount;
+extern PoolFish g_poolFish[];
+extern s16 g_floatNibbling;
+extern u8 g_vibNibble[];
+extern u8 g_clock;
+extern u8 g_sumoKingState;
+extern u8 g_sumoLevelWins[];
+extern s16 g_sumoGiantStamina;
+extern InsectRecord g_sumoWeakTier[];
+extern u8 g_sumoGiantStaminaKept;
+extern u8 g_sumoResetDay;
+extern u8 g_sumoDrawnToday;
+extern u8 g_sumoStartTier;
+void Sumo_RefillTiers();
+void Fish_DrawLure(void);
+void Fish_DrawFloat(void);
+void Fish_DrawHookedFish(void);
+void Fish_HangLureFromFloat(void);
+void Snd_PlaySe();
+extern u8 g_lineState; /* Alias: byte 0xC of g_fishing. */
+extern u8 g_lureInWater; /* Alias: byte 0x6B of the lure actor g_lureActor. */
+extern u8 g_catchSizeClass; /* Alias: sizeClass of g_catch. */
+extern char g_vibHooked0[];
+extern char g_vibHooked1[];
+extern char g_vibHooked2[];
+extern char g_vibHooked3[];
 typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-    u8 unk_02;
-    u8 unk_03;
-    u8 unk_04;
-    u8 unk_05;
-    u8 unk_06;
-    u8 unk_07;
-    u8 pad_08[4];
-} Struct_8003DC28;
-extern u8 D_80028FA0;
-extern u8 D_8003D27A;
-extern u8 D_8003DA88[];
-extern s16 D_8003DB36;
-extern Struct_8003DC28 D_8003DC28[];
-extern u8 D_8003DD19;
-extern u8 D_8003DD1A;
-extern u8 D_8003E048;
-extern u8 D_8003E0A8;
-void func_8003A31C();
-typedef struct {
-    u8 unk_00;
-    u8 pad_01;
-    u8 unk_02;
-} func_80038B1C_t;
-void func_8003AF0C(void);
-void func_8003AF54(void);
-void func_8003B1C8(void);
-void func_8003BBB0(void);
-void func_8001CF94();
-extern u8 D_8003E2A4;
-extern u8 D_8003E50B;
-extern u8 D_8003E2F9;
-extern char D_8003DA98[];
-extern char D_8003DAA0[];
-extern char D_8003DAA8[];
-extern char D_8003DAB0[];
-typedef struct {
-    u8 unk_00;
+    u8 semiTrans;
     u8 pad_01[1];
-    u16 unk_02;
-    u16 unk_04;
-    u8 unk_06;
-    u8 unk_07;
-    u16 unk_08;
-    u16 unk_0A;
-    u8 unk_0C;
+    u16 x;
+    u16 y;
+    u8 u;
+    u8 v;
+    u16 w;
+    u16 h;
+    u8 texW;
     u8 pad_0D[1];
-    u8 unk_0E;
+    u8 texH;
     u8 pad_0F[1];
-    u16 unk_10;
-    u16 unk_12;
-    u16 unk_14;
-    u16 unk_16;
-    u8 unk_18;
-    u8 unk_19;
-} func_80036BEC_arg1_t;
+    u16 tpageX;
+    u16 tpageY;
+    u16 clutX;
+    u16 clutY;
+    u8 colorMode;
+    u8 blend;
+} QuadDesc;
 typedef struct {
     u8 pad_00[3];
-    u8 unk_03;
-    u8 unk_04;
-    u8 unk_05;
-    u8 unk_06;
-    u8 unk_07;
-    s16 unk_08;
-    s16 unk_0A;
-    u8 unk_0C;
-    u8 unk_0D;
-    u16 unk_0E;
-    s16 unk_10;
-    s16 unk_12;
-    u8 unk_14;
-    u8 unk_15;
-    u16 unk_16;
-    s16 unk_18;
-    s16 unk_1A;
-    u8 unk_1C;
-    u8 unk_1D;
+    u8 len;
+    u8 r0;
+    u8 g0;
+    u8 b0;
+    u8 code;
+    s16 x0;
+    s16 y0;
+    u8 u0;
+    u8 v0;
+    u16 clut;
+    s16 x1;
+    s16 y1;
+    u8 u1;
+    u8 v1;
+    u16 tpage;
+    s16 x2;
+    s16 y2;
+    u8 u2;
+    u8 v2;
     u8 pad_1E[2];
-    s16 unk_20;
-    s16 unk_22;
-    u8 unk_24;
-    u8 unk_25;
+    s16 x3;
+    s16 y3;
+    u8 u3;
+    u8 v3;
     u8 pad_26[2];
-} func_80036BEC_prim_t;
+} PolyFt4;
 typedef struct {
     u8 pad_00[3];
-    u8 unk_03;
-    u8 unk_04;
-    u8 unk_05;
-    u8 unk_06;
-    u8 unk_07;
-    s16 unk_08;
-    s16 unk_0A;
-    u8 unk_0C;
-    u8 unk_0D;
-    u8 unk_0E;
+    u8 len;
+    u8 r0;
+    u8 g0;
+    u8 b0;
+    u8 code;
+    s16 x0;
+    s16 y0;
+    u8 r1;
+    u8 g1;
+    u8 b1;
     u8 pad_0F;
-    s16 unk_10;
-    s16 unk_12;
-    u8 unk_14;
-    u8 unk_15;
-    u8 unk_16;
+    s16 x1;
+    s16 y1;
+    u8 r2;
+    u8 g2;
+    u8 b2;
     u8 pad_17;
-    s16 unk_18;
-    s16 unk_1A;
-    u8 unk_1C;
-    u8 unk_1D;
-    u8 unk_1E;
+    s16 x2;
+    s16 y2;
+    u8 r3;
+    u8 g3;
+    u8 b3;
     u8 pad_1F;
-    s16 unk_20;
-    s16 unk_22;
-} Struct_800371B8;
-extern s32 D_8003D284[];
-void func_80038598(u8 *arg0);
-void func_80038424(void);
-extern u8 D_8003DB38[][12];
-extern u8 D_8003DD20[][12];
-extern u8 D_8003DE18[][12];
-extern u8 D_8003DB18[];
-extern u8 D_80046F28[][12];
-extern u8 D_80046F18[];
-extern u8 D_80046F08[];
-extern u8 D_80047C08[];
-extern u8 D_8003E098[];
+    s16 x3;
+    s16 y3;
+} PolyG4;
+extern s32 g_edgeShadeColors[];
+void Insect_ClearRecord(u8 *rec);
+void Game_StartDay(void);
+extern InsectRecord g_sumoMiddleTier[];
+extern InsectRecord g_sumoKingTier[];
+extern InsectRecord g_sumoStock[];
+extern u8 g_sumoStockIds[];
+extern InsectRecord g_specimens[];
+extern u8 g_newCageInsect[];
+extern InsectRecord g_hhonInsect;
+extern CatchRecord g_pendingCatch;
+extern InsectRecord g_sumoPlayerInsect;
 typedef struct {
-    s16 unk_00[3];
-} Struct_800379EC;
-extern Struct_800379EC D_80036700;
+    s16 glyphs[3];
+} SmallKanaList;
+extern SmallKanaList g_smallKanaGlyphs;
 typedef struct {
-    u8 unk_00;
-    s32 unk_04;
-} Struct_80037F70;
-void func_80039BBC(func_80039BBC_t *arg0);
-void func_80039D1C(func_80039D1C_t *arg0);
-void func_80039E74(Struct_80039E74 *arg0);
-void func_80039FD4(func_80039FD4_t *arg0, s16 arg1);
-void func_8003A0F8(u8 *arg0, s16 arg1);
-void func_80039388(void);
-void func_8003A1BC();
-void func_8003AE58(void);
-void func_8003B228(void);
+    u8 kind;
+    s32 rec;
+} RecordHolderSlot;
+void Sumo_TrimBelowLevel(InsectRecord *tier);
+void Sumo_TrimAtLevel(InsectRecord *tier);
+void Sumo_TrimAboveLevel(InsectRecord *tier);
+void Sumo_FillBelowLevel(InsectRecord *tier, s16 tierIndex);
+void Sumo_FillAtLevel(u8 *tier, s16 tierIndex);
+void Sumo_SortTiers(void);
+void Sumo_FillAboveLevel();
+void Fish_LoadHookedFish(void);
+void Fish_AddRecord(void);
 typedef struct {
     u8 pad_00[0x35];
-    u8 unk_35;
+    u8 flyVar;
     u8 pad_36[0x3F];
-    u8 unk_75;
-} func_8003B6F4_s;
+    u8 bigYamameVar;
+} FishEventVars;
 typedef struct {
     u8 pad_00[9];
-    u8 unk_09;
-} func_8003B6F4_q;
-void func_8003B348(void);
-void func_80031CB0();
-extern func_8003B6F4_s D_80035E48;
-extern u8 D_8003DAD8[];
-void func_800388B4(u8 *arg0, u8 arg1);
-void func_800389AC(u8 *arg0, u8 arg1);
-void func_80038B1C(func_80038B1C_t *arg0, u8 arg1);
-void func_80038D04(func_80038D04_t *arg0, u8 arg1);
-void func_80038EA4(u8 *arg0, u8 arg1);
-void func_80038FD0(u8 *arg0, u8 arg1);
-void func_8003911C(u8 *arg0, u8 arg1);
-void func_80039284(u8 *arg0, u8 arg1);
-extern s16 D_8003DAD0[];
-extern s16 D_8003DAC8[];
-extern s16 D_8003E2FA;
-void func_8003A530(void);
-void func_8003A6A8(void);
-void func_8003A7A4(void);
-extern u16 D_80072766;
-extern s16 D_8003E282;
-extern s16 D_8003E284;
+    u8 hookedSpecies;
+} FishingHookView;
+void Fish_RollCatch(void);
+void Diary_OfferPage();
+extern FishEventVars g_eventVars;
+extern u8 g_reelLoops[];
+void Sumo_RollRank1(u8 *rec, u8 tier);
+void Sumo_RollRank2(u8 *rec, u8 tier);
+void Sumo_RollRank3(InsectRecord *rec, u8 tier);
+void Sumo_RollRank4(InsectRecord *rec, u8 tier);
+void Sumo_RollRank5(u8 *rec, u8 tier);
+void Sumo_RollRank6(u8 *rec, u8 tier);
+void Sumo_RollRank7(u8 *rec, u8 tier);
+void Sumo_RollRank8(u8 *rec, u8 tier);
+extern s16 g_fishMaxSizes[];
+extern s16 g_fishMinSizes[];
+extern s16 g_catchSize; /* Alias: size of g_catch. */
+void Jizo_ShowStatues(void);
+void Jizo_DrawFortuneBox(void);
+void Jizo_DrawFortune(void);
+extern u16 g_pad1Pressed;
+extern s16 g_jizoShownState1; /* Alias: element 1 of g_jizoShownStates. */
+extern s16 g_jizoShownState2; /* Alias: element 2 of g_jizoShownStates. */
 typedef struct {
-    u8 pad_00[8];
-    u8 unk_08;
-    u8 unk_09;
-} D_800278F0_t;
+    u8 species;
+    u8 size;
+} SizeRollRecord;
+extern InsectData *g_musiData;
+void Text_SetColor();
+void Sprite_Draw(s32 ot, SpriteDesc *desc, s32 dx, s32 dy);
+void Fish_TryHook(void);
+void Fish_UpdateNibble(void);
+void Fish_SetCastTarget(void);
+void Fish_DrawTackle(void);
+void Fish_UpdateLine(void);
+void Fish_StartCast(void);
+void Fish_DrawCatchShade(void);
+void Fish_DrawCatchName(void);
+void Fish_UpdateWaitAnim(void);
+void Fish_RodReset(void);
+void Fish_RodResume(void);
 typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-} func_80038780_t;
-extern D_800278F0_t *D_800278F0;
-void func_8002BCF8();
-void func_800368C8(s32 arg0, func_800368C8_arg1_t *arg1, s32 arg2, s32 arg3);
-void func_8003B6F4(void);
-void func_8003B9C4(void);
-void func_8003BC34(void);
-void func_8003BF8C(void);
-void func_8003C1D8(void);
-void func_8003C404(void);
-void func_8003C4E4(void);
-void func_8003C5EC(void);
-void func_8003C6D8(void);
-void func_8003C7E0(void);
-void func_8003C9EC(void);
-typedef struct {
-    s32 unk_00;
+    s32 x;
     u8 pad_04[4];
-    s32 unk_08;
+    s32 z;
+    s32 angle;
+} WaterCenter;
+void Fish_PlaceTackle(void);
+void Game_SetMode();
+s32 Fish_CheckCastTarget(s32 *arg0, WaterCenter *arg1);
+void Xa_Play();
+void Xa_Update(void);
+s32 Math_AngleXZ(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+extern u16 g_pads[];
+extern SpriteDesc g_fishSizeUnitSprite;
+extern u8 g_vibNone[];
+extern u8 g_facingWater;
+extern u8 g_lureCast; /* Alias: byte 0xD of g_fishing. */
+extern WaterCenter g_waterCenter;
+void Insect_SetRecordHolder(RecordHolder *holders, u8 *rec, s32 kind);
+void Insect_MarkBig(u8 *rec);
+void Insect_ScanRecords(RecordHolder *holders, InsectRecord *list, s32 count, s32 kind);
+void Model_WalkJoints();
+typedef struct {
+    s32 x;
+    s32 y;
+    s32 z;
     u8 pad_0C[4];
-    u16 unk_10;
-    u16 unk_12;
-    u8 pad_14[0x36];
-    s16 unk_4A;
-    s16 unk_4C;
-    s16 unk_4E;
-    s32 unk_50;
-} func_8003CA98_t;
-typedef struct {
-    s32 unk_00;
-    u8 pad_04[4];
-    s32 unk_08;
-    s32 unk_0C;
-} D_8003E328_t;
-void func_8003BD5C(void);
-void func_80011A98();
-s32 func_8002112C(s32 *arg0, D_8003E328_t *arg1);
-void func_8002B4E4();
-void func_8002B598(void);
-s32 func_800351AC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern u16 D_80072760[];
-extern func_800368C8_arg1_t D_8003DAE8;
-extern u8 D_8003DABC[];
-extern u8 D_8003E28A;
-extern u8 D_8003E2A5;
-extern D_8003E328_t D_8003E328;
-void func_80037CC8(func_80037CC8_t *arg0, u8 *arg1, s32 arg2);
-void func_80037D2C(u8 *arg0);
-typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-    u8 unk_02;
-    u8 unk_03;
-    u8 unk_04;
-    u8 pad_05[7];
-} Struct_80037D38;
-void func_80037D38(func_80037CC8_t *arg0, Struct_80037D38 *arg1, s32 arg2, s32 arg3);
-typedef struct {
-    s32 unk_00;
-    s32 unk_04;
-    s32 unk_08;
-    u8 pad_0C[4];
-    s16 unk_10;
-    s16 unk_12;
-} func_8003BD5C_t;
-void func_8001A2EC();
-typedef struct {
-    s32 unk_00;
-    s32 unk_04;
-    s32 unk_08;
-    u8 pad_0C[4];
-    s16 unk_10;
+    s16 dir;
     u8 pad_12[6];
-    s16 unk_18;
-    s16 unk_1A;
-    s16 unk_1C;
+    s16 viewX;
+    s16 viewY;
+    s16 viewZ;
     u8 pad_1E[2];
-    s32 unk_20;
-} func_8003AF9C_s;
-extern u8 D_80026B80[];
-extern s32 D_8006B080[];
+    s32 screenXY;
+} ScaledModelActor; /* A view of Actor (actor.h): screenX and screenY as one s32 word. */
+extern u8 g_camera[];
+extern s32 g_sinCosTable[];
 void ScaleMatrix();
-s32 func_80015FE4();
-extern s16 D_8003DB08;
-typedef struct {
-    u16 unk_00;
-    u16 unk_02;
-    u16 unk_04;
-    u16 unk_06;
-    u16 unk_08;
-    u16 unk_0A;
-    u16 unk_0C;
-    u16 unk_0E;
-    u16 unk_10;
-    u16 unk_12;
-    u16 unk_14;
-    u16 unk_16;
-    s32 unk_18;
-} func_80036DE0_t;
+s32 Model_AddPolys();
+extern s16 g_pulseAngle;
 typedef struct {
     u8 pad_00[3];
-    u8 unk_03;
-    u8 unk_04;
-    u8 unk_05;
-    u8 unk_06;
-    u8 unk_07;
-    s16 unk_08;
-    s16 unk_0A;
-    u8 unk_0C;
-    u8 unk_0D;
-    u16 unk_0E;
-    s16 unk_10;
-    s16 unk_12;
-    u8 unk_14;
-    u8 unk_15;
-    u16 unk_16;
-    s16 unk_18;
-    s16 unk_1A;
-    u8 unk_1C;
-    u8 unk_1D;
+    u8 len;
+    u8 r0;
+    u8 g0;
+    u8 b0;
+    u8 code;
+    s16 x0;
+    s16 y0;
+    u8 u0;
+    u8 v0;
+    u16 clut;
+    s16 x1;
+    s16 y1;
+    u8 u1;
+    u8 v1;
+    u16 tpage;
+    s16 x2;
+    s16 y2;
+    u8 u2;
+    u8 v2;
     u8 pad_1E[2];
-    s16 unk_20;
-    s16 unk_22;
-    u8 unk_24;
-    u8 unk_25;
-} func_80036DE0_prim_t;
+    s16 x3;
+    s16 y3;
+    u8 u3;
+    u8 v3;
+} PulsePoly;
 
-void func_80036780(void) {
+void Insect_ResetRecords(void) {
     s16 i;
 
     for (i = 0; i < 60; i++) {
-        D_8003E058[i] = 0;
-        D_8003DF90[i].unk_00 = 0x63;
-        D_8003DF90[i].unk_01 = 0;
-        D_8003DF90[i].unk_02 = 0;
-        D_8003E0C8[i] = 0;
+        g_insectSerials[i] = 0;
+        g_insectBook[i].unused = 0x63;
+        g_insectBook[i].recordSize = 0;
+        g_insectBook[i].status = 0;
+        g_insectRecordSizesCopy[i] = 0;
     }
-    D_8003E094 = 0;
-    func_800385C8();
-    D_8003D278 = 3;
-    (&D_8003D278)[1] = 0;
-    (&D_8003D278)[2] = 0;
-    (&D_8003D278)[3] = 0;
-    (&D_8003D278)[4] = 0x63;
+    g_kitesFlown = 0;
+    Insect_ClearAllRecords();
+    g_sumoLevel = 3;
+    (&g_sumoLevel)[1] = 0;
+    (&g_sumoLevel)[2] = 0;
+    (&g_sumoLevel)[3] = 0;
+    (&g_sumoLevel)[4] = 0x63;
     for (i = 0; i < 3; i++) {
-        D_8003E0B0[i].unk_00 = 0;
-        D_8003E0B0[i].unk_01 = 0;
-        D_8003E0B0[i].unk_02 = 0;
-        D_8003E0B0[i].unk_04 = 0;
+        g_fishRecords[i].bestThird = 0;
+        g_fishRecords[i].count = 0;
+        g_fishRecords[i].averageSize = 0;
+        g_fishRecords[i].maxSize = 0;
     }
-    D_8003E104 = 0;
-    D_8003DE17 = 0;
-    D_8003DD18 = 0;
+    g_fishLure = 0;
+    g_fishLureLoaded = 0;
+    g_selectedKite = 0;
 }
 
-s16 func_80036890(s16 arg0, s32 arg1) {
+s16 Math_PercentOf(s16 value, s32 pct) {
     s32 temp;
 
-    temp = arg0;
-    return arg1 * (temp / 100);
+    temp = value;
+    return pct * (temp / 100);
 }
 
-void func_800368C8(s32 arg0, func_800368C8_arg1_t *arg1, s32 arg2, s32 arg3) {
-    func_800368C8_t *p;
+void Sprite_Draw(s32 ot, SpriteDesc *desc, s32 dx, s32 dy) {
+    SpritePrim *p;
     u8 *tp;
     s16 y;
 
-    p = (func_800368C8_t *)D_800258F0;
+    p = (SpritePrim *)g_primNext;
     tp = (u8 *)p + 0x14;
-    D_800258F0 = (s32)((u8 *)p + 0x1C);
-    if (arg1->unk_0E == 1) {
+    g_primNext = (s32)((u8 *)p + 0x1C);
+    if (desc->tpageRow == 1) {
         y = 0x100;
-    } else if (arg1->unk_0E == 2) {
+    } else if (desc->tpageRow == 2) {
         y = 0x110;
     } else {
         y = 0;
     }
-    p->unk_03 = 4;
-    p->unk_07 = 0x64;
-    if (arg1->unk_00 != 0) {
-        p->unk_07 |= 2;
+    p->len = 4;
+    p->code = 0x64;
+    if (desc->semiTrans != 0) {
+        p->code |= 2;
     } else {
-        p->unk_07 &= ~2;
+        p->code &= ~2;
     }
-    p->unk_04 = 0x80;
-    p->unk_05 = 0x80;
-    p->unk_06 = 0x80;
-    p->unk_08 = arg1->unk_02 + arg2;
-    p->unk_0A = arg1->unk_04 + arg3;
-    p->unk_0C = arg1->unk_06;
-    p->unk_0D = arg1->unk_07;
-    p->unk_10 = arg1->unk_08;
-    p->unk_12 = arg1->unk_0A;
-    SetDrawTPage(tp, 0, 0, ((arg1->unk_14 & 3) << 7) | ((arg1->unk_15 & 3) << 5) | (s16)((s16)(y & 0x100) >> 4) | ((arg1->unk_0C & 0x3FF) >> 6));
-    p->unk_0E = (arg1->unk_12 << 6) | ((arg1->unk_10 >> 4) & 0x3F);
-    AddPrim(arg0, p);
-    AddPrim(arg0, tp);
+    p->r = 0x80;
+    p->g = 0x80;
+    p->b = 0x80;
+    p->x = desc->x + dx;
+    p->y = desc->y + dy;
+    p->u = desc->u;
+    p->v = desc->v;
+    p->w = desc->w;
+    p->h = desc->h;
+    SetDrawTPage(tp, 0, 0, ((desc->colorMode & 3) << 7) | ((desc->blend & 3) << 5) | (s16)((s16)(y & 0x100) >> 4) | ((desc->tpageX & 0x3FF) >> 6));
+    p->clut = (desc->clutY << 6) | ((desc->clutX >> 4) & 0x3F);
+    AddPrim(ot, p);
+    AddPrim(ot, tp);
 }
 
-void func_80036A3C(s32 arg0, func_800368C8_arg1_t *arg1, s32 arg2, s32 arg3, u16 arg4, u16 arg5, u16 arg6, u8 arg7) {
-    func_800368C8_t *p;
+void Sprite_DrawDesc(s32 ot, SpriteDesc *desc, s32 dx, s32 dy, u16 shadeR, u16 shadeG, u16 shadeB, u8 brighten) {
+    SpritePrim *p;
     u8 *tp;
     s16 y;
 
-    p = (func_800368C8_t *)D_800258F0;
+    p = (SpritePrim *)g_primNext;
     tp = (u8 *)p + 0x14;
-    D_800258F0 = (s32)((u8 *)p + 0x1C);
-    if (arg1->unk_0E == 1) {
+    g_primNext = (s32)((u8 *)p + 0x1C);
+    if (desc->tpageRow == 1) {
         y = 0x100;
-    } else if (arg1->unk_0E == 2) {
+    } else if (desc->tpageRow == 2) {
         y = 0x110;
     } else {
         y = 0;
     }
-    p->unk_03 = 4;
-    p->unk_07 = 0x64;
-    if (arg1->unk_00 != 0) {
-        p->unk_07 |= 2;
+    p->len = 4;
+    p->code = 0x64;
+    if (desc->semiTrans != 0) {
+        p->code |= 2;
     } else {
-        p->unk_07 &= ~2;
+        p->code &= ~2;
     }
-    if (arg7 == 0) {
-        p->unk_04 = -0x80 - (s16)arg4;
-        p->unk_05 = -0x80 - (s16)arg5;
-        p->unk_06 = -0x80 - (s16)arg6;
+    if (brighten == 0) {
+        p->r = -0x80 - (s16)shadeR;
+        p->g = -0x80 - (s16)shadeG;
+        p->b = -0x80 - (s16)shadeB;
     } else {
-        p->unk_04 = (s16)arg4 - 0x80;
-        p->unk_05 = (s16)arg5 - 0x80;
-        p->unk_06 = (s16)arg6 - 0x80;
+        p->r = (s16)shadeR - 0x80;
+        p->g = (s16)shadeG - 0x80;
+        p->b = (s16)shadeB - 0x80;
     }
-    p->unk_08 = arg1->unk_02 + arg2;
-    p->unk_0A = arg1->unk_04 + arg3;
-    p->unk_0C = arg1->unk_06;
-    p->unk_0D = arg1->unk_07;
-    p->unk_10 = arg1->unk_08;
-    p->unk_12 = arg1->unk_0A;
-    SetDrawTPage(tp, 0, 0, ((arg1->unk_14 & 3) << 7) | ((arg1->unk_15 & 3) << 5) | (s16)((s16)(y & 0x100) >> 4) | ((arg1->unk_0C & 0x3FF) >> 6));
-    p->unk_0E = (arg1->unk_12 << 6) | ((arg1->unk_10 >> 4) & 0x3F);
-    AddPrim(arg0, p);
-    AddPrim(arg0, tp);
+    p->x = desc->x + dx;
+    p->y = desc->y + dy;
+    p->u = desc->u;
+    p->v = desc->v;
+    p->w = desc->w;
+    p->h = desc->h;
+    SetDrawTPage(tp, 0, 0, ((desc->colorMode & 3) << 7) | ((desc->blend & 3) << 5) | (s16)((s16)(y & 0x100) >> 4) | ((desc->tpageX & 0x3FF) >> 6));
+    p->clut = (desc->clutY << 6) | ((desc->clutX >> 4) & 0x3F);
+    AddPrim(ot, p);
+    AddPrim(ot, tp);
 }
 
-void func_80036BEC(s32 arg0, func_80036BEC_arg1_t *arg1, s32 arg2, s32 arg3) {
-    func_80036BEC_prim_t *temp;
+void Sprite_DrawQuad(s32 ot, QuadDesc *desc, s32 dx, s32 dy) {
+    PolyFt4 *prim;
 
-    temp = (func_80036BEC_prim_t *)D_800258F0;
-    D_800258F0 += 0x28;
-    temp->unk_03 = 9;
-    temp->unk_07 = 0x2C;
-    if (arg1->unk_00 != 0) {
-        temp->unk_07 = temp->unk_07 | 2;
+    prim = (PolyFt4 *)g_primNext;
+    g_primNext += 0x28;
+    prim->len = 9;
+    prim->code = 0x2C;
+    if (desc->semiTrans != 0) {
+        prim->code = prim->code | 2;
     } else {
-        temp->unk_07 = temp->unk_07 & ~2;
+        prim->code = prim->code & ~2;
     }
-    temp->unk_04 = 0x80;
-    temp->unk_05 = 0x80;
-    temp->unk_06 = 0x80;
-    temp->unk_08 = arg1->unk_02 + arg2;
-    temp->unk_0A = arg1->unk_04 + arg3;
-    temp->unk_10 = arg1->unk_02 + arg2 + arg1->unk_08;
-    temp->unk_12 = arg1->unk_04 + arg3;
-    temp->unk_18 = arg1->unk_02 + arg2;
-    temp->unk_1A = arg1->unk_04 + arg3 + arg1->unk_0A;
-    temp->unk_20 = arg1->unk_02 + arg2 + arg1->unk_08;
-    temp->unk_22 = arg1->unk_04 + arg3 + arg1->unk_0A;
-    temp->unk_0C = arg1->unk_06;
-    temp->unk_0D = arg1->unk_07;
-    temp->unk_14 = arg1->unk_06 + arg1->unk_0C;
-    temp->unk_15 = arg1->unk_07;
-    temp->unk_1C = arg1->unk_06;
-    temp->unk_1D = arg1->unk_07 + arg1->unk_0E;
-    temp->unk_24 = arg1->unk_06 + arg1->unk_0C;
-    temp->unk_25 = arg1->unk_07 + arg1->unk_0E;
-    temp->unk_16 = ((arg1->unk_18 & 3) << 7) | ((arg1->unk_19 & 3) << 5) |
-                   ((s16)(arg1->unk_12 & 0x100) >> 4) | ((arg1->unk_10 & 0x3FF) >> 6) |
-                   ((arg1->unk_12 & 0x200) << 2);
-    temp->unk_0E = (arg1->unk_16 << 6) | ((arg1->unk_14 >> 4) & 0x3F);
-    AddPrim(arg0, temp);
+    prim->r0 = 0x80;
+    prim->g0 = 0x80;
+    prim->b0 = 0x80;
+    prim->x0 = desc->x + dx;
+    prim->y0 = desc->y + dy;
+    prim->x1 = desc->x + dx + desc->w;
+    prim->y1 = desc->y + dy;
+    prim->x2 = desc->x + dx;
+    prim->y2 = desc->y + dy + desc->h;
+    prim->x3 = desc->x + dx + desc->w;
+    prim->y3 = desc->y + dy + desc->h;
+    prim->u0 = desc->u;
+    prim->v0 = desc->v;
+    prim->u1 = desc->u + desc->texW;
+    prim->v1 = desc->v;
+    prim->u2 = desc->u;
+    prim->v2 = desc->v + desc->texH;
+    prim->u3 = desc->u + desc->texW;
+    prim->v3 = desc->v + desc->texH;
+    prim->tpage = ((desc->colorMode & 3) << 7) | ((desc->blend & 3) << 5) |
+                   ((s16)(desc->tpageY & 0x100) >> 4) | ((desc->tpageX & 0x3FF) >> 6) |
+                   ((desc->tpageY & 0x200) << 2);
+    prim->clut = (desc->clutY << 6) | ((desc->clutX >> 4) & 0x3F);
+    AddPrim(ot, prim);
 }
 
-void func_80036DE0(arg0, arg1, arg2, arg3)
-    func_80036DE0_t *arg0;
-    s32 arg1;
-    s16 arg2;
-    s16 arg3;
+void Sprite_DrawPulse(sprite, unused, mode, colorMode)
+    PulseSprite *sprite;
+    s32 unused;
+    s16 mode;
+    s16 colorMode;
 {
-    func_80036DE0_prim_t *temp_a1;
-    s32 temp_s5;
-    s32 var_fp;
-    s32 temp;
-    u16 temp_s6;
-    u16 temp_s7;
-    u16 temp_s1;
-    u16 temp_s2;
-    u16 sp18;
-    u16 sp20;
-    u16 temp_s3;
-    u16 sp28;
-    u8 temp_s4;
-    u8 temp_s2_2;
-    u16 temp_a2_3;
+    PulsePoly *prim;
+    s32 ot;
+    s32 shade;
+    s32 wave;
+    u16 u;
+    u16 v;
+    u16 texW;
+    u16 texH;
+    u16 x;
+    u16 y;
+    u16 w;
+    u16 h;
+    u8 uRight;
+    u8 vBottom;
+    u16 tpageY;
 
-    temp_s6 = arg0->unk_00;
-    temp_s7 = arg0->unk_02;
-    temp_s1 = arg0->unk_04;
-    temp_s2 = arg0->unk_06;
-    sp18 = arg0->unk_08;
-    sp20 = arg0->unk_0A;
-    temp_s3 = arg0->unk_0C;
-    sp28 = arg0->unk_0E;
-    if (arg2 == 1) {
-        arg0->unk_18 = (u8)arg0->unk_18;
-        if (arg0->unk_18 < 0x80) {
-            var_fp = arg0->unk_18;
+    u = sprite->u;
+    v = sprite->v;
+    texW = sprite->texW;
+    texH = sprite->texH;
+    x = sprite->x;
+    y = sprite->y;
+    w = sprite->w;
+    h = sprite->h;
+    if (mode == 1) {
+        sprite->level = (u8)sprite->level;
+        if (sprite->level < 0x80) {
+            shade = sprite->level;
         } else {
-            var_fp = 0xFF - arg0->unk_18;
+            shade = 0xFF - sprite->level;
         }
-        arg0->unk_18 += 2;
+        sprite->level += 2;
     } else {
-        if (arg2 == 0) {
-            arg0->unk_18 = (u8)arg0->unk_18;
-            if (arg0->unk_18 < 0x80) {
-                arg0->unk_18 += 2;
+        if (mode == 0) {
+            sprite->level = (u8)sprite->level;
+            if (sprite->level < 0x80) {
+                sprite->level += 2;
             }
-        } else if (arg2 == 2) {
-            temp = (rsin(D_8003DB08) * 0x60) >> 12;
+        } else if (mode == 2) {
+            wave = (rsin(g_pulseAngle) * 0x60) >> 12;
             do {
-                var_fp = (temp < 0 ? -temp : temp) + 0x20;
-                D_8003DB08 += 0x20;
+                shade = (wave < 0 ? -wave : wave) + 0x20;
+                g_pulseAngle += 0x20;
                 goto block_1;
             } while (0);
         } else {
-            arg0->unk_18 = (u8)arg0->unk_18;
-            if (arg0->unk_18 > 0) {
-                arg0->unk_18 -= 4;
+            sprite->level = (u8)sprite->level;
+            if (sprite->level > 0) {
+                sprite->level -= 4;
             } else {
-                arg0->unk_18 = 0;
+                sprite->level = 0;
             }
         }
-        var_fp = arg0->unk_18;
+        shade = sprite->level;
     }
 block_1:
-    temp_s4 = temp_s6 + temp_s1;
-    temp_s2_2 = temp_s7 + temp_s2;
-    temp_a1 = (func_80036DE0_prim_t *)D_800258F0;
-    temp_s5 = D_8002593C + 4;
-    D_800258F0 += 0x28;
-    temp_a1->unk_03 = 9;
-    temp_a1->unk_07 = 0x2E;
-    temp_a1->unk_04 = var_fp;
-    temp_a1->unk_05 = var_fp;
-    temp_a1->unk_06 = var_fp;
-    temp_a1->unk_0C = temp_s6;
-    temp_a1->unk_0D = temp_s7;
-    temp_a1->unk_14 = temp_s4;
-    temp_a1->unk_15 = temp_s7;
-    temp_a1->unk_1C = temp_s6;
-    temp_a1->unk_1D = temp_s2_2;
-    temp_a1->unk_24 = temp_s4;
-    temp_a1->unk_25 = temp_s2_2;
-    temp_a1->unk_08 = sp18;
-    temp_a1->unk_0A = sp20;
-    temp_a1->unk_10 = sp18 + temp_s3;
-    temp_a1->unk_12 = sp20;
-    temp_a1->unk_18 = sp18;
-    temp_a1->unk_1A = sp20 + sp28;
-    temp_a1->unk_20 = sp18 + temp_s3;
-    temp_a1->unk_22 = sp20 + sp28;
-    temp_a1->unk_16 = ((arg3 & 3) << 7) | (u16)(((s16)(arg0->unk_12 & 0x100) >> 4) | 0x20) |
-                ((arg0->unk_10 & 0x3FF) >> 6) | ((arg0->unk_12 & 0x200) << 2);
-    temp_a1->unk_0E = (arg0->unk_16 << 6) | ((arg0->unk_14 >> 4) & 0x3F);
-    AddPrim(temp_s5, temp_a1);
-    temp_a1 = (func_80036DE0_prim_t *)D_800258F0;
-    D_800258F0 += 0x28;
-    temp_a1->unk_03 = 9;
-    temp_a1->unk_07 = 0x2E;
-    temp_a1->unk_04 = var_fp;
-    temp_a1->unk_05 = var_fp;
-    temp_a1->unk_06 = var_fp;
-    temp_a1->unk_0C = temp_s6;
-    temp_a1->unk_0D = temp_s7;
-    temp_a1->unk_14 = temp_s4;
-    temp_a1->unk_15 = temp_s7;
-    temp_a1->unk_1C = temp_s6;
-    temp_a1->unk_1D = temp_s2_2;
-    temp_a1->unk_24 = temp_s4;
-    temp_a1->unk_25 = temp_s2_2;
-    temp_a1->unk_08 = sp18;
-    temp_a1->unk_0A = sp20;
-    temp_a1->unk_10 = sp18 + temp_s3;
-    temp_a1->unk_12 = sp20;
-    temp_a1->unk_18 = sp18;
-    temp_a1->unk_1A = sp20 + sp28;
-    temp_a1->unk_20 = sp18 + temp_s3;
-    temp_a1->unk_22 = sp20 + sp28;
-    temp_a2_3 = arg0->unk_12;
-    temp_a1->unk_16 = ((arg3 & 3) << 7) | (u16)(((s16)(temp_a2_3 & 0x100) >> 4) | 0x40) |
-                ((arg0->unk_10 & 0x3FF) >> 6) | ((temp_a2_3 & 0x200) << 2);
-    temp_a1->unk_0E = 0x43D0;
-    AddPrim(temp_s5, temp_a1);
+    uRight = u + texW;
+    vBottom = v + texH;
+    prim = (PulsePoly *)g_primNext;
+    ot = g_ot + 4;
+    g_primNext += 0x28;
+    prim->len = 9;
+    prim->code = 0x2E;
+    prim->r0 = shade;
+    prim->g0 = shade;
+    prim->b0 = shade;
+    prim->u0 = u;
+    prim->v0 = v;
+    prim->u1 = uRight;
+    prim->v1 = v;
+    prim->u2 = u;
+    prim->v2 = vBottom;
+    prim->u3 = uRight;
+    prim->v3 = vBottom;
+    prim->x0 = x;
+    prim->y0 = y;
+    prim->x1 = x + w;
+    prim->y1 = y;
+    prim->x2 = x;
+    prim->y2 = y + h;
+    prim->x3 = x + w;
+    prim->y3 = y + h;
+    prim->tpage = ((colorMode & 3) << 7) | (u16)(((s16)(sprite->tpageY & 0x100) >> 4) | 0x20) |
+                ((sprite->tpageX & 0x3FF) >> 6) | ((sprite->tpageY & 0x200) << 2);
+    prim->clut = (sprite->clutY << 6) | ((sprite->clutX >> 4) & 0x3F);
+    AddPrim(ot, prim);
+    prim = (PulsePoly *)g_primNext;
+    g_primNext += 0x28;
+    prim->len = 9;
+    prim->code = 0x2E;
+    prim->r0 = shade;
+    prim->g0 = shade;
+    prim->b0 = shade;
+    prim->u0 = u;
+    prim->v0 = v;
+    prim->u1 = uRight;
+    prim->v1 = v;
+    prim->u2 = u;
+    prim->v2 = vBottom;
+    prim->u3 = uRight;
+    prim->v3 = vBottom;
+    prim->x0 = x;
+    prim->y0 = y;
+    prim->x1 = x + w;
+    prim->y1 = y;
+    prim->x2 = x;
+    prim->y2 = y + h;
+    prim->x3 = x + w;
+    prim->y3 = y + h;
+    tpageY = sprite->tpageY;
+    prim->tpage = ((colorMode & 3) << 7) | (u16)(((s16)(tpageY & 0x100) >> 4) | 0x40) |
+                ((sprite->tpageX & 0x3FF) >> 6) | ((tpageY & 0x200) << 2);
+    prim->clut = 0x43D0;
+    AddPrim(ot, prim);
 }
 
-void func_80037114(s16 arg0, s16 arg1) {
-    D_8003E108.unk_00 = 0;
-    D_8003E108.unk_02 = 0x50;
-    D_8003E108.unk_04 = 0xA0;
-    D_8003E108.unk_06 = 0xC;
-    D_8003E108.unk_08 = arg0;
-    D_8003E108.unk_0A = arg1;
-    D_8003E108.unk_0C = 0xA0;
-    D_8003E108.unk_0E = 0xC;
-    D_8003E108.unk_10 = 0x140;
-    D_8003E108.unk_12 = 0;
-    D_8003E108.unk_14 = 0x100;
-    D_8003E108.unk_16 = 0xF1;
-    D_8003E108.unk_18 = 0;
-    if (D_800237EC != 0) {
-        func_80036DE0(&D_8003E108, 0, 2, 1);
+void Sprite_DrawPressStart(s16 x, s16 y) {
+    g_pressStartSprite.u = 0;
+    g_pressStartSprite.v = 0x50;
+    g_pressStartSprite.texW = 0xA0;
+    g_pressStartSprite.texH = 0xC;
+    g_pressStartSprite.x = x;
+    g_pressStartSprite.y = y;
+    g_pressStartSprite.w = 0xA0;
+    g_pressStartSprite.h = 0xC;
+    g_pressStartSprite.tpageX = 0x140;
+    g_pressStartSprite.tpageY = 0;
+    g_pressStartSprite.clutX = 0x100;
+    g_pressStartSprite.clutY = 0xF1;
+    g_pressStartSprite.level = 0;
+    if (g_vsyncWait != 0) {
+        Sprite_DrawPulse(&g_pressStartSprite, 0, 2, 1);
     }
-    func_80036DE0(&D_8003E108, 0, 2, 1);
+    Sprite_DrawPulse(&g_pressStartSprite, 0, 2, 1);
 }
 
-void func_800371B8(s32 arg0) {
-    Struct_800371B8 *temp_a1;
-    Struct_800371B8 *temp_a2;
-    s32 temp_s1;
+void Gfx_DrawEdgeShade(s32 ot) {
+    PolyG4 *top;
+    PolyG4 *bottom;
+    s32 next;
 
-    temp_a1 = (Struct_800371B8 *)D_800258F0;
-    D_800258F0 = (s32)temp_a1 + 0x24;
-    temp_a1->unk_03 = 8;
-    temp_a1->unk_07 = 0x3A;
-    temp_a1->unk_04 = D_8003D284[0];
-    temp_a1->unk_05 = D_8003D284[1];
-    temp_a1->unk_06 = D_8003D284[2];
-    temp_a1->unk_0C = D_8003D284[0];
-    temp_a1->unk_0D = D_8003D284[1];
-    temp_a1->unk_0E = D_8003D284[2];
-    temp_a1->unk_14 = D_8003D284[4];
-    temp_a1->unk_15 = D_8003D284[5];
-    temp_a1->unk_16 = D_8003D284[6];
-    temp_a1->unk_1C = D_8003D284[4];
-    temp_a1->unk_1D = D_8003D284[5];
-    temp_a1->unk_1E = D_8003D284[6];
-    temp_a1->unk_08 = 0;
-    temp_a1->unk_0A = 0;
-    temp_a1->unk_10 = 0x140;
-    temp_a1->unk_12 = 0;
-    temp_a1->unk_18 = 0;
-    temp_a1->unk_1A = 0x44;
-    temp_a1->unk_20 = 0x140;
-    temp_a1->unk_22 = 0x44;
-    AddPrim(arg0, temp_a1);
+    top = (PolyG4 *)g_primNext;
+    g_primNext = (s32)top + 0x24;
+    top->len = 8;
+    top->code = 0x3A;
+    top->r0 = g_edgeShadeColors[0];
+    top->g0 = g_edgeShadeColors[1];
+    top->b0 = g_edgeShadeColors[2];
+    top->r1 = g_edgeShadeColors[0];
+    top->g1 = g_edgeShadeColors[1];
+    top->b1 = g_edgeShadeColors[2];
+    top->r2 = g_edgeShadeColors[4];
+    top->g2 = g_edgeShadeColors[5];
+    top->b2 = g_edgeShadeColors[6];
+    top->r3 = g_edgeShadeColors[4];
+    top->g3 = g_edgeShadeColors[5];
+    top->b3 = g_edgeShadeColors[6];
+    top->x0 = 0;
+    top->y0 = 0;
+    top->x1 = 0x140;
+    top->y1 = 0;
+    top->x2 = 0;
+    top->y2 = 0x44;
+    top->x3 = 0x140;
+    top->y3 = 0x44;
+    AddPrim(ot, top);
 
-    temp_a2 = (Struct_800371B8 *)D_800258F0;
-    temp_s1 = (s32)temp_a2 + 0x24;
-    D_800258F0 = temp_s1;
-    temp_a2->unk_03 = 8;
-    temp_a2->unk_07 = 0x3A;
-    temp_a2->unk_04 = D_8003D284[0];
-    temp_a2->unk_05 = D_8003D284[1];
-    temp_a2->unk_06 = D_8003D284[2];
-    temp_a2->unk_0C = D_8003D284[0];
-    temp_a2->unk_0D = D_8003D284[1];
-    temp_a2->unk_0E = D_8003D284[2];
-    temp_a2->unk_14 = D_8003D284[4];
-    temp_a2->unk_15 = D_8003D284[5];
-    temp_a2->unk_16 = D_8003D284[6];
-    temp_a2->unk_1C = D_8003D284[4];
-    temp_a2->unk_1D = D_8003D284[5];
-    temp_a2->unk_1E = D_8003D284[6];
-    temp_a2->unk_08 = 0;
-    temp_a2->unk_0A = 0xF0;
-    temp_a2->unk_10 = 0x140;
-    temp_a2->unk_12 = 0xF0;
-    temp_a2->unk_18 = 0;
-    temp_a2->unk_1A = 0xB4;
-    temp_a2->unk_20 = 0x140;
-    temp_a2->unk_22 = 0xB4;
-    AddPrim(arg0, temp_a2);
-    temp_a2 = (Struct_800371B8 *)temp_s1;
-    SetDrawTPage(temp_a2, 0, 1, GetTPage(0, 2, 0, 0));
-    AddPrim(arg0, temp_a2);
-    D_800258F0 = (s32)temp_a2 + 8;
+    bottom = (PolyG4 *)g_primNext;
+    next = (s32)bottom + 0x24;
+    g_primNext = next;
+    bottom->len = 8;
+    bottom->code = 0x3A;
+    bottom->r0 = g_edgeShadeColors[0];
+    bottom->g0 = g_edgeShadeColors[1];
+    bottom->b0 = g_edgeShadeColors[2];
+    bottom->r1 = g_edgeShadeColors[0];
+    bottom->g1 = g_edgeShadeColors[1];
+    bottom->b1 = g_edgeShadeColors[2];
+    bottom->r2 = g_edgeShadeColors[4];
+    bottom->g2 = g_edgeShadeColors[5];
+    bottom->b2 = g_edgeShadeColors[6];
+    bottom->r3 = g_edgeShadeColors[4];
+    bottom->g3 = g_edgeShadeColors[5];
+    bottom->b3 = g_edgeShadeColors[6];
+    bottom->x0 = 0;
+    bottom->y0 = 0xF0;
+    bottom->x1 = 0x140;
+    bottom->y1 = 0xF0;
+    bottom->x2 = 0;
+    bottom->y2 = 0xB4;
+    bottom->x3 = 0x140;
+    bottom->y3 = 0xB4;
+    AddPrim(ot, bottom);
+    bottom = (PolyG4 *)next;
+    SetDrawTPage(bottom, 0, 1, GetTPage(0, 2, 0, 0));
+    AddPrim(ot, bottom);
+    g_primNext = (s32)bottom + 8;
 }
 
-void func_800373F4(u8 arg0) {
-    D_8003E128 = 0xFF;
-    D_8003E12A = arg0;
-    D_8003E12C = 0;
+/* A screen tile subtracted from the picture, black at level 0xFF. Nothing calls this pair. */
+void Fade_UnusedTileStart(u8 step) {
+    g_unusedFadeLevel = 0xFF;
+    g_unusedFadeStep = step;
+    g_unusedFadeRunning = 0;
 }
 
-void func_80037414(s32 arg0) {
-    Tile_t *p;
+void Fade_UnusedTileDraw(s32 ot) {
+    TilePrim *p;
 
-    if (D_8003E12C == 1) {
-        if (D_8003E128 <= 0 || (D_8003E128 -= D_8003E12A) < 0) {
-            D_8003E128 = 0;
+    if (g_unusedFadeRunning == 1) {
+        if (g_unusedFadeLevel <= 0 || (g_unusedFadeLevel -= g_unusedFadeStep) < 0) {
+            g_unusedFadeLevel = 0;
         }
     }
-    p = (Tile_t *)D_800258F0;
+    p = (TilePrim *)g_primNext;
     SetTile(p);
     SetSemiTrans(p, 1);
-    p->unk_08 = 0;
-    p->unk_0A = 0;
-    p->unk_04 = D_8003E128;
-    p->unk_0C = 0x140;
-    p->unk_05 = D_8003E128;
-    p->unk_0E = 0xF0;
-    p->unk_06 = D_8003E128;
-    AddPrim(arg0, p);
+    p->x = 0;
+    p->y = 0;
+    p->r = g_unusedFadeLevel;
+    p->w = 0x140;
+    p->g = g_unusedFadeLevel;
+    p->h = 0xF0;
+    p->b = g_unusedFadeLevel;
+    AddPrim(ot, p);
     p++;
     SetDrawTPage(p, 0, 1, GetTPage(0, 2, 0, 0));
-    AddPrim(arg0, p);
-    D_800258F0 = (s32)((u8 *)p + 8);
+    AddPrim(ot, p);
+    g_primNext = (s32)((u8 *)p + 8);
 }
 
-u8 func_80037524(s16 arg0) {
-    return D_8003D2A4[arg0];
+u8 Insect_GetPose(s16 species) {
+    return g_insectPoses[species];
 }
 
-void func_80037544(s16 arg0, s16 arg1, s16 arg2, s32 arg3, u8 arg4) {
-    u16 temp2;
-    u16 temp3;
+void Insect_DrawCatchDate(s16 x, s16 y, s16 day, s32 palette, u8 shade) {
+    u16 monthX;
+    u16 dayX;
 
-    if (arg2 < 10) {
-        arg0 += 7;
+    if (day < 10) {
+        x += 7;
     }
-    func_8002BA2C(0x21F, arg0, arg1);
-    arg0 += 0xD;
-    func_8002BA2C(0x382, arg0, arg1);
-    temp2 = arg0 + 0xF;
-    func_8002BA2C(0x1B8, (s16)(arg0 + 0x18), arg1);
-    temp3 = arg0 + 0x26;
-    if (arg2 < 10) {
-        arg0 += 0x2D;
-    } else {
-        arg0 += 0x34;
-    }
-    func_8002BA2C(0x157, arg0, arg1 - 1);
-    func_8002B95C();
-    func_800400F8(8, temp2, (u16)(arg1 + 1), 0, arg3, arg4);
-    func_800400F8(arg2, temp3, (u16)(arg1 + 1), 0, arg3, arg4);
-}
-
-void func_80037698(s16 arg0, s16 arg1, s16 arg2) {
-    s16 x;
-    s16 a;
-    s16 b;
-
-    x = arg0;
-    if (arg2 < 10) {
-        x = arg0 + 7;
-    }
-    func_8002BA2C(0x3EC, x, arg1);
+    Text_DrawGlyph(0x21F, x, y);
     x += 0xD;
-    func_8002BA2C(0x158, x, arg1);
-    func_8002BA2C(0x1F7, (s16)(x + 0xD), arg1);
-    func_8002BA2C(0x25D, (s16)(x + 0x1A), arg1);
-    a = x + 0x29;
-    func_8002BA2C(0x1B8, (s16)(x + 0x31), arg1);
-    b = x + 0x3F;
-    if (arg2 < 10) {
+    Text_DrawGlyph(0x382, x, y);
+    monthX = x + 0xF;
+    Text_DrawGlyph(0x1B8, (s16)(x + 0x18), y);
+    dayX = x + 0x26;
+    if (day < 10) {
+        x += 0x2D;
+    } else {
+        x += 0x34;
+    }
+    Text_DrawGlyph(0x157, x, y - 1);
+    Text_AddFontTPage();
+    Text_DrawNumberShaded(8, monthX, (u16)(y + 1), 0, palette, shade);
+    Text_DrawNumberShaded(day, dayX, (u16)(y + 1), 0, palette, shade);
+}
+
+/* Prints 標本作成 8月 day日 (specimen made). Nothing calls it in the retail game. */
+void Insect_UnusedDrawSpecimenDate(s16 left, s16 y, s16 day) {
+    s16 x;
+    s16 monthX;
+    s16 dayX;
+
+    x = left;
+    if (day < 10) {
+        x = left + 7;
+    }
+    Text_DrawGlyph(0x3EC, x, y);
+    x += 0xD;
+    Text_DrawGlyph(0x158, x, y);
+    Text_DrawGlyph(0x1F7, (s16)(x + 0xD), y);
+    Text_DrawGlyph(0x25D, (s16)(x + 0x1A), y);
+    monthX = x + 0x29;
+    Text_DrawGlyph(0x1B8, (s16)(x + 0x31), y);
+    dayX = x + 0x3F;
+    if (day < 10) {
         x += 0x46;
     } else {
         x += 0x4D;
     }
-    func_8002BA2C(0x157, x, arg1 - 1);
-    func_8002B95C();
-    func_800402D8(8, a, arg1 + 1, 0, 0);
-    func_800402D8(arg2, b, arg1 + 1, 0, 0);
+    Text_DrawGlyph(0x157, x, y - 1);
+    Text_AddFontTPage();
+    Text_DrawNumber(8, monthX, y + 1, 0, 0);
+    Text_DrawNumber(day, dayX, y + 1, 0, 0);
 }
 
-void func_800377F8(u16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, s32 arg5, s16 arg6, u8 arg7) {
-    if (arg4) {
-        if (arg2 < 10) {
-            arg0 += 15;
-        } else if (arg2 < 100) {
-            arg0 += 8;
+void Insect_DrawWinsLosses(u16 x, s16 y, s16 wins, s16 losses, u8 alignRight, s32 palette, s16 tired, u8 shade) {
+    if (alignRight) {
+        if (wins < 10) {
+            x += 15;
+        } else if (wins < 100) {
+            x += 8;
         }
-        if (arg3 < 10) {
-            arg0 += 15;
-        } else if (arg3 < 100) {
-            arg0 += 8;
+        if (losses < 10) {
+            x += 15;
+        } else if (losses < 100) {
+            x += 8;
         }
     }
-    func_800400F8(arg2, (u16)arg0, (u16)(arg1 + 1), 0, arg5, arg7);
-    if (arg2 < 10) {
-        func_8002BA2C(0x26A, (s16)(arg0 + 8), arg1);
-        arg0 += 8;
-    } else if (arg2 < 100) {
-        func_8002BA2C(0x26A, (s16)(arg0 + 15), arg1);
-        arg0 += 15;
+    Text_DrawNumberShaded(wins, (u16)x, (u16)(y + 1), 0, palette, shade);
+    if (wins < 10) {
+        Text_DrawGlyph(0x26A, (s16)(x + 8), y);
+        x += 8;
+    } else if (wins < 100) {
+        Text_DrawGlyph(0x26A, (s16)(x + 15), y);
+        x += 15;
     } else {
-        func_8002BA2C(0x26A, (s16)(arg0 + 22), arg1);
-        arg0 += 22;
+        Text_DrawGlyph(0x26A, (s16)(x + 22), y);
+        x += 22;
     }
-    arg0 += 13;
-    func_8002B95C();
-    if (arg6) {
-        func_800400F8(arg3, (u16)arg0, (u16)(arg1 + 1), 0, 2, arg7);
+    x += 13;
+    Text_AddFontTPage();
+    if (tired) {
+        Text_DrawNumberShaded(losses, (u16)x, (u16)(y + 1), 0, 2, shade);
     } else {
-        func_800400F8(arg3, (u16)arg0, (u16)(arg1 + 1), 0, arg5, arg7);
+        Text_DrawNumberShaded(losses, (u16)x, (u16)(y + 1), 0, palette, shade);
     }
-    if (arg6) {
-        func_8002BCF8(1, 0x5C, 0x10, 0x10);
+    if (tired) {
+        Text_SetColor(1, 0x5C, 0x10, 0x10);
     }
-    if (arg3 < 10) {
-        func_8002BA2C(0x4B9, (s16)(arg0 + 8), arg1);
-    } else if (arg3 < 100) {
-        func_8002BA2C(0x4B9, (s16)(arg0 + 15), arg1);
+    if (losses < 10) {
+        Text_DrawGlyph(0x4B9, (s16)(x + 8), y);
+    } else if (losses < 100) {
+        Text_DrawGlyph(0x4B9, (s16)(x + 15), y);
     } else {
-        func_8002BA2C(0x4B9, (s16)(arg0 + 22), arg1);
+        Text_DrawGlyph(0x4B9, (s16)(x + 22), y);
     }
-    func_8002B95C();
+    Text_AddFontTPage();
 }
 
-s32 func_800379EC(u16 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
-    Struct_800379EC sp10;
+s32 Text_DrawListString(u16 *list, s16 index, s16 x, s16 y, s16 vertical) {
+    SmallKanaList smallKana;
     s16 count;
     s16 n;
     s16 dx;
@@ -1154,22 +1004,22 @@ s32 func_800379EC(u16 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
     s32 c;
 
     n = count = 0;
-    sp10 = D_80036700;
-    c = *arg0++;
-    if (arg1 != 0) {
+    smallKana = g_smallKanaGlyphs;
+    c = *list++;
+    if (index != 0) {
         do {
             while (!(c & 0x8000)) {
-                c = *arg0++;
+                c = *list++;
             }
             n++;
-            c = *arg0++;
-        } while (arg1 != n);
+            c = *list++;
+        } while (index != n);
     }
     dy = dx = 0;
-    if (arg4 == 0) {
+    if (vertical == 0) {
         while (!(c & 0x8000)) {
             for (i = 0; i < 3; i++) {
-                if (sp10.unk_00[i] == c) {
+                if (smallKana.glyphs[i] == c) {
                     dx = -2;
                     dy = 2;
                 }
@@ -1177,2162 +1027,2164 @@ s32 func_800379EC(u16 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
             if (c == 0xD) {
                 c = 0xE;
             }
-            func_8002BA2C(c, arg2 + dx, arg3 + dy);
-            arg2 += 0xC;
-            c = *arg0++;
+            Text_DrawGlyph(c, x + dx, y + dy);
+            x += 0xC;
+            c = *list++;
             dy = dx = 0;
             count++;
         }
     } else {
         while (!(c & 0x8000)) {
-            func_8002BA2C(c, arg2, arg3);
-            arg3 += 0xC;
-            c = *arg0++;
+            Text_DrawGlyph(c, x, y);
+            y += 0xC;
+            c = *list++;
             count++;
         }
     }
     return count;
 }
 
-s32 func_80037BA8(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4) {
-    Struct_80037BA8 sp18;
-    Struct_80037BA8 sp20;
+s32 Insect_DrawName(s16 species, s16 x, s16 y, u8 vertical, u8 noTPage) {
+    SpeciesList4 females;
+    SpeciesList4 nameSpecies;
     s32 i;
-    s32 temp;
+    s32 count;
 
-    sp18 = D_80036708;
-    sp20 = D_80036710;
+    females = g_femaleSpecies;
+    nameSpecies = g_femaleNameSpecies;
     for (i = 0; i < 4; i++) {
-        if (arg0 == sp18.unk_00[i]) {
-            arg0 = sp20.unk_00[i];
+        if (species == females.species[i]) {
+            species = nameSpecies.species[i];
         }
-        if (arg0 == 0x3C) {
-            arg0 = 0x38;
+        if (species == 0x3C) {
+            species = 0x38;
         }
     }
-    temp = func_800379EC(D_8003D2E0, arg0, arg1, arg2, arg3);
-    if (!arg4) {
-        func_8002B95C();
+    count = Text_DrawListString(g_insectNames, species, x, y, vertical);
+    if (!noTPage) {
+        Text_AddFontTPage();
     }
-    return temp;
+    return count;
 }
 
-void func_80037CC8(func_80037CC8_t *arg0, u8 *arg1, s32 arg2) {
-    s32 b = arg1[1];
-    s32 i = arg1[0];
+void Insect_SetRecordHolder(RecordHolder *holders, u8 *rec, s32 kind) {
+    s32 size = rec[1];
+    s32 species = rec[0];
 
-    if (arg2 == 2) {
-        D_8003DF90[i].unk_02 = 3;
+    if (kind == 2) {
+        g_insectBook[species].status = 3;
     }
-    D_8003DF90[i].unk_01 = b;
-    arg1[3] = 1;
-    arg0[i].unk_00 = arg2;
-    arg0[i].unk_04 = arg1;
+    g_insectBook[species].recordSize = size;
+    rec[3] = 1;
+    holders[species].kind = kind;
+    holders[species].rec = rec;
 }
 
-void func_80037D2C(u8 *arg0) {
-    arg0[3] = 2;
+void Insect_MarkBig(u8 *rec) {
+    rec[3] = 2;
 }
 
-void func_80037D38(func_80037CC8_t *arg0, Struct_80037D38 *arg1, s32 arg2, s32 arg3) {
+void Insect_ScanRecords(RecordHolder *holders, InsectRecord *list, s32 count, s32 kind) {
     s32 i;
-    s32 temp_a2;
-    s32 temp_t0;
-    s16 temp_t1;
-    s16 temp_a3;
-    s32 temp_a1;
-    s32 temp_a0;
-    s32 temp_v0;
-    u8 *var_a0;
-    s16 var_a3;
-    s16 var_v1;
-    s16 temp;
-    s32 temp2;
+    s32 species;
+    s32 size;
+    s16 serial;
+    s16 sizeMax;
+    s32 range;
+    s32 bigMin;
+    s32 recordMin;
+    u8 *holder;
+    s16 holderSerial;
+    s16 holderSize;
+    s16 sizeMin;
+    s32 quarter;
 
-    for (i = 0; i < arg2; i++, arg1++) {
-        temp_a2 = arg1->unk_00;
-        if (temp_a2 == 0x63) {
+    for (i = 0; i < count; i++, list++) {
+        species = list->species;
+        if (species == 0x63) {
             continue;
         }
-        if (temp_a2 == 0x3C) {
-            arg1->unk_03 = 1;
+        if (species == 0x3C) {
+            list->mark = 1;
             continue;
         }
-        temp_a3 = D_800278F0[temp_a2].unk_09;
-        temp = D_800278F0[temp_a2].unk_08;
-        temp_a1 = temp_a3 - temp;
-        temp2 = temp_a1 / 4;
-        temp_v0 = temp_a3 - temp_a1 * 6 / 100;
-        temp_a0 = temp_a3 - temp2;
-        temp_t1 = arg1->unk_04;
-        temp_t0 = arg1->unk_01;
-        if (temp_t0 < temp_a0) {
-            if (arg3 == 2 && D_8003DF90[temp_a2].unk_02 == 0) {
-                D_8003DF90[temp_a2].unk_02 = 1;
+        sizeMax = g_musiData[species].sizeMax;
+        sizeMin = g_musiData[species].sizeMin;
+        range = sizeMax - sizeMin;
+        quarter = range / 4;
+        /* Records need the top 6 % of the species' size range, the big mark the top quarter. */
+        recordMin = sizeMax - range * 6 / 100;
+        bigMin = sizeMax - quarter;
+        serial = list->serial;
+        size = list->size;
+        if (size < bigMin) {
+            if (kind == 2 && g_insectBook[species].status == 0) {
+                g_insectBook[species].status = 1;
             }
             continue;
         }
-        if (temp_t0 >= temp_v0 && temp_t0 >= D_8003DF90[temp_a2].unk_01) {
-            D_8003D27C = 0;
-            var_a0 = *(u8 **)((u8 *)arg0 + temp_a2 * 8 + 4);
-            if (var_a0 == NULL) {
-                var_a3 = 0x78;
-                var_v1 = 0;
+        if (size >= recordMin && size >= g_insectBook[species].recordSize) {
+            g_insectRecordsDirty = 0;
+            holder = *(u8 **)((u8 *)holders + species * 8 + 4);
+            if (holder == NULL) {
+                holderSerial = 0x78;
+                holderSize = 0;
             } else {
-                var_a3 = var_a0[4];
-                var_v1 = var_a0[1];
+                holderSerial = holder[4];
+                holderSize = holder[1];
             }
-            if (arg0[temp_a2].unk_00 == 0) {
-                func_80037CC8(arg0, (u8 *)arg1, arg3);
+            if (holders[species].kind == 0) {
+                Insect_SetRecordHolder(holders, (u8 *)list, kind);
                 continue;
             }
-            if (var_v1 < temp_t0) {
-                func_80037D2C(var_a0);
-                func_80037CC8(arg0, (u8 *)arg1, arg3);
+            if (holderSize < size) {
+                Insect_MarkBig(holder);
+                Insect_SetRecordHolder(holders, (u8 *)list, kind);
                 continue;
             }
-            if (var_v1 == temp_t0) {
-                if (arg0[temp_a2].unk_00 < arg3) {
-                    func_80037D2C(var_a0);
-                    func_80037CC8(arg0, (u8 *)arg1, arg3);
+            if (holderSize == size) {
+                if (holders[species].kind < kind) {
+                    Insect_MarkBig(holder);
+                    Insect_SetRecordHolder(holders, (u8 *)list, kind);
                     continue;
                 }
-                if (temp_t1 < var_a3) {
-                    func_80037D2C(var_a0);
-                    func_80037CC8(arg0, (u8 *)arg1, arg3);
+                if (serial < holderSerial) {
+                    Insect_MarkBig(holder);
+                    Insect_SetRecordHolder(holders, (u8 *)list, kind);
                     continue;
                 }
             }
         }
-        if (arg3 == 2 && D_8003DF90[temp_a2].unk_02 < 2) {
-            D_8003DF90[temp_a2].unk_02 = arg3;
+        if (kind == 2 && g_insectBook[species].status < 2) {
+            g_insectBook[species].status = kind;
         }
-        func_80037D2C((u8 *)arg1);
+        Insect_MarkBig((u8 *)list);
     }
 }
 
-void func_80037F70(void) {
-    Struct_80037F70 sp10[60];
+void Insect_UpdateRecords(void) {
+    RecordHolderSlot holders[60];
     s32 i;
 
     for (i = 0; i < 60; i++) {
-        sp10[i].unk_00 = 0;
-        sp10[i].unk_04 = 0;
-        D_8003DF90[i].unk_02 = 0;
-        D_8003E0C8[i] = D_8003DF90[i].unk_01;
+        holders[i].kind = 0;
+        holders[i].rec = 0;
+        g_insectBook[i].status = 0;
+        g_insectRecordSizesCopy[i] = g_insectBook[i].recordSize;
     }
     for (i = 0; i < 20; i++) {
-        D_8003DC28[i].unk_03 = 0;
-        D_8003DB38[i][3] = 0;
-        D_8003DD20[i][3] = 0;
+        g_sumoWeakTier[i].mark = 0;
+        g_sumoMiddleTier[i].mark = 0;
+        g_sumoKingTier[i].mark = 0;
     }
     for (i = 29; i >= 0; i--) {
-        D_8003DE18[i][3] = 0;
+        g_sumoStock[i].mark = 0;
     }
     for (i = 149; i >= 0; i--) {
-        D_80046F28[i][3] = 0;
+        g_specimens[i].mark = 0;
     }
     for (i = 9; i >= 0; i--) {
-        D_80045A10[i].unk_03 = 0;
+        g_insectCage[i].mark = 0;
     }
-    D_80047C08[3] = 0;
-    D_80046F08[3] = 0;
-    D_80046F18[3] = 0;
-    D_8003E098[3] = 0;
-    func_80037D38(sp10, D_8003DD20, 20, 1);
-    func_80037D38(sp10, D_8003DB38, 20, 1);
-    func_80037D38(sp10, D_8003DC28, 20, 1);
-    func_80037D38(sp10, D_8003DE18, 30, 1);
-    func_80037D38(sp10, D_80046F28, 150, 2);
-    func_80037D38(sp10, D_80047C08, 1, 2);
-    func_80037D38(sp10, D_80046F08, 1, 2);
-    func_80037D38(sp10, D_80046F18, 1, 2);
-    func_80037D38(sp10, D_80045A10, 10, 2);
-    func_80037D38(sp10, D_8003E098, 1, 2);
+    g_pendingCatch.mark = 0;
+    g_hhonInsect.mark = 0;
+    g_newCageInsect[3] = 0;
+    g_sumoPlayerInsect.mark = 0;
+    Insect_ScanRecords(holders, g_sumoKingTier, 20, 1);
+    Insect_ScanRecords(holders, g_sumoMiddleTier, 20, 1);
+    Insect_ScanRecords(holders, g_sumoWeakTier, 20, 1);
+    Insect_ScanRecords(holders, g_sumoStock, 30, 1);
+    Insect_ScanRecords(holders, g_specimens, 150, 2);
+    Insect_ScanRecords(holders, (InsectRecord *)&g_pendingCatch, 1, 2);
+    Insect_ScanRecords(holders, &g_hhonInsect, 1, 2);
+    Insect_ScanRecords(holders, g_newCageInsect, 1, 2);
+    Insect_ScanRecords(holders, g_insectCage, 10, 2);
+    Insect_ScanRecords(holders, &g_sumoPlayerInsect, 1, 2);
 }
 
-void func_80038198(void) {
+void Insect_UndoRecordScan(void) {
     s16 i;
 
-    if (D_8003D27C != 0x63) {
+    if (g_insectRecordsDirty != 0x63) {
         for (i = 0; i < 0x3C; i++) {
-            D_8003DF90[i].unk_01 = D_8003E0C8[i];
+            g_insectBook[i].recordSize = g_insectRecordSizesCopy[i];
         }
-        func_80037F70();
-        D_8003D27C = 0x63;
+        Insect_UpdateRecords();
+        g_insectRecordsDirty = 0x63;
     }
 }
 
-void func_80038220(void) {
+void Sumo_NewDay(void) {
     s16 max;
     s16 i;
 
     max = 0;
-    if (D_8003D278 != 8 && D_8003DA88[D_8003D278] <= (&D_8003D278)[1]) {
-        D_8003D278++;
+    if (g_sumoLevel != 8 && g_sumoLevelWins[g_sumoLevel] <= (&g_sumoLevel)[1]) {
+        g_sumoLevel++;
     }
-    func_8003A31C();
+    Sumo_RefillTiers();
     for (i = 0; i < 20; i++) {
-        if (D_8003DC28[i].unk_00 == 0x1E && max < D_8003DC28[i].unk_01) {
-            max = D_8003DC28[i].unk_01;
+        if (g_sumoWeakTier[i].species == 0x1E && max < g_sumoWeakTier[i].size) {
+            max = g_sumoWeakTier[i].size;
         }
     }
-    if (D_8003D27A == 1 && max < 0x37) {
+    if (g_sumoKingState == 1 && max < 0x37) {
         max = 1;
     } else {
         max = 0;
     }
-    if ((D_80028FA0 >= 0x10 && D_8003D278 >= 6 && (&D_8003D278)[2] == 0) || max) {
-        D_8003D27A = 1;
-        D_8003DC28[19].unk_00 = 0x1E;
-        D_8003DC28[19].unk_01 = 0x37;
-        D_8003DC28[19].unk_02 = 8;
-        D_8003DC28[19].unk_03 = 1;
-        if (D_8003E058[0x1E] < 99) {
-            D_8003E058[0x1E]++;
+    if ((g_clock >= 0x10 && g_sumoLevel >= 6 && (&g_sumoLevel)[2] == 0) || max) {
+        g_sumoKingState = 1;
+        g_sumoWeakTier[19].species = 0x1E;
+        g_sumoWeakTier[19].size = 0x37;
+        g_sumoWeakTier[19].rankOrTired = 8;
+        g_sumoWeakTier[19].mark = 1;
+        if (g_insectSerials[0x1E] < 99) {
+            g_insectSerials[0x1E]++;
         }
-        D_8003DC28[19].unk_05 = 1;
-        D_8003DC28[19].unk_06 = 100;
-        D_8003DC28[19].unk_07 = 0;
-        D_8003DC28[19].unk_04 = D_8003E058[0x1E];
+        g_sumoWeakTier[19].day = 1;
+        g_sumoWeakTier[19].wins = 100;
+        g_sumoWeakTier[19].losses = 0;
+        g_sumoWeakTier[19].serial = g_insectSerials[0x1E];
     }
-    if (D_8003DD1A != D_80028FA0) {
-        D_8003DD1B = 0;
-        D_8003DD19 = 0;
-        D_8003DB36 = 0;
-        D_8003DD1A = D_80028FA0;
+    if (g_sumoResetDay != g_clock) {
+        g_sumoKingClosed = 0;
+        g_sumoGiantStaminaKept = 0;
+        g_sumoGiantStamina = 0;
+        g_sumoResetDay = g_clock;
     }
-    D_8003E048 = 0;
-    D_8003E0A8 = rand() % 3;
-    func_80037F70();
+    g_sumoDrawnToday = 0;
+    g_sumoStartTier = rand() % 3;
+    Insect_UpdateRecords();
 }
 
-void func_80038424(void) {
-    func_80038424_t sp10;
+void Game_StartDay(void) {
+    SumoSpeciesList sumoSpecies;
     s16 i;
-    s16 temp;
+    s16 j;
 
-    sp10 = D_80036718;
+    sumoSpecies = g_sumoSpecies;
     for (i = 0; i < 3; i++) {
-        D_8003E052[i] = 0;
+        g_jizoStates[i] = 0;
     }
     for (i = 0; i < 10; i++) {
-        for (temp = 0; temp < 12; temp++) {
-            if (D_80045A10[i].unk_00 == sp10.unk_00[temp]) {
-                D_80045A10[i].unk_02 = 0;
+        for (j = 0; j < 12; j++) {
+            if (g_insectCage[i].species == sumoSpecies.species[j]) {
+                g_insectCage[i].rankOrTired = 0;
             }
         }
     }
-    D_8003DD1D = 1;
-    D_8003DD1B = 0;
-    D_8003DE14 = 0;
-    D_8003DE15 = 0;
-    D_8003DF8C = 0;
-    D_8003E050 = 0;
-    func_80038220();
+    g_luck = 1;
+    g_sumoKingClosed = 0;
+    g_sumoGiantOut = 0;
+    g_sumoTierEmpty = 0;
+    g_sumoMiddleClosed = 0;
+    g_sumoNoOpponent = 0;
+    Sumo_NewDay();
 }
 
-void func_80038598(u8 *arg0) {
-    arg0[0] = 0x63;
-    arg0[1] = 0;
-    arg0[2] = 0;
-    arg0[3] = 0;
-    arg0[4] = 0;
-    arg0[5] = 0;
-    arg0[6] = 0;
-    arg0[7] = 0;
-    arg0[8] = 0;
-    arg0[9] = 0;
+void Insect_ClearRecord(u8 *rec) {
+    rec[0] = 0x63;
+    rec[1] = 0;
+    rec[2] = 0;
+    rec[3] = 0;
+    rec[4] = 0;
+    rec[5] = 0;
+    rec[6] = 0;
+    rec[7] = 0;
+    rec[8] = 0;
+    rec[9] = 0;
 }
 
-void func_800385C8(void) {
+void Insect_ClearAllRecords(void) {
     s16 i;
 
     for (i = 0; i < 20; i++) {
-        func_80038598((u8 *)&D_8003DC28[i]);
-        func_80038598(D_8003DB38[i]);
-        func_80038598(D_8003DD20[i]);
+        Insect_ClearRecord((u8 *)&g_sumoWeakTier[i]);
+        Insect_ClearRecord((u8 *)&g_sumoMiddleTier[i]);
+        Insect_ClearRecord((u8 *)&g_sumoKingTier[i]);
     }
     for (i = 0; i < 30; i++) {
-        func_80038598(D_8003DE18[i]);
-        D_8003DB18[i] = 0x63;
+        Insect_ClearRecord((u8 *)&g_sumoStock[i]);
+        g_sumoStockIds[i] = 0x63;
     }
     for (i = 0; i < 150; i++) {
-        func_80038598(D_80046F28[i]);
+        Insect_ClearRecord((u8 *)&g_specimens[i]);
     }
     for (i = 0; i < 10; i++) {
-        func_80038598((u8 *)&D_80045A10[i]);
+        Insect_ClearRecord((u8 *)&g_insectCage[i]);
     }
-    func_80038598(D_80046F18);
-    func_80038598(D_80046F08);
-    func_80038598(D_80047C08);
-    func_80038598(D_8003E098);
-    func_80038424();
+    Insect_ClearRecord(g_newCageInsect);
+    Insect_ClearRecord((u8 *)&g_hhonInsect);
+    Insect_ClearRecord((u8 *)&g_pendingCatch);
+    Insect_ClearRecord((u8 *)&g_sumoPlayerInsect);
+    Game_StartDay();
 }
 
-void func_80038780(arg0, arg1)
-    func_80038780_t *arg0;
-    s16 arg1;
+void Sumo_RollSize(rec, third)
+    SizeRollRecord *rec;
+    s16 third;
 {
-    D_800278F0_t *e;
-    s16 lo;
-    s16 hi;
-    s16 n;
-    s16 r;
+    InsectData *e;
+    s16 sizeMin;
+    s16 sizeMax;
+    s16 band;
+    s16 offset;
 
-    hi = D_800278F0[arg0->unk_00].unk_09;
-    lo = D_800278F0[arg0->unk_00].unk_08;
-    if (arg0->unk_00 == 0x18) {
-        hi = 0x4C;
+    sizeMax = g_musiData[rec->species].sizeMax;
+    sizeMin = g_musiData[rec->species].sizeMin;
+    if (rec->species == 0x18) {
+        sizeMax = 0x4C;
     }
-    n = (hi - lo + 1) / 3;
-    r = 0;
-    if (n == 0) {
-        n = 1;
+    band = (sizeMax - sizeMin + 1) / 3;
+    offset = 0;
+    if (band == 0) {
+        band = 1;
     } else {
-        r = rand() % n;
+        offset = rand() % band;
     }
-    switch (arg1) {
+    switch (third) {
     case 0:
-        arg0->unk_01 = lo + r;
+        rec->size = sizeMin + offset;
         break;
     case 1:
-        arg0->unk_01 = r + (lo + n);
+        rec->size = offset + (sizeMin + band);
         break;
     case 2:
-        arg0->unk_01 = hi - r;
+        rec->size = sizeMax - offset;
         break;
     }
 }
 
-void func_800388B4(u8 *arg0, u8 arg1) {
-    s16 temp;
-    s16 ret;
+void Sumo_RollRank1(u8 *rec, u8 tier) {
+    s16 roll;
+    s16 third;
 
-    switch (arg1) {
+    switch (tier) {
     case 0:
     case 1:
         if ((s16)(rand() % 2) == 0) {
-            arg0[0] = 0x1B;
+            rec[0] = 0x1B;
         } else {
-            arg0[0] = 0x3A;
+            rec[0] = 0x3A;
         }
-        ret = 0;
+        third = 0;
         break;
     case 2:
-        temp = rand() % 4;
-        if (temp == 0) {
-            arg0[0] = 0x1A;
-            ret = 0;
-        } else if (temp == 1) {
-            arg0[0] = 0x1A;
-            ret = 1;
-        } else if (temp != 2) {
-            arg0[0] = 0x1B;
-            ret = 0;
+        roll = rand() % 4;
+        if (roll == 0) {
+            rec[0] = 0x1A;
+            third = 0;
+        } else if (roll == 1) {
+            rec[0] = 0x1A;
+            third = 1;
+        } else if (roll != 2) {
+            rec[0] = 0x1B;
+            third = 0;
         } else {
-            arg0[0] = 0x3A;
-            ret = 0;
+            rec[0] = 0x3A;
+            third = 0;
         }
         break;
     }
-    func_80038780(arg0, ret);
-    arg0[2] = 1;
+    Sumo_RollSize(rec, third);
+    rec[2] = 1;
 }
 
-void func_800389AC(u8 *arg0, u8 arg1) {
-    s16 temp;
-    s16 temp2;
+void Sumo_RollRank2(u8 *rec, u8 tier) {
+    s16 third;
+    s16 roll;
 
-    switch (arg1) {
+    switch (tier) {
     case 0:
         switch ((s16)(rand() % 3)) {
         case 0:
-            arg0[0] = 0x1B;
-            temp = 1;
+            rec[0] = 0x1B;
+            third = 1;
             break;
         case 1:
-            arg0[0] = 0x3A;
-            temp = 1;
+            rec[0] = 0x3A;
+            third = 1;
             break;
         default:
-            arg0[0] = 0x19;
-            temp = 0;
+            rec[0] = 0x19;
+            third = 0;
             break;
         }
         break;
     case 1:
         if ((s16)(rand() % 2)) {
-            arg0[0] = 0x3A;
+            rec[0] = 0x3A;
         } else {
-            arg0[0] = 0x1B;
+            rec[0] = 0x1B;
         }
-        temp = 1;
+        third = 1;
         break;
     case 2:
-        temp2 = rand() % 4;
-        if (temp2 == 0) {
-            arg0[0] = 0x1A;
-        } else if (temp2 == 1) {
-            arg0[0] = 0x1A;
-        } else if (temp2 == 2) {
-            arg0[0] = 0x3A;
+        roll = rand() % 4;
+        if (roll == 0) {
+            rec[0] = 0x1A;
+        } else if (roll == 1) {
+            rec[0] = 0x1A;
+        } else if (roll == 2) {
+            rec[0] = 0x3A;
         } else {
-            arg0[0] = 0x1B;
+            rec[0] = 0x1B;
         }
-        temp = 1;
+        third = 1;
         break;
     }
-    func_80038780(arg0, temp);
-    arg0[2] = 2;
+    Sumo_RollSize(rec, third);
+    rec[2] = 2;
 }
 
-void func_80038B1C(func_80038B1C_t *arg0, u8 arg1) {
-    s16 temp;
-    s16 temp2;
+void Sumo_RollRank3(InsectRecord *rec, u8 tier) {
+    s16 third;
+    s16 roll;
 
-    switch (arg1) {
+    switch (tier) {
     case 0:
-        temp2 = rand() % 4;
-        if (temp2 == 0) {
-            arg0->unk_00 = 0x1B;
-            temp = 2;
-        } else if (temp2 == 1) {
-            arg0->unk_00 = 0x3A;
-            temp = 2;
-        } else if (temp2 == 2) {
-            arg0->unk_00 = 0x19;
-            temp = 0;
+        roll = rand() % 4;
+        if (roll == 0) {
+            rec->species = 0x1B;
+            third = 2;
+        } else if (roll == 1) {
+            rec->species = 0x3A;
+            third = 2;
+        } else if (roll == 2) {
+            rec->species = 0x19;
+            third = 0;
         } else {
-            arg0->unk_00 = 0x17;
-            temp = 0;
+            rec->species = 0x17;
+            third = 0;
         }
         break;
     case 1:
-        temp2 = rand() % 6;
-        if (temp2 == 0) {
-            arg0->unk_00 = 0x1B;
-            temp = 2;
-        } else if (temp2 == 1) {
-            arg0->unk_00 = 0x3A;
-            temp = 2;
-        } else if (temp2 == 2) {
-            arg0->unk_00 = 0x1D;
-            temp = 0;
-        } else if (temp2 == 3) {
-            arg0->unk_00 = 0x1D;
-            temp = 1;
-        } else if (temp2 == 4) {
-            arg0->unk_00 = 0x1B;
-            temp = 1;
+        roll = rand() % 6;
+        if (roll == 0) {
+            rec->species = 0x1B;
+            third = 2;
+        } else if (roll == 1) {
+            rec->species = 0x3A;
+            third = 2;
+        } else if (roll == 2) {
+            rec->species = 0x1D;
+            third = 0;
+        } else if (roll == 3) {
+            rec->species = 0x1D;
+            third = 1;
+        } else if (roll == 4) {
+            rec->species = 0x1B;
+            third = 1;
         } else {
-            arg0->unk_00 = 0x3A;
-            temp = 1;
+            rec->species = 0x3A;
+            third = 1;
         }
         break;
     case 2:
-        temp2 = rand() % 7;
-        if (temp2 == 0) {
-            arg0->unk_00 = 0x1A;
-            temp = 1;
-        } else if (temp2 == 1) {
-            arg0->unk_00 = 0x1A;
-            temp = 2;
-        } else if (temp2 == 2) {
-            arg0->unk_00 = 0x1B;
-            temp = 1;
-        } else if (temp2 == 3) {
-            arg0->unk_00 = 0x3A;
-            temp = 1;
-        } else if (temp2 == 4) {
-            arg0->unk_00 = 0x1B;
-            temp = 2;
-        } else if (temp2 == 5) {
-            arg0->unk_00 = 0x3A;
-            temp = 2;
+        roll = rand() % 7;
+        if (roll == 0) {
+            rec->species = 0x1A;
+            third = 1;
+        } else if (roll == 1) {
+            rec->species = 0x1A;
+            third = 2;
+        } else if (roll == 2) {
+            rec->species = 0x1B;
+            third = 1;
+        } else if (roll == 3) {
+            rec->species = 0x3A;
+            third = 1;
+        } else if (roll == 4) {
+            rec->species = 0x1B;
+            third = 2;
+        } else if (roll == 5) {
+            rec->species = 0x3A;
+            third = 2;
         } else {
-            arg0->unk_00 = 0x1C;
-            temp = 0;
+            rec->species = 0x1C;
+            third = 0;
         }
         break;
     }
-    func_80038780(arg0, temp);
-    arg0->unk_02 = 3;
+    Sumo_RollSize(rec, third);
+    rec->rankOrTired = 3;
 }
 
-void func_80038D04(func_80038D04_t *arg0, u8 arg1) {
-    s16 temp;
-    s16 temp2;
+void Sumo_RollRank4(InsectRecord *rec, u8 tier) {
+    s16 third;
+    s16 roll;
 
-    switch (arg1) {
+    switch (tier) {
     case 0:
-        temp2 = rand() % 4;
-        if (temp2 == 0) {
-            arg0->unk_00 = 0x1B;
-            temp = 2;
-        } else if (temp2 == 1) {
-            arg0->unk_00 = 0x3A;
-            temp = 2;
-        } else if (temp2 == 2) {
-            arg0->unk_00 = 0x19;
-            temp = 1;
+        roll = rand() % 4;
+        if (roll == 0) {
+            rec->species = 0x1B;
+            third = 2;
+        } else if (roll == 1) {
+            rec->species = 0x3A;
+            third = 2;
+        } else if (roll == 2) {
+            rec->species = 0x19;
+            third = 1;
         } else {
-            arg0->unk_00 = 0x17;
-            temp = 1;
+            rec->species = 0x17;
+            third = 1;
         }
         break;
     case 1:
-        temp2 = rand() % 4;
-        if (temp2 == 0) {
-            arg0->unk_00 = 0x1D;
-            temp = 2;
-        } else if (temp2 == 1) {
-            arg0->unk_00 = 0x1C;
-            temp = 1;
-        } else if (temp2 == 2) {
-            arg0->unk_00 = 0x1B;
-            temp = 2;
+        roll = rand() % 4;
+        if (roll == 0) {
+            rec->species = 0x1D;
+            third = 2;
+        } else if (roll == 1) {
+            rec->species = 0x1C;
+            third = 1;
+        } else if (roll == 2) {
+            rec->species = 0x1B;
+            third = 2;
         } else {
-            arg0->unk_00 = 0x3A;
-            temp = 2;
+            rec->species = 0x3A;
+            third = 2;
         }
         break;
     case 2:
-        temp2 = rand() % 5;
-        if (temp2 == 0) {
-            arg0->unk_00 = 0x1B;
-            temp = 2;
-        } else if (temp2 == 1) {
-            arg0->unk_00 = 0x3A;
-            temp = 2;
-        } else if (temp2 == 2) {
-            arg0->unk_00 = 0x1C;
-            temp = 1;
-        } else if (temp2 == 3) {
-            arg0->unk_00 = 0x1C;
-            temp = 2;
+        roll = rand() % 5;
+        if (roll == 0) {
+            rec->species = 0x1B;
+            third = 2;
+        } else if (roll == 1) {
+            rec->species = 0x3A;
+            third = 2;
+        } else if (roll == 2) {
+            rec->species = 0x1C;
+            third = 1;
+        } else if (roll == 3) {
+            rec->species = 0x1C;
+            third = 2;
         } else {
-            arg0->unk_00 = 0x38;
-            temp = 0;
+            rec->species = 0x38;
+            third = 0;
         }
         break;
     }
-    func_80038780(arg0, temp);
-    arg0->unk_02 = 4;
+    Sumo_RollSize(rec, third);
+    rec->rankOrTired = 4;
 }
 
-void func_80038EA4(u8 *arg0, u8 arg1) {
-    s16 temp;
-    s16 ret;
+void Sumo_RollRank5(u8 *rec, u8 tier) {
+    s16 roll;
+    s16 third;
 
-    switch (arg1) {
+    switch (tier) {
     case 0:
-        arg0[0] = 0x17;
-        ret = 2;
+        rec[0] = 0x17;
+        third = 2;
         break;
     case 1:
-        temp = rand() % 3;
-        if (temp == 0) {
-            arg0[0] = 0x1C;
-            ret = 2;
-        } else if (temp == 1) {
-            arg0[0] = 0x3B;
-            ret = 0;
+        roll = rand() % 3;
+        if (roll == 0) {
+            rec[0] = 0x1C;
+            third = 2;
+        } else if (roll == 1) {
+            rec[0] = 0x3B;
+            third = 0;
         } else {
-            arg0[0] = 0x38;
-            ret = 2;
+            rec[0] = 0x38;
+            third = 2;
         }
         break;
     case 2:
-        temp = rand() % 3;
-        if (temp == 0) {
-            arg0[0] = 0x1C;
-            ret = 2;
-        } else if (temp == 1) {
-            arg0[0] = 0x38;
-            ret = 1;
+        roll = rand() % 3;
+        if (roll == 0) {
+            rec[0] = 0x1C;
+            third = 2;
+        } else if (roll == 1) {
+            rec[0] = 0x38;
+            third = 1;
         } else {
-            arg0[0] = 0x19;
-            ret = 1;
+            rec[0] = 0x19;
+            third = 1;
         }
         break;
     }
-    func_80038780(arg0, ret);
-    arg0[2] = 5;
+    Sumo_RollSize(rec, third);
+    rec[2] = 5;
 }
 
-void func_80038FD0(u8 *arg0, u8 arg1) {
-    s16 r;
-    s16 t;
+void Sumo_RollRank6(u8 *rec, u8 tier) {
+    s16 third;
+    s16 roll;
 
-    switch (arg1) {
+    switch (tier) {
     case 0:
-        arg0[0] = 0x1E;
-        r = 0;
+        rec[0] = 0x1E;
+        third = 0;
         break;
     case 1:
-        t = rand() % 5;
-        if (t == 0) {
-            arg0[0] = 0x1C;
-            r = 2;
-        } else if (t == 1) {
-            arg0[0] = 0x39;
-            r = 0;
-        } else if (t == 2) {
-            arg0[0] = 0x38;
-            r = 1;
-        } else if (t == 3) {
-            arg0[0] = 0x3B;
-            r = 0;
+        roll = rand() % 5;
+        if (roll == 0) {
+            rec[0] = 0x1C;
+            third = 2;
+        } else if (roll == 1) {
+            rec[0] = 0x39;
+            third = 0;
+        } else if (roll == 2) {
+            rec[0] = 0x38;
+            third = 1;
+        } else if (roll == 3) {
+            rec[0] = 0x3B;
+            third = 0;
         } else {
-            arg0[0] = 0x3B;
-            r = 1;
+            rec[0] = 0x3B;
+            third = 1;
         }
         break;
     case 2:
-        t = rand() % 3;
-        if (t == 0) {
-            arg0[0] = 0x3B;
-            r = 1;
-        } else if (t == 1) {
-            arg0[0] = 0x19;
-            r = 2;
+        roll = rand() % 3;
+        if (roll == 0) {
+            rec[0] = 0x3B;
+            third = 1;
+        } else if (roll == 1) {
+            rec[0] = 0x19;
+            third = 2;
         } else {
-            arg0[0] = 0x38;
-            r = 2;
+            rec[0] = 0x38;
+            third = 2;
         }
         break;
     }
-    func_80038780(arg0, r);
-    arg0[2] = 6;
+    Sumo_RollSize(rec, third);
+    rec[2] = 6;
 }
 
-void func_8003911C(u8 *arg0, u8 arg1) {
-    s16 temp;
-    s16 temp2;
+void Sumo_RollRank7(u8 *rec, u8 tier) {
+    s16 third;
+    s16 roll;
 
-    switch (arg1) {
+    switch (tier) {
     case 0:
         if ((s16)(rand() % 2) != 0) {
-            arg0[0] = 0x18;
-            temp = 0;
+            rec[0] = 0x18;
+            third = 0;
         } else {
-            arg0[0] = 0x1E;
-            temp = 1;
+            rec[0] = 0x1E;
+            third = 1;
         }
         break;
     case 1:
-        temp2 = rand() % 6;
-        if (temp2 == 0) {
-            arg0[0] = 0x39;
-            temp = 1;
-        } else if (temp2 == 1) {
-            arg0[0] = 0x39;
-            temp = 2;
-        } else if (temp2 == 2) {
-            arg0[0] = 0x38;
-            temp = 2;
-        } else if (temp2 == 3) {
-            arg0[0] = 0x3B;
-            temp = 2;
-        } else if (temp2 == 4) {
-            arg0[0] = 0x1E;
-            temp = 1;
+        roll = rand() % 6;
+        if (roll == 0) {
+            rec[0] = 0x39;
+            third = 1;
+        } else if (roll == 1) {
+            rec[0] = 0x39;
+            third = 2;
+        } else if (roll == 2) {
+            rec[0] = 0x38;
+            third = 2;
+        } else if (roll == 3) {
+            rec[0] = 0x3B;
+            third = 2;
+        } else if (roll == 4) {
+            rec[0] = 0x1E;
+            third = 1;
         } else {
-            arg0[0] = 0x1E;
-            temp = 2;
+            rec[0] = 0x1E;
+            third = 2;
         }
         break;
     case 2:
         if ((s16)(rand() % 2) == 0) {
-            arg0[0] = 0x19;
+            rec[0] = 0x19;
         } else {
-            arg0[0] = 0x3B;
+            rec[0] = 0x3B;
         }
-        temp = 2;
+        third = 2;
         break;
     }
-    func_80038780(arg0, temp);
-    arg0[2] = 7;
+    Sumo_RollSize(rec, third);
+    rec[2] = 7;
 }
 
-void func_80039284(u8 *arg0, u8 arg1) {
-    s16 temp;
-    s16 temp2;
+void Sumo_RollRank8(u8 *rec, u8 tier) {
+    s16 third;
+    s16 roll;
 
-    switch (arg1) {
+    switch (tier) {
     case 0:
-        temp2 = rand() % 3;
-        if (temp2 == 0) {
-            arg0[0] = 0x1E;
-            temp = 2;
-        } else if (temp2 == 1) {
-            arg0[0] = 0x18;
-            temp = 1;
+        roll = rand() % 3;
+        if (roll == 0) {
+            rec[0] = 0x1E;
+            third = 2;
+        } else if (roll == 1) {
+            rec[0] = 0x18;
+            third = 1;
         } else {
-            arg0[0] = 0x18;
-            temp = 2;
+            rec[0] = 0x18;
+            third = 2;
         }
         break;
     case 1:
-        temp2 = rand() % 2;
-        if (temp2 == 0) {
-            arg0[0] = 0x39;
+        roll = rand() % 2;
+        if (roll == 0) {
+            rec[0] = 0x39;
         } else {
-            arg0[0] = 0x1E;
+            rec[0] = 0x1E;
         }
-        temp = 2;
+        third = 2;
         break;
     case 2:
-        arg0[0] = 0x3B;
-        temp = 2;
+        rec[0] = 0x3B;
+        third = 2;
         break;
     }
-    func_80038780(arg0, temp);
-    arg0[2] = 8;
+    Sumo_RollSize(rec, third);
+    rec[2] = 8;
 }
 
-void func_80039388(void) {
-    Struct_8003DC28 temp;
-    Struct_8003DC28 buf[20];
-    Struct_8003DC28 *p;
+void Sumo_SortTiers(void) {
+    InsectRecord swap;
+    InsectRecord buf[20];
+    InsectRecord *tier;
     s16 i;
     s16 j;
     s16 k;
 
     for (k = 0; k < 3; k++) {
         for (i = 0; i < 20; i++) {
-            buf[i].unk_00 = 0x63;
-            buf[i].unk_01 = 0;
-            buf[i].unk_02 = 0;
-            buf[i].unk_03 = 0;
-            buf[i].unk_04 = 0;
-            buf[i].unk_05 = 0;
-            buf[i].unk_06 = 0;
-            buf[i].unk_07 = 0;
-            buf[i].pad_08[0] = 0;
-            buf[i].pad_08[1] = 0;
-            buf[i].pad_08[2] = 0;
-            buf[i].pad_08[3] = 0;
+            buf[i].species = 0x63;
+            buf[i].size = 0;
+            buf[i].rankOrTired = 0;
+            buf[i].mark = 0;
+            buf[i].serial = 0;
+            buf[i].day = 0;
+            buf[i].wins = 0;
+            buf[i].losses = 0;
+            buf[i].sumoBoost = 0;
+            buf[i].unused09 = 0;
+            buf[i].unused0A = 0;
+            buf[i].unused0B = 0;
         }
         switch (k) {
         case 0:
-            p = D_8003DC28;
+            tier = g_sumoWeakTier;
             break;
         case 1:
-            p = (Struct_8003DC28 *)D_8003DB38;
+            tier = g_sumoMiddleTier;
             break;
         case 2:
-            p = (Struct_8003DC28 *)D_8003DD20;
+            tier = g_sumoKingTier;
             break;
         }
-        for (i = j = 0; i < 20; i++, p++) {
-            if (p->unk_00 != 0x63) {
-                buf[j] = *p;
+        for (i = j = 0; i < 20; i++, tier++) {
+            if (tier->species != 0x63) {
+                buf[j] = *tier;
                 j++;
             }
         }
         switch (k) {
         case 0:
-            p = D_8003DC28;
+            tier = g_sumoWeakTier;
             break;
         case 1:
-            p = (Struct_8003DC28 *)D_8003DB38;
+            tier = g_sumoMiddleTier;
             break;
         case 2:
-            p = (Struct_8003DC28 *)D_8003DD20;
+            tier = g_sumoKingTier;
             break;
         }
-        for (i = 0; i < 20; i++, p++) {
-            *p = buf[i];
+        for (i = 0; i < 20; i++, tier++) {
+            *tier = buf[i];
         }
     }
     for (k = 0; k < 19; k++) {
         for (j = k + 1; j < 20; j++) {
-            if (D_8003DC28[j].unk_00 != 0x63 && D_8003DC28[j].unk_02 < D_8003DC28[k].unk_02) {
-                temp = D_8003DC28[k];
-                D_8003DC28[k] = D_8003DC28[j];
-                D_8003DC28[j] = temp;
+            if (g_sumoWeakTier[j].species != 0x63 && g_sumoWeakTier[j].rankOrTired < g_sumoWeakTier[k].rankOrTired) {
+                swap = g_sumoWeakTier[k];
+                g_sumoWeakTier[k] = g_sumoWeakTier[j];
+                g_sumoWeakTier[j] = swap;
             }
-            if (((Struct_8003DC28 *)D_8003DB38)[j].unk_00 != 0x63 && ((Struct_8003DC28 *)D_8003DB38)[j].unk_02 < ((Struct_8003DC28 *)D_8003DB38)[k].unk_02) {
-                temp = ((Struct_8003DC28 *)D_8003DB38)[k];
-                ((Struct_8003DC28 *)D_8003DB38)[k] = ((Struct_8003DC28 *)D_8003DB38)[j];
-                ((Struct_8003DC28 *)D_8003DB38)[j] = temp;
+            if (g_sumoMiddleTier[j].species != 0x63 && g_sumoMiddleTier[j].rankOrTired < g_sumoMiddleTier[k].rankOrTired) {
+                swap = g_sumoMiddleTier[k];
+                g_sumoMiddleTier[k] = g_sumoMiddleTier[j];
+                g_sumoMiddleTier[j] = swap;
             }
-            if (((Struct_8003DC28 *)D_8003DD20)[j].unk_00 != 0x63 && ((Struct_8003DC28 *)D_8003DD20)[j].unk_02 < ((Struct_8003DC28 *)D_8003DD20)[k].unk_02) {
-                temp = ((Struct_8003DC28 *)D_8003DD20)[k];
-                ((Struct_8003DC28 *)D_8003DD20)[k] = ((Struct_8003DC28 *)D_8003DD20)[j];
-                ((Struct_8003DC28 *)D_8003DD20)[j] = temp;
+            if (g_sumoKingTier[j].species != 0x63 && g_sumoKingTier[j].rankOrTired < g_sumoKingTier[k].rankOrTired) {
+                swap = g_sumoKingTier[k];
+                g_sumoKingTier[k] = g_sumoKingTier[j];
+                g_sumoKingTier[j] = swap;
             }
         }
     }
 }
 
-INCLUDE_RODATA("asm/main/nonmatchings/m3", D_80036700);
-INCLUDE_RODATA("asm/main/nonmatchings/m3", D_80036708);
-INCLUDE_RODATA("asm/main/nonmatchings/m3", D_80036710);
-INCLUDE_RODATA("asm/main/nonmatchings/m3", D_80036718);
+INCLUDE_RODATA("asm/main/nonmatchings/m3", g_smallKanaGlyphs);
+INCLUDE_RODATA("asm/main/nonmatchings/m3", g_femaleSpecies);
+INCLUDE_RODATA("asm/main/nonmatchings/m3", g_femaleNameSpecies);
+INCLUDE_RODATA("asm/main/nonmatchings/m3", g_sumoSpecies);
 
-void func_800398B8(u8 *arg0, s32 arg1) {
-    s16 temp;
-    s16 temp2;
-    s16 temp3;
+void Sumo_RollOpponent(u8 *rec, s32 tier) {
+    s16 span;
+    s16 winRange;
+    s16 minWins;
 
-    switch ((s16)(D_8003E224 - 1)) {
+    switch ((s16)(g_sumoRollRank - 1)) {
     case 0:
-        func_800388B4(arg0, arg1);
+        Sumo_RollRank1(rec, tier);
         break;
     case 1:
-        func_800389AC(arg0, arg1);
+        Sumo_RollRank2(rec, tier);
         break;
     case 2:
-        func_80038B1C((func_80038B1C_t *)arg0, arg1);
+        Sumo_RollRank3((InsectRecord *)rec, tier);
         break;
     case 3:
-        func_80038D04((func_80038D04_t *)arg0, arg1);
+        Sumo_RollRank4((InsectRecord *)rec, tier);
         break;
     case 4:
-        func_80038EA4(arg0, arg1);
+        Sumo_RollRank5(rec, tier);
         break;
     case 5:
-        func_80038FD0(arg0, arg1);
+        Sumo_RollRank6(rec, tier);
         break;
     case 6:
-        func_8003911C(arg0, arg1);
+        Sumo_RollRank7(rec, tier);
         break;
     case 7:
-        func_80039284(arg0, arg1);
+        Sumo_RollRank8(rec, tier);
         break;
     }
-    if (D_8003E058[arg0[0]] < 99) {
-        D_8003E058[arg0[0]]++;
+    if (g_insectSerials[rec[0]] < 99) {
+        g_insectSerials[rec[0]]++;
     }
-    arg0[4] = D_8003E058[arg0[0]];
-    arg0[3] = 0;
-    arg0[5] = rand() % D_80028FA0 + 1;
-    if (D_8003D278 <= D_8003E224) {
-        temp = D_80028FA0 + 0x15;
-        temp3 = temp / 3;
-        temp2 = temp - temp3;
-        arg0[6] = temp3 + rand() % temp2;
-        arg0[7] = (rand() % (D_80028FA0 + 0x15)) / 3;
+    rec[4] = g_insectSerials[rec[0]];
+    rec[3] = 0;
+    rec[5] = rand() % g_clock + 1;
+    if (g_sumoLevel <= g_sumoRollRank) {
+        span = g_clock + 0x15;
+        minWins = span / 3;
+        winRange = span - minWins;
+        rec[6] = minWins + rand() % winRange;
+        rec[7] = (rand() % (g_clock + 0x15)) / 3;
     } else {
-        arg0[6] = rand() % (D_80028FA0 + 0x14) + 1;
-        arg0[7] = (rand() % (D_80028FA0 + 0x15)) / 3;
+        rec[6] = rand() % (g_clock + 0x14) + 1;
+        rec[7] = (rand() % (g_clock + 0x15)) / 3;
     }
 }
 
-void func_80039BBC(func_80039BBC_t *arg0) {
-    func_80039BBC_t *p;
+void Sumo_TrimBelowLevel(InsectRecord *tier) {
+    InsectRecord *p;
     s16 i;
-    s32 temp;
+    s32 surplus;
 
-    temp = D_8003E267 - 4;
-    if (temp > 0) {
-        D_8003E26A = temp;
-        p = arg0;
+    surplus = g_sumoCountBelow - 4;
+    if (surplus > 0) {
+        g_sumoSurplusBelow = surplus;
+        p = tier;
         for (i = 0; i < 0x14; i++, p++) {
-            if (p->unk_00 != 0x63 && D_8003E26A != 0 && p->unk_02 < D_8003D278 && p->unk_03 == 0) {
-                p->unk_00 = 0x63;
-                D_8003E26A--;
+            if (p->species != 0x63 && g_sumoSurplusBelow != 0 && p->rankOrTired < g_sumoLevel && p->mark == 0) {
+                p->species = 0x63;
+                g_sumoSurplusBelow--;
             }
         }
-        p = arg0;
-        if (D_8003E26A != 0) {
+        p = tier;
+        if (g_sumoSurplusBelow != 0) {
             for (i = 0; i < 0x14; i++, p++) {
-                if (p->unk_00 != 0x63 && D_8003E26A != 0 && p->unk_02 < D_8003D278) {
-                    p->unk_00 = 0x63;
-                    D_8003E26A--;
+                if (p->species != 0x63 && g_sumoSurplusBelow != 0 && p->rankOrTired < g_sumoLevel) {
+                    p->species = 0x63;
+                    g_sumoSurplusBelow--;
                 }
             }
         }
-        D_8003E26D = 1;
+        g_sumoFillBelow = 1;
         return;
     }
-    D_8003E26D = 5 - D_8003E267;
+    g_sumoFillBelow = 5 - g_sumoCountBelow;
 }
 
-void func_80039D1C(func_80039D1C_t *arg0) {
-    func_80039D1C_t *p;
+void Sumo_TrimAtLevel(InsectRecord *tier) {
+    InsectRecord *p;
     s16 i;
-    s32 temp;
+    s32 surplus;
 
-    temp = D_8003E266 - 8;
-    if (temp > 0) {
-        D_8003E269 = temp;
-        p = arg0;
+    surplus = g_sumoCountAt - 8;
+    if (surplus > 0) {
+        g_sumoSurplusAt = surplus;
+        p = tier;
         for (i = 0; i < 0x14; i++, p++) {
-            if (p->unk_00 != 0x63 && D_8003E269 != 0 && p->unk_02 == D_8003D278 && p->unk_03 == 0) {
-                p->unk_00 = 0x63;
-                D_8003E269--;
+            if (p->species != 0x63 && g_sumoSurplusAt != 0 && p->rankOrTired == g_sumoLevel && p->mark == 0) {
+                p->species = 0x63;
+                g_sumoSurplusAt--;
             }
         }
-        p = arg0;
-        if (D_8003E269 != 0) {
+        p = tier;
+        if (g_sumoSurplusAt != 0) {
             for (i = 0; i < 0x14; i++, p++) {
-                if (p->unk_00 != 0x63 && D_8003E269 != 0 && p->unk_02 == D_8003D278) {
-                    p->unk_00 = 0x63;
-                    D_8003E269--;
+                if (p->species != 0x63 && g_sumoSurplusAt != 0 && p->rankOrTired == g_sumoLevel) {
+                    p->species = 0x63;
+                    g_sumoSurplusAt--;
                 }
             }
         }
-        D_8003E26C = 2;
+        g_sumoFillAt = 2;
         return;
     }
-    D_8003E26C = 0xA - D_8003E266;
+    g_sumoFillAt = 0xA - g_sumoCountAt;
 }
 
-void func_80039E74(Struct_80039E74 *arg0) {
-    s16 temp_x0;
-    s32 temp;
-    Struct_80039E74 *temp2;
+void Sumo_TrimAboveLevel(InsectRecord *tier) {
+    s16 i;
+    s32 surplus;
+    InsectRecord *rec;
 
-    temp = D_8003E265 - 4;
-    if (temp > 0) {
-        D_8003E268 = temp;
-        for (temp2 = arg0, temp_x0 = 0; temp_x0 < 20; temp_x0++, temp2++) {
-            if (temp2->unk_00 != 0x63 && D_8003E268 != 0 && D_8003D278 < temp2->unk_02 && temp2->unk_03 == 0) {
-                temp2->unk_00 = 0x63;
-                D_8003E268--;
+    surplus = g_sumoCountAbove - 4;
+    if (surplus > 0) {
+        g_sumoSurplusAbove = surplus;
+        for (rec = tier, i = 0; i < 20; i++, rec++) {
+            if (rec->species != 0x63 && g_sumoSurplusAbove != 0 && g_sumoLevel < rec->rankOrTired && rec->mark == 0) {
+                rec->species = 0x63;
+                g_sumoSurplusAbove--;
             }
         }
-        if (D_8003E268 != 0) {
-            for (temp2 = arg0, temp_x0 = 0; temp_x0 < 20; temp_x0++, temp2++) {
-                if (temp2->unk_00 != 0x63 && D_8003E268 != 0 && D_8003D278 < temp2->unk_02) {
-                    temp2->unk_00 = 0x63;
-                    D_8003E268--;
+        if (g_sumoSurplusAbove != 0) {
+            for (rec = tier, i = 0; i < 20; i++, rec++) {
+                if (rec->species != 0x63 && g_sumoSurplusAbove != 0 && g_sumoLevel < rec->rankOrTired) {
+                    rec->species = 0x63;
+                    g_sumoSurplusAbove--;
                 }
             }
         }
-        D_8003E26B = 1;
+        g_sumoFillAbove = 1;
     } else {
-        D_8003E26B = 5 - D_8003E265;
+        g_sumoFillAbove = 5 - g_sumoCountAbove;
     }
 }
 
-void func_80039FD4(func_80039FD4_t *arg0, s16 arg1) {
+void Sumo_FillBelowLevel(InsectRecord *tier, s16 tierIndex) {
     s16 i;
-    s32 temp;
-    func_80039FD4_t *temp2;
+    s32 rank;
+    InsectRecord *rec;
 
-    temp2 = arg0;
-    for (i = 0; i < 0x14; i++, temp2++) {
-        if (temp2->unk_00 == 0x63 && D_8003E26D != 0) {
-            D_8003E224 = temp = rand() % D_8003D278;
-            if (temp <= 0) {
-                D_8003E224 = 1;
-            } else if (temp >= D_8003D278) {
-                D_8003E224 = D_8003D278 - 1;
+    rec = tier;
+    for (i = 0; i < 0x14; i++, rec++) {
+        if (rec->species == 0x63 && g_sumoFillBelow != 0) {
+            g_sumoRollRank = rank = rand() % g_sumoLevel;
+            if (rank <= 0) {
+                g_sumoRollRank = 1;
+            } else if (rank >= g_sumoLevel) {
+                g_sumoRollRank = g_sumoLevel - 1;
             }
-            func_800398B8(temp2, arg1);
-            D_8003E26D--;
+            Sumo_RollOpponent(rec, tierIndex);
+            g_sumoFillBelow--;
         }
     }
 }
 
-void func_8003A0F8(u8 *arg0, s16 arg1) {
+void Sumo_FillAtLevel(u8 *tier, s16 tierIndex) {
     s16 i;
-    u8 *p = arg0;
+    u8 *p = tier;
 
     for (i = 0; i < 20; i++, p += 12) {
-        if (*p == 0x63 && D_8003E26C != 0) {
-            D_8003E224 = D_8003D278;
-            func_800398B8(p, arg1);
-            D_8003E26C--;
+        if (*p == 0x63 && g_sumoFillAt != 0) {
+            g_sumoRollRank = g_sumoLevel;
+            Sumo_RollOpponent(p, tierIndex);
+            g_sumoFillAt--;
         }
     }
 }
 
-void func_8003A1BC(arg0, arg1)
-    u8 *arg0;
-    s16 arg1;
+void Sumo_FillAboveLevel(tier, tierIndex)
+    u8 *tier;
+    s16 tierIndex;
 {
     s16 i;
     u8 *p;
-    s16 temp;
-    s32 temp2;
-    s32 temp3;
+    s16 maxRank;
+    s32 rank;
+    s32 bound;
 
-    for (p = arg0, i = 0; i < 0x14; i++, p += 0xC) {
-        if (*p == 0x63 && D_8003E26B != 0) {
-            if ((*(volatile u8 *)&D_8003D278) == 8) {
-                D_8003E224 = 8;
+    for (p = tier, i = 0; i < 0x14; i++, p += 0xC) {
+        if (*p == 0x63 && g_sumoFillAbove != 0) {
+            if ((*(volatile u8 *)&g_sumoLevel) == 8) {
+                g_sumoRollRank = 8;
             } else {
-                temp3 = (*(volatile u8 *)&D_8003D278) + 3;
-                temp = temp3;
-                if (temp3 > 8) {
-                    temp = 8;
+                bound = (*(volatile u8 *)&g_sumoLevel) + 3;
+                maxRank = bound;
+                if (bound > 8) {
+                    maxRank = 8;
                 }
-                temp2 = rand() % (temp - (*(volatile u8 *)&D_8003D278));
-                temp3 = (*(volatile u8 *)&D_8003D278) + 1;
-                temp2 += temp3;
-                D_8003E224 = temp2;
-                if (temp2 > 8) {
-                    D_8003E224 = 8;
+                rank = rand() % (maxRank - (*(volatile u8 *)&g_sumoLevel));
+                bound = (*(volatile u8 *)&g_sumoLevel) + 1;
+                rank += bound;
+                g_sumoRollRank = rank;
+                if (rank > 8) {
+                    g_sumoRollRank = 8;
                 }
             }
-            func_800398B8(p, arg1);
-            D_8003E26B--;
+            Sumo_RollOpponent(p, tierIndex);
+            g_sumoFillAbove--;
         }
     }
 }
 
-void func_8003A31C(void) {
-    func_80039BBC_t *p;
+void Sumo_RefillTiers(void) {
+    InsectRecord *p;
     s16 i;
     s16 j;
 
-    func_80039388();
+    Sumo_SortTiers();
     for (i = 0; i < 3; i++) {
-        D_8003E265 = 0;
-        D_8003E266 = 0;
-        D_8003E267 = 0;
+        g_sumoCountAbove = 0;
+        g_sumoCountAt = 0;
+        g_sumoCountBelow = 0;
         switch (i) {
         case 0:
-            p = (func_80039BBC_t *)D_8003DC28;
+            p = (InsectRecord *)g_sumoWeakTier;
             break;
         case 1:
-            p = (func_80039BBC_t *)D_8003DB38;
+            p = g_sumoMiddleTier;
             break;
         case 2:
-            p = (func_80039BBC_t *)D_8003DD20;
+            p = g_sumoKingTier;
             break;
         }
         for (j = 0; j < 20; j++, p++) {
-            if (p->unk_00 != 0x63) {
-                if (D_8003D278 < p->unk_02) {
-                    D_8003E265++;
-                } else if (D_8003D278 == p->unk_02) {
-                    D_8003E266++;
+            if (p->species != 0x63) {
+                if (g_sumoLevel < p->rankOrTired) {
+                    g_sumoCountAbove++;
+                } else if (g_sumoLevel == p->rankOrTired) {
+                    g_sumoCountAt++;
                 } else {
-                    D_8003E267++;
+                    g_sumoCountBelow++;
                 }
             }
         }
         switch (i) {
         case 0:
-            p = (func_80039BBC_t *)D_8003DC28;
+            p = (InsectRecord *)g_sumoWeakTier;
             break;
         case 1:
-            p = (func_80039BBC_t *)D_8003DB38;
+            p = g_sumoMiddleTier;
             break;
         case 2:
-            p = (func_80039BBC_t *)D_8003DD20;
+            p = g_sumoKingTier;
             break;
         }
-        func_80039BBC(p);
-        func_80039D1C((func_80039D1C_t *)p);
-        func_80039E74((Struct_80039E74 *)p);
-        func_80039FD4((func_80039FD4_t *)p, i);
-        func_8003A0F8((u8 *)p, i);
-        func_8003A1BC(p, i);
+        Sumo_TrimBelowLevel(p);
+        Sumo_TrimAtLevel((InsectRecord *)p);
+        Sumo_TrimAboveLevel((InsectRecord *)p);
+        Sumo_FillBelowLevel((InsectRecord *)p, i);
+        Sumo_FillAtLevel((u8 *)p, i);
+        Sumo_FillAboveLevel(p, i);
     }
 }
 
-void func_8003A530(void) {
+void Jizo_ShowStatues(void) {
     s16 i;
 
     for (i = 0; i < 3; i++) {
-        switch (D_8003E052[i]) {
+        switch (g_jizoStates[i]) {
         case 0:
-            D_80035790[i * 3 + 5].unk_04 = 0x1F2C;
-            D_80035790[i * 3 + 6].unk_04 = 0x1F40;
-            D_80035790[i * 3 + 7].unk_04 = 0x1F40;
+            g_bgPlacements[i * 3 + 5].depth = 0x1F2C;
+            g_bgPlacements[i * 3 + 6].depth = 0x1F40;
+            g_bgPlacements[i * 3 + 7].depth = 0x1F40;
             break;
         case 1:
-            if (D_8003E274 < 3 && D_8003E280[i] != 1) {
-                D_8003E274++;
-                D_80035790[i * 3 + 5].unk_04 = 0x1F2C;
-                D_80035790[i * 3 + 6].unk_04 = 0x1F40;
-                D_80035790[i * 3 + 7].unk_04 = 0x1F40;
+            if (g_jizoPoseFrames < 3 && g_jizoShownStates[i] != 1) {
+                g_jizoPoseFrames++;
+                g_bgPlacements[i * 3 + 5].depth = 0x1F2C;
+                g_bgPlacements[i * 3 + 6].depth = 0x1F40;
+                g_bgPlacements[i * 3 + 7].depth = 0x1F40;
             } else {
-                D_8003E280[i] = D_8003E052[i];
-                D_80035790[i * 3 + 5].unk_04 = 0x1F40;
-                D_80035790[i * 3 + 6].unk_04 = 0x1F2C;
-                D_80035790[i * 3 + 7].unk_04 = 0x1F40;
+                g_jizoShownStates[i] = g_jizoStates[i];
+                g_bgPlacements[i * 3 + 5].depth = 0x1F40;
+                g_bgPlacements[i * 3 + 6].depth = 0x1F2C;
+                g_bgPlacements[i * 3 + 7].depth = 0x1F40;
             }
             break;
         case 2:
-            if (D_8003E274 < 3 && D_8003E280[i] != 2) {
-                D_8003E274++;
-                D_80035790[i * 3 + 5].unk_04 = 0x1F2C;
-                D_80035790[i * 3 + 6].unk_04 = 0x1F40;
-                D_80035790[i * 3 + 7].unk_04 = 0x1F40;
+            if (g_jizoPoseFrames < 3 && g_jizoShownStates[i] != 2) {
+                g_jizoPoseFrames++;
+                g_bgPlacements[i * 3 + 5].depth = 0x1F2C;
+                g_bgPlacements[i * 3 + 6].depth = 0x1F40;
+                g_bgPlacements[i * 3 + 7].depth = 0x1F40;
             } else {
-                D_8003E280[i] = D_8003E052[i];
-                D_80035790[i * 3 + 5].unk_04 = 0x1F40;
-                D_80035790[i * 3 + 6].unk_04 = 0x1F40;
-                D_80035790[i * 3 + 7].unk_04 = 0x1F2C;
+                g_jizoShownStates[i] = g_jizoStates[i];
+                g_bgPlacements[i * 3 + 5].depth = 0x1F40;
+                g_bgPlacements[i * 3 + 6].depth = 0x1F40;
+                g_bgPlacements[i * 3 + 7].depth = 0x1F2C;
             }
             break;
         }
     }
 }
 
-void func_8003A6A8(void) {
-    Tile_t *p;
+void Jizo_DrawFortuneBox(void) {
+    TilePrim *tile;
 
-    if (D_8003E27C < 0x40) {
-        D_8003E27C += 4;
+    if (g_jizoShadeLevel < 0x40) {
+        g_jizoShadeLevel += 4;
     }
-    p = (Tile_t *)D_800258F0;
-    SetTile(p);
-    SetSemiTrans(p, 1);
-    p->unk_04 = 0x40 - D_8003E27C;
-    p->unk_05 = 0x40 - D_8003E27C;
-    p->unk_06 = 0x40 - D_8003E27C;
-    p->unk_08 = D_8003DA90[0];
-    p->unk_0A = D_8003DA90[1];
-    p->unk_0C = D_8003DA90[2];
-    p->unk_0E = D_8003DA90[3];
-    AddPrim(D_8002593C + 0xAD0, p);
-    p++;
-    SetDrawTPage(p, 0, 1, 0);
-    AddPrim(D_8002593C, p);
-    D_800258F0 = (s32)((u8 *)p + 8);
+    tile = (TilePrim *)g_primNext;
+    SetTile(tile);
+    SetSemiTrans(tile, 1);
+    tile->r = 0x40 - g_jizoShadeLevel;
+    tile->g = 0x40 - g_jizoShadeLevel;
+    tile->b = 0x40 - g_jizoShadeLevel;
+    tile->x = g_fortuneBoxRect[0];
+    tile->y = g_fortuneBoxRect[1];
+    tile->w = g_fortuneBoxRect[2];
+    tile->h = g_fortuneBoxRect[3];
+    AddPrim(g_ot + 0xAD0, tile);
+    tile++;
+    SetDrawTPage(tile, 0, 1, 0);
+    AddPrim(g_ot, tile);
+    g_primNext = (s32)((u8 *)tile + 8);
 }
 
-void func_8003A7A4(void) {
-    func_8003A7A4_t buf;
+void Jizo_DrawFortune(void) {
+    FortuneGlyphs glyphs;
     s16 i;
-    s16 n;
+    s16 luck;
     s16 y;
 
     y = 0;
-    n = 0;
-    buf = D_80036750;
-    D_8003DD1D = 0;
+    luck = 0;
+    glyphs = g_fortuneGlyphs;
+    g_luck = 0;
     for (i = 0; i < 3; i++) {
-        if (D_8003E052[i] == 2) {
-            n++;
-            D_8003DD1D++;
+        if (g_jizoStates[i] == 2) {
+            luck++;
+            g_luck++;
         }
     }
     for (i = 0; i < 3; i++) {
-        func_8002BA2C(buf.unk_00[n][i], 0x9A, y + 0x2E);
+        Text_DrawGlyph(glyphs.glyphs[luck][i], 0x9A, y + 0x2E);
         y += 0x1C;
     }
-    func_8002B95C();
+    Text_AddFontTPage();
 }
 
-INCLUDE_RODATA("asm/main/nonmatchings/m3", D_80036750);
+INCLUDE_RODATA("asm/main/nonmatchings/m3", g_fortuneGlyphs);
 
-s32 func_8003A90C(void) {
-    u16 temp_s1;
+s32 Jizo_UpdateTry(void) {
+    u16 pressed;
 
-    temp_s1 = D_80072766;
-    func_8003A530();
+    pressed = g_pad1Pressed;
+    Jizo_ShowStatues();
     rand();
-    switch (D_8003E270) {
+    switch (g_jizoStep) {
     case 0:
-        switch (D_8003E271) {
+        switch (g_jizoMode) {
         case 0:
-            D_8003E27A = (rand() % 5) + 2;
+            g_jizoFlipCount = (rand() % 5) + 2;
             break;
         case 1:
-            D_8003E27A = 3;
+            g_jizoFlipCount = 3;
             break;
         case 2:
-            D_8003E27A = 5;
+            g_jizoFlipCount = 5;
             break;
         }
-        D_8003E270++;
+        g_jizoStep++;
         break;
     case 1:
-        if (D_8003E272 < 7) {
-            D_8003E272++;
+        if (g_jizoTimer < 7) {
+            g_jizoTimer++;
             break;
         }
-        D_8003E274 = 0;
-        D_8003E272 = 0;
-        switch (D_8003E278 % 6) {
+        g_jizoPoseFrames = 0;
+        g_jizoTimer = 0;
+        switch (g_jizoFlip % 6) {
         case 0:
         case 5:
-            if (D_8003E052[2] == 1) {
-                D_8003E284 = D_8003E052[2];
-                D_8003E052[2] = 2;
+            if (g_jizoStates[2] == 1) {
+                g_jizoShownState2 = g_jizoStates[2];
+                g_jizoStates[2] = 2;
             } else {
-                D_8003E284 = D_8003E052[2];
-                D_8003E052[2] = 1;
+                g_jizoShownState2 = g_jizoStates[2];
+                g_jizoStates[2] = 1;
             }
             break;
         case 1:
         case 4:
-            if (D_8003E052[1] == 1) {
-                D_8003E282 = D_8003E052[1];
-                D_8003E052[1] = 2;
+            if (g_jizoStates[1] == 1) {
+                g_jizoShownState1 = g_jizoStates[1];
+                g_jizoStates[1] = 2;
             } else {
-                D_8003E282 = D_8003E052[1];
-                D_8003E052[1] = 1;
+                g_jizoShownState1 = g_jizoStates[1];
+                g_jizoStates[1] = 1;
             }
             break;
         case 2:
         case 3:
-            if (D_8003E052[0] == 1) {
-                D_8003E280[0] = D_8003E052[0];
-                D_8003E052[0] = 2;
+            if (g_jizoStates[0] == 1) {
+                g_jizoShownStates[0] = g_jizoStates[0];
+                g_jizoStates[0] = 2;
             } else {
-                D_8003E280[0] = D_8003E052[0];
-                D_8003E052[0] = 1;
+                g_jizoShownStates[0] = g_jizoStates[0];
+                g_jizoStates[0] = 1;
             }
             break;
         }
-        func_8001CF94(0, 0, 1);
-        if (D_8003E27A == D_8003E278) {
-            D_8003E270++;
+        Snd_PlaySe(0, 0, 1);
+        if (g_jizoFlipCount == g_jizoFlip) {
+            g_jizoStep++;
         } else {
-            D_8003E278++;
+            g_jizoFlip++;
         }
         break;
     case 2:
-        if (D_8003E272 < 150) {
-            D_8003E272++;
-            if (D_8003E272 >= 31) {
-                func_8003A6A8();
-                if (D_8003E27C >= 61) {
-                    func_8002BCAC(1);
-                    func_8003A7A4();
-                    if (temp_s1 & 0x40) {
-                        D_8003E27C = 0;
+        if (g_jizoTimer < 150) {
+            g_jizoTimer++;
+            if (g_jizoTimer >= 31) {
+                Jizo_DrawFortuneBox();
+                if (g_jizoShadeLevel >= 61) {
+                    Text_SetLight(1);
+                    Jizo_DrawFortune();
+                    if (pressed & 0x40) {
+                        g_jizoShadeLevel = 0;
                         return 1;
                     }
                 }
             }
             break;
         }
-        D_8003E27C = 0;
+        g_jizoShadeLevel = 0;
         return 1;
     }
     return 0;
 }
 
-s32 func_8003AC34(s16 arg0) {
-    s32 temp = arg0;
+s32 Jizo_StartTry(s16 mode) {
+    s32 m = mode;
 
-    D_8003E27A = 0;
-    D_8003E270 = 0;
-    D_8003E272 = 0xFF;
-    D_8003E278 = 0;
-    D_8003E274 = 0;
-    switch (temp) {
+    g_jizoFlipCount = 0;
+    g_jizoStep = 0;
+    g_jizoTimer = 0xFF;
+    g_jizoFlip = 0;
+    g_jizoPoseFrames = 0;
+    switch (m) {
     case 0:
-        D_8003E271 = 0;
+        g_jizoMode = 0;
         break;
     case 1:
-        D_8003E271 = temp;
+        g_jizoMode = m;
         break;
     case 2:
-        D_8003E271 = temp;
+        g_jizoMode = m;
         break;
     }
 }
 
-void func_8003ACB8(void) {
-    u8 *temp;
+void Fish_LoadLure(void) {
+    u8 *buf;
 
-    temp = D_800258E0;
-    D_8003E3FC = temp;
-    func_800129E0(D_8003DAC0[D_8003E104] + 0x27, temp);
-    temp += func_80012D64(D_8003DAC0[D_8003E104] + 0x27) + 4;
-    D_8003E3E8.unk_00 = &D_8003E4A0;
-    D_8003E3E8.unk_08 = 0x3F0;
-    D_8003E3E8.unk_0A = 0x140;
-    D_8003E3E8.unk_0C = 0x3F0;
-    D_8003E3E8.unk_0E = 0x1FE;
-    D_8003E3E8.unk_10 = 0;
-    D_8003E3E8.unk_04 = D_800258C4;
-    func_800150D4(D_8003E3FC, &D_8003E3E8);
-    D_800258E0 = temp;
-    func_8001521C(&D_8003E4A0, 0);
+    buf = g_modeBuffer;
+    g_lureModelData = buf;
+    File_Load(g_lureModelFiles[g_fishLure] + 0x27, buf);
+    buf += File_GetSize(g_lureModelFiles[g_fishLure] + 0x27) + 4;
+    g_lureModelArgs.actor = &g_lureActor;
+    g_lureModelArgs.x = 0x3F0;
+    g_lureModelArgs.y = 0x140;
+    g_lureModelArgs.clutX = 0x3F0;
+    g_lureModelArgs.clutY = 0x1FE;
+    g_lureModelArgs.uvsDone = 0;
+    g_lureModelArgs.vertexBuf = g_scratch2k;
+    Model_Setup(g_lureModelData, &g_lureModelArgs);
+    g_modeBuffer = buf;
+    Actor_StartAnim(&g_lureActor, 0);
 }
 
-void func_8003ADA8(void) {
-    u8 *temp;
+void Fish_LoadFloat(void) {
+    u8 *buf;
 
-    temp = D_800258E0;
-    D_8003E3DC = temp;
-    func_800129E0(0x26, temp);
-    temp += func_80012D64(0x26) + 4;
-    D_8003E3C8.unk_00 = D_8003E348;
-    D_8003E3C8.unk_08 = 0x3F0;
-    D_8003E3C8.unk_0A = 0x100;
-    D_8003E3C8.unk_0C = 0x3F0;
-    D_8003E3C8.unk_0E = 0x1F4;
-    D_8003E3C8.unk_10 = 0;
-    D_8003E3C8.unk_04 = D_800258C4;
-    func_800150D4(D_8003E3DC, &D_8003E3C8);
-    func_8001521C(D_8003E348, 0);
-    D_800258E0 = temp;
+    buf = g_modeBuffer;
+    g_floatModelData = buf;
+    File_Load(0x26, buf);
+    buf += File_GetSize(0x26) + 4;
+    g_floatModelArgs.actor = g_floatActor;
+    g_floatModelArgs.x = 0x3F0;
+    g_floatModelArgs.y = 0x100;
+    g_floatModelArgs.clutX = 0x3F0;
+    g_floatModelArgs.clutY = 0x1F4;
+    g_floatModelArgs.uvsDone = 0;
+    g_floatModelArgs.vertexBuf = g_scratch2k;
+    Model_Setup(g_floatModelData, &g_floatModelArgs);
+    Actor_StartAnim(g_floatActor, 0);
+    g_modeBuffer = buf;
 }
 
-void func_8003AE58(void) {
-    u8 *temp;
+void Fish_LoadHookedFish(void) {
+    u8 *buf;
 
-    temp = D_800258E0;
-    D_8003E49C = temp;
-    func_800129E0(D_8003E2A1 + 0x23, temp);
-    temp += func_80012D64(0x22);
-    D_8003E488.unk_00 = &D_8003E408;
-    D_8003E488.unk_08 = 0x3F0;
-    D_8003E488.unk_0A = 0x120;
-    D_8003E488.unk_0C = 0x3F0;
-    D_8003E488.unk_0E = 0x1F9;
-    D_8003E488.unk_10 = 0;
-    D_8003E488.unk_04 = D_800258C4;
-    func_800150D4(D_8003E49C, &D_8003E488);
-    func_8001521C(&D_8003E408, 0);
-    D_800258E0 = temp;
+    buf = g_modeBuffer;
+    g_hookedFishModelData = buf;
+    File_Load(g_hookedSpecies + 0x23, buf);
+    /* Advances by FS00.BIN's size (2980), not the fish file's (2256): harmless, only more room. */
+    buf += File_GetSize(0x22);
+    g_hookedFishModelArgs.actor = &g_hookedFishActor;
+    g_hookedFishModelArgs.x = 0x3F0;
+    g_hookedFishModelArgs.y = 0x120;
+    g_hookedFishModelArgs.clutX = 0x3F0;
+    g_hookedFishModelArgs.clutY = 0x1F9;
+    g_hookedFishModelArgs.uvsDone = 0;
+    g_hookedFishModelArgs.vertexBuf = g_scratch2k;
+    Model_Setup(g_hookedFishModelData, &g_hookedFishModelArgs);
+    Actor_StartAnim(&g_hookedFishActor, 0);
+    g_modeBuffer = buf;
 }
 
-void func_8003AF0C(void) {
-    D_800258F0 = func_80015DE4(&D_8003E4A0, D_800258F0);
-    func_80015900(&D_8003E4A0);
+void Fish_DrawLure(void) {
+    g_primNext = Model_Draw(&g_lureActor, g_primNext);
+    Model_StepAnim(&g_lureActor);
 }
 
-void func_8003AF54(void) {
-    D_800258F0 = func_80015DE4(D_8003E348, D_800258F0);
-    func_80015900(D_8003E348);
+void Fish_DrawFloat(void) {
+    g_primNext = Model_Draw(g_floatActor, g_primNext);
+    Model_StepAnim(g_floatActor);
 }
 
-s32 func_8003AF9C(void *arg0, s32 arg1, void *arg2) {
-    func_8003AF9C_s *p;
-    s32 temp_v0;
-    s32 temp_v1;
-    s32 temp_a2;
+s32 Model_DrawScaled(void *actor, s32 prim, void *scale) {
+    ScaledModelActor *model;
+    s32 ir1;
+    s32 ir2;
+    s32 val;
     s32 temp2;
     s32 temp3;
     s16 *temp;
     s32 *spad;
-    s32 *tbl;
+    s32 *sinCos;
 
-    p = arg0;
+    model = actor;
     spad = (s32 *)0x1F800000;
-    gte_SetRotMatrix(D_80026B80);
-    gte_SetTransMatrix(D_80026B80);
-    temp3 = p->unk_04 >> 4;
-    temp_a2 = p->unk_00 >> 4;
-    temp_a2 = (temp3 << 16) | (temp_a2 & 0xFFFF);
-    gte_ldVXYZ0(temp_a2, p->unk_08 >> 4);
+    gte_SetRotMatrix(g_camera);
+    gte_SetTransMatrix(g_camera);
+    temp3 = model->y >> 4;
+    val = model->x >> 4;
+    val = (temp3 << 16) | (val & 0xFFFF);
+    gte_ldVXYZ0(val, model->z >> 4);
     gte_rtps();
-    gte_swc2(14, 0, &p->unk_20);
-    gte_mfc2(temp_v0, 9);
-    gte_mfc2(temp_v1, 10);
-    gte_mfc2(temp_a2, 11);
-    p->unk_18 = temp_v0;
-    gte_ctc2(temp_v0, 5);
-    p->unk_1A = temp_v1;
-    gte_ctc2(temp_v1, 6);
-    p->unk_1C = temp_a2;
-    gte_ctc2(temp_a2, 7);
-    tbl = D_8006B080;
-    temp2 = p->unk_10;
-    temp = (s16 *)&tbl[temp2 & 0xFFF];
-    temp_a2 = temp[0];
-    temp_v1 = temp[1];
+    gte_swc2(14, 0, &model->screenXY);
+    gte_mfc2(ir1, 9);
+    gte_mfc2(ir2, 10);
+    gte_mfc2(val, 11);
+    model->viewX = ir1;
+    gte_ctc2(ir1, 5);
+    model->viewY = ir2;
+    gte_ctc2(ir2, 6);
+    model->viewZ = val;
+    gte_ctc2(val, 7);
+    sinCos = g_sinCosTable;
+    temp2 = model->dir;
+    temp = (s16 *)&sinCos[temp2 & 0xFFF];
+    val = temp[0];
+    ir2 = temp[1];
     spad[2] = 0x1000;
-    spad[1] = temp_a2;
-    temp_a2 = -temp_a2;
-    spad[0] = temp_v1;
-    spad[3] = temp_a2;
-    spad[4] = temp_v1;
+    spad[1] = val;
+    val = -val;
+    spad[0] = ir2;
+    spad[3] = val;
+    spad[4] = ir2;
     gte_ldclmv(spad); gte_rtir(); gte_stclmv(spad);
     gte_ldclmv(0x1F800002); gte_rtir(); gte_stclmv(0x1F800002);
     gte_ldclmv(0x1F800004); gte_rtir(); gte_stclmv(0x1F800004);
-    ScaleMatrix(spad, arg2);
+    ScaleMatrix(spad, scale);
     gte_SetRotMatrix(spad);
-    return temp3 = func_80015FE4(p, arg1);
+    return temp3 = Model_AddPolys(model, prim);
 }
 
-void func_8003B1C8(void) {
-    if (D_8003E338 < 2) {
-        D_800258F0 = func_8003AF9C(&D_8003E408, D_800258F0, &D_8003E308);
-        func_80015900(&D_8003E408);
-    }
-}
-
-void func_8003B228(void) {
-    D_8003E0B0[D_8003E2F8.unk_00].unk_02 = ((s16)(D_8003E0B0[D_8003E2F8.unk_00].unk_02 * D_8003E0B0[D_8003E2F8.unk_00].unk_01) + D_8003E2F8.unk_02) / (D_8003E0B0[D_8003E2F8.unk_00].unk_01 + 1);
-    if (D_8003E0B0[D_8003E2F8.unk_00].unk_01 < 99) {
-        D_8003E0B0[D_8003E2F8.unk_00].unk_01++;
-    }
-    if (D_8003E0B0[D_8003E2F8.unk_00].unk_04 < D_8003E2F8.unk_02) {
-        D_8003E0B0[D_8003E2F8.unk_00].unk_04 = D_8003E2F8.unk_02;
-    }
-    if (D_8003E0B0[D_8003E2F8.unk_00].unk_00 < D_8003E2F8.unk_01) {
-        D_8003E0B0[D_8003E2F8.unk_00].unk_00 = D_8003E2F8.unk_01;
+void Fish_DrawHookedFish(void) {
+    if (g_hookKind < 2) {
+        g_primNext = Model_DrawScaled(&g_hookedFishActor, g_primNext, &g_hookedFishScale);
+        Model_StepAnim(&g_hookedFishActor);
     }
 }
 
-void func_8003B348(void) {
-    D_8003E2F8_t *p;
-    s32 *q;
-    u8 r;
-    s16 a;
-    s16 b;
+void Fish_AddRecord(void) {
+    g_fishRecords[g_catch.species].averageSize = ((s16)(g_fishRecords[g_catch.species].averageSize * g_fishRecords[g_catch.species].count) + g_catch.size) / (g_fishRecords[g_catch.species].count + 1);
+    if (g_fishRecords[g_catch.species].count < 99) {
+        g_fishRecords[g_catch.species].count++;
+    }
+    if (g_fishRecords[g_catch.species].maxSize < g_catch.size) {
+        g_fishRecords[g_catch.species].maxSize = g_catch.size;
+    }
+    if (g_fishRecords[g_catch.species].bestThird < g_catch.sizeClass) {
+        g_fishRecords[g_catch.species].bestThird = g_catch.sizeClass;
+    }
+}
+
+void Fish_RollCatch(void) {
+    FishCatch *catchRec;
+    s32 *scaleVec;
+    u8 roll;
+    s16 species;
+    s16 sizeClass;
     u16 hi;
     u16 lo;
-    s16 d;
-    s16 m;
-    s32 t;
+    s16 third;
+    s16 offset;
+    s32 scale;
 
-    if (D_80026C00 == 0x48) {
-        r = rand() % 100;
-        if (r < 70) {
-            a = 2;
-            b = 0;
-        } else if (r < 80) {
-            a = 2;
-            b = 1;
-        } else if (r < 90) {
-            a = 1;
-            b = 1;
+    if (g_mapName == 0x48) {
+        roll = rand() % 100;
+        if (roll < 70) {
+            species = 2;
+            sizeClass = 0;
+        } else if (roll < 80) {
+            species = 2;
+            sizeClass = 1;
+        } else if (roll < 90) {
+            species = 1;
+            sizeClass = 1;
         } else {
-            a = 1;
-            b = 2;
+            species = 1;
+            sizeClass = 2;
         }
-    } else if (D_80026C00 == 0x41) {
-        r = rand() % 100;
-        if (r < 30) {
-            a = 2;
-            b = 0;
-        } else if (r < 80) {
-            a = 2;
-            b = 1;
-        } else if (r < 95) {
-            a = 1;
-            b = 0;
+    } else if (g_mapName == 0x41) {
+        roll = rand() % 100;
+        if (roll < 30) {
+            species = 2;
+            sizeClass = 0;
+        } else if (roll < 80) {
+            species = 2;
+            sizeClass = 1;
+        } else if (roll < 95) {
+            species = 1;
+            sizeClass = 0;
         } else {
-            a = 1;
-            b = 1;
+            species = 1;
+            sizeClass = 1;
         }
-    } else if (D_80026C00 == 0x42) {
-        r = rand() % 100;
-        if (r < 40) {
-            a = 2;
-            b = 1;
-        } else if (r < 45) {
-            a = 2;
-            b = 2;
-        } else if (r < 85) {
-            a = 0;
-            b = 0;
+    } else if (g_mapName == 0x42) {
+        roll = rand() % 100;
+        if (roll < 40) {
+            species = 2;
+            sizeClass = 1;
+        } else if (roll < 45) {
+            species = 2;
+            sizeClass = 2;
+        } else if (roll < 85) {
+            species = 0;
+            sizeClass = 0;
         } else {
-            a = 0;
-            b = 1;
+            species = 0;
+            sizeClass = 1;
         }
-    } else if (D_80026C00 == 0x44) {
-        r = rand() % 100;
-        if (r < 20) {
-            a = 2;
-            b = 1;
-        } else if (r < 50) {
-            a = 2;
-            b = 2;
-        } else if (r < 95) {
-            a = 0;
-            b = 1;
+    } else if (g_mapName == 0x44) {
+        roll = rand() % 100;
+        if (roll < 20) {
+            species = 2;
+            sizeClass = 1;
+        } else if (roll < 50) {
+            species = 2;
+            sizeClass = 2;
+        } else if (roll < 95) {
+            species = 0;
+            sizeClass = 1;
         } else {
-            a = 0;
-            b = 2;
+            species = 0;
+            sizeClass = 2;
         }
     }
-    D_8003E2F8.unk_00 = a;
-    hi = D_8003DAD0[a];
-    lo = D_8003DAC8[a];
-    d = (D_8003DAD0[a] - D_8003DAC8[a] + 1) / 3;
-    m = 0;
-    if (d == 0) {
-        d = 1;
+    g_catch.species = species;
+    hi = g_fishMaxSizes[species];
+    lo = g_fishMinSizes[species];
+    third = (g_fishMaxSizes[species] - g_fishMinSizes[species] + 1) / 3;
+    offset = 0;
+    if (third == 0) {
+        third = 1;
     } else {
-        m = rand() % d;
+        offset = rand() % third;
     }
-    switch (b) {
+    switch (sizeClass) {
     case 0:
-        D_8003E2FA = lo + m;
+        g_catchSize = lo + offset;
         break;
     case 1:
-        D_8003E2FA = m + (lo + d);
+        g_catchSize = offset + (lo + third);
         break;
     case 2:
-        D_8003E2FA = hi - m;
+        g_catchSize = hi - offset;
         break;
     }
-    p = &D_8003E2F8;
-    p->unk_01 = b;
-    func_8003B228();
-    q = &D_8003E308;
-    t = ((((p->unk_02 - 350) / 3) + 350) << 12) / 350;
-    q[0] = t;
-    q[1] = t;
-    q[2] = t;
+    catchRec = &g_catch;
+    catchRec->sizeClass = sizeClass;
+    Fish_AddRecord();
+    scaleVec = &g_hookedFishScale;
+    scale = ((((catchRec->size - 350) / 3) + 350) << 12) / 350;
+    scaleVec[0] = scale;
+    scaleVec[1] = scale;
+    scaleVec[2] = scale;
 }
 
-void func_8003B6F4(void) {
-    Struct_80028868 *p;
-    s32 *e;
+void Fish_TryHook(void) {
+    PoolFish *fish;
+    s32 *lure;
     s16 i;
 
-    p = D_80028868;
-    e = &D_8003E4A0;
+    fish = g_poolFish;
+    lure = &g_lureActor;
     i = 0;
-    if (D_80025054 != 0) {
+    if (g_poolFishCount != 0) {
         do {
-        if ((p->unk_00 - e[0]) * (p->unk_00 - e[0]) +
-            (p->unk_04 - e[1]) * (p->unk_04 - e[1]) +
-            (p->unk_08 - e[2]) * (p->unk_08 - e[2]) < 0x15F900 &&
-            p->unk_6B == 1) {
-            if (p->unk_6A == 0) {
-                func_8003B348();
-                D_8003E290 = 1;
-                if (D_8003E2F8.unk_01 >= 2) {
-                    D_8003E290 = D_8003DAD8[D_8003E2F8.unk_01 * 2];
+        if ((fish->x - lure[0]) * (fish->x - lure[0]) +
+            (fish->y - lure[1]) * (fish->y - lure[1]) +
+            (fish->z - lure[2]) * (fish->z - lure[2]) < 0x15F900 &&
+            fish->state == 1) {
+            if (fish->isBig == 0) {
+                Fish_RollCatch();
+                g_reelAnimLoops = 1;
+                if (g_catch.sizeClass >= 2) {
+                    g_reelAnimLoops = g_reelLoops[g_catch.sizeClass * 2];
                 }
-                if (D_8003E290 == 0) {
-                    p->unk_6B = 0;
-                    D_8003E338 = 1;
+                if (g_reelAnimLoops == 0) {
+                    fish->state = 0;
+                    g_hookKind = 1;
                 } else {
-                    p->unk_6B = 2;
-                    D_8003E338 = 2;
-                    D_8003E339 = i;
+                    fish->state = 2;
+                    g_hookKind = 2;
+                    g_hookedFishIndex = i;
                 }
-                ((func_8003B6F4_q *)&D_8003E298)->unk_09 = D_8003E2F8.unk_00;
-                D_800258E0 = D_8003E28C;
-                func_8003AE58();
-                D_8003E298.unk_0E = 1;
+                ((FishingHookView *)&g_fishing)->hookedSpecies = g_catch.species;
+                g_modeBuffer = g_fishBufferEnd;
+                Fish_LoadHookedFish();
+                g_fishing.catchStep = 1;
                 return;
             }
-            if (D_80035E48.unk_75 == 0 && D_80035E48.unk_35 == 1 && D_8003E104 == 3) {
-                D_8003E290 = D_8003DAD8[6];
-                p->unk_6B = 2;
-                D_8003E338 = 2;
-                D_8003E339 = i;
-                D_80035E48.unk_75 = 1;
-                D_8003E2F8.unk_00 = 2;
-                D_8003E2F8.unk_01 = 3;
-                D_8003E2F8.unk_02 = 625;
-                func_8003B228();
-                (&D_8003E308)[0] = (D_8003E2F8.unk_02 << 12) / 350;
-                (&D_8003E308)[1] = (&D_8003E308)[0];
-                (&D_8003E308)[2] = (&D_8003E308)[0];
-                func_80031CB0(7);
-                ((func_8003B6F4_q *)&D_8003E298)->unk_09 = D_8003E2F8.unk_00;
-                D_800258E0 = D_8003E28C;
-                func_8003AE58();
-                D_8003E298.unk_0E = 1;
+            if (g_eventVars.bigYamameVar == 0 && g_eventVars.flyVar == 1 && g_fishLure == 3) {
+                g_reelAnimLoops = g_reelLoops[6];
+                fish->state = 2;
+                g_hookKind = 2;
+                g_hookedFishIndex = i;
+                g_eventVars.bigYamameVar = 1;
+                g_catch.species = 2;
+                g_catch.sizeClass = 3;
+                g_catch.size = 625;
+                Fish_AddRecord();
+                (&g_hookedFishScale)[0] = (g_catch.size << 12) / 350;
+                (&g_hookedFishScale)[1] = (&g_hookedFishScale)[0];
+                (&g_hookedFishScale)[2] = (&g_hookedFishScale)[0];
+                Diary_OfferPage(7);
+                ((FishingHookView *)&g_fishing)->hookedSpecies = g_catch.species;
+                g_modeBuffer = g_fishBufferEnd;
+                Fish_LoadHookedFish();
+                g_fishing.catchStep = 1;
                 return;
             }
         }
         i++;
-        p++;
-        } while (i < D_80025054);
+        fish++;
+        } while (i < g_poolFishCount);
     }
-    D_8003E290 = 1;
-    D_8003E2F9 = 0;
-    D_8003E338 = 0;
+    g_reelAnimLoops = 1;
+    g_catchSizeClass = 0;
+    g_hookKind = 0;
 }
 
-void func_8003B9C4(void) {
-    Struct_80028868 *p;
-    s32 *q;
+void Fish_UpdateNibble(void) {
+    PoolFish *fish;
+    s32 *lure;
     s16 i;
     s32 dx;
     s32 dy;
     s32 dz;
-    s32 temp;
+    s32 lureKind;
 
-    p = D_80028868;
-    q = &D_8003E4A0;
-    for (i = 0; i < D_80025054; i++, p++) {
-        dx = p->unk_00 - q[0];
-        dy = p->unk_04 - q[1];
-        dz = p->unk_08 - q[2];
+    fish = g_poolFish;
+    lure = &g_lureActor;
+    for (i = 0; i < g_poolFishCount; i++, fish++) {
+        dx = fish->x - lure[0];
+        dy = fish->y - lure[1];
+        dz = fish->z - lure[2];
         if (dx * dx + dy * dy + dz * dz < 0x15F900) {
-            if (p->unk_6B == 1) {
-                if ((u8)(D_8003E298.pad_04[3] % 10) == 1) {
-                    func_80020D80(D_8003DAB8);
+            if (fish->state == 1) {
+                if ((u8)(g_fishing.nibbleVibTimer % 10) == 1) {
+                    Pad_StartVibSequence(g_vibNibble);
                 }
-                temp = D_8003E104;
-                D_8003E298.pad_04[3]++;
-                if (temp == 1 && D_8003E288 == 0) {
-                    D_8003E288 = temp;
-                    func_8001521C(D_8003E348, 1);
+                lureKind = g_fishLure;
+                g_fishing.nibbleVibTimer++;
+                if (lureKind == 1 && g_floatNibbling == 0) {
+                    g_floatNibbling = lureKind;
+                    Actor_StartAnim(g_floatActor, 1);
                 }
-                D_8003E2B8[3] = (rsin(D_8003E2FC) * 300) >> 12;
+                g_lureOffset[3] = (rsin(g_lureWaveAngle) * 300) >> 12;
                 return;
             }
         }
     }
-    D_8003E2C4 = 0;
-    if (D_8003E104 == 1 && D_8003E288 != 0) {
-        D_8003E288 = 0;
-        func_8001521C(D_8003E348, 0);
+    g_lureBob = 0;
+    if (g_fishLure == 1 && g_floatNibbling != 0) {
+        g_floatNibbling = 0;
+        Actor_StartAnim(g_floatActor, 0);
     }
 }
 
-void func_8003BBB0(void) {
-    s32 temp;
-    func_8003BBB0_t *dst;
-    func_8003BBB0_t *src;
+void Fish_HangLureFromFloat(void) {
+    s32 wave;
+    TacklePos *lure;
+    TacklePos *bobber;
 
-    temp = rsin(D_8003E2FC);
-    dst = (func_8003BBB0_t *)&D_8003E4A0;
-    src = (func_8003BBB0_t *)D_8003E348;
-    D_8003E2D4 = 0;
-    dst->unk_04 = src->unk_04 + (temp * 100 >> 12) + 1800 + D_8003E2C4;
-    dst->unk_00 = src->unk_00;
-    dst->unk_08 = src->unk_08;
+    wave = rsin(g_lureWaveAngle);
+    lure = (TacklePos *)&g_lureActor;
+    bobber = (TacklePos *)g_floatActor;
+    g_lureDepth = 0;
+    lure->y = bobber->y + (wave * 100 >> 12) + 1800 + g_lureBob;
+    lure->x = bobber->x;
+    lure->z = bobber->z;
 }
 
-void func_8003BC34(void) {
-    func_8003BC34_t *p;
+void Fish_SetCastTarget(void) {
+    Actor *boy;
     s32 dx;
     s32 dz;
 
-    func_80018134(0, 8);
-    p = (func_8003BC34_t *)D_80027778;
-    if (D_80026C00 != 0x48 && D_80026C00 != 0x42) {
-        dx = (rsin(p->unk_12) * 12000) >> 12;
-        dz = (rcos(p->unk_12) * 12000) >> 12;
+    Actor_Bind(0, 8);
+    boy = (Actor *)g_actors;
+    if (g_mapName != 0x48 && g_mapName != 0x42) {
+        dx = (rsin(boy->moveDir) * 12000) >> 12;
+        dz = (rcos(boy->moveDir) * 12000) >> 12;
     } else {
-        dx = (rsin(p->unk_12) * 5000) >> 12;
-        dz = (rcos(p->unk_12) * 5000) >> 12;
+        dx = (rsin(boy->moveDir) * 5000) >> 12;
+        dz = (rcos(boy->moveDir) * 5000) >> 12;
     }
-    D_8003E318[0] = p->unk_00 - dx;
-    D_8003E318[1] = p->unk_04;
-    D_8003E318[2] = p->unk_08 - dz;
+    g_castTarget[0] = boy->x - dx;
+    g_castTarget[1] = boy->y;
+    g_castTarget[2] = boy->z - dz;
 }
 
-void func_8003BD5C(void) {
-    func_8003BD5C_t *p;
-    func_8003BD5C_t *dst;
-    s32 temp_v0;
-    s32 temp_v1;
-    s32 temp_a0;
-    s32 temp;
+void Fish_PlaceTackle(void) {
+    Actor *boy;
+    Actor *tackle;
+    s32 worldX;
+    s32 worldY;
+    s32 worldZ;
+    s32 tipX;
 
-    func_80018134(0, 8);
-    p = (func_8003BD5C_t *)D_80027778;
-    D_8003E2C8[0] = (rsin(p->unk_12) * D_8003E2D8) >> 12;
-    D_8003E2C8[1] = (rcos(p->unk_12) * D_8003E2D8) >> 12;
-    if (D_8003E298.pad_04[6] == 2) {
-        if (D_8003E298.unk_0E == 1) {
-            dst = (func_8003BD5C_t *)&D_8003E408;
+    Actor_Bind(0, 8);
+    boy = (Actor *)g_actors;
+    g_lineOffset[0] = (rsin(boy->moveDir) * g_lineLength) >> 12;
+    g_lineOffset[1] = (rcos(boy->moveDir) * g_lineLength) >> 12;
+    if (g_fishing.phase == 2) {
+        if (g_fishing.catchStep == 1) {
+            tackle = (Actor *)&g_hookedFishActor;
         } else {
-            dst = (func_8003BD5C_t *)&D_8003E4A0;
+            tackle = (Actor *)&g_lureActor;
         }
-    } else if (D_8003E104 == 1 && D_8003E298.pad_04[9] == 1 && D_8003E298.pad_04[7] == 1 && D_8003E2BC > 0) {
-        dst = (func_8003BD5C_t *)D_8003E348;
+    } else if (g_fishLure == 1 && g_fishing.lureCast == 1 && g_fishing.lineMotion == 1 && g_lureHeight > 0) {
+        tackle = (Actor *)g_floatActor;
     } else {
-        dst = (func_8003BD5C_t *)&D_8003E4A0;
+        tackle = (Actor *)&g_lureActor;
     }
-    switch (D_8003E2A5) {
+    switch (g_lureCast) {
     case 0:
-        func_80018134(0, 8);
-        p = (func_8003BD5C_t *)D_80027778;
-        func_8001A2EC(p, 0x18);
-        temp = 5;
-        temp_v1 = -10;
-        temp_a0 = 30;
-        gte_mtc2(temp, 9);
-        gte_mtc2(temp_v1, 10);
-        gte_mtc2(temp_a0, 11);
+        Actor_Bind(0, 8);
+        boy = (Actor *)g_actors;
+        Model_WalkJoints(boy, 0x18);
+        tipX = 5;
+        worldY = -10;
+        worldZ = 30;
+        gte_mtc2(tipX, 9);
+        gte_mtc2(worldY, 10);
+        gte_mtc2(worldZ, 11);
         gte_cmd(rtirtr);
-        gte_mfc2(temp_v0, 9);
-        gte_mfc2(temp_v1, 10);
-        gte_mfc2(temp_a0, 11);
-        temp_v0 <<= 4;
-        dst->unk_00 = temp_v0;
-        temp_v0 = temp_v1 << 4;
-        dst->unk_04 = temp_v0;
-        temp_v0 = temp_a0 << 4;
-        dst->unk_08 = temp_v0;
+        gte_mfc2(worldX, 9);
+        gte_mfc2(worldY, 10);
+        gte_mfc2(worldZ, 11);
+        worldX <<= 4;
+        tackle->x = worldX;
+        worldX = worldY << 4;
+        tackle->y = worldX;
+        worldX = worldZ << 4;
+        tackle->z = worldX;
         break;
     case 1:
-        dst->unk_00 = p->unk_00 + D_8003E2B8[0] - D_8003E2C8[0];
-        dst->unk_08 = p->unk_08 + D_8003E2B8[2] - D_8003E2C8[1];
-        if (D_8003E290 == 0) {
-            dst->unk_04 = p->unk_04 + D_8003E2B8[1] + D_8003E2C8[3];
+        tackle->x = boy->x + g_lureOffset[0] - g_lineOffset[0];
+        tackle->z = boy->z + g_lureOffset[2] - g_lineOffset[1];
+        if (g_reelAnimLoops == 0) {
+            tackle->y = boy->y + g_lureOffset[1] + g_lineOffset[3];
         } else {
-            dst->unk_04 = p->unk_04 + D_8003E2B8[1] + D_8003E2C8[3] + 800;
+            tackle->y = boy->y + g_lureOffset[1] + g_lineOffset[3] + 800;
         }
         break;
     }
-    dst->unk_10 = p->unk_10;
+    tackle->dir = boy->dir;
 }
 
-void func_8003BF8C(void) {
-    s32 temp;
+void Fish_DrawTackle(void) {
+    s32 wave;
 
-    if (D_8003E2A4 == 1) {
-        D_8003E50B = 1;
+    if (g_lineState == 1) {
+        g_lureInWater = 1;
     } else {
-        D_8003E50B = 0;
+        g_lureInWater = 0;
     }
-    if (D_8003E298.pad_04[6] == 2) {
-        if (D_8003E298.unk_0E == 1) {
-            func_8003B1C8();
-            if ((u8)(D_8003E298.pad_04[2] % 30) == 1) {
-                switch (D_8003E2F9) {
+    if (g_fishing.phase == 2) {
+        if (g_fishing.catchStep == 1) {
+            Fish_DrawHookedFish();
+            if ((u8)(g_fishing.hookedVibTimer % 30) == 1) {
+                switch (g_catchSizeClass) {
                 case 0:
-                    func_80020D80(D_8003DA98);
+                    Pad_StartVibSequence(g_vibHooked0);
                     break;
                 case 1:
-                    func_80020D80(D_8003DAA0);
+                    Pad_StartVibSequence(g_vibHooked1);
                     break;
                 case 2:
-                    func_80020D80(D_8003DAA8);
+                    Pad_StartVibSequence(g_vibHooked2);
                     break;
                 case 3:
-                    func_80020D80(D_8003DAB0);
+                    Pad_StartVibSequence(g_vibHooked3);
                     break;
                 }
             }
-            D_8003E298.pad_04[2]++;
+            g_fishing.hookedVibTimer++;
         } else {
-            func_8003AF0C();
+            Fish_DrawLure();
         }
     } else {
-        if (D_8003E104 == 1 && D_8003E298.pad_04[9] == 1 && D_8003E298.pad_04[7] == 1 && D_8003E2BC > 0) {
-            func_8003AF54();
-            func_8003BBB0();
-            if (D_8003E298.pad_0F[0] == 0) {
-                D_8003E298.pad_0F[0] = 1;
-                func_8001CF94(0, 0, 0);
+        if (g_fishLure == 1 && g_fishing.lureCast == 1 && g_fishing.lineMotion == 1 && g_lureHeight > 0) {
+            Fish_DrawFloat();
+            Fish_HangLureFromFloat();
+            if (g_fishing.floatSePlayed == 0) {
+                g_fishing.floatSePlayed = 1;
+                Snd_PlaySe(0, 0, 0);
             }
         } else {
-            temp = rsin(D_8003E2FC);
-            D_8003E2D4 = (temp * 100 >> 12) + 0x708 + D_8003E2C4;
+            wave = rsin(g_lureWaveAngle);
+            g_lureDepth = (wave * 100 >> 12) + 0x708 + g_lureBob;
         }
-        D_8003E2FC = (D_8003E2FC + 0x80) & 0xFFF;
-        if (D_80026C00 != 0x48 || D_8003E2BC < 0) {
-            func_8003AF0C();
+        g_lureWaveAngle = (g_lureWaveAngle + 0x80) & 0xFFF;
+        if (g_mapName != 0x48 || g_lureHeight < 0) {
+            Fish_DrawLure();
         }
     }
 }
 
-void func_8003C1D8(void) {
-    s16 g;
-    s32 a;
-    s32 temp;
-    s16 k;
+void Fish_UpdateLine(void) {
+    s16 gravityHB;
+    s32 gravity;
+    s32 len;
+    s16 lenHigh;
 
-    if (D_8003E2A3 == 1 && D_8003E2B8[1] < 0) {
-        a = -4;
-        g = -9;
-        D_8003E2D8 = D_8003E2E8.unk_06 * D_8003E2E8.unk_0A + D_8003E2E8.unk_0C;
-        if (D_80026C00 != 0x48 && D_80026C00 != 0x42) {
-            D_8003E2B8[1] = -((a * D_8003E2E8.unk_0A * D_8003E2E8.unk_0A) / 5 + D_8003E2E8.unk_08 * D_8003E2E8.unk_0A + D_8003E2E8.unk_0E);
+    if (g_lineMotion == 1 && g_lureOffset[1] < 0) {
+        gravity = -4;
+        gravityHB = -9;
+        g_lineLength = g_castArc.speedH * g_castArc.time + g_castArc.startDist;
+        if (g_mapName != 0x48 && g_mapName != 0x42) {
+            g_lureOffset[1] = -((gravity * g_castArc.time * g_castArc.time) / 5 + g_castArc.speedV * g_castArc.time + g_castArc.startHeight);
         } else {
-            D_8003E2BC = -((g / 2 * D_8003E2E8.unk_0A * D_8003E2E8.unk_0A) / 15 + (D_8003E2E8.unk_08 * D_8003E2E8.unk_0A) / 3 + D_8003E2E8.unk_0E);
+            g_lureHeight = -((gravityHB / 2 * g_castArc.time * g_castArc.time) / 15 + (g_castArc.speedV * g_castArc.time) / 3 + g_castArc.startHeight);
         }
-        D_8003E2E8.unk_0A += 0x10;
-    } else if (D_8003E2A3 == 2 && D_8003E2D8 > 0) {
-        temp = D_8003E2D8 - 0x190;
-        D_8003E2D8 = temp - D_8003E2C8[2];
-        D_8003E2C8[2] += 0x14;
-        if (D_8003E2D8 <= 0 || (k = D_8003E2D8 >> 12) <= 0) {
-            k = 1;
+        g_castArc.time += 0x10;
+    } else if (g_lineMotion == 2 && g_lineLength > 0) {
+        len = g_lineLength - 0x190;
+        g_lineLength = len - g_lineOffset[2];
+        g_lineOffset[2] += 0x14;
+        if (g_lineLength <= 0 || (lenHigh = g_lineLength >> 12) <= 0) {
+            lenHigh = 1;
         }
-        D_8003E2BC = -(4000 / k);
+        g_lureHeight = -(4000 / lenHigh);
     }
 }
 
-void func_8003C404(void) {
-    if (D_80026C00 != 0x48 && D_80026C00 != 0x42) {
-        D_8003E2E8.unk_02 = (D_8003E2E8.unk_00 << 12) / 360;
+void Fish_StartCast(void) {
+    if (g_mapName != 0x48 && g_mapName != 0x42) {
+        g_castArc.angle = (g_castArc.angleDeg << 12) / 360;
     } else {
-        D_8003E2E8.unk_02 = 0x2D8;
-        D_8003E2E8.unk_04 = 0x37;
+        g_castArc.angle = 0x2D8;
+        g_castArc.speed = 0x37;
     }
-    D_8003E2E8.unk_06 = (D_8003E2E8.unk_04 * rcos(D_8003E2E8.unk_02)) >> 12;
-    D_8003E2E8.unk_08 = (D_8003E2E8.unk_04 * rsin(D_8003E2E8.unk_02)) >> 12;
-    D_8003E2E8.unk_0A = 0;
-    D_8003E2E8.unk_0C = 0;
-    D_8003E2E8.unk_0E = 0x1F40;
+    g_castArc.speedH = (g_castArc.speed * rcos(g_castArc.angle)) >> 12;
+    g_castArc.speedV = (g_castArc.speed * rsin(g_castArc.angle)) >> 12;
+    g_castArc.time = 0;
+    g_castArc.startDist = 0;
+    g_castArc.startHeight = 0x1F40;
 }
 
-void func_8003C4E4(void) {
-    Struct_8003C4E4 *temp;
+void Fish_DrawCatchShade(void) {
+    ShadeTile *tile;
 
-    if (*(s16 *)&D_8003E298 < 0x40) {
-        *(s16 *)&D_8003E298 += 4;
+    if (g_fishing.shade < 0x40) {
+        g_fishing.shade += 4;
     } else {
-        *(s16 *)&D_8003E298 = 0x40;
+        g_fishing.shade = 0x40;
     }
-    temp = (Struct_8003C4E4 *)D_800258F0;
-    SetTile(temp);
-    SetSemiTrans(temp, 1);
-    temp->unk_04 = 0x40 - *(s16 *)&D_8003E298;
-    temp->unk_05 = 0x40 - *(s16 *)&D_8003E298;
-    temp->unk_06 = 0x40 - *(s16 *)&D_8003E298;
-    temp->unk_08 = D_8003DAE0.unk_00;
-    temp->unk_0A = D_8003DAE0.unk_02;
-    temp->unk_0C = D_8003DAE0.unk_04;
-    temp->unk_0E = D_8003DAE0.unk_06;
-    AddPrim(D_8002593C + 0x7B0, temp);
-    temp = (Struct_8003C4E4 *)((u8 *)temp + 0x10);
-    SetDrawTPage(temp, 0, 1, 0);
-    AddPrim(D_8002593C, temp);
-    D_800258F0 = (s32)((u8 *)temp + 8);
+    tile = (ShadeTile *)g_primNext;
+    SetTile(tile);
+    SetSemiTrans(tile, 1);
+    tile->r = 0x40 - g_fishing.shade;
+    tile->g = 0x40 - g_fishing.shade;
+    tile->b = 0x40 - g_fishing.shade;
+    tile->x = g_catchShadeRect.x;
+    tile->y = g_catchShadeRect.y;
+    tile->w = g_catchShadeRect.w;
+    tile->h = g_catchShadeRect.h;
+    AddPrim(g_ot + 0x7B0, tile);
+    tile = (ShadeTile *)((u8 *)tile + 0x10);
+    SetDrawTPage(tile, 0, 1, 0);
+    AddPrim(g_ot, tile);
+    g_primNext = (s32)((u8 *)tile + 8);
 }
 
-void func_8003C5EC(void) {
-    u16 *p;
-    func_8003C5EC_t *cfg;
+void Fish_DrawCatchName(void) {
+    u16 *glyph;
+    FishingSpeciesView *fishing;
     s16 x;
     s16 i;
     s16 y;
-    u16 c;
+    u16 code;
 
-    func_8002BCAC(1);
-    p = D_8003DA4C;
-    cfg = (func_8003C5EC_t *)&D_8003E298;
+    Text_SetLight(1);
+    glyph = g_fishNames;
+    fishing = (FishingSpeciesView *)&g_fishing;
     x = 0x88;
     y = 0x48;
-    if (cfg->unk_09 == 1) {
+    if (fishing->hookedSpecies == 1) {
         x = 0x82;
     }
     i = 0;
-    c = *p++;
-    if (cfg->unk_09 != 0) {
-        while (cfg->unk_09 != i) {
-            while (!(c & 0x8000)) {
-                c = *p++;
+    code = *glyph++;
+    if (fishing->hookedSpecies != 0) {
+        while (fishing->hookedSpecies != i) {
+            while (!(code & 0x8000)) {
+                code = *glyph++;
             }
             i++;
-            c = *p++;
+            code = *glyph++;
         }
     }
-    if (!(c & 0x8000)) {
+    if (!(code & 0x8000)) {
         do {
-            func_8002BA2C(c, x, y);
+            Text_DrawGlyph(code, x, y);
             x += 0xC;
-            c = *p++;
-        } while (!(c & 0x8000));
+            code = *glyph++;
+        } while (!(code & 0x8000));
     }
-    func_8002B95C(c);
+    Text_AddFontTPage(code);
 }
 
-void func_8003C6D8(void) {
-    func_8003C6D8_t *temp;
-    s32 temp2;
-    s16 temp3;
-    D_8003E298_t *p;
-    D_8003E298_t *p2;
+void Fish_UpdateWaitAnim(void) {
+    Actor *boy;
+    s32 waitFrames;
+    s16 next;
+    FishingState *fishing;
+    FishingState *state;
 
-    func_80018134(0, 8);
-    p = &D_8003E298;
-    temp = (func_8003C6D8_t *)D_80027778;
-    temp2 = (u16)*(s16 *)p->pad_04;
-    if (*(s16 *)p->pad_04 < 0x168 && p->pad_04[8] != 2 && D_8003E290 == 0) {
-        temp3 = temp2 + 1;
-        *(s16 *)p->pad_04 = temp3;
-        if (temp3 == 0x166) {
-            func_8001526C(temp, 0xA, 0x10);
+    Actor_Bind(0, 8);
+    fishing = &g_fishing;
+    boy = (Actor *)g_actors;
+    waitFrames = (u16)fishing->waitFrames;
+    if (fishing->waitFrames < 0x168 && fishing->lineState != 2 && g_reelAnimLoops == 0) {
+        next = waitFrames + 1;
+        fishing->waitFrames = next;
+        if (next == 0x166) {
+            Actor_BlendAnim(boy, 0xA, 0x10);
         }
     }
-    if (temp->unk_4A == 0xA && temp->unk_4E == temp->unk_4C - 1 && D_8003E290 == 0) {
-        p2 = &D_8003E298;
-        if (p2->pad_04[4] < 2) {
-            p2->pad_04[4]++;
+    if (boy->animIndex == 0xA && boy->frame == boy->frameCount - 1 && g_reelAnimLoops == 0) {
+        state = &g_fishing;
+        if (state->waitAnimLoops < 2) {
+            state->waitAnimLoops++;
             return;
         }
-        if (p2->pad_04[8] != 2) {
-            p2->pad_04[4] = 0;
-            *(s16 *)p2->pad_04 = 0;
-            func_8001526C(temp, 8, 0x10);
+        if (state->lineState != 2) {
+            state->waitAnimLoops = 0;
+            state->waitFrames = 0;
+            Actor_BlendAnim(boy, 8, 0x10);
         }
     }
 }
 
-void func_8003C7E0(void) {
-    D_8003DD1C = 1;
-    D_8003E2E8.unk_00 = 0x2D;
-    D_8003E2E8.unk_04 = 0x6E;
-    D_8003E2C8[0] = 0;
-    D_8003E2C8[1] = 0;
-    D_8003E2C8[2] = 0;
-    D_8003E2B8[0] = 0;
-    D_8003E2B8[1] = -3000;
-    D_8003E2B8[2] = 0;
-    D_8003E2B8[3] = 0;
-    D_8003E2D8 = 0;
-    *(s16 *)D_8003E298.pad_00 = 0;
-    D_8003E298.unk_02 = 0;
-    *(s16 *)D_8003E298.pad_04 = 0;
-    D_8003E298.pad_04[2] = 0;
-    D_8003E298.pad_04[6] = 0;
-    D_8003E298.pad_04[7] = 0;
-    D_8003E298.pad_04[8] = 0;
-    D_8003E298.pad_04[9] = 0;
-    D_8003E298.unk_0E = 0;
-    D_8003E298.pad_0F[0] = 0;
-    D_8003E298.unk_11 = 0;
-    D_8003E338 = 0;
-    D_8003E339 = 0;
-    D_8003E290 = 0;
-    D_8003E291 = 0;
-    D_800258E0 = D_8003E28C;
-    func_80018134(0, 8);
-    func_80015330(D_80027778, 9);
+void Fish_RodReset(void) {
+    g_fishingActive = 1;
+    g_castArc.angleDeg = 0x2D;
+    g_castArc.speed = 0x6E;
+    g_lineOffset[0] = 0;
+    g_lineOffset[1] = 0;
+    g_lineOffset[2] = 0;
+    g_lureOffset[0] = 0;
+    g_lureOffset[1] = -3000;
+    g_lureOffset[2] = 0;
+    g_lureOffset[3] = 0;
+    g_lineLength = 0;
+    g_fishing.shade = 0;
+    g_fishing.panelFrames = 0;
+    g_fishing.waitFrames = 0;
+    g_fishing.hookedVibTimer = 0;
+    g_fishing.phase = 0;
+    g_fishing.lineMotion = 0;
+    g_fishing.lineState = 0;
+    g_fishing.lureCast = 0;
+    g_fishing.catchStep = 0;
+    g_fishing.floatSePlayed = 0;
+    g_fishing.screen = 0;
+    g_hookKind = 0;
+    g_hookedFishIndex = 0;
+    g_reelAnimLoops = 0;
+    g_catchTimer = 0;
+    g_modeBuffer = g_fishBufferEnd;
+    Actor_Bind(0, 8);
+    Actor_SetAnim(g_actors, 9);
 }
 
-void func_8003C8D4(void) {
-    D_8003DD1C = 1;
-    D_8003E2E8.unk_00 = 0x2D;
-    D_8003E2E8.unk_04 = 0x6E;
-    D_8003E2C8[0] = 0;
-    D_8003E2C8[1] = 0;
-    D_8003E2C8[2] = 0;
-    D_8003E2B8[0] = 0;
-    D_8003E2B8[1] = -3000;
-    D_8003E2B8[2] = 0;
-    D_8003E2B8[3] = 0;
-    D_8003E2D8 = 0;
-    *(s16 *)&D_8003E298 = 0;
-    ((u8 *)&D_8003E298)[6] = 0;
-    ((u8 *)&D_8003E298)[0xD] = 0;
-    ((u8 *)&D_8003E298)[0xA] = 0;
-    ((u8 *)&D_8003E298)[0xB] = 0;
-    ((u8 *)&D_8003E298)[0xC] = 0;
-    D_8003E298.unk_0E = 0;
-    ((u8 *)&D_8003E298)[0xF] = 0;
-    D_8003E298.unk_11 = 0;
-    ((s16 *)&D_8003E298)[2] = 0;
-    D_8003E298.unk_02 = 0;
-    D_8003E338 = 0;
-    D_8003E339 = 0;
-    D_8003E290 = 0;
-    D_8003E291 = 0;
-    D_8003E04C = (s32)D_800258E0;
-    func_8003ACB8();
-    func_8003ADA8();
-    D_8003E28C = (u8 *)D_800258E0;
+void Fish_RodInit(void) {
+    g_fishingActive = 1;
+    g_castArc.angleDeg = 0x2D;
+    g_castArc.speed = 0x6E;
+    g_lineOffset[0] = 0;
+    g_lineOffset[1] = 0;
+    g_lineOffset[2] = 0;
+    g_lureOffset[0] = 0;
+    g_lureOffset[1] = -3000;
+    g_lureOffset[2] = 0;
+    g_lureOffset[3] = 0;
+    g_lineLength = 0;
+    g_fishing.shade = 0;
+    ((u8 *)&g_fishing)[6] = 0;
+    ((u8 *)&g_fishing)[0xD] = 0;
+    ((u8 *)&g_fishing)[0xA] = 0;
+    ((u8 *)&g_fishing)[0xB] = 0;
+    ((u8 *)&g_fishing)[0xC] = 0;
+    g_fishing.catchStep = 0;
+    ((u8 *)&g_fishing)[0xF] = 0;
+    g_fishing.screen = 0;
+    ((s16 *)&g_fishing)[2] = 0;
+    g_fishing.panelFrames = 0;
+    g_hookKind = 0;
+    g_hookedFishIndex = 0;
+    g_reelAnimLoops = 0;
+    g_catchTimer = 0;
+    g_savedModeBuffer = (s32)g_modeBuffer;
+    Fish_LoadLure();
+    Fish_LoadFloat();
+    g_fishBufferEnd = (u8 *)g_modeBuffer;
     SetDispMask(1);
-    func_80018134(0, 8);
-    func_80015330(D_80027778, 9);
+    Actor_Bind(0, 8);
+    Actor_SetAnim(g_actors, 9);
 }
 
-void func_8003C9EC(void) {
-    s32 temp;
+void Fish_RodResume(void) {
+    s32 closing;
 
-    temp = D_80046108;
-    if (temp == 1) {
-        D_800258E0 = (u8 *)D_8003E04C;
-        func_8003C8D4();
-        D_80046108 = 0;
-        if (D_8003E104 != D_8003DE17) {
-            D_8003E291 = 0;
-            D_8003DE17 = D_8003E104;
-            D_8003E298.unk_0E = 3;
-            func_80018134(0, 8);
-            func_8001526C(D_80027778, 0xD, 0x10);
-            D_8003E298.unk_11 = temp;
-            D_8003E298.unk_02 = 0xB4;
+    closing = g_menuClosing;
+    if (closing == 1) {
+        g_modeBuffer = (u8 *)g_savedModeBuffer;
+        Fish_RodInit();
+        g_menuClosing = 0;
+        if (g_fishLure != g_fishLureLoaded) {
+            g_catchTimer = 0;
+            g_fishLureLoaded = g_fishLure;
+            g_fishing.catchStep = 3;
+            Actor_Bind(0, 8);
+            Actor_BlendAnim(g_actors, 0xD, 0x10);
+            g_fishing.screen = closing;
+            g_fishing.panelFrames = 0xB4;
         }
     }
 }
 
-s32 func_8003CA98(void) {
-    s32 temp5;
-    func_800368C8_arg1_t *temp6;
-    u16 temp3;
-    u16 temp4;
-    func_8003CA98_t *temp;
-    s32 temp2;
+s32 Fish_RodUpdate(void) {
+    s32 ot;
+    SpriteDesc *unitSprite;
+    u16 pressed;
+    u16 held;
+    Actor *boy;
+    s32 diff;
     s32 temp7;
-    u16 temp8;
+    u16 dir;
 
-    temp5 = D_8002593C;
-    temp6 = &D_8003DAE8;
-    temp3 = D_80072760[3];
-    temp4 = D_80072760[1];
-    func_80018134(0, 8);
-    temp = (func_8003CA98_t *)D_80027778;
-    func_8003BC34();
-    func_8003BD5C();
-    func_8003BF8C();
-    func_8003C1D8();
-    if (D_8003E2D8 < 0) {
-        D_8003E2A5 = 0;
+    ot = g_ot;
+    unitSprite = &g_fishSizeUnitSprite;
+    pressed = g_pads[3];
+    held = g_pads[1];
+    Actor_Bind(0, 8);
+    boy = (Actor *)g_actors;
+    Fish_SetCastTarget();
+    Fish_PlaceTackle();
+    Fish_DrawTackle();
+    Fish_UpdateLine();
+    if (g_lineLength < 0) {
+        g_lureCast = 0;
     }
-    switch (D_8003E298.unk_11) {
+    switch (g_fishing.screen) {
     case 0:
-        switch (D_8003E298.pad_04[6]) {
+        switch (g_fishing.phase) {
         case 0:
-            func_8003C9EC();
-            if (temp3 & 0x90) {
-                D_80046108 = 0;
-                func_80011A98(3);
-            } else if (temp4 & 0x8000) {
-                temp->unk_12 = temp->unk_10;
-                temp->unk_10 = (temp->unk_10 - 0x40) & 0xFFF;
-            } else if (temp4 & 0x2000) {
-                temp->unk_12 = temp->unk_10;
-                temp->unk_10 = (temp->unk_10 + 0x40) & 0xFFF;
-            } else if (temp3 & 0x20) {
-                D_8003E298.pad_04[6] = 1;
-                D_8003E28A = 0;
-            } else if (temp3 & 0x40) {
-                D_8003DD1C = 0;
-                D_800258E0 = (u8 *)D_8003E04C;
+            Fish_RodResume();
+            if (pressed & 0x90) {
+                g_menuClosing = 0;
+                Game_SetMode(3);
+            } else if (held & 0x8000) {
+                boy->moveDir = boy->dir;
+                boy->dir = (boy->dir - 0x40) & 0xFFF;
+            } else if (held & 0x2000) {
+                boy->moveDir = boy->dir;
+                boy->dir = (boy->dir + 0x40) & 0xFFF;
+            } else if (pressed & 0x20) {
+                g_fishing.phase = 1;
+                g_facingWater = 0;
+            } else if (pressed & 0x40) {
+                g_fishingActive = 0;
+                g_modeBuffer = (u8 *)g_savedModeBuffer;
                 return 1;
             }
             break;
         case 1:
-            if (D_8003E298.pad_04[9] == 0) {
-                if (func_8002112C(D_8003E318, &D_8003E328) == 1 && D_8003E28A == 0) {
-                    temp->unk_12 = temp->unk_10;
-                    D_8003E328.unk_0C = func_800351AC(temp->unk_00, temp->unk_08, D_8003E328.unk_00 * 16, D_8003E328.unk_08 * 16);
-                    temp2 = (D_8003E328.unk_0C - (s16)temp->unk_10) << 20;
-                    temp8 = temp->unk_10;
-                    if (temp2 < 0) {
-                        temp2 >>= 20;
-                        if (temp2 < 0) {
-                            temp2 = -temp2;
+            if (g_fishing.lureCast == 0) {
+                if (Fish_CheckCastTarget(g_castTarget, &g_waterCenter) == 1 && g_facingWater == 0) {
+                    boy->moveDir = boy->dir;
+                    g_waterCenter.angle = Math_AngleXZ(boy->x, boy->z, g_waterCenter.x * 16, g_waterCenter.z * 16);
+                    diff = (g_waterCenter.angle - (s16)boy->dir) << 20;
+                    dir = boy->dir;
+                    if (diff < 0) {
+                        diff >>= 20;
+                        if (diff < 0) {
+                            diff = -diff;
                         }
-                        if (temp2 >= 0x40) {
-                            temp->unk_10 = temp8 - 0x40;
+                        if (diff >= 0x40) {
+                            boy->dir = dir - 0x40;
                         } else {
-                            D_8003E28A = 1;
-                            temp->unk_10 = D_8003E328.unk_0C;
+                            g_facingWater = 1;
+                            boy->dir = g_waterCenter.angle;
                         }
                     } else {
-                        temp2 >>= 20;
-                        if (temp2 < 0) {
-                            temp2 = -temp2;
+                        diff >>= 20;
+                        if (diff < 0) {
+                            diff = -diff;
                         }
-                        if (temp2 < 0x40) {
-                            D_8003E28A = 1;
-                            temp->unk_10 = D_8003E328.unk_0C;
+                        if (diff < 0x40) {
+                            g_facingWater = 1;
+                            boy->dir = g_waterCenter.angle;
                         } else {
-                            temp->unk_10 = temp8 + 0x40;
+                            boy->dir = dir + 0x40;
                         }
                     }
                 } else {
-                    func_8001521C(temp, 0xC);
-                    D_8003E2A5 = 1;
-                    func_8003C404();
+                    Actor_StartAnim(boy, 0xC);
+                    g_lureCast = 1;
+                    Fish_StartCast();
                 }
-            } else if ((temp3 & 0x90) && D_8003E298.pad_04[8] != 2) {
-                D_80046108 = 0;
-                D_8003E298.pad_0F[0] = 1;
-                func_80011A98(3);
+            } else if ((pressed & 0x90) && g_fishing.lineState != 2) {
+                g_menuClosing = 0;
+                g_fishing.floatSePlayed = 1;
+                Game_SetMode(3);
             } else {
-                if (D_8003E298.pad_04[8] == 0) {
-                    if (temp->unk_4A == 8 && temp->unk_4E >= 0x10) {
-                        D_8003E298.pad_04[8] = 1;
+                if (g_fishing.lineState == 0) {
+                    if (boy->animIndex == 8 && boy->frame >= 0x10) {
+                        g_fishing.lineState = 1;
                     }
-                } else if ((temp3 & 0x60) && D_8003E298.unk_0E == 0) {
-                    func_8003B6F4();
-                    D_8003E298.pad_04[6] = 2;
-                    if (D_8003E2F9 >= 2) {
-                        func_8001526C(temp, 0xF, 4);
+                } else if ((pressed & 0x60) && g_fishing.catchStep == 0) {
+                    Fish_TryHook();
+                    g_fishing.phase = 2;
+                    if (g_catchSizeClass >= 2) {
+                        Actor_BlendAnim(boy, 0xF, 4);
                     }
                 }
-                func_8003B9C4();
-                func_8003C6D8();
-                func_8003C9EC();
+                Fish_UpdateNibble();
+                Fish_UpdateWaitAnim();
+                Fish_RodResume();
             }
             break;
         case 2:
             break;
         }
-        if (temp->unk_4A == 0xC) {
-            if (temp->unk_4E == temp->unk_4C - 1) {
-                func_8001526C(temp, 8, 0x10);
+        if (boy->animIndex == 0xC) {
+            if (boy->frame == boy->frameCount - 1) {
+                Actor_BlendAnim(boy, 8, 0x10);
             }
-            if (temp->unk_4E >= 0xA) {
-                D_8003E2A3 = 1;
+            if (boy->frame >= 0xA) {
+                g_lineMotion = 1;
             }
         }
-        if (temp->unk_4A == 9 && D_8003E298.pad_04[6] == 2 && temp->unk_4E == temp->unk_4C - 1) {
-            D_8003E298.unk_11 = 1;
+        if (boy->animIndex == 9 && g_fishing.phase == 2 && boy->frame == boy->frameCount - 1) {
+            g_fishing.screen = 1;
         }
-        if (D_8003E298.unk_0E == 1 && D_8003E290 >= 2) {
-            if (temp->unk_50 >= D_8003E290 - 1) {
-                func_8001521C(temp, 9);
-                D_8003E298.pad_04[6] = 2;
-                D_8003E298.pad_04[7] = 2;
-                D_8003E298.pad_04[8] = 2;
-                D_8003E2E8.unk_0E = 0xFA0;
-                D_8003E290 = 0;
-                D_8003E2E8.unk_0A -= 0x50;
-                if (D_8003E338 != 0) {
-                    ((Struct_80028868 *)((u8 *)D_80028868 + (((((D_8003E339 << 3) - D_8003E339) << 2) + D_8003E339) << 2)))->unk_6B = 0;
+        if (g_fishing.catchStep == 1 && g_reelAnimLoops >= 2) {
+            if (boy->animLoops >= g_reelAnimLoops - 1) {
+                Actor_StartAnim(boy, 9);
+                g_fishing.phase = 2;
+                g_fishing.lineMotion = 2;
+                g_fishing.lineState = 2;
+                g_castArc.startHeight = 0xFA0;
+                g_reelAnimLoops = 0;
+                g_castArc.time -= 0x50;
+                if (g_hookKind != 0) {
+                    ((PoolFish *)((u8 *)g_poolFish + (((((g_hookedFishIndex << 3) - g_hookedFishIndex) << 2) + g_hookedFishIndex) << 2)))->state = 0;
                 }
-                D_8003E338 = 0;
+                g_hookKind = 0;
             }
-        } else if (D_8003E290 != 0) {
-            func_8001521C(temp, 9);
-            D_8003E298.pad_04[6] = 2;
-            D_8003E298.pad_04[7] = 2;
-            D_8003E298.pad_04[8] = 2;
-            D_8003E2E8.unk_0E = 0xFA0;
-            D_8003E290 = 0;
-            D_8003E2E8.unk_0A -= 0x50;
-            if (D_8003E338 != 0) {
-                ((Struct_80028868 *)((u8 *)D_80028868 + (((((D_8003E339 << 3) - D_8003E339) << 2) + D_8003E339) << 2)))->unk_6B = 0;
+        } else if (g_reelAnimLoops != 0) {
+            Actor_StartAnim(boy, 9);
+            g_fishing.phase = 2;
+            g_fishing.lineMotion = 2;
+            g_fishing.lineState = 2;
+            g_castArc.startHeight = 0xFA0;
+            g_reelAnimLoops = 0;
+            g_castArc.time -= 0x50;
+            if (g_hookKind != 0) {
+                ((PoolFish *)((u8 *)g_poolFish + (((((g_hookedFishIndex << 3) - g_hookedFishIndex) << 2) + g_hookedFishIndex) << 2)))->state = 0;
             }
-            D_8003E338 = 0;
+            g_hookKind = 0;
         }
         break;
     case 1:
-        if (D_8003E298.unk_0E != 0) {
-            if (D_8003E298.unk_02 < 0x96) {
-                D_8003E298.unk_02++;
-                func_8003C4E4();
-                if (*(s16 *)D_8003E298.pad_00 == 0x40) {
-                    if (temp3 & 0x60) {
-                        func_80020D80(D_8003DABC);
-                        D_8003E298.unk_02 = 0x96;
+        if (g_fishing.catchStep != 0) {
+            if (g_fishing.panelFrames < 0x96) {
+                g_fishing.panelFrames++;
+                Fish_DrawCatchShade();
+                if (g_fishing.shade == 0x40) {
+                    if (pressed & 0x60) {
+                        Pad_StartVibSequence(g_vibNone);
+                        g_fishing.panelFrames = 0x96;
                     }
-                    func_8003C5EC();
-                    func_800402D8((s16)(D_8003E2F8.unk_02 / 10), 0x9D, 0x5E, 2, 0);
-                    func_800402D8((s16)(D_8003E2F8.unk_02 % 10), 0xAE, 0x5E, 1, 0);
-                    func_800368C8(temp5, temp6, 0, 0);
-                    if (D_8003E2F8.unk_01 == 3) {
-                        D_8003E2F8.unk_01 = 2;
-                        func_8002B4E4(0x21);
+                    Fish_DrawCatchName();
+                    Text_DrawNumber((s16)(g_catch.size / 10), 0x9D, 0x5E, 2, 0);
+                    Text_DrawNumber((s16)(g_catch.size % 10), 0xAE, 0x5E, 1, 0);
+                    Sprite_Draw(ot, unitSprite, 0, 0);
+                    if (g_catch.sizeClass == 3) {
+                        g_catch.sizeClass = 2;
+                        Xa_Play(0x21);
                     }
                 }
-                func_8002B598();
+                Xa_Update();
                 return 0;
             }
-            if (D_8003E298.unk_0E == 1) {
-                if (D_8003E2F9 < 2) {
-                    D_8003E291 = 0;
-                    D_8003E298.unk_0E = 3;
-                    func_8001526C(temp, 0xD, 0x10);
+            if (g_fishing.catchStep == 1) {
+                if (g_catchSizeClass < 2) {
+                    g_catchTimer = 0;
+                    g_fishing.catchStep = 3;
+                    Actor_BlendAnim(boy, 0xD, 0x10);
                     break;
                 } else {
-                    D_8003E291 = 0;
-                    D_8003E298.unk_0E = 2;
-                    func_8001526C(temp, 0xE, 0x10);
+                    g_catchTimer = 0;
+                    g_fishing.catchStep = 2;
+                    Actor_BlendAnim(boy, 0xE, 0x10);
                     break;
                 }
             }
-            if (D_8003E298.unk_0E == 2) {
-                if (D_8003E291 >= 0x3D) {
-                    D_8003E291 = 0;
-                    D_8003E298.unk_0E = 3;
-                    func_8001526C(temp, 0xD, 0x10);
+            if (g_fishing.catchStep == 2) {
+                if (g_catchTimer >= 0x3D) {
+                    g_catchTimer = 0;
+                    g_fishing.catchStep = 3;
+                    Actor_BlendAnim(boy, 0xD, 0x10);
                     break;
                 }
-                D_8003E291++;
+                g_catchTimer++;
                 break;
             }
-            if (D_8003E298.unk_0E == 3) {
-                if (D_8003E291 >= 0x3D) {
-                    D_8003E291 = 0;
-                    D_8003E298.unk_0E = 4;
+            if (g_fishing.catchStep == 3) {
+                if (g_catchTimer >= 0x3D) {
+                    g_catchTimer = 0;
+                    g_fishing.catchStep = 4;
                 } else {
-                    D_8003E291++;
+                    g_catchTimer++;
                 }
                 break;
             }
         }
-        func_8003C7E0();
+        Fish_RodReset();
         break;
     default:
         return 0;
@@ -3340,6 +3192,6 @@ s32 func_8003CA98(void) {
     return 0;
 }
 
-void func_8003D1DC(void) {
-    func_80020D80(D_8003DB00);
+void Pad_StartScriptVibration(void) {
+    Pad_StartVibSequence(g_vibScript);
 }

@@ -1,521 +1,416 @@
 #include "common.h"
 #include "gte.h"
+#include "insect.h"
+#include "gfx.h"
+#include "actor.h"
+#include "game.h"
+#include "event.h"
+#include "map.h"
 
-s32 func_800526EC(s32, s32, void *);
+s32 DsControl(s32, s32, void *);
 s32 rand(void);
-extern u8 D_80036378;
-void func_800175B4();
-void func_8003D1DC();
-void func_8003CA98();
-extern s8 D_80036372;
-extern s16 D_800295F6;
-void func_80011A98();
-void func_80014700();
-void func_80014714();
-void func_8001DB90(s16);
-s32 func_80012B10();
-void func_80013EA4();
-extern u8 D_80036344;
-extern u8 D_800365D3;
-extern s32 D_80025B54;
-extern u16 D_80072766;
-extern u8 D_80035E48[];
-extern u8 D_80025914;
-extern u8 D_80035F47;
-typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-    u8 pad_02[2];
-    u8 *unk_04;
-} D_8003635C_t;
-extern D_8003635C_t *D_8003635C;
-extern u8 D_800365D1;
-extern u8 D_800365D2;
-extern u8 D_800365FA;
-extern s32 D_80028FD0;
-void func_80020D80();
-extern s32 D_800295CC[];
-extern s16 D_800237DC;
-s32 func_8003119C(s32 arg0);
-void func_800311D8(s32 arg0, s32 arg1);
-s32 func_800351AC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern u8 D_80035F48;
-extern u8 D_80036370;
+extern u8 g_eventSeparatePlayer;
+void Sumo_LoadDataAsync();
+void Pad_StartScriptVibration();
+void Fish_RodUpdate();
+extern s8 g_eventNoSkip;
+extern s16 g_movieSkipButtons;
+void Game_SetMode();
+void Snd_FadeInMusic();
+void Snd_FadeOutMusic();
+void Snd_RequestMusicBank(s16);
+s32 File_GetAsyncLeft();
+void Fade_Start();
+extern u8 g_voiceLineState;
+extern u8 g_flashFrame;
+extern s32 g_fadeFlags;
+extern u16 g_pad1Pressed;
+extern u8 g_eventVars[];
+extern u8 g_clearedSaveFound;
+extern u8 g_eventVarResult;
+extern EventClock *g_eventClock;
+extern u8 g_dropPieceUnused;
+extern u8 g_dropPieceSpeed;
+extern u8 g_insectViewFrame;
+extern s32 g_progressBits;
+void Pad_StartVibSequence();
+extern s32 g_vibPresets[];
+extern s16 g_pad1PressedRaw;
+s32 Event_GetVar(s32 var);
+void Event_SetVar(s32 var, s32 value);
+s32 Math_AngleXZ(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+extern u8 g_timeCapMinute;
+extern u8 g_timeCapHour;
 s32 ratan2(s32, s32);
-s32 func_800351AC();
-extern u8 D_800365EF;
+s32 Math_AngleXZ();
+extern u8 g_bgFadeStep;
 void VSync();
-void func_8002B95C(void);
-extern s32 D_80027778[];
-s32 func_800352DC(s32 arg0);
-void func_8002E5BC();
-extern u8 D_80036373;
-s32 func_80030E50(void);
+void Text_AddFontTPage(void);
+extern s32 g_actors[];
+s32 Math_RandBelow(s32 arg0);
+void Event_SaveCamera();
+extern u8 g_cameraOrbitOn;
+s32 Event_GetMapFlag(void);
+extern BgPlacement *g_bgPlacements;
+void Snd_RequestMusicBank();
+s16 *Text_GetString(s16 *arg0, s32 arg1);
+extern u8 g_pauseText[];
+void Text_DrawGlyph();
+extern s16 g_bgBrightness;
 typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    u16 unk_06;
-} D_80035790_t;
-extern D_80035790_t *D_80035790;
-void func_8001DB90();
-s16 *func_8003532C(s16 *arg0, s32 arg1);
-extern u8 D_80029B20[];
-void func_8002BA2C();
-extern s16 D_80028E34;
-typedef struct {
-    s32 unk_00;
-    s32 unk_04;
-} func_80033D98_t;
-typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-    u8 pad_02[2];
-} D_800287B0_t;
-extern D_800287B0_t D_800287B0[];
-extern u8 D_80028FA0[];
-extern u8 D_8002954C[];
-extern u8 D_80035F3A;
-void func_8002CF14();
-void func_8003125C(s32 arg0);
-s32 func_8003383C(void);
-s32 func_800338DC();
-void func_80033878(s32 arg0);
-extern u8 D_80029494[][2];
-extern u8 D_80035E93;
-void func_80030F14(s32 arg0);
-void func_800310E8(void);
-void func_80031014(s32 arg0, u8 *arg1, s32 arg2);
-extern u8 D_80046130[];
-extern u8 D_8004612C;
-typedef struct {
-    s32 unk_00;
-    s32 unk_04;
-    s32 unk_08;
-    s32 unk_0C;
-} D_80036608_t;
-extern D_80036608_t D_80024BB4;
-extern D_80036608_t D_80036608[];
-typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-} D_80028FC0_t;
-extern D_80028FC0_t D_80028FC0;
-extern u8 D_8002958C[];
-typedef struct {
-    s32 unk_00;
-    s32 unk_04;
-    s32 unk_08;
-    s32 unk_0C;
-} D_80028830_t;
-extern D_80028830_t D_80028830;
-void func_8001F890();
-extern s32 D_80024B84;
+    s32 offset;
+    s32 size;
+} ArchiveEntry;
+extern FaceState g_actorFaces[];
+extern u8 g_clock[];
+extern u8 g_eventVarF2Days[];
+extern u8 g_eventVarF2;
+void Event_PlayVoice();
+void Actor_SetFaceTalking(s32 who);
+s32 Event_GetDailyAnimPick(void);
+s32 Event_ClassifyDailyAnimPick();
+void Bg_ShowOnlyAnim(s32 anim);
+extern u8 g_outfitPieces[][2];
+extern u8 g_eventVar4B;
+void Event_SetCurrentMapFlag(s32 value);
+void Event_ClearCurrentMapFlag(void);
+void Event_SetMapFlag(s32 value, u8 *map, s32 id);
+extern u8 g_diaryPages[];
+extern u8 g_diaryNextPage;
+extern PosVec g_playerSpawn;
+extern PosVec g_savedPlayerPos[];
+extern EventClock g_clockEntered;
+extern u8 g_dailyAnimPicks[];
+extern PosVec g_playerPrevPos2;
+void Player_UpdateJump();
+extern s32 g_fieldFlags;
 typedef struct {
     u8 pad_00[0x32];
-    s16 unk_32;
-} func_80033700_t;
-extern s32 D_80024BA4;
-extern s16 D_80036600;
-extern u8 D_80036602;
-void func_800206B4();
-void func_8001F6D0();
-void func_8001F760();
-extern s32 D_80026BEC;
-extern s32 D_8002881C;
-s32 func_80018134();
-void func_80015330();
-void func_8003C8D4();
-typedef struct {
-    s32 unk_00;
-    s32 unk_04;
-    s32 unk_08;
-} func_80031D3C_t;
-typedef struct {
-    s32 unk_00;
-    s32 unk_04;
-    s32 unk_08;
-    u8 pad_0C[4];
-    s16 unk_10;
-} func_80031798_t;
-extern s16 D_800365FC;
-typedef struct {
-    s32 unk_00;
-    s32 unk_04;
-    s32 unk_08;
-} func_8003526C_s;
-s32 func_80035248();
-typedef struct {
-    s32 unk_00;
-    s32 unk_04;
-    s32 unk_08;
-} func_800352A4_arg0_t;
-typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-} func_800352A4_arg1_t;
-extern s32 D_80024724;
-extern u8 D_80036603;
-void func_8002CF9C(s32 arg0);
-extern u8 D_80036374;
-extern u8 D_80035E99;
-extern u8 D_80035F21;
-extern u8 D_80047EC0[];
-s32 func_8005267C();
+    s16 farR;
+} PlayerFarRedView;
+extern s32 g_farColorHeld;
+extern s16 g_playerSinkDepthCue;
+extern u8 g_playerSinkAnimStarted;
+void Field_FindCheckArea();
+void Player_AimAtCheckPoint();
+void Player_StartJump();
+extern s32 g_mapCheckAreas;
+extern s32 g_playerJumpArea;
+s32 Actor_Bind();
+void Actor_SetAnim();
+void Fish_RodInit();
+extern s16 g_pathPieceSegment;
+s32 Math_DistSqXZ();
+extern s32 g_dayPhase;
+extern u8 g_arcPiece;
+void Event_ShowText(s32 arg0);
+extern u8 g_eventTextOff;
+extern u8 g_eventVarKiteId;
+extern u8 g_eventVarTwoKites;
+extern u8 g_kitesOwned[];
+s32 DsControlB();
 s32 DsRead2();
-void func_8002BD30(s16 arg0, s16 arg1, s32 arg2, s32 arg3);
-extern s16 D_80029AFC[];
-void func_8002ACF8(s32 arg0);
-void func_8002AE30(s32 arg0);
-void func_8002AE7C(s32 arg0);
-void func_80033878();
-s32 func_800338DC(s32 arg0);
+void Text_OpenBox(s16 arg0, s16 arg1, s32 arg2, s32 arg3);
+extern s16 g_antDeathText[];
+void Bg_RestartAnim(s32 arg0);
+void Bg_ShowAnim(s32 arg0);
+void Bg_HideAnim(s32 arg0);
+void Bg_ShowOnlyAnim();
+s32 Event_ClassifyDailyAnimPick(s32 pick);
 void DecDCTReset();
 void DecDCToutCallback();
 void StSetRing();
 void StSetStream();
-void func_80034F30();
-extern s32 D_800295EC;
-extern u8 D_800295F8;
-extern s32 D_800366D4;
-s32 func_80031B0C(s32 arg0);
-extern u8 D_80029890[];
-extern char *D_80028FA4;
-extern char D_8002A08C[];
-extern u8 D_80035EA8;
+void Movie_KickCd();
+extern s32 g_movieStartFrame;
+extern u8 g_movieRingSectors;
+extern s32 g_movieRing;
+s32 Diary_TestAndMarkPage(s32 page);
+extern u8 g_diaryPagePriority[];
+extern char *g_clockMapName;
+extern char g_mapNameD07[];
+extern u8 g_eventVar60;
 char *strstr();
-extern s32 D_8003637C;
+extern s32 g_eventFlags;
 s32 strncmp();
-void func_80032E50(s16 arg0);
-void func_800336B8(s16 arg0);
-void func_80031BAC(void);
-void func_8002C150();
-void func_8001526C();
-s16 func_800351D0(s32 *arg0, s32 *arg1);
+void Event_SetProgressBit(s16 bitNumber);
+void Event_SetStar(s16 star);
+void Diary_CheckPage(void);
+void Text_DrawShadeBox();
+void Actor_BlendAnim();
+s16 Math_VecAngleXZ(s32 *arg0, s32 *arg1);
 int abs(int);
-extern s32 D_80024BA0;
-extern u8 D_800365D0;
-void func_8002CF14(s32 arg0, s32 arg1);
-extern u8 D_80029474[];
-void func_8002CF9C();
-extern u8 D_8002956C[];
-extern u8 D_80035E4C;
-typedef struct {
-    u8 pad_00[0x13F];
-    u8 unk_13F;
-} D_800278F0_t;
-s32 func_80040A7C();
-void func_80040ADC();
-extern D_800278F0_t *D_800278F0;
-typedef struct {
-    u32 unk_00 : 24;
-    u32 unk_03 : 8;
-} D_800258F0_t;
+extern s32 g_jumpQuiet;
+extern u8 g_fixedJumpFrames;
+void Event_PlayVoice(s32 arg0, s32 arg1);
+extern u8 g_dayLines[];
+void Event_ShowText();
+extern u8 g_eventVar04Days[];
+extern u8 g_eventVar04;
+s32 Insect_FindFreeCageSlot();
+void Insect_PutInCage();
+extern InsectData *g_musiData;
 void SetDrawTPage();
-extern s32 D_800258F0;
-extern D_800258F0_t *D_8002593C;
+extern s32 g_primNext;
+extern PrimTag *g_ot;
+extern JumpArea g_fixedJumpArea;
 typedef struct {
-    u8 pad_00[0x20];
-    s16 unk_20;
-    s16 unk_22;
-    s16 unk_24;
-} D_800365A8_t;
-extern D_800365A8_t D_800365A8;
-typedef struct {
-    s32 unk_00[2];
-    s32 unk_08;
-} func_80034C2C_arg0;
-s32 func_80034CB0();
-void func_80067F20();
+    s32 vlcBuf[2];
+    s32 vlcId;
+} MovieDecVlcView;
+s32 Movie_NextFrame();
+void Movie_DecodeFrame();
 s32 StFreeRing();
-extern s16 D_800295F2;
-extern char D_8002A0C8[];
-extern char D_8002A0E4[];
-extern s32 D_800366D8;
-extern s32 D_800366DC;
-extern s32 D_800366E0;
-extern s32 D_800366E4;
-extern s32 D_800366E8;
+extern s16 g_movieHeight;
+extern char g_movieStartAddrText[];
+extern char g_movieEndAddrText[];
+extern s32 g_movieVlcTableBuf;
+extern s32 g_movieVlcBuf0;
+extern s32 g_movieVlcBuf1;
+extern s32 g_movieImgBuf0;
+extern s32 g_movieImgBuf1;
 void printf();
 typedef struct {
-    s32 unk_00;
-    s32 unk_04;
+    s32 x;
+    s32 y;
     u8 pad_08[0x28];
-    s16 unk_30;
-} func_80033730_t;
+    s16 depthCue;
+} PlayerTintView;
 typedef struct {
-    u16 unk_00;
-    u16 unk_02;
+    u16 x;
+    u16 y;
     u8 pad_04[4];
-} func_80034E70_entry_t;
+} MovieRectPos;
 typedef struct {
     u8 pad_00[0x18];
-    func_80034E70_entry_t unk_18[2];
-    s32 unk_28;
-    u16 unk_2C;
-    u16 unk_2E;
+    MovieRectPos rect[2];
+    s32 rectId;
+    u16 sliceX;
+    u16 sliceY;
     u8 pad_30[8];
-    s32 unk_38;
-} func_80034E70_t;
-extern char D_8002A134[];
+    s32 isDone;
+} MovieDecSyncView;
+extern char g_movieDecodeTimeoutText[];
+extern EventMapFlag g_eventMapFlags[];
+extern MapEvent *g_eventEntry;
 typedef struct {
-    u8 unk_00;
-    u8 pad_01[3];
-    s16 unk_04;
-    s16 unk_06;
-} D_80035C48_t;
-typedef struct {
-    u8 pad_00[0x12];
-    s16 unk_12;
-} D_80036368_t;
-extern D_80035C48_t D_80035C48[];
-extern D_80036368_t *D_80036368;
-typedef struct {
-    s32 unk_00;
-    s32 unk_04;
-    s32 unk_08;
-    s32 unk_0C;
-    s32 unk_10;
-    s32 unk_14;
-    s16 unk_18;
-    s16 unk_1A;
+    s32 vlcBuf0;
+    s32 vlcBuf1;
+    s32 vlcId;
+    s32 imgBuf0;
+    s32 imgBuf1;
+    s32 imgId;
+    s16 rect0X;
+    s16 rect0Y;
     u8 pad_1C[4];
-    s16 unk_20;
-    s16 unk_22;
+    s16 rect1X;
+    s16 rect1Y;
     u8 pad_24[4];
-    s32 unk_28;
-    s16 unk_2C;
-    s16 unk_2E;
-    s16 unk_30;
+    s32 rectId;
+    s16 sliceX;
+    s16 sliceY;
+    s16 sliceW;
     u8 pad_32[2];
-    s32 unk_34;
-    s32 unk_38;
-} func_80034A08_arg;
-typedef struct {
-    u8 pad_00[0x69];
-    u8 unk_69;
-} func_800331C0_t;
-typedef struct {
-    s32 unk_00;
-    s32 unk_04;
-    s32 unk_08;
-} func_80035360_t;
-void func_80035360();
+    s32 frameHeight;
+    s32 isDone;
+} MovieDecEnv;
+void Text_DrawString();
 void SetTile();
 void AddPrim();
-extern s16 D_800365F0[];
-extern s16 D_800365F4[];
-extern s16 D_800365F8;
-void func_80031234(void);
+extern s16 g_treeSlideFrom[];
+extern s16 g_treeSlideTo[];
+extern s16 g_treeSlideFrame;
+void Actor_ClearFaceTalking(void);
 s32 abs();
-void func_8002BCAC(s32 arg0);
+void Text_SetLight(s32 arg0);
 void strcat();
-extern char D_80029E9C[];
-extern char D_80029EA0[];
-extern char D_80029EA4[];
-extern char D_80029EA8[];
-extern char D_80029EAC[];
-extern char D_80029F98[];
-extern char D_80029F9C[];
-extern s32 D_800365D8[];
-extern s32 D_800365E0[];
-extern s32 D_800365E8;
-extern u8 D_800365EC[];
-extern u8 D_800365EE;
-void func_800344E4(s32 arg0);
-typedef struct {
-    u8 pad_00[0x18];
-} D_80029604_t;
+extern char g_lateEveningMapH19[];
+extern char g_lateEveningMapH26[];
+extern char g_timeDigitNight[];
+extern char g_timeDigitEvening[];
+extern char g_timeDigitDay[];
+extern char g_mapNameC05[];
+extern char g_mapNameA12[];
+extern s32 g_spinQuadUnused[];
+extern s32 g_spinQuadAngles[];
+extern s32 g_spinQuadFrames;
+extern u8 g_spinQuadPieces[];
+extern u8 g_spinQuadMap;
+void Movie_SetBuffers(s32 addr);
 void DrawSync();
 void ResetGraph();
 void StUnSetRing();
-s32 func_80034594(u8 *arg0);
-extern D_80029604_t D_80029604[];
-extern s16 D_8002988C;
-typedef struct {
-    s32 unk_00;
-    s32 unk_04;
-    s32 unk_08;
-    u8 pad_0C[4];
-    s16 unk_10;
-    s16 unk_12;
-} func_80031694_t;
-extern s32 D_8006B080[];
-extern char D_80029FA0[];
-extern char D_80029FA4[];
-extern char D_80029FA8[];
-extern char D_80029FAC[];
-typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    u16 unk_04;
-    u16 unk_06;
-    u16 unk_08;
-    u16 unk_0A;
-} D_800294F0_t;
-extern D_800294F0_t D_800294F0[];
-void func_800353F8(s32 arg0, s32 arg1, s32 arg2);
-void func_80035448(s32 arg0, s32 arg1, s32 arg2);
-void func_800354C4();
-extern u8 D_80025917;
-extern u8 D_800298F8;
-extern u8 D_80029904[][2];
-void func_800656C0();
+s32 Movie_Play(MovieEntry *record);
+extern MovieEntry g_movieTable[];
+extern s16 g_moviesOn;
+extern s32 g_sinCosTable[];
+extern char g_mapNameI26[];
+extern char g_mapNameI27[];
+extern char g_mapNameI28[];
+extern char g_mapNameI29[];
+extern TreePiecePlaces g_treePiecePlaces[];
+void Pause_DrawText(s32 arg0, s32 arg1, s32 arg2);
+void Pause_DrawTextNarrow(s32 arg0, s32 arg1, s32 arg2);
+void Pause_AddDrawArea();
+extern u8 g_buttonConfig;
+extern u8 g_pauseDrawOn;
+extern u8 g_pauseTextPos[][2];
+void Snd_SetCdVolume();
 void strncpy();
 typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-} func_80033228_t;
+    s16 x;
+    s16 y;
+    s16 w;
+    s16 h;
+} Rect;
 typedef struct {
-    u32 unk_00;
-    u32 unk_04[3];
-    u32 unk_10[13];
-} func_80033228_p_t;
+    u32 tag;
+    u32 code[3];
+    u32 pixels[13];
+} DrLoadPrim;
 void SetDrawLoad();
-extern u8 D_800365FE;
+extern u8 g_pieceFadeLevel;
 typedef struct {
-    u16 unk_00;
-    u16 unk_02;
-} func_80034594_t2;
-s32 func_80034668(void);
-extern u16 D_800295F0;
-extern s16 D_800295F4;
-extern s32 D_80036680;
-extern u16 D_80036684;
-extern s32 D_80036688;
-extern u16 D_8003668C;
-extern u16 D_8003668E;
-extern u8 D_800366F0;
-extern s16 D_800366F2;
-extern s32 D_800366F4;
+    u16 volume;
+    u16 pad_02;
+} MovieVolume;
+s32 Movie_PlayStream(void);
+extern u16 g_movieWidth;
+extern s16 g_movieBufferY;
+extern s32 g_movieName;
+extern u16 g_movieFileNo;
+extern s32 g_movieEndFrame;
+extern u16 g_movieX;
+extern u16 g_movieY;
+extern u8 g_movieFadeCount;
+extern s16 g_movieVolume;
+extern s32 g_movieFadeFrame;
 typedef struct {
-    u32 unk_00;
-    u8 unk_04;
-    u8 unk_05;
-    u8 unk_06;
-    u8 unk_07;
-    s16 unk_08;
-    s16 unk_0A;
-    s16 unk_0C;
-    s16 unk_0E;
-} func_80032104_t;
+    u32 tag;
+    u8 r;
+    u8 g;
+    u8 b;
+    u8 code;
+    s16 x;
+    s16 y;
+    s16 w;
+    s16 h;
+} TilePrim;
 void SetSemiTrans();
 typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-} func_80034AF4_r;
+    s16 x;
+    s16 y;
+    s16 w;
+    s16 h;
+} MovieRect;
 typedef struct {
-    u8 pad_00[0xC];
-    s32 unk_0C[2];
-    s32 unk_14;
-    func_80034AF4_r unk_18[2];
-    s32 unk_28;
-    func_80034AF4_r unk_2C;
-    s16 unk_34;
+    s32 vlcBuf[2];
+    s32 vlcId;
+    s32 imgBuf[2];
+    s32 imgId;
+    MovieRect rect[2];
+    s32 rectId;
+    MovieRect slice;
+    s16 frameHeight;
     u8 pad_36[2];
-    s32 unk_38;
-} func_80034AF4_t;
+    s32 isDone;
+} MovieDecEnvView;
 void StCdInterrupt();
 void DecDCTout();
 void LoadImage();
-extern s32 D_800799A4;
-extern func_80034AF4_t D_80036698;
-void func_80030A64(char *arg0, u8 *arg1);
+extern s32 StCdIntrFlag;
+extern MovieDecEnvView g_movieDec;
+void Map_AppendTimeDigit(char *name, u8 *clock);
 s32 strchr();
-char *func_80030B38(char *arg0, u8 *arg1);
-s32 func_800305F4(void);
-extern s32 *D_800278E8;
-extern char D_80029EB0[];
-extern u8 *D_80036590;
-extern s32 D_80036598;
-extern s32 D_8003659C;
+char *Map_PickVariantI(char *name, u8 *clock);
+s32 Event_CondEvalGroup(void);
+extern s32 *g_evVerData;
+extern char g_variantDefault[];
+extern u8 *g_condCursor;
+extern s32 g_condHour;
+extern s32 g_condDay;
 typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-    u8 unk_02;
-    u8 unk_03;
-} Struct_80032B4C;
-extern s16 D_80036360[];
-extern s32 D_80029520;
-extern s32 D_80029524[];
-extern s32 D_800258D4;
-extern u8 D_8003DD1D;
-Struct_80032B4C *func_80032B4C(s32 arg0, s32 arg1);
-void func_800407E8();
-void func_8001A120();
+    u8 chance;
+    u8 speciesPlus1;
+    u8 size;
+    u8 sizeSpread;
+} TreeDropRecord;
+extern s16 g_treeDropChance[];
+extern s32 g_treeMorningFactor;
+extern s32 g_treeLuckFactors[];
+extern s32 g_nextMapBuffer;
+extern u8 g_luck;
+TreeDropRecord *Insect_RollTreeDrop(s32 tree, s32 chance);
+void Insect_IdentityStub();
+void Insect_LoadForView();
 typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-} func_80034CB0_rect_t;
+    s16 x;
+    s16 y;
+    s16 w;
+    s16 h;
+} ClearRect;
 typedef struct {
     u8 pad_00[8];
-    u32 unk_08;
+    u32 frameNo;
     u8 pad_0C[4];
-    u16 unk_10;
-    u16 unk_12;
-} func_80034CB0_sp1C_t;
+    u16 width;
+    u16 height;
+} MovieSectorHeader;
 typedef struct {
     u8 pad_00[0x1C];
-    s16 unk_1C;
-    s16 unk_1E;
+    s16 rect0W;
+    s16 rect0H;
     u8 pad_20[4];
-    s16 unk_24;
-    s16 unk_26;
+    s16 rect1W;
+    s16 rect1H;
     u8 pad_28[0xA];
-    s16 unk_32;
-    s32 unk_34;
-} func_80034CB0_arg0_t;
+    s16 sliceH;
+    s32 frameHeight;
+} MovieDecRectView;
 s32 StGetNext();
-void func_800350F8();
+void Movie_UpdateVolume();
 void ClearImage();
-extern s32 D_800295FC;
-extern s32 D_80029600;
-extern s32 D_800366EC;
-extern u16 D_80072760[];
-extern u16 D_8007276A;
-extern u8 D_800237E5;
-extern s16 D_800295D4[];
-extern u8 D_80028FB0[];
-extern u8 D_80025915;
-void func_80033DDC(void);
+extern s32 g_movieFrameWidth;
+extern s32 g_movieFrameHeight;
+extern s32 g_movieEnded;
+extern u16 g_pads[];
+extern u16 g_pad1Repeat;
+extern u8 g_prevMode;
+extern s16 g_varEditorCursor[];
+extern u8 g_clockNext[];
+extern u8 g_optionTextOff;
+void Debug_VarEditorDraw(void);
 typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-    s16 unk_08;
-    s16 unk_0A;
-    s16 unk_0C;
-    s16 unk_0E;
-    u8 unk_10;
-    u8 unk_11;
+    s16 dispX;
+    s16 dispY;
+    s16 dispW;
+    s16 dispH;
+    s16 screenX;
+    s16 screenY;
+    s16 screenW;
+    s16 screenH;
+    u8 isInter;
+    u8 isRgb24;
     u8 pad_12[2];
-} func_80034668_disp;
+} MovieDispEnv;
 typedef struct {
     u8 pad_00[0x5C];
-} func_80034668_draw;
+} MovieDrawEnv;
 typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-    u8 unk_02;
-    u8 unk_03;
-} func_80034668_loc;
-void func_80034A7C(s32 arg0, s32 arg1);
-void func_80034AF4(void);
-s32 func_80034C2C(func_80034C2C_arg0 *arg0);
-extern u8 D_800295E8;
-extern func_80034668_loc D_80036668;
-extern char D_8002A100[];
-extern char D_8002A118[];
+    u8 minute;
+    u8 second;
+    u8 sector;
+    u8 track;
+} CdLoc;
+void Movie_StartStream(s32 loc, s32 callback);
+void Movie_SliceCallback(void);
+s32 Movie_NextVlc(MovieDecVlcView *dec);
+extern u8 g_movieByName;
+extern CdLoc g_movieFileInfo;
+extern char g_movieNextTimeoutText[];
+extern char g_movieNextTimeoutTextN[];
 s32 DsSearchFile();
-func_80034668_loc *func_80012CFC(s16);
+CdLoc *File_GetCdPos(s16);
 void DecDCTvlcBuild();
 void DecDCTin();
 s32 StGetBackloc();
@@ -524,766 +419,757 @@ void SetDefDrawEnv();
 void PutDispEnv();
 void PutDrawEnv();
 void SetDispMask();
-void func_80011B08();
-void func_8005BD9C();
-extern s32 D_80028FD4[];
-typedef struct {
-    s32 unk_00;
-    s32 unk_04;
-    s32 unk_08;
-    s32 unk_0C;
-    u16 unk_10;
-} func_80031958_t;
-extern u8 D_80029438[][4];
-u8 *func_80033D54(u32 *arg0, u32 arg1);
-extern u32 D_80035F50[];
-extern u8 D_8003D278;
-extern u8 D_80024B28[];
-void func_8001D320();
-extern u8 D_8002958B;
-extern u8 D_80035F37;
-s32 func_8002D00C();
-extern u8 D_80029454[];
-extern u8 D_80035E49;
+void Pad_ApplyButtonConfig();
+void Pad_Read();
+extern s32 g_diaryPageUsedBits[];
+extern u8 g_faceTalkGroups[][4];
+u8 *Archive_GetEntry(u32 *archive, u32 index);
+extern u32 g_treeTable[];
+extern u8 g_sumoLevel;
+extern u8 g_dayOutfits[];
+void Snd_StartSong();
+extern u8 g_dayMusicVolume;
+extern u8 g_eventMusicOn;
+s32 Event_RunChoice();
+extern u8 g_dinnerQuizAnswers[];
+extern u8 g_dinnerQuizResult;
 s32 strcmp();
-void func_8001E8DC();
+void Actor_SetHouseTex();
 s32 atoi();
-extern u8 D_800293F8[];
-extern u8 D_80035F44;
-void func_800305D4(void);
-extern s32 D_80036594;
-extern u8 D_800365A0;
-s32 func_8003041C();
-s32 func_80031B50(void);
-extern u8 D_800294A0[];
-extern u8 D_80036371;
+extern u8 g_mapI21Variants[];
+extern u8 g_shavedIceSyrup;
+void Event_CondSkip(void);
+extern s32 g_condMapName;
+extern u8 g_condDayTested;
+s32 Event_CondCompare();
+s32 Diary_UpdateNextPage(void);
+extern u8 g_diaryRecheckPages[];
+extern u8 g_visitedH12OrH20;
 typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-} T29534;
-extern T29534 D_80029534[];
-extern u8 D_80029548[];
-extern u8 D_80036377;
+    s16 x;
+    s16 y;
+} PathPoint;
+extern PathPoint g_pathPoints[];
+extern u8 g_pathSpeeds[];
+extern u8 g_dailySceneSlots;
 typedef struct {
-    u32 unk_00;
-    u8 unk_04;
-    u8 unk_05;
-    u8 unk_06;
-    u8 unk_07;
-    s16 unk_08;
-    s16 unk_0A;
-    s16 unk_0C;
-    s16 unk_0E;
-} func_80033DDC_t;
-extern char *D_800295D8[];
-void func_800221AC();
-void func_80022C38();
+    u32 tag;
+    u8 r0;
+    u8 g0;
+    u8 b0;
+    u8 code;
+    s16 x0;
+    s16 y0;
+    s16 w;
+    s16 h;
+} CursorTile;
+extern char *g_varEditorClockLabels[];
+void Debug_SetTextColor();
+void Debug_PrintCell();
 typedef struct {
-    u16 unk_00;
-    u16 unk_02;
-    u16 unk_04;
-    u16 unk_06;
-    u16 unk_08;
-    u16 unk_0A;
-} func_8003331C_t1;
+    u16 vramX;
+    u16 vramY;
+    u16 width;
+    u16 height;
+    u16 tpageMode;
+    u16 clut;
+} BgPiece;
 typedef struct {
     u8 pad_00[0x60];
-    func_8003331C_t1 unk_60;
-} func_8003331C_t0;
+    BgPiece piece8;
+} BgPiecesView;
 typedef struct {
     u8 pad_00[4];
-    u8 unk_04;
-    u8 unk_05;
-    u8 unk_06;
+    u8 r0;
+    u8 g0;
+    u8 b0;
     u8 pad_07[1];
-    s16 unk_08;
-    s16 unk_0A;
-    u8 unk_0C;
-    u8 unk_0D;
-    u16 unk_0E;
-    s16 unk_10;
-    s16 unk_12;
-} func_8003331C_t2;
+    s16 x0;
+    s16 y0;
+    u8 u0;
+    u8 v0;
+    u16 clut;
+    s16 w;
+    s16 h;
+} FadeSprt;
 typedef struct {
     u8 pad_00[8];
-} func_8003331C_t3;
-extern func_8003331C_t0 *D_80028E14;
+} TPagePrim;
+extern BgPiecesView *g_bgPieces;
 u16 GetTPage();
 void SetSprt();
-extern s32 D_800365E4[];
-extern u8 D_800365ED[];
-typedef struct {
-    u8 pad_00[0x4E];
-    s16 unk_4E;
-} func_80032334_t;
+extern s32 g_spinQuadAngle1[];
+extern u8 g_spinQuadPiece1[];
 typedef struct {
     u8 pad_00[4];
-    u8 unk_04;
-    u8 unk_05;
-    u8 unk_06;
+    u8 r0;
+    u8 g0;
+    u8 b0;
     u8 pad_07[1];
-    s16 unk_08;
-    s16 unk_0A;
+    s16 x0;
+    s16 y0;
     u8 pad_0C[4];
-    s16 unk_10;
-    s16 unk_12;
+    s16 x1;
+    s16 y1;
     u8 pad_14[4];
-    s16 unk_18;
-    s16 unk_1A;
+    s16 x2;
+    s16 y2;
     u8 pad_1C[4];
-    s16 unk_20;
-    s16 unk_22;
+    s16 x3;
+    s16 y3;
     u8 pad_24[4];
-} func_80032334_p_t;
-extern func_80032334_t *D_800277BC;
-extern s32 D_800294AC;
-extern u8 D_800294B0[];
-extern s32 D_80026B80[];
-void func_8001A2EC();
+} PolyFt4;
+extern Actor *g_actor17;
+extern s32 g_spinQuadJoint;
+extern u8 g_spinQuadRadii[];
+extern s32 g_camera[];
+void Model_WalkJoints();
 void SetPolyFT4();
-unsigned char func_8002A69C();
+unsigned char Bg_SetQuadPiece();
 
-s32 func_8003041C(s32 arg0) {
+s32 Event_CondCompare(s32 value) {
     s32 ret;
-    u8 temp;
+    u8 savedChar;
 
     ret = 0;
-    if (D_80036590[5] == 0) {
-        switch (D_80036590[2]) {
+    if (g_condCursor[5] == 0) {
+        switch (g_condCursor[2]) {
         case 2:
-            if (arg0 == D_80036590[4]) {
+            if (value == g_condCursor[4]) {
                 ret = 1;
             }
             break;
         case 3:
-            if (arg0 != D_80036590[4]) {
+            if (value != g_condCursor[4]) {
                 ret = 1;
             }
             break;
         case 4:
-            if (D_80036590[4] < arg0) {
+            if (g_condCursor[4] < value) {
                 ret = 1;
             }
             break;
         case 5:
-            if (arg0 >= D_80036590[4]) {
+            if (value >= g_condCursor[4]) {
                 ret = 1;
             }
             break;
         case 6:
-            if (arg0 < D_80036590[4]) {
+            if (value < g_condCursor[4]) {
                 ret = 1;
             }
             break;
         case 7:
-            if (D_80036590[4] >= arg0) {
+            if (g_condCursor[4] >= value) {
                 ret = 1;
             }
             break;
         }
     } else {
-        switch (D_80036590[2]) {
+        switch (g_condCursor[2]) {
         case 2:
-            temp = ((u8 *)arg0)[3];
-            ((u8 *)arg0)[3] = 0;
-            if (strcmp(arg0, D_80036590 + 4) == 0) {
+            savedChar = ((u8 *)value)[3];
+            ((u8 *)value)[3] = 0;
+            if (strcmp(value, g_condCursor + 4) == 0) {
                 ret = 1;
             }
             break;
         case 3:
-            temp = ((u8 *)arg0)[3];
-            ((u8 *)arg0)[3] = 0;
-            if (strcmp(arg0, D_80036590 + 4) != 0) {
+            savedChar = ((u8 *)value)[3];
+            ((u8 *)value)[3] = 0;
+            if (strcmp(value, g_condCursor + 4) != 0) {
                 ret = 1;
             }
             break;
         }
-        ((u8 *)arg0)[3] = temp;
+        ((u8 *)value)[3] = savedChar;
     }
     return ret;
 }
 
-void func_800305D4(void) {
+void Event_CondSkip(void) {
     s32 sp[4];
 
     do {
-        D_80036590 += 8;
+        g_condCursor += 8;
     } while (0);
 }
 
-s32 func_800305F4(void) {
-    u8 *temp;
+s32 Event_CondEvalGroup(void) {
+    u8 *group;
     s32 i;
-    s32 acc;
-    s32 flag;
-    s32 n;
+    s32 any;
+    s32 isAll;
+    s32 count;
     s32 ret;
 
-    temp = D_80036590;
+    group = g_condCursor;
     i = 0;
-    acc = 0;
-    flag = temp[0] == 0;
-    n = temp[3];
-    D_80036590 = temp + 8;
-    if (n != 0) {
+    any = 0;
+    isAll = group[0] == 0;
+    count = group[3];
+    g_condCursor = group + 8;
+    if (count != 0) {
         do {
-            switch (*D_80036590) {
+            switch (*g_condCursor) {
             case 0:
             case 1:
-                ret = func_800305F4();
+                ret = Event_CondEvalGroup();
                 break;
             case 9:
-                ret = func_8003041C(func_8003119C(D_80036590[3] ? D_80036590[1] : -1));
+                ret = Event_CondCompare(Event_GetVar(g_condCursor[3] ? g_condCursor[1] : -1));
                 break;
             case 8:
-                ret = func_8003041C(D_80036594);
+                ret = Event_CondCompare(g_condMapName);
                 break;
             case 10:
-                ret = func_8003041C(D_80036598);
+                ret = Event_CondCompare(g_condHour);
                 break;
             case 11:
-                D_800365A0 = 1;
-                ret = func_8003041C(D_8003659C);
+                g_condDayTested = 1;
+                ret = Event_CondCompare(g_condDay);
                 break;
             }
-            if (flag && ret == 0) {
-                for (i++; i < n; i++) {
-                    func_800305D4();
+            if (isAll && ret == 0) {
+                for (i++; i < count; i++) {
+                    Event_CondSkip();
                 }
                 return 0;
             }
-            D_80036590 += 8;
-            acc |= ret;
+            g_condCursor += 8;
+            any |= ret;
             i++;
-        } while (i < n);
+        } while (i < count);
     }
-    D_80036590 -= 8;
-    return acc;
+    g_condCursor -= 8;
+    return any;
 }
 
-void func_8003077C(void) {
+void Event_UnusedEmpty(void) {
 }
 
-s32 func_80030784(u8 *arg0, D_80036368_t *arg1, D_8003635C_t *arg2) {
-    s32 var_s3;
-    s32 temp_s2;
-    s32 temp_s5;
-    s32 var_s0;
-    s32 *temp_a0;
-    D_80036368_t *temp_s1;
-    s32 var_v1;
-    s32 temp;
+s32 Event_CheckStartCondition(u8 *script, MapEvent *entry, EventClock *clock) {
+    s32 eventNo;
+    s32 day;
+    s32 slot;
+    s32 ok;
+    s32 *conds;
+    MapEvent *savedEntry;
+    s32 booked;
+    s32 eventId;
 
-    temp = arg1->unk_12;
-    var_s3 = abs(temp);
-    D_80036594 = (s32)arg2->unk_04;
-    D_80036598 = arg2->unk_01;
-    D_8003659C = arg2->unk_00;
-    D_800365A0 = 0;
-    D_8003635C = arg2;
-    temp_s2 = var_s3 / 100;
-    temp_s5 = var_s3 % 100;
-    temp_a0 = (s32 *)(arg0 + *(s32 *)(arg0 + 8));
-    if (*temp_a0 != 0) {
-        D_80036590 = (u8 *)(temp_a0 + 1);
-        temp_s1 = D_80036368;
-        D_80036368 = arg1;
-        var_s0 = func_800305F4();
-        D_80036368 = temp_s1;
-        if (var_s0 == 0) {
+    eventId = entry->eventId;
+    eventNo = abs(eventId);
+    g_condMapName = (s32)clock->mapName;
+    g_condHour = clock->hour;
+    g_condDay = clock->day;
+    g_condDayTested = 0;
+    g_eventClock = clock;
+    day = eventNo / 100;
+    slot = eventNo % 100;
+    conds = (s32 *)(script + *(s32 *)(script + 8));
+    if (*conds != 0) {
+        g_condCursor = (u8 *)(conds + 1);
+        savedEntry = g_eventEntry;
+        g_eventEntry = entry;
+        ok = Event_CondEvalGroup();
+        g_eventEntry = savedEntry;
+        if (ok == 0) {
             return 0;
         }
     }
-    var_s0 = 0;
-    if (D_800365A0 != 0 || temp_s2 >= 40 || temp_s2 == 0 || arg2->unk_00 == temp_s2) {
-        var_s0 = 1;
+    ok = 0;
+    if (g_condDayTested != 0 || day >= 40 || day == 0 || clock->day == day) {
+        ok = 1;
     }
-    if (var_s0 == 0 || (s16)temp != temp) {
+    if (ok == 0 || (s16)eventId != eventId) {
         return 0;
     }
-    if (strstr(arg2->unk_04, "G02") == 0 || temp_s2 >= 40) {
-        return var_s0;
+    /* kitchen G02: slots 1 to 4 book the 7:00, 8:00, 18:00 and 19:00 scenes of the clock, one event each */
+    if (strstr(clock->mapName, "G02") == 0 || day >= 40) {
+        return ok;
     }
-    if (var_s3 < 5) {
-        return var_s0;
+    if (eventNo < 5) {
+        return ok;
     }
-    if (temp_s5 == 1 || var_s3 == 6) {
-        if ((*(s32 *)arg2 & 0xFFFF00) != 0x700) {
+    if (slot == 1 || eventNo == 6) {
+        if ((*(s32 *)clock & 0xFFFF00) != 0x700) {
             return 0;
         }
-        var_v1 = ((s16 *)arg2)[4];
-        if (var_v1 != 0) {
+        booked = clock->kitchenEvents[0];
+        if (booked != 0) {
             goto block_33;
         }
         {
-            ((s16 *)arg2)[4] = var_s3;
-            D_80036377 |= 1;
-            return var_s0;
+            clock->kitchenEvents[0] = eventNo;
+            g_dailySceneSlots |= 1;
+            return ok;
         }
-    } else if (temp_s5 == 2 || var_s3 == 7) {
-        if ((*(s32 *)arg2 & 0xFFFF00) != 0x800) {
+    } else if (slot == 2 || eventNo == 7) {
+        if ((*(s32 *)clock & 0xFFFF00) != 0x800) {
             return 0;
         }
-        var_v1 = ((s16 *)arg2)[5];
-        if (var_v1 != 0) {
+        booked = clock->kitchenEvents[1];
+        if (booked != 0) {
             goto block_33;
         }
         {
-            ((s16 *)arg2)[5] = var_s3;
-            D_80036377 |= 2;
-            return var_s0;
+            clock->kitchenEvents[1] = eventNo;
+            g_dailySceneSlots |= 2;
+            return ok;
         }
-    } else if (temp_s5 == 3 || var_s3 == 9) {
-        if ((*(s32 *)arg2 & 0xFFFF00) != 0x1200) {
+    } else if (slot == 3 || eventNo == 9) {
+        if ((*(s32 *)clock & 0xFFFF00) != 0x1200) {
             return 0;
         }
-        var_v1 = ((s16 *)arg2)[6];
-        if (var_v1 != 0) {
+        booked = clock->kitchenEvents[2];
+        if (booked != 0) {
             goto block_33;
         }
         {
-            ((s16 *)arg2)[6] = var_s3;
-            D_80036377 |= 4;
-            return var_s0;
+            clock->kitchenEvents[2] = eventNo;
+            g_dailySceneSlots |= 4;
+            return ok;
         }
-    } else if (temp_s5 == 4 || var_s3 == 10 || var_s3 == 0x2C1) {
-        if ((*(s32 *)arg2 & 0xFFFF00) != 0x1300) {
+    } else if (slot == 4 || eventNo == 10 || eventNo == 0x2C1) {
+        if ((*(s32 *)clock & 0xFFFF00) != 0x1300) {
             return 0;
         }
-        var_v1 = ((s16 *)arg2)[7];
-        if (var_v1 != 0) {
+        booked = clock->kitchenEvents[3];
+        if (booked != 0) {
 block_33:
-            if (var_v1 == var_s3) {
-                return var_s0;
+            if (booked == eventNo) {
+                return ok;
             }
             return 0;
         }
-        ((s16 *)arg2)[7] = var_s3;
-        D_80036377 |= 8;
-        return var_s0;
+        clock->kitchenEvents[3] = eventNo;
+        g_dailySceneSlots |= 8;
+        return ok;
     }
-    return var_s0;
+    return ok;
 }
 
-void func_80030A64(char *arg0, u8 *arg1) {
-    if (strstr(arg0, D_80029E9C) != 0 || strstr(arg0, D_80029EA0) != 0) {
-        if (arg1[1] >= 0x13) {
-            strcat(arg0, D_80029EA4);
-        } else if (arg1[1] >= 0x10) {
-            strcat(arg0, D_80029EA8);
+void Map_AppendTimeDigit(char *name, u8 *clock) {
+    if (strstr(name, g_lateEveningMapH19) != 0 || strstr(name, g_lateEveningMapH26) != 0) {
+        if (clock[1] >= 0x13) {
+            strcat(name, g_timeDigitNight);
+        } else if (clock[1] >= 0x10) {
+            strcat(name, g_timeDigitEvening);
         } else {
-            strcat(arg0, D_80029EAC);
+            strcat(name, g_timeDigitDay);
         }
     } else {
-        if (arg1[1] >= 0x13) {
-            strcat(arg0, D_80029EA4);
-        } else if (arg1[1] >= 0xF) {
-            strcat(arg0, D_80029EA8);
+        if (clock[1] >= 0x13) {
+            strcat(name, g_timeDigitNight);
+        } else if (clock[1] >= 0xF) {
+            strcat(name, g_timeDigitEvening);
         } else {
-            strcat(arg0, D_80029EAC);
+            strcat(name, g_timeDigitDay);
         }
     }
 }
 
-INCLUDE_RODATA("asm/main/nonmatchings/m2_3", D_80029E9C);
-INCLUDE_RODATA("asm/main/nonmatchings/m2_3", D_80029EA0);
-INCLUDE_RODATA("asm/main/nonmatchings/m2_3", D_80029EA4);
-INCLUDE_RODATA("asm/main/nonmatchings/m2_3", D_80029EA8);
-INCLUDE_RODATA("asm/main/nonmatchings/m2_3", D_80029EAC);
-INCLUDE_RODATA("asm/main/nonmatchings/m2_3", D_80029EB0);
+INCLUDE_RODATA("asm/main/nonmatchings/m2_3", g_lateEveningMapH19);
+INCLUDE_RODATA("asm/main/nonmatchings/m2_3", g_lateEveningMapH26);
+INCLUDE_RODATA("asm/main/nonmatchings/m2_3", g_timeDigitNight);
+INCLUDE_RODATA("asm/main/nonmatchings/m2_3", g_timeDigitEvening);
+INCLUDE_RODATA("asm/main/nonmatchings/m2_3", g_timeDigitDay);
+INCLUDE_RODATA("asm/main/nonmatchings/m2_3", g_variantDefault);
 
-char *func_80030B38(char *arg0, u8 *arg1) {
+char *Map_PickVariantI(char *name, u8 *clock) {
     char *s;
-    char *p;
+    char *numText;
 
-    if (arg0[1] == 0x30) {
-        p = arg0 + 2;
+    if (name[1] == 0x30) {
+        numText = name + 2;
     } else {
-        p = arg0 + 1;
+        numText = name + 1;
     }
-    switch (atoi(p)) {
+    switch (atoi(numText)) {
     case 0:
     case 2:
     case 3:
-        func_80030A64(arg0, arg1);
-        strcat(arg0, D_80029EB0);
-        if (arg0[3] == 0x31) {
-            arg0[3] = 0x30;
+        Map_AppendTimeDigit(name, clock);
+        strcat(name, g_variantDefault);
+        if (name[3] == 0x31) {
+            name[3] = 0x30;
         }
         break;
     case 6:
-        strcat(arg0, D_80029EB0);
-        arg0[5] = D_80035F44 + 0x30;
-        arg0[6] = 0;
+        strcat(name, g_variantDefault);
+        name[5] = g_shavedIceSyrup + 0x30;
+        name[6] = 0;
         break;
     case 16:
     case 26:
     case 27:
     case 28:
     case 29:
-        func_80030A64(arg0, arg1);
-        strcat(arg0, D_80029EB0);
+        Map_AppendTimeDigit(name, clock);
+        strcat(name, g_variantDefault);
         break;
     case 18:
-        if (*arg1 < 8) {
-            strcat(arg0, "000");
+        if (*clock < 8) {
+            strcat(name, "000");
         } else {
-            strcat(arg0, "001");
+            strcat(name, "001");
         }
         break;
     case 21:
-        func_80030A64(arg0, arg1);
-        if (arg0[3] == 0x31) {
-            arg0[3] = 0x30;
+        Map_AppendTimeDigit(name, clock);
+        if (name[3] == 0x31) {
+            name[3] = 0x30;
         }
-        arg0[4] = D_800293F8[(arg0[3] - 0x30) / 2 + (*arg1 - 1) * 2] + 0x30;
-        arg0[5] = 0x30;
-        arg0[6] = 0;
+        name[4] = g_mapI21Variants[(name[3] - 0x30) / 2 + (*clock - 1) * 2] + 0x30;
+        name[5] = 0x30;
+        name[6] = 0;
         break;
     default:
-        strcat(arg0, "000");
+        strcat(name, "000");
         break;
     }
-    return arg0;
+    return name;
 }
 
-char *func_80030CD0(char *arg0, u8 *arg1) {
+char *Map_PickVariant(char *name, u8 *clock) {
     u8 *base;
-    s32 *p;
-    u32 temp;
-    s32 n;
+    s32 *table;
+    u32 word;
+    s32 count;
     s32 i;
-    u8 *e;
+    u8 *entry;
 
-    if (arg0[0] == 0x49) {
-        return func_80030B38(arg0, arg1);
+    if (name[0] == 0x49) {
+        return Map_PickVariantI(name, clock);
     }
-    func_80030A64(arg0, arg1);
-    p = D_800278E8;
-    temp = p[(u8)arg0[0] - 0x41];
-    if (temp != 0) {
-        p = (s32 *)((u8 *)p + temp);
-        base = (u8 *)p;
-        n = *p++;
-        for (i = 0; i < n; i++, p++) {
-            e = base + *p;
-            if (strncmp(e, arg0, 3) == 0) {
-                temp = ((s32 *)e)[1];
-                if ((temp & (1 << (arg1[0] - 1))) != 0) {
-                    if (strchr(e + 8, arg0[3])) {
-                        if ((s32)temp < 0) {
-                            D_80036598 = arg1[1];
-                            D_8003659C = arg1[0];
-                            D_80036590 = e + 0x10;
-                            if (func_800305F4() == 0) {
+    Map_AppendTimeDigit(name, clock);
+    table = g_evVerData;
+    word = table[(u8)name[0] - 0x41];
+    if (word != 0) {
+        table = (s32 *)((u8 *)table + word);
+        base = (u8 *)table;
+        count = *table++;
+        for (i = 0; i < count; i++, table++) {
+            /* EVVER entry: 3 map chars, day mask +4 (bit 31: conditions at +0x10), time digits +8, suffix +0xC */
+            entry = base + *table;
+            if (strncmp(entry, name, 3) == 0) {
+                word = ((s32 *)entry)[1];
+                if ((word & (1 << (clock[0] - 1))) != 0) {
+                    if (strchr(entry + 8, name[3])) {
+                        if ((s32)word < 0) {
+                            g_condHour = clock[1];
+                            g_condDay = clock[0];
+                            g_condCursor = entry + 0x10;
+                            if (Event_CondEvalGroup() == 0) {
                                 continue;
                             }
                         }
-                        strcat(arg0, e + 0xC);
-                        return arg0;
+                        strcat(name, entry + 0xC);
+                        return name;
                     }
                 }
             }
         }
     }
-    strcat(arg0, D_80029EB0);
-    return arg0;
+    strcat(name, g_variantDefault);
+    return name;
 }
 
-s32 func_80030E50(void) {
-    D_80035C48_t *p;
+s32 Event_GetMapFlag(void) {
+    EventMapFlag *p;
     s32 i;
-    s32 temp;
-    u8 *s;
+    s32 eventNo;
+    u8 *mapName;
 
-    if (!(D_8003637C & 1)) {
+    if (!(g_eventFlags & 1)) {
         return 0;
     }
-    p = D_80035C48;
+    p = g_eventMapFlags;
     i = 0;
-    temp = abs(D_80036368->unk_12);
-    s = D_8003635C->unk_04;
+    eventNo = abs(g_eventEntry->eventId);
+    mapName = g_eventClock->mapName;
     for (; i < 0x40; i++, p++) {
-        if (strncmp(p, s, 3) == 0 && p->unk_04 == temp) {
-            return (u8)p->unk_06;
+        if (strncmp(p, mapName, 3) == 0 && p->eventId == eventNo) {
+            return (u8)p->value;
         }
     }
     return 0;
 }
 
-void func_80030F14(s32 arg0) {
-    D_80035C48_t *p;
-    D_80035C48_t *found;
-    u8 *name;
-    s32 val;
+void Event_SetCurrentMapFlag(s32 value) {
+    EventMapFlag *p;
+    EventMapFlag *found;
+    u8 *mapName;
+    s32 eventNo;
     s32 i;
 
     found = 0;
-    if (D_8003637C & 1) {
-        p = D_80035C48;
-        val = abs(D_80036368->unk_12);
-        name = D_8003635C->unk_04;
+    if (g_eventFlags & 1) {
+        p = g_eventMapFlags;
+        eventNo = abs(g_eventEntry->eventId);
+        mapName = g_eventClock->mapName;
         for (i = 0; i < 0x40; i++, p++) {
-            if (strncmp(p, name, 3) == 0) {
-                if (p->unk_04 == val) {
-                    *(u8 *)&p->unk_06 = arg0;
+            if (strncmp(p, mapName, 3) == 0) {
+                if (p->eventId == eventNo) {
+                    *(u8 *)&p->value = value;
                     return;
                 }
-            } else if (p->unk_00 == 0 && found == 0) {
+            } else if (p->mapName == 0 && found == 0) {
                 found = p;
             }
         }
-        strncpy(found, name, 3);
-        found->unk_04 = val;
-        *(u8 *)&found->unk_06 = arg0;
+        strncpy(found, mapName, 3);
+        found->eventId = eventNo;
+        *(u8 *)&found->value = value;
     }
 }
 
-void func_80031014(s32 arg0, u8 *arg1, s32 arg2) {
-    D_80035C48_t *free;
-    D_80035C48_t *p;
+void Event_SetMapFlag(s32 value, u8 *map, s32 id) {
+    EventMapFlag *free;
+    EventMapFlag *p;
     s32 i;
-    u8 *temp_s3;
-    s32 temp_s4;
+    u8 *mapName;
+    s32 eventNo;
 
     free = NULL;
-    temp_s4 = arg2;
-    temp_s3 = arg1;
-    p = D_80035C48;
+    eventNo = id;
+    mapName = map;
+    p = g_eventMapFlags;
     for (i = 0; i < 64; i++, p++) {
-        if (strncmp(p, temp_s3, 3) == 0) {
-            if (p->unk_04 == temp_s4) {
-                *(u8 *)&p->unk_06 = arg0;
+        if (strncmp(p, mapName, 3) == 0) {
+            if (p->eventId == eventNo) {
+                *(u8 *)&p->value = value;
                 return;
             }
-        } else if (p->unk_00 == 0 && free == NULL) {
+        } else if (p->mapName == 0 && free == NULL) {
             free = p;
         }
     }
-    strncpy(free, temp_s3, 3);
-    free->unk_04 = temp_s4;
-    *(u8 *)&free->unk_06 = arg0;
+    strncpy(free, mapName, 3);
+    free->eventId = eventNo;
+    *(u8 *)&free->value = value;
 }
 
-void func_800310E8(void) {
-    D_80035C48_t *p;
+void Event_ClearCurrentMapFlag(void) {
+    EventMapFlag *p;
     s32 i;
-    s32 temp;
-    u8 *temp2;
+    s32 eventNo;
+    u8 *mapName;
 
-    if (D_8003637C & 1) {
-        p = D_80035C48;
+    if (g_eventFlags & 1) {
+        p = g_eventMapFlags;
         i = 0;
-        temp = abs(D_80036368->unk_12);
-        temp2 = D_8003635C->unk_04;
+        eventNo = abs(g_eventEntry->eventId);
+        mapName = g_eventClock->mapName;
         for (; i < 64; i++, p++) {
-            if (strncmp(p, temp2, 3) == 0 && p->unk_04 == temp) {
-                p->unk_00 = 0;
+            if (strncmp(p, mapName, 3) == 0 && p->eventId == eventNo) {
+                p->mapName = 0;
                 return;
             }
         }
     }
 }
 
-s32 func_8003119C(s32 arg0) {
-    if (arg0 < 0) {
-        return func_80030E50();
+s32 Event_GetVar(s32 var) {
+    if (var < 0) {
+        return Event_GetMapFlag();
     }
-    return D_80035E48[arg0];
+    return g_eventVars[var];
 }
 
-void func_800311D8(s32 arg0, s32 arg1) {
-    if (arg0 < 0) {
-        if (arg1 == 0) {
-            func_800310E8();
+void Event_SetVar(s32 var, s32 value) {
+    if (var < 0) {
+        if (value == 0) {
+            Event_ClearCurrentMapFlag();
         } else {
-            func_80030F14(arg1);
+            Event_SetCurrentMapFlag(value);
         }
     } else {
-        D_80035E48[arg0] = arg1;
+        g_eventVars[var] = value;
     }
 }
 
-void func_80031234(void) {
+void Actor_ClearFaceTalking(void) {
     s32 i;
 
     for (i = 10; i >= 0; i--) {
-        D_800287B0[i].unk_01 = 0;
+        g_actorFaces[i].talking = 0;
     }
 }
 
-void func_8003125C(s32 arg0) {
+void Actor_SetFaceTalking(s32 who) {
     s32 i;
 
-    func_80031234();
-    arg0 <<= 24;
-    arg0 >>= 24;
-    if (arg0 == -1) {
+    Actor_ClearFaceTalking();
+    who <<= 24;
+    who >>= 24;
+    if (who == -1) {
         return;
     }
-    if (arg0 < 11) {
-        D_800287B0[arg0].unk_01 = 1;
+    if (who < 11) {
+        g_actorFaces[who].talking = 1;
         return;
     }
     i = 0;
-    if (arg0 == 11) {
+    if (who == 11) {
         for (; i < 11; i++) {
-            if (D_80027778[i] != 0) {
-                D_800287B0[i].unk_01 = 1;
+            if (g_actors[i] != 0) {
+                g_actorFaces[i].talking = 1;
             }
         }
         return;
     }
-    arg0 -= 12;
+    who -= 12;
     for (; i < 4; i++) {
-        if (D_80029438[arg0][i] != 0xFF) {
-            D_800287B0[D_80029438[arg0][i]].unk_01 = 1;
+        if (g_faceTalkGroups[who][i] != 0xFF) {
+            g_actorFaces[g_faceTalkGroups[who][i]].talking = 1;
         }
     }
 }
 
-s32 func_80031354(void) {
+s32 Event_FuncDone(void) {
     return 1;
 }
 
-void func_8003135C(s16 arg0) {
-    func_80013EA4(2, arg0);
+void Event_FuncFadeOut(s16 step) {
+    Fade_Start(2, step);
 }
 
-s32 func_80031384(void) {
-    if (D_80025B54 & 8) {
+s32 Event_FuncPollFadeOut(void) {
+    if (g_fadeFlags & 8) {
         return 1;
     }
     return 0;
 }
 
-void func_8003139C(s16 arg0) {
-    func_80013EA4(1, arg0);
+void Event_FuncFadeIn(s16 step) {
+    Fade_Start(1, step);
 }
 
-void func_800313C4(s16 arg0) {
-    func_80011A98(arg0);
+void Event_FuncSetMode(s16 mode) {
+    Game_SetMode(mode);
 }
 
-void func_800313E8(void) {
-    D_80035F47 = D_8003635C->unk_00;
+void Event_FuncGetDay(void) {
+    g_eventVarResult = g_eventClock->day;
 }
 
-void func_80031404(void) {
+void Event_FuncWaitButtonStart(void) {
 }
 
-s32 func_8003140C(void) {
-    return (D_80072766 & 0x60) != 0;
+s32 Event_FuncWaitButton(void) {
+    return (g_pad1Pressed & 0x60) != 0;
 }
 
-void func_80031424(s16 arg0) {
-    s32 *p = (s32 *)D_80027778[(s16)(arg0 / 100)];
-    s32 y = ((s16 *)p)[8];
-    u8 res;
+void Event_FuncGetSide(s16 actors) {
+    Actor *from = (Actor *)g_actors[(s16)(actors / 100)];
+    s32 angle = from->dir;
+    u8 side;
 
-    y = (s16)(func_800351D0(p, (s32 *)D_80027778[(s16)(arg0 % 100)]) - y);
-    y = (y << 20) >> 20;
-    if (abs(y) < 0x155) {
-        res = 0;
-    } else if (y < 0) {
-        res = 1;
+    angle = (s16)(Math_VecAngleXZ((s32 *)from, (s32 *)g_actors[(s16)(actors % 100)]) - angle);
+    angle = (angle << 20) >> 20;
+    if (abs(angle) < 0x155) {
+        side = 0;
+    } else if (angle < 0) {
+        side = 1;
     } else {
-        res = 2;
+        side = 2;
     }
-    D_80035F47 = res;
+    g_eventVarResult = side;
 }
 
-void func_800314E8(void) {
-    s32 temp;
-    s32 temp2;
+void Event_FuncGiveInsect(void) {
+    s32 size;
+    s32 extra;
 
-    if (func_80040A7C() != -1) {
-        temp = D_800278F0->unk_13F;
-        temp2 = func_800352DC(5);
-        temp += 2;
-        func_80040ADC(0x1F, temp + temp2);
-        D_80035F47 = 1;
+    if (Insect_FindFreeCageSlot() != -1) {
+        size = g_musiData[31].sizeMax;
+        extra = Math_RandBelow(5);
+        size += 2;
+        Insect_PutInCage(0x1F, size + extra);
+        g_eventVarResult = 1;
         return;
     }
-    D_80035F47 = 0;
+    g_eventVarResult = 0;
 }
 
-void func_80031550(s16 arg0) {
+void Event_FuncModResult(s16 divisor) {
     u8 *p;
 
-    if (arg0 != 0) {
-        p = D_80035E48;
-        p[0xFF] %= arg0;
+    if (divisor != 0) {
+        p = g_eventVars;
+        p[0xFF] %= divisor;
         return;
     }
-    D_80035F47 = 0xFF;
+    g_eventVarResult = 0xFF;
 }
 
-void func_800315B0(s16 arg0) {
-    func_800311D8(arg0, func_8003119C(arg0) + 1);
+void Event_FuncIncVar(s16 var) {
+    Event_SetVar(var, Event_GetVar(var) + 1);
 }
 
-void func_800315E8(void) {
-    func_800206B4(D_80027778[0], D_80026BEC);
-    func_8001F6D0(D_80027778[0], D_8002881C);
-    func_8001F760(D_80027778[0], D_8002881C);
+void Event_FuncStartJump(void) {
+    Field_FindCheckArea(g_actors[0], g_mapCheckAreas);
+    Player_AimAtCheckPoint(g_actors[0], g_playerJumpArea);
+    Player_StartJump(g_actors[0], g_playerJumpArea);
 }
 
-s32 func_80031644(void) {
-    func_8001F890(D_80027778[0]);
-    if (D_80024B84 & 0x10) {
+s32 Event_FuncPollJump(void) {
+    Player_UpdateJump(g_actors[0]);
+    if (g_fieldFlags & 0x10) {
         return 0;
     }
-    D_80024B84 |= 0x20;
+    g_fieldFlags |= 0x20;
     return 1;
 }
 
-void func_80031694(void) {
-    s32 temp;
-    s16 temp2;
+void Event_FuncStartEvening(void) {
+    s32 sinCos;
+    s16 sin;
 
-    temp = D_8006B080[((func_80031694_t *)D_80027778[0])->unk_10];
-    temp2 = temp;
-    temp >>= 16;
-    ((func_80031694_t *)D_80027778[1])->unk_00 = ((func_80031694_t *)D_80027778[0])->unk_00 - ((temp2 * 8000) >> 12);
-    ((func_80031694_t *)D_80027778[1])->unk_04 = ((func_80031694_t *)D_80027778[0])->unk_04;
-    ((func_80031694_t *)D_80027778[1])->unk_08 = ((func_80031694_t *)D_80027778[0])->unk_08 - ((temp * 8000) >> 12);
-    ((func_80031694_t *)D_80027778[1])->unk_12 = func_800351D0((s32 *)D_80027778[1], (s32 *)D_80027778[0]);
-    ((func_80031694_t *)D_80027778[1])->unk_10 = ((func_80031694_t *)D_80027778[1])->unk_12;
-    D_80024724 = 1;
+    sinCos = g_sinCosTable[((Actor *)g_actors[0])->dir];
+    sin = sinCos;
+    sinCos >>= 16;
+    ((Actor *)g_actors[1])->x = ((Actor *)g_actors[0])->x - ((sin * 8000) >> 12);
+    ((Actor *)g_actors[1])->y = ((Actor *)g_actors[0])->y;
+    ((Actor *)g_actors[1])->z = ((Actor *)g_actors[0])->z - ((sinCos * 8000) >> 12);
+    ((Actor *)g_actors[1])->moveDir = Math_VecAngleXZ((s32 *)g_actors[1], (s32 *)g_actors[0]);
+    ((Actor *)g_actors[1])->dir = ((Actor *)g_actors[1])->moveDir;
+    g_dayPhase = 1;
 }
 
-void func_8003177C(void) {
-    D_80035F47 = D_8003635C->unk_01;
+void Event_FuncGetHour(void) {
+    g_eventVarResult = g_eventClock->hour;
 }
 
-void func_80031798(void) {
-    D_80024BB4.unk_00 = ((func_80031798_t *)D_80027778[0])->unk_00;
-    D_80024BB4.unk_04 = ((func_80031798_t *)D_80027778[0])->unk_04;
-    D_80024BB4.unk_08 = ((func_80031798_t *)D_80027778[0])->unk_08;
-    D_80024BB4.unk_0C = ((func_80031798_t *)D_80027778[0])->unk_10 & 0xFFF;
+void Event_FuncSetSpawnHere(void) {
+    g_playerSpawn.x = ((Actor *)g_actors[0])->x;
+    g_playerSpawn.y = ((Actor *)g_actors[0])->y;
+    g_playerSpawn.z = ((Actor *)g_actors[0])->z;
+    g_playerSpawn.dir = ((Actor *)g_actors[0])->dir & 0xFFF;
 }
 
-void func_800317DC(void) {
-    D_80035F47 = D_80025914;
+void Event_FuncGetClearedFlag(void) {
+    g_eventVarResult = g_clearedSaveFound;
 }
 
-void func_800317F0(void) {
+void Event_FuncDinnerQuizStart(void) {
 }
 
-s32 func_800317F8(void) {
-    s32 temp;
-    s32 arg0;
-    s32 arg1;
-    s32 arg2;
-    s32 temp2;
+s32 Event_FuncDinnerQuiz(void) {
+    s32 day;
+    s32 line;
+    s32 box;
+    s32 variant;
+    s32 choice;
 
-    temp = D_8003635C->unk_00;
-    switch (temp) {
+    day = g_eventClock->day;
+    switch (day) {
     case 15:
-        arg0 = 0;
-        arg1 = 3;
-        arg2 = 1;
+        line = 0;
+        box = 3;
+        variant = 1;
         break;
     case 10:
     case 13:
@@ -1291,117 +1177,117 @@ s32 func_800317F8(void) {
     case 18:
     case 23:
     case 27:
-        arg0 = temp + 1;
-        arg1 = 4;
-        arg2 = 1;
+        line = day + 1;
+        box = 4;
+        variant = 1;
         break;
     case 4:
-        arg0 = temp + 1;
-        arg1 = 4;
-        arg2 = 2;
+        line = day + 1;
+        box = 4;
+        variant = 2;
         break;
     default:
-        arg0 = temp + 1;
-        arg1 = 3;
-        arg2 = 1;
+        line = day + 1;
+        box = 3;
+        variant = 1;
         break;
     }
-    temp2 = func_8002D00C(arg0, arg1, arg2);
-    if (temp2 < 0) {
+    choice = Event_RunChoice(line, box, variant);
+    if (choice < 0) {
         return 0;
     }
-    if (temp2 == D_80029454[temp - 1]) {
-        D_80035E49 = func_800352DC(2) + 1;
+    if (choice == g_dinnerQuizAnswers[day - 1]) {
+        g_dinnerQuizResult = Math_RandBelow(2) + 1;
     } else {
-        arg0 = 2;
-        if (temp >= 20) {
-            arg0 = 3;
+        line = 2;
+        if (day >= 20) {
+            line = 3;
         }
-        D_80035E49 = func_800352DC(arg0) + 3;
+        g_dinnerQuizResult = Math_RandBelow(line) + 3;
     }
     return 1;
 }
 
-void func_800318EC(void) {
-    s32 temp;
+void Event_FuncSayDayLine(void) {
+    s32 line;
 
-    temp = D_80029474[D_8003635C->unk_00 - 1] + 7;
-    func_8002CF14(temp, 0);
-    func_8003125C(2);
-    if (D_80036374 == 0) {
-        func_8002CF9C(temp);
+    line = g_dayLines[g_eventClock->day - 1] + 7;
+    Event_PlayVoice(line, 0);
+    Actor_SetFaceTalking(2);
+    if (g_eventTextOff == 0) {
+        Event_ShowText(line);
     }
 }
 
-void func_80031958(s16 arg0) {
-    s32 temp;
+void Event_FuncSavePlayerPos(s16 slot) {
+    s32 x;
 
-    if (arg0 < 6) {
-        temp = ((func_80031958_t *)D_80027778[0])->unk_00;
-        D_80036608[arg0].unk_00 = temp;
-        D_80036608[arg0].unk_04 = ((func_80031958_t *)D_80027778[0])->unk_04;
-        D_80036608[arg0].unk_08 = ((func_80031958_t *)D_80027778[0])->unk_08;
-        D_80036608[arg0].unk_0C = ((func_80031958_t *)D_80027778[0])->unk_10 & 0xFFF;
+    if (slot < 6) {
+        x = ((Actor *)g_actors[0])->x;
+        g_savedPlayerPos[slot].x = x;
+        g_savedPlayerPos[slot].y = ((Actor *)g_actors[0])->y;
+        g_savedPlayerPos[slot].z = ((Actor *)g_actors[0])->z;
+        g_savedPlayerPos[slot].dir = ((Actor *)g_actors[0])->dir & 0xFFF;
     }
 }
 
-void func_800319D0(s16 arg0) {
-    D_80036608_t *temp;
+void Event_FuncSpawnAtSavedPos(s16 slot) {
+    PosVec *saved;
 
-    if (arg0 < 6) {
-        temp = &D_80036608[arg0];
-        D_80024BB4.unk_00 = temp->unk_00;
-        D_80024BB4.unk_04 = temp->unk_04;
-        D_80024BB4.unk_08 = temp->unk_08;
-        D_80024BB4.unk_0C = temp->unk_0C & 0xFFF;
+    if (slot < 6) {
+        saved = &g_savedPlayerPos[slot];
+        g_playerSpawn.x = saved->x;
+        g_playerSpawn.y = saved->y;
+        g_playerSpawn.z = saved->z;
+        g_playerSpawn.dir = saved->dir & 0xFFF;
     }
 }
 
-void func_80031A2C(void) {
-    D_80035790_t *temp;
-    u8 *temp2;
+void Event_FuncShowOutfitPieces(void) {
+    BgPlacement *placements;
+    u8 *outfits;
     s32 i;
     s32 mask;
 
-    temp2 = &D_80024B28[D_8003635C->unk_00];
-    D_80035790[43].unk_06 &= ~1;
-    temp = D_80035790;
+    outfits = &g_dayOutfits[g_eventClock->day];
+    g_bgPlacements[43].flags &= ~1;
+    placements = g_bgPlacements;
     for (i = 2; i < 5; i++) {
         mask = 1 << i;
-        if (*temp2 & mask) {
-            *(s16 *)&temp[D_80029494[i][0]].unk_06 &= ~1;
-            temp[D_80029494[i][1]].unk_06 |= 1;
+        if (*outfits & mask) {
+            *(s16 *)&placements[g_outfitPieces[i][0]].flags &= ~1;
+            placements[g_outfitPieces[i][1]].flags |= 1;
         } else {
-            *(s16 *)&temp[D_80029494[i][1]].unk_06 &= ~1;
-            temp[D_80029494[i][0]].unk_06 |= 1;
+            *(s16 *)&placements[g_outfitPieces[i][1]].flags &= ~1;
+            placements[g_outfitPieces[i][0]].flags |= 1;
         }
     }
 }
 
-s32 func_80031B0C(s32 arg0) {
-    s32 temp;
-    s32 *temp_v0;
+s32 Diary_TestAndMarkPage(s32 page) {
+    s32 word;
+    s32 *bits;
 
-    temp = arg0 >> 5;
-    arg0 &= 0x1F;
-    temp_v0 = D_80028FD4;
-    temp = (s32)(temp_v0 + temp);
-    arg0 = 1 << arg0;
-    if (*(s32 *)temp & arg0) {
+    word = page >> 5;
+    page &= 0x1F;
+    bits = g_diaryPageUsedBits;
+    word = (s32)(bits + word);
+    page = 1 << page;
+    if (*(s32 *)word & page) {
         return 1;
     }
-    *(s32 *)temp |= arg0;
+    *(s32 *)word |= page;
     return 0;
 }
 
-s32 func_80031B50(void) {
+s32 Diary_UpdateNextPage(void) {
     s32 temp;
     s32 i;
 
     temp = 0;
     for (i = 0; i < 0x1F; i++) {
-        if (temp < D_80046130[i]) {
-            temp = D_80046130[i];
+        if (temp < g_diaryPages[i]) {
+            temp = g_diaryPages[i];
         }
     }
     if (temp < 0x48) {
@@ -1409,270 +1295,270 @@ s32 func_80031B50(void) {
     } else {
         temp++;
     }
-    D_8004612C = temp;
+    g_diaryNextPage = temp;
     return temp;
 }
 
-void func_80031BAC(void) {
+void Diary_CheckPage(void) {
     s32 found;
     s32 x;
     s32 i;
 
-    x = D_80028FA0[0];
+    x = g_clock[0];
     found = -1;
     if (x == 1 || x == 30) {
         return;
     }
     if (x == 31) {
         for (i = 1; i < 0x1D; i++) {
-            if (D_80046130[i] < 0x48) {
+            if (g_diaryPages[i] < 0x48) {
                 return;
             }
         }
-        D_8004612C = 100;
+        g_diaryNextPage = 100;
         return;
     }
-    for (i = 0; D_800294A0[i] != 0; i++) {
-        if (D_8004612C == D_800294A0[i]) {
-            found = D_8004612C;
+    for (i = 0; g_diaryRecheckPages[i] != 0; i++) {
+        if (g_diaryNextPage == g_diaryRecheckPages[i]) {
+            found = g_diaryNextPage;
             break;
         }
     }
     if (found >= 0) {
         x -= 2;
-        if (D_80046130[x] >= 0x48 && D_80036371 == 0) {
-            func_80031B50();
+        if (g_diaryPages[x] >= 0x48 && g_visitedH12OrH20 == 0) {
+            Diary_UpdateNextPage();
         }
     }
 }
 
-s32 func_80031CB0(s16 arg0) {
-    s32 temp;
-    s32 temp2;
-    s32 temp3;
+s32 Diary_OfferPage(s16 page) {
+    s32 priority;
+    s32 nextPriority;
+    s32 lost;
 
-    temp2 = D_80029890[D_8004612C];
-    temp = D_80029890[arg0];
-    if (func_80031B0C(arg0) != 0) {
+    nextPriority = g_diaryPagePriority[g_diaryNextPage];
+    priority = g_diaryPagePriority[page];
+    if (Diary_TestAndMarkPage(page) != 0) {
         return 0;
     }
-    temp3 = temp < temp2;
-    if (temp3 == 0) {
-        D_8004612C = arg0;
+    lost = priority < nextPriority;
+    if (lost == 0) {
+        g_diaryNextPage = page;
     }
-    return temp3;
+    return lost;
 }
 
-void func_80031D30(void) {
-    D_80036378 = 0;
+void Event_FuncJoinPlayer(void) {
+    g_eventSeparatePlayer = 0;
 }
 
-void func_80031D3C(void) {
-    ((func_80031D3C_t *)D_80027778[0])->unk_00 = ((func_80031D3C_t *)D_80027778[1])->unk_00;
-    ((func_80031D3C_t *)D_80027778[0])->unk_04 = ((func_80031D3C_t *)D_80027778[1])->unk_04;
-    ((func_80031D3C_t *)D_80027778[0])->unk_08 = ((func_80031D3C_t *)D_80027778[1])->unk_08;
+void Event_FuncMovePlayerToActor1(void) {
+    ((Actor *)g_actors[0])->x = ((Actor *)g_actors[1])->x;
+    ((Actor *)g_actors[0])->y = ((Actor *)g_actors[1])->y;
+    ((Actor *)g_actors[0])->z = ((Actor *)g_actors[1])->z;
 }
 
-void func_80031D80(s16 arg0) {
-    D_80035E48[arg0] = D_80035E48[0xFF];
+void Event_FuncCopyResult(s16 var) {
+    g_eventVars[var] = g_eventVars[0xFF];
 }
 
-void func_80031DA0(s8 arg0) {
-    D_80036372 = arg0;
+void Event_FuncSetNoSkip(s8 noSkip) {
+    g_eventNoSkip = noSkip;
 }
 
-void func_80031DAC(s16 arg0) {
-    D_80035790[arg0].unk_06 |= 1;
+void Event_FuncHideBgPiece(s16 piece) {
+    g_bgPlacements[piece].flags |= 1;
 }
 
-void func_80031DD4(s16 arg0) {
-    D_80035790[arg0].unk_06 &= 0xFFFE;
+void Event_FuncShowBgPiece(s16 piece) {
+    g_bgPlacements[piece].flags &= 0xFFFE;
 }
 
-void func_80031DFC(s16 arg0) {
-    func_8001DB90(arg0);
+void Event_FuncRequestMusicBank(s16 bank) {
+    Snd_RequestMusicBank(bank);
 }
 
-void func_80031E20(void) {
-    D_80024BA0 = 1;
-    D_800365D0 = 0;
-    D_800365A8.unk_20 = -0xD7;
-    D_800365A8.unk_22 = 0xEC;
-    D_800365A8.unk_24 = -0x1D2;
-    func_8001F6D0(D_80027778[0], &D_800365A8);
-    func_8001F760(D_80027778[0], &D_800365A8);
+void Event_FuncStartFixedJump(void) {
+    g_jumpQuiet = 1;
+    g_fixedJumpFrames = 0;
+    g_fixedJumpArea.pointX = -0xD7;
+    g_fixedJumpArea.pointY = 0xEC;
+    g_fixedJumpArea.pointZ = -0x1D2;
+    Player_AimAtCheckPoint(g_actors[0], &g_fixedJumpArea);
+    Player_StartJump(g_actors[0], &g_fixedJumpArea);
 }
 
-s32 func_80031E94(void) {
-    D_800365D0++;
-    func_8001F890(D_80027778[0]);
-    if (D_80024B84 & 0x10) {
-        if (D_800365D0 >= 32) {
-            ((s32 *)D_80027778[0])[0] = 0;
-            ((s32 *)D_80027778[0])[1] = 0;
-            ((s32 *)D_80027778[0])[2] = 0x6500;
+s32 Event_FuncPollFixedJump(void) {
+    g_fixedJumpFrames++;
+    Player_UpdateJump(g_actors[0]);
+    if (g_fieldFlags & 0x10) {
+        if (g_fixedJumpFrames >= 32) {
+            ((s32 *)g_actors[0])[0] = 0;
+            ((s32 *)g_actors[0])[1] = 0;
+            ((s32 *)g_actors[0])[2] = 0x6500;
         }
         return 0;
     }
-    D_80024B84 |= 0x20;
-    D_80024BA0 = 0;
+    g_fieldFlags |= 0x20;
+    g_jumpQuiet = 0;
     return 1;
 }
 
-void func_80031F3C(s16 arg0) {
-    D_80035790[D_80029494[arg0][0]].unk_06 |= 1;
-    D_80035790[D_80029494[arg0][1]].unk_06 |= 1;
+void Event_FuncHideOutfitPieces(s16 character) {
+    g_bgPlacements[g_outfitPieces[character][0]].flags |= 1;
+    g_bgPlacements[g_outfitPieces[character][1]].flags |= 1;
 }
 
-void func_80031F98(void) {
-    D_800365D1 = 0;
-    D_800365D2 = 0;
+void Event_FuncDropPieceStart(void) {
+    g_dropPieceUnused = 0;
+    g_dropPieceSpeed = 0;
 }
 
-s32 func_80031FAC(void) {
-    D_80035790_t *p = D_80035790;
-    D_80035790_t *a = &p[40];
-    D_80035790_t *b = &p[18];
-    s16 temp;
-    s16 temp2;
+s32 Event_FuncDropPiece(void) {
+    BgPlacement *p = g_bgPlacements;
+    BgPlacement *a = &p[40];
+    BgPlacement *b = &p[18];
+    s16 depth;
+    s16 depth2;
 
-    a->unk_02 += D_800365D2;
-    D_800365D2++;
-    if (a->unk_02 > b->unk_02) {
-        temp = a->unk_04;
-        a->unk_04 = b->unk_04;
-        b->unk_04 = temp;
-        temp = p[31].unk_04;
-        temp2 = p[35].unk_04;
-        p[31].unk_04 = temp2;
-        p[32].unk_04 = temp2;
-        p[33].unk_04 = temp2;
-        p[34].unk_04 = temp2;
-        p[35].unk_04 = temp;
-        p[36].unk_04 = temp;
-        p[37].unk_04 = temp;
-        p[38].unk_04 = temp;
+    a->y += g_dropPieceSpeed;
+    g_dropPieceSpeed++;
+    if (a->y > b->y) {
+        depth = a->depth;
+        a->depth = b->depth;
+        b->depth = depth;
+        depth = p[31].depth;
+        depth2 = p[35].depth;
+        p[31].depth = depth2;
+        p[32].depth = depth2;
+        p[33].depth = depth2;
+        p[34].depth = depth2;
+        p[35].depth = depth;
+        p[36].depth = depth;
+        p[37].depth = depth;
+        p[38].depth = depth;
         return 1;
     }
     return 0;
 }
 
-void func_80032030(void) {
-    s16 *p = D_80029AFC;
+void Event_FuncSayAntDeaths(void) {
+    s16 *p = g_antDeathText;
 
-    p[1] = func_800352DC(9) + 0x35;
-    p[2] = func_800352DC(10) + 0x34;
-    p[3] = func_800352DC(10) + 0x34;
-    func_8002BD30(0x129, 0x16, 1, (s32)p);
+    p[1] = Math_RandBelow(9) + 0x35;
+    p[2] = Math_RandBelow(10) + 0x34;
+    p[3] = Math_RandBelow(10) + 0x34;
+    Text_OpenBox(0x129, 0x16, 1, (s32)p);
 }
 
-s32 func_80032098(void) {
-    func_80018134(0, 8);
-    func_80015330(D_80027778[0], 9);
-    func_8003C8D4();
+s32 Event_FuncFishingStart(void) {
+    Actor_Bind(0, 8);
+    Actor_SetAnim(g_actors[0], 9);
+    Fish_RodInit();
     return 1;
 }
 
-void func_800320D4(void) {
-    func_8003CA98();
+void Event_FuncFishing(void) {
+    Fish_RodUpdate();
 }
 
-s32 func_800320F4(void) {
-    D_800365D3 = 0;
+s32 Event_FuncFlashStart(void) {
+    g_flashFrame = 0;
     return 1;
 }
 
-s32 func_80032104(void) {
-    func_80032104_t *p;
-    D_800258F0_t *ot;
-    void *tp;
-    s32 ret;
+s32 Event_FuncFlash(void) {
+    TilePrim *tile;
+    PrimTag *ot;
+    void *tpage;
+    s32 done;
 
-    ret = 0;
-    p = (func_80032104_t *)D_800258F0;
-    D_800258F0 += 0x18;
-    ot = D_8002593C;
-    SetTile(p);
-    tp = (u8 *)p + 0x10;
-    switch (D_800365D3) {
+    done = 0;
+    tile = (TilePrim *)g_primNext;
+    g_primNext += 0x18;
+    ot = g_ot;
+    SetTile(tile);
+    tpage = (u8 *)tile + 0x10;
+    switch (g_flashFrame) {
     case 0:
-        SetSemiTrans(p, 1);
-        p->unk_04 = 0xC8;
-        p->unk_05 = 0xC8;
-        p->unk_06 = 0xC8;
-        p->unk_08 = 0;
-        p->unk_0A = 0;
-        p->unk_0C = 0x140;
-        p->unk_0E = 0xF0;
-        AddPrim(ot, p);
-        SetDrawTPage(tp, 0, 1, 0);
-        AddPrim(ot, tp);
-        D_800365D3++;
+        SetSemiTrans(tile, 1);
+        tile->r = 0xC8;
+        tile->g = 0xC8;
+        tile->b = 0xC8;
+        tile->x = 0;
+        tile->y = 0;
+        tile->w = 0x140;
+        tile->h = 0xF0;
+        AddPrim(ot, tile);
+        SetDrawTPage(tpage, 0, 1, 0);
+        AddPrim(ot, tpage);
+        g_flashFrame++;
         break;
     case 1:
-        SetSemiTrans(p, 0);
-        p->unk_04 = 0;
-        p->unk_05 = 0;
-        p->unk_06 = 0;
-        p->unk_08 = 0;
-        p->unk_0A = 0;
-        p->unk_0C = 0x140;
-        p->unk_0E = 0xF0;
-        AddPrim(ot, p);
-        SetDrawTPage(tp, 0, 1, 0);
-        AddPrim(ot, tp);
-        ret = 1;
-        D_800365D3++;
+        SetSemiTrans(tile, 0);
+        tile->r = 0;
+        tile->g = 0;
+        tile->b = 0;
+        tile->x = 0;
+        tile->y = 0;
+        tile->w = 0x140;
+        tile->h = 0xF0;
+        AddPrim(ot, tile);
+        SetDrawTPage(tpage, 0, 1, 0);
+        AddPrim(ot, tpage);
+        done = 1;
+        g_flashFrame++;
         break;
     }
-    return ret;
+    return done;
 }
 
-s32 func_80032268(void) {
-    D_800365D8[0] = 0x32;
-    D_800365E0[0] = 0;
-    D_800365D8[1] = 0x19;
-    D_800365E0[1] = 0;
-    D_800365E8 = 0xD2;
-    if (strstr(D_8003635C->unk_04, D_80029F98) != 0) {
-        D_800365EC[0] = 6;
-        D_800365EC[1] = 7;
-        D_800365EE = 0;
+s32 Event_FuncSpinQuadsStart(void) {
+    g_spinQuadUnused[0] = 0x32;
+    g_spinQuadAngles[0] = 0;
+    g_spinQuadUnused[1] = 0x19;
+    g_spinQuadAngles[1] = 0;
+    g_spinQuadFrames = 0xD2;
+    if (strstr(g_eventClock->mapName, g_mapNameC05) != 0) {
+        g_spinQuadPieces[0] = 6;
+        g_spinQuadPieces[1] = 7;
+        g_spinQuadMap = 0;
     }
-    if (strstr(D_8003635C->unk_04, D_80029F9C) != 0) {
-        D_800365EC[0] = 0xD;
-        D_800365EC[1] = 0xE;
-        D_800365EE = 1;
+    if (strstr(g_eventClock->mapName, g_mapNameA12) != 0) {
+        g_spinQuadPieces[0] = 0xD;
+        g_spinQuadPieces[1] = 0xE;
+        g_spinQuadMap = 1;
     }
     return 1;
 }
 
-s32 func_80032334(void) {
+s32 Event_FuncSpinQuads(void) {
     s32 x[4];
     s32 y[4];
-    func_80032334_p_t *p;
-    func_80032334_t *obj;
+    PolyFt4 *poly;
+    Actor *actor;
     s32 tx;
     s32 ty;
     s32 tz;
     s32 sx;
     s32 sy;
     s32 z;
-    s32 a;
+    s32 angle;
     s32 i;
-    s32 n;
+    s32 framesLeft;
     s32 w;
     s32 s;
-    s32 r;
+    s32 radius;
 
-    p = (func_80032334_p_t *)D_800258F0;
-    obj = D_800277BC;
-    func_8001A2EC(obj, D_800294AC);
+    poly = (PolyFt4 *)g_primNext;
+    actor = g_actor17;
+    Model_WalkJoints(actor, g_spinQuadJoint);
     gte_cfc2(tx, 5);
     gte_cfc2(ty, 6);
     gte_cfc2(tz, 7);
-    gte_SetRotMatrix(D_80026B80);
-    gte_SetTransMatrix(D_80026B80);
+    gte_SetRotMatrix(g_camera);
+    gte_SetTransMatrix(g_camera);
     tx = (ty << 16) | (tx & 0xFFFF);
     gte_mtc2(tx, 0);
     gte_mtc2(tz, 1);
@@ -1681,296 +1567,297 @@ s32 func_80032334(void) {
     sy = sx >> 16;
     sx = (s16)sx;
 
-    a = D_800365E0[0];
-    r = D_800294B0[obj->unk_4E];
+    angle = g_spinQuadAngles[0];
+    radius = g_spinQuadRadii[actor->frame];
     gte_stSZ3(z);
     z >>= 1;
     z -= 100;
     for (i = 0; i < 4; i++) {
-        w = D_8006B080[(a + i * 0x400) & 0xFFF];
+        w = g_sinCosTable[(angle + i * 0x400) & 0xFFF];
         s = w >> 16;
         w = (w << 16) >> 16;
-        x[i] = ((r * w) >> 12) + sx;
-        y[i] = ((r * -s) >> 12) + sy;
+        x[i] = ((radius * w) >> 12) + sx;
+        y[i] = ((radius * -s) >> 12) + sy;
     }
-    SetPolyFT4(p);
-    SetSemiTrans(p, 1);
-    p->unk_04 = 0x80;
-    p->unk_05 = 0x80;
-    p->unk_06 = 0x80;
-    p->unk_08 = x[0];
-    p->unk_0A = y[0];
-    p->unk_10 = x[1];
-    p->unk_12 = y[1];
-    p->unk_18 = x[3];
-    p->unk_1A = y[3];
-    p->unk_20 = x[2];
-    p->unk_22 = y[2];
-    func_8002A69C(p, D_800365EC[0]);
-    AddPrim(D_8002593C + z, p++);
+    SetPolyFT4(poly);
+    SetSemiTrans(poly, 1);
+    poly->r0 = 0x80;
+    poly->g0 = 0x80;
+    poly->b0 = 0x80;
+    poly->x0 = x[0];
+    poly->y0 = y[0];
+    poly->x1 = x[1];
+    poly->y1 = y[1];
+    poly->x2 = x[3];
+    poly->y2 = y[3];
+    poly->x3 = x[2];
+    poly->y3 = y[2];
+    Bg_SetQuadPiece(poly, g_spinQuadPieces[0]);
+    AddPrim(g_ot + z, poly++);
 
-    a = D_800365E4[0];
-    r = D_800294B0[obj->unk_4E + 0x1F];
+    angle = g_spinQuadAngle1[0];
+    radius = g_spinQuadRadii[actor->frame + 0x1F];
     gte_stSZ3(z);
     z >>= 1;
     z += 100;
     for (i = 0; i < 4; i++) {
-        w = D_8006B080[(a + i * 0x400) & 0xFFF];
+        w = g_sinCosTable[(angle + i * 0x400) & 0xFFF];
         s = w >> 16;
         w = (w << 16) >> 16;
-        x[i] = ((r * w) >> 12) + sx;
-        y[i] = ((r * -s) >> 12) + sy;
+        x[i] = ((radius * w) >> 12) + sx;
+        y[i] = ((radius * -s) >> 12) + sy;
     }
-    SetPolyFT4(p);
-    SetSemiTrans(p, 1);
-    p->unk_04 = 0x80;
-    p->unk_05 = 0x80;
-    p->unk_06 = 0x80;
-    p->unk_08 = x[0];
-    p->unk_0A = y[0];
-    p->unk_10 = x[1];
-    p->unk_12 = y[1];
-    p->unk_18 = x[3];
-    p->unk_1A = y[3];
-    p->unk_20 = x[2];
-    p->unk_22 = y[2];
-    func_8002A69C(p, D_800365ED[0]);
-    AddPrim(D_8002593C + z, p++);
+    SetPolyFT4(poly);
+    SetSemiTrans(poly, 1);
+    poly->r0 = 0x80;
+    poly->g0 = 0x80;
+    poly->b0 = 0x80;
+    poly->x0 = x[0];
+    poly->y0 = y[0];
+    poly->x1 = x[1];
+    poly->y1 = y[1];
+    poly->x2 = x[3];
+    poly->y2 = y[3];
+    poly->x3 = x[2];
+    poly->y3 = y[2];
+    Bg_SetQuadPiece(poly, g_spinQuadPiece1[0]);
+    AddPrim(g_ot + z, poly++);
 
-    n = D_800365E8;
-    D_800258F0 = (s32)p;
-    D_800365E0[0] = (D_800365E0[0] - 0x14) & 0xFFF;
-    D_800365E0[1] = (D_800365E0[1] + 0x14) & 0xFFF;
-    D_800365E8 = --n;
-    return n == 0;
+    framesLeft = g_spinQuadFrames;
+    g_primNext = (s32)poly;
+    g_spinQuadAngles[0] = (g_spinQuadAngles[0] - 0x14) & 0xFFF;
+    g_spinQuadAngles[1] = (g_spinQuadAngles[1] + 0x14) & 0xFFF;
+    g_spinQuadFrames = --framesLeft;
+    return framesLeft == 0;
 }
 
-void func_80032714(s16 arg0) {
-    func_80013EA4(0x12, arg0);
+void Event_FuncFadeOutWhite(s16 step) {
+    Fade_Start(0x12, step);
 }
 
-s32 func_8003273C(void) {
-    return (D_80025B54 & 8) > 0;
+s32 Event_FuncPollFadeOutWhite(void) {
+    return (g_fadeFlags & 8) > 0;
 }
 
-void func_80032754(s16 arg0) {
-    func_80013EA4(0x11, arg0);
+void Event_FuncFadeInWhite(s16 step) {
+    Fade_Start(0x11, step);
 }
 
-void func_8003277C(void) {
-    *(D_80028830_t *)D_80027778[0] = D_80028830;
+void Event_FuncStepPlayerBack(void) {
+    *(PosVec *)g_actors[0] = g_playerPrevPos2;
 }
 
-void func_800327B8(s16 arg0) {
-    D_800365EF = arg0 >> 1;
-    if (D_800365EF == 0) {
-        D_800365EF = 1;
+void Event_FuncBgDarkenStart(s16 frames) {
+    g_bgFadeStep = frames >> 1;
+    if (g_bgFadeStep == 0) {
+        g_bgFadeStep = 1;
     }
 }
 
-s32 func_800327E0(void) {
-    D_80028E34 -= D_800365EF;
-    if (D_80028E34 < 0) {
-        D_80028E34 = 0;
+s32 Event_FuncBgDarken(void) {
+    g_bgBrightness -= g_bgFadeStep;
+    if (g_bgBrightness < 0) {
+        g_bgBrightness = 0;
         return 1;
     }
     return 0;
 }
 
-void func_8003281C(s16 arg0) {
-    D_800365EF = arg0 >> 1;
-    if (D_800365EF == 0) {
-        D_800365EF = 1;
+void Event_FuncBgBrightenStart(s16 frames) {
+    g_bgFadeStep = frames >> 1;
+    if (g_bgFadeStep == 0) {
+        g_bgFadeStep = 1;
     }
 }
 
-s32 func_80032844(void) {
-    D_80028E34 += D_800365EF;
-    if (D_80028E34 > 0x80) {
-        D_80028E34 = 0x80;
+s32 Event_FuncBgBrighten(void) {
+    g_bgBrightness += g_bgFadeStep;
+    if (g_bgBrightness > 0x80) {
+        g_bgBrightness = 0x80;
         return 1;
     }
     return 0;
 }
 
-void func_80032888(void) {
-    s32 i;
-    D_800294F0_t *e;
+void Event_FuncTreeSlidePieceStart(void) {
+    s32 tree;
+    TreePiecePlaces *places;
 
-    if (strstr(D_8003635C->unk_04, D_80029FA0) != 0) {
-        i = 0;
+    if (strstr(g_eventClock->mapName, g_mapNameI26) != 0) {
+        tree = 0;
     }
-    if (strstr(D_8003635C->unk_04, D_80029FA4) != 0) {
-        i = 1;
+    if (strstr(g_eventClock->mapName, g_mapNameI27) != 0) {
+        tree = 1;
     }
-    if (strstr(D_8003635C->unk_04, D_80029FA8) != 0) {
-        i = 2;
+    if (strstr(g_eventClock->mapName, g_mapNameI28) != 0) {
+        tree = 2;
     }
-    if (strstr(D_8003635C->unk_04, D_80029FAC) != 0) {
-        i = 3;
+    if (strstr(g_eventClock->mapName, g_mapNameI29) != 0) {
+        tree = 3;
     }
-    *(s16 *)((u8 *)D_80035790 + 0x14) = 0xC9;
-    e = &D_800294F0[i];
-    *(u16 *)((u8 *)D_80035790 + 0x10) = e->unk_04;
-    D_800365F8 = 0;
-    *(u16 *)((u8 *)D_80035790 + 0x12) = e->unk_06;
-    D_800365F0[0] = e->unk_04;
-    D_800365F0[1] = e->unk_06;
-    D_800365F4[0] = e->unk_08;
-    D_800365F4[1] = e->unk_0A;
+    g_bgPlacements[2].depth = 0xC9;
+    places = &g_treePiecePlaces[tree];
+    g_bgPlacements[2].x = places->fromX;
+    g_treeSlideFrame = 0;
+    g_bgPlacements[2].y = places->fromY;
+    g_treeSlideFrom[0] = places->fromX;
+    g_treeSlideFrom[1] = places->fromY;
+    g_treeSlideTo[0] = places->toX;
+    g_treeSlideTo[1] = places->toY;
 }
 
-s32 func_800329A0(void) {
-    (&D_80035790->unk_00)[8] = D_800365F0[0] + ((D_800365F4[0] - D_800365F0[0]) * D_800365F8) / 60;
-    (&D_80035790->unk_00)[9] = D_800365F0[1] + ((D_800365F4[1] - D_800365F0[1]) * D_800365F8) / 60;
-    if (D_800365F8 == 60) {
+s32 Event_FuncTreeSlidePiece(void) {
+    g_bgPlacements[2].x = g_treeSlideFrom[0] + ((g_treeSlideTo[0] - g_treeSlideFrom[0]) * g_treeSlideFrame) / 60;
+    g_bgPlacements[2].y = g_treeSlideFrom[1] + ((g_treeSlideTo[1] - g_treeSlideFrom[1]) * g_treeSlideFrame) / 60;
+    if (g_treeSlideFrame == 60) {
         return 1;
     }
-    D_800365F8++;
+    g_treeSlideFrame++;
     return 0;
 }
 
-void func_80032A68(void) {
-    s32 i;
+void Event_FuncTreePlacePiece(void) {
+    s32 tree;
 
-    if (strstr(D_8003635C->unk_04, D_80029FA0) != 0) {
-        i = 0;
+    if (strstr(g_eventClock->mapName, g_mapNameI26) != 0) {
+        tree = 0;
     }
-    if (strstr(D_8003635C->unk_04, D_80029FA4) != 0) {
-        i = 1;
+    if (strstr(g_eventClock->mapName, g_mapNameI27) != 0) {
+        tree = 1;
     }
-    if (strstr(D_8003635C->unk_04, D_80029FA8) != 0) {
-        i = 2;
+    if (strstr(g_eventClock->mapName, g_mapNameI28) != 0) {
+        tree = 2;
     }
-    if (strstr(D_8003635C->unk_04, D_80029FAC) != 0) {
-        i = 3;
+    if (strstr(g_eventClock->mapName, g_mapNameI29) != 0) {
+        tree = 3;
     }
-    D_80035790[3].unk_04 = 0x1FF5;
-    D_80035790[3].unk_00 = D_800294F0[i].unk_00;
-    D_80035790[3].unk_02 = D_800294F0[i].unk_02;
+    g_bgPlacements[3].depth = 0x1FF5;
+    g_bgPlacements[3].x = g_treePiecePlaces[tree].pieceX;
+    g_bgPlacements[3].y = g_treePiecePlaces[tree].pieceY;
 }
 
-Struct_80032B4C *func_80032B4C(s32 arg0, s32 arg1) {
-    u8 *p;
-    Struct_80032B4C *q;
-    s32 n;
+TreeDropRecord *Insect_RollTreeDrop(s32 tree, s32 chance) {
+    u8 *block;
+    TreeDropRecord *rec;
+    s32 level;
     s32 i;
-    s32 cnt;
-    s32 temp;
-    s32 temp2;
+    s32 count;
+    s32 threshold;
+    s32 roll;
 
-    n = D_8003D278;
-    p = func_80033D54(D_80035F50, arg0);
-    for (i = 0; i < n - 3; i++) {
-        p += *(u32 *)p;
+    level = g_sumoLevel;
+    block = Archive_GetEntry(g_treeTable, tree);
+    for (i = 0; i < level - 3; i++) {
+        block += *(u32 *)block;
     }
-    q = (Struct_80032B4C *)(p + 4);
-    cnt = (*(u32 *)p >> 2) - 1;
-    for (i = 0; i < cnt; i++) {
-        temp2 = func_800352DC(100) + 1;
-        temp = q->unk_00 * arg1;
-        temp >>= 12;
-        if (temp2 <= temp) {
-            return q;
+    rec = (TreeDropRecord *)(block + 4);
+    count = (*(u32 *)block >> 2) - 1;
+    for (i = 0; i < count; i++) {
+        roll = Math_RandBelow(100) + 1;
+        threshold = rec->chance * chance;
+        threshold >>= 12;
+        if (roll <= threshold) {
+            return rec;
         }
-        q++;
+        rec++;
     }
     return NULL;
 }
 
-s32 func_80032C28(void) {
-    Struct_80032B4C *temp;
-    s32 idx;
-    s32 val;
-    s32 var_v0;
-    s32 arg;
+s32 Event_FuncTreeKick(void) {
+    TreeDropRecord *drop;
+    s32 tree;
+    s32 chance;
+    s32 sizeOffset;
+    s32 species;
 
-    idx = D_8003635C->unk_04[2] - 0x36;
-    val = D_80036360[idx];
-    if (D_8003635C->unk_01 < 0xC && D_80035E48[idx * 2 + 0xA0] != 0) {
-        val *= D_80029520;
-        val >>= 12;
+    /* Per-tree event variables: 0xA0 + 2 tree morning boost, 0xC8 kick count, 0xDC hour of the last kick, 0xE0 double chance. */
+    tree = g_eventClock->mapName[2] - 0x36;
+    chance = g_treeDropChance[tree];
+    if (g_eventClock->hour < 0xC && g_eventVars[tree * 2 + 0xA0] != 0) {
+        chance *= g_treeMorningFactor;
+        chance >>= 12;
     }
-    if (D_80035E48[idx + 0xE0] != 0) {
-        val *= 2;
-    } else if (D_80035E48[idx + 0xDC] != 0) {
-        val >>= 1;
+    if (g_eventVars[tree + 0xE0] != 0) {
+        chance *= 2;
+    } else if (g_eventVars[tree + 0xDC] != 0) {
+        chance >>= 1;
     }
-    D_80035E48[idx + 0xDC] = D_8003635C->unk_01;
-    D_80035E48[0xA7] = 0;
-    if (D_80035E48[idx + 0xC8] < 0xF) {
-        D_80035E48[idx + 0xC8]++;
-        temp = func_80032B4C(idx, val);
-        if (temp != NULL) {
-            D_80035E48[0xA7] = 1;
-            arg = temp->unk_01 - 1;
-            func_800407E8(D_800258D4 + 0x10000);
-            var_v0 = temp->unk_03 * 2;
-            if (var_v0 != 0) {
-                var_v0 = func_800352DC(var_v0) - (temp->unk_03 - 1);
+    g_eventVars[tree + 0xDC] = g_eventClock->hour;
+    g_eventVars[0xA7] = 0;
+    if (g_eventVars[tree + 0xC8] < 0xF) {
+        g_eventVars[tree + 0xC8]++;
+        drop = Insect_RollTreeDrop(tree, chance);
+        if (drop != NULL) {
+            g_eventVars[0xA7] = 1;
+            species = drop->speciesPlus1 - 1;
+            Insect_IdentityStub(g_nextMapBuffer + 0x10000);
+            sizeOffset = drop->sizeSpread * 2;
+            if (sizeOffset != 0) {
+                sizeOffset = Math_RandBelow(sizeOffset) - (drop->sizeSpread - 1);
             }
-            func_8001A120(arg, var_v0 + temp->unk_02);
-            val = D_80036360[idx];
-            val *= D_80029524[D_8003DD1D];
-            val >>= 12;
-            D_80036360[idx] = val;
+            Insect_LoadForView(species, sizeOffset + drop->size);
+            chance = g_treeDropChance[tree];
+            chance *= g_treeLuckFactors[g_luck];
+            chance >>= 12;
+            g_treeDropChance[tree] = chance;
         }
     }
 }
 
-void func_80032DE4(void) {
-    func_80011A98(9);
-    D_800365FA = 0;
+void Event_FuncShowInsectView(void) {
+    Game_SetMode(9);
+    g_insectViewFrame = 0;
 }
 
-u8 func_80032E08(void) {
-    if (D_800365FA != 0) {
-        func_80013EA4(2, 0xFF);
+u8 Event_FuncPollInsectView(void) {
+    if (g_insectViewFrame != 0) {
+        Fade_Start(2, 0xFF);
     }
-    return D_800365FA++;
+    return g_insectViewFrame++;
 }
 
-void func_80032E50(s16 arg0) {
-    s32 temp = 1 << (s16)(arg0 - 1);
-    D_80028FD0 |= temp;
+void Event_SetProgressBit(s16 bitNumber) {
+    s32 temp = 1 << (s16)(bitNumber - 1);
+    g_progressBits |= temp;
 }
 
-void func_80032E78(s32 arg0) {
+void Event_ClearProgressBit(s32 bitNumber) {
     s32 temp;
-    temp = ~(1 << (s16)(arg0 - 1));
-    D_80028FD0 &= temp;
+    temp = ~(1 << (s16)(bitNumber - 1));
+    g_progressBits &= temp;
 }
 
-void func_80032EA4(void) {
+void Event_FuncSetProgressBitRun(void) {
     s32 i;
-    s32 temp;
-    s32 n;
+    s32 bits;
+    s32 count;
 
-    temp = 0;
-    n = D_80035E93;
-    for (i = 0; i < n; i++) {
-        temp <<= 1;
-        temp |= 1;
+    bits = 0;
+    count = g_eventVar4B;
+    for (i = 0; i < count; i++) {
+        bits <<= 1;
+        bits |= 1;
     }
-    temp <<= 23;
-    D_80028FD0 |= temp;
+    bits <<= 23;
+    g_progressBits |= bits;
 }
 
-void func_80032EE8(s16 arg0) {
-    s32 temp = func_800352DC(arg0 + 1);
-    D_80035F47 = temp;
+void Event_FuncRandomResult(s16 max) {
+    s32 roll = Math_RandBelow(max + 1);
+    g_eventVarResult = roll;
 }
 
-void func_80032F14(void) {
-    D_800365FC = -1;
-    D_80035790[7].unk_00 = 0x12;
-    D_80035790[7].unk_02 = 0x54;
-    D_80035790[7].unk_04 = 0x1EC8;
+void Event_FuncPathPieceStart(void) {
+    g_pathPieceSegment = -1;
+    g_bgPlacements[7].x = 0x12;
+    g_bgPlacements[7].y = 0x54;
+    g_bgPlacements[7].depth = 0x1EC8;
 }
 
-s32 func_80032F44(void) {
-    D_80035790_t *p;
-    D_80035790_t *q;
+s32 Event_FuncPathPiece(void) {
+    BgPlacement *p;
+    BgPlacement *q;
     s32 ay;
     s32 x;
     s32 i;
@@ -1979,237 +1866,240 @@ s32 func_80032F44(void) {
     s32 dx;
     s32 t;
 
-    i = D_800365FC;
+    i = g_pathPieceSegment;
     if (i < 0) {
-        D_800365FC++;
+        g_pathPieceSegment++;
         return 0;
     }
-    p = D_80035790;
-    x = p[7].unk_00;
-    x += D_80029548[i];
+    p = g_bgPlacements;
+    x = p[7].x;
+    x += g_pathSpeeds[i];
     q = &p[7];
-    if (D_80029534[i + 1].unk_00 < x) {
-        x = D_80029534[i + 1].unk_00;
-        D_800365FC++;
+    if (g_pathPoints[i + 1].x < x) {
+        x = g_pathPoints[i + 1].x;
+        g_pathPieceSegment++;
     }
-    j = D_800365FC;
-    dx = D_80029534[j + 1].unk_00 - D_80029534[j].unk_00;
+    j = g_pathPieceSegment;
+    dx = g_pathPoints[j + 1].x - g_pathPoints[j].x;
     dx *= dx;
-    d = x - D_80029534[j].unk_00;
-    t = (((D_80029534[j + 1].unk_02 - (ay = D_80029534[j].unk_02)) << 16) / dx) * d * d;
+    d = x - g_pathPoints[j].x;
+    t = (((g_pathPoints[j + 1].y - (ay = g_pathPoints[j].y)) << 16) / dx) * d * d;
     t >>= 16;
-    q->unk_02 = t + ay;
-    p[7].unk_00 = x;
+    q->y = t + ay;
+    p[7].x = x;
     return j == 3;
 }
 
-void func_80033068(void) {
-    if (D_80028FA0[1] < 0x13) {
-        D_80035F3A = 1;
+void Event_FuncSetVarF2ByDay(void) {
+    if (g_clock[1] < 0x13) {
+        g_eventVarF2 = 1;
     } else {
-        D_80035F3A = D_8002954C[D_80028FA0[0] - 1];
+        g_eventVarF2 = g_eventVarF2Days[g_clock[0] - 1];
     }
 }
 
-void func_800330B0(void) {
-    s32 temp;
-    s32 temp2;
+void Event_FuncSetVar04ByDay(void) {
+    s32 day;
+    s32 hour;
 
-    temp2 = D_80028FA0[1];
-    temp = D_80028FA0[0];
-    if ((u32)temp2 < 0x10) {
-        D_80035E48[4] = D_8002956C[temp - 1];
-        if (temp == 8 && temp2 >= 0xC) {
-            D_80035E48[4] = 1;
+    hour = g_clock[1];
+    day = g_clock[0];
+    if ((u32)hour < 0x10) {
+        g_eventVars[4] = g_eventVar04Days[day - 1];
+        if (day == 8 && hour >= 0xC) {
+            g_eventVars[4] = 1;
         }
-        if (temp == 0x1E && temp2 >= 0xB) {
-            D_80035E4C = 0;
+        if (day == 0x1E && hour >= 0xB) {
+            g_eventVar04 = 0;
         }
     } else {
-        D_80035E4C = 0;
+        g_eventVar04 = 0;
     }
 }
 
-void func_80033128(void) {
+void Event_FuncGetKite(void) {
     s32 i;
-    s32 temp;
+    s32 owned;
 
-    temp = 0;
-    D_80047EC0[D_80035E99] = 1;
+    owned = 0;
+    g_kitesOwned[g_eventVarKiteId] = 1;
     for (i = 0; i < 3; i++) {
-        temp += D_80047EC0[i];
+        owned += g_kitesOwned[i];
     }
-    if (temp >= 2) {
-        D_80035F21 = 1;
+    if (owned >= 2) {
+        g_eventVarTwoKites = 1;
     }
 }
 
-void func_80033188(void) {
-    D_80024724 = 1;
-    if (*D_8003635C->unk_04 == 0x47) {
-        D_80035F47 = 1;
+void Event_FuncSetEvening(void) {
+    g_dayPhase = 1;
+    if (*g_eventClock->mapName == 0x47) {
+        g_eventVarResult = 1;
     } else {
-        D_80035F47 = 0;
+        g_eventVarResult = 0;
     }
 }
 
-void func_800331C0(s16 arg0) {
-    s32 temp;
+void Event_FuncHideBoyVariant0(s16 off) {
+    s32 prevVariant;
 
-    if (arg0 != 0) {
-        temp = func_80018134(0, 0);
-        ((func_800331C0_t *)D_80027778[0])->unk_69 = 0xFF;
+    /* Relabels the boy's variant-0 object so that Actor_Bind(0, 0) no longer finds it, or gives it back. */
+    if (off != 0) {
+        prevVariant = Actor_Bind(0, 0);
+        ((Actor *)g_actors[0])->variant = 0xFF;
     } else {
-        temp = func_80018134(0, 0xFF);
-        ((func_800331C0_t *)D_80027778[0])->unk_69 = 0;
+        prevVariant = Actor_Bind(0, 0xFF);
+        ((Actor *)g_actors[0])->variant = 0;
     }
-    func_80018134(0, temp);
+    Actor_Bind(0, prevVariant);
 }
 
-void func_80033228(void) {
-    func_80033228_t r;
-    func_80033228_p_t *p;
+void Event_FuncPieceFadeOutStart(void) {
+    Rect rect;
+    DrLoadPrim *prim;
     s32 x;
     s32 w;
     s32 i;
 
     x = 0;
-    p = (func_80033228_p_t *)D_800258F0;
-    D_800365FE = 0x80;
-    D_80035790[8].unk_06 |= 1;
-    r.unk_02 = 0x10F;
-    r.unk_06 = 1;
+    prim = (DrLoadPrim *)g_primNext;
+    g_pieceFadeLevel = 0x80;
+    g_bgPlacements[8].flags |= 1;
+    rect.y = 0x10F;
+    rect.h = 1;
+    /* A 256-entry CLUT at (0x100, 0x10F): entry 0 transparent, every other entry white (piece 8's shape). */
     do {
-        r.unk_00 = x + 0x100;
+        rect.x = x + 0x100;
         w = 0x100 - x;
         if (w > 0x18) {
             w = 0x18;
         }
-        r.unk_04 = w;
-        SetDrawLoad(p, &r);
+        rect.w = w;
+        SetDrawLoad(prim, &rect);
         for (i = 11; i >= 0; i--) {
-            p->unk_10[i] = -1;
+            prim->pixels[i] = -1;
         }
         if (x == 0) {
-            p->unk_10[0] = 0xFFFF0000;
+            prim->pixels[0] = 0xFFFF0000;
         }
-        x += r.unk_04;
-        AddPrim((u8 *)D_8002593C + 0x7FFC, p);
-        p++;
+        x += rect.w;
+        AddPrim((u8 *)g_ot + 0x7FFC, prim);
+        prim++;
     } while (x < 0x100);
-    D_800258F0 = (s32)p;
+    g_primNext = (s32)prim;
 }
 
-s32 func_8003331C(void) {
-    func_8003331C_t0 *temp_s0;
-    func_8003331C_t1 *temp_s1;
-    D_80035790_t *temp_s2;
-    D_80035790_t *temp_fp;
-    func_8003331C_t2 *temp_s3;
-    func_8003331C_t2 *temp_s4;
-    u16 temp_sp18;
-    s32 temp_sp10;
-    s32 temp_sp14;
-    s32 temp_s4_2;
-    s32 temp_s5;
-    s32 temp_s7;
-    s32 temp_s0_2;
+/* Piece 8 at the fade level: the white-CLUT copy subtracts its shape from the scene, then the piece adds its colours. */
+s32 Event_FuncPieceFadeOut(void) {
+    BgPiecesView *pieces;
+    BgPiece *piece;
+    BgPlacement *placements;
+    BgPlacement *place;
+    FadeSprt *prim;
+    FadeSprt *prim2;
+    u16 tpage;
+    s32 w;
+    s32 h;
+    s32 clut;
+    s32 u;
+    s32 v;
+    s32 tpageAdd;
 
-    temp_s0 = D_80028E14;
-    temp_s2 = D_80035790;
-    temp_s1 = &temp_s0->unk_60;
-    temp_fp = &temp_s2[8];
-    temp_sp18 = temp_s1->unk_08 | GetTPage(0, 0, temp_s0->unk_60.unk_00 + 0x280, temp_s1->unk_02 + 0x100);
-    temp_s4_2 = temp_s1->unk_0A + 0x3C00;
-    temp_sp10 = temp_s1->unk_04 * 2;
-    temp_sp14 = temp_s1->unk_06;
-    temp_s5 = (temp_s0->unk_60.unk_00 + 0x280) % 64;
-    temp_s5 *= 2;
-    temp_s7 = (temp_s1->unk_02 + 0x100) % 256;
+    pieces = g_bgPieces;
+    placements = g_bgPlacements;
+    piece = &pieces->piece8;
+    place = &placements[8];
+    tpage = piece->tpageMode | GetTPage(0, 0, pieces->piece8.vramX + 0x280, piece->vramY + 0x100);
+    clut = piece->clut + 0x3C00;
+    w = piece->width * 2;
+    h = piece->height;
+    u = (pieces->piece8.vramX + 0x280) % 64;
+    u *= 2;
+    v = (piece->vramY + 0x100) % 256;
 
-    temp_s3 = (func_8003331C_t2 *)D_800258F0;
-    SetSprt(temp_s3);
-    SetSemiTrans(temp_s3, 1);
-    temp_s3->unk_04 = D_800365FE;
-    temp_s3->unk_05 = D_800365FE;
-    temp_s3->unk_06 = D_800365FE;
-    temp_s3->unk_08 = temp_s2[8].unk_00;
-    temp_s3->unk_0A = temp_fp->unk_02;
-    temp_s3->unk_0C = temp_s5;
-    temp_s3->unk_0D = temp_s7;
-    temp_s3->unk_10 = temp_sp10;
-    temp_s3->unk_12 = temp_sp14;
-    temp_s3->unk_0E = temp_s4_2;
-    AddPrim(D_8002593C + temp_fp->unk_04, temp_s3);
-    temp_s3++;
-    temp_s4 = (func_8003331C_t2 *)((func_8003331C_t3 *)temp_s3 + 1);
-    temp_s0_2 = (temp_sp18 & 0xFF9F) | 0x20;
-    SetDrawTPage(temp_s3, 0, 1, temp_s0_2);
-    AddPrim(D_8002593C + temp_fp->unk_04, temp_s3);
+    prim = (FadeSprt *)g_primNext;
+    SetSprt(prim);
+    SetSemiTrans(prim, 1);
+    prim->r0 = g_pieceFadeLevel;
+    prim->g0 = g_pieceFadeLevel;
+    prim->b0 = g_pieceFadeLevel;
+    prim->x0 = placements[8].x;
+    prim->y0 = place->y;
+    prim->u0 = u;
+    prim->v0 = v;
+    prim->w = w;
+    prim->h = h;
+    prim->clut = clut;
+    AddPrim(g_ot + place->depth, prim);
+    prim++;
+    prim2 = (FadeSprt *)((TPagePrim *)prim + 1);
+    tpageAdd = (tpage & 0xFF9F) | 0x20;
+    SetDrawTPage(prim, 0, 1, tpageAdd);
+    AddPrim(g_ot + place->depth, prim);
 
-    SetSprt(temp_s4);
-    SetSemiTrans(temp_s4, 1);
-    temp_s4->unk_04 = D_800365FE;
-    temp_s4->unk_05 = D_800365FE;
-    temp_s4->unk_06 = D_800365FE;
-    temp_s4->unk_08 = temp_s2[8].unk_00;
-    temp_s4->unk_0A = temp_fp->unk_02;
-    temp_s4->unk_0C = temp_s5;
-    temp_s4->unk_0D = temp_s7;
-    temp_s4->unk_10 = temp_sp10;
-    temp_s4->unk_12 = temp_sp14;
-    temp_s4->unk_0E = 0x43D0;
-    AddPrim(D_8002593C + temp_fp->unk_04, temp_s4);
-    temp_s3 = temp_s4;
-    temp_s3++;
-    SetDrawTPage(temp_s3, 0, 1, (temp_s0_2 & 0xFF9F) | 0x40);
-    AddPrim(D_8002593C + temp_fp->unk_04, temp_s3);
-    temp_s4 = temp_s3;
-    temp_s4 = (func_8003331C_t2 *)((func_8003331C_t3 *)temp_s4 + 1);
-    D_800258F0 = (s32)temp_s4;
+    SetSprt(prim2);
+    SetSemiTrans(prim2, 1);
+    prim2->r0 = g_pieceFadeLevel;
+    prim2->g0 = g_pieceFadeLevel;
+    prim2->b0 = g_pieceFadeLevel;
+    prim2->x0 = placements[8].x;
+    prim2->y0 = place->y;
+    prim2->u0 = u;
+    prim2->v0 = v;
+    prim2->w = w;
+    prim2->h = h;
+    prim2->clut = 0x43D0;
+    AddPrim(g_ot + place->depth, prim2);
+    prim = prim2;
+    prim++;
+    SetDrawTPage(prim, 0, 1, (tpageAdd & 0xFF9F) | 0x40);
+    AddPrim(g_ot + place->depth, prim);
+    prim2 = prim;
+    prim2 = (FadeSprt *)((TPagePrim *)prim2 + 1);
+    g_primNext = (s32)prim2;
 
-    if (D_800365FE == 0) {
+    if (g_pieceFadeLevel == 0) {
         return 1;
     }
-    D_800365FE -= 3;
-    if (D_800365FE & 0x80) {
-        D_800365FE = 0;
+    g_pieceFadeLevel -= 3;
+    if (g_pieceFadeLevel & 0x80) {
+        g_pieceFadeLevel = 0;
     }
     return 0;
 }
 
-INCLUDE_RODATA("asm/main/nonmatchings/m2_3", D_80029F98);
-INCLUDE_RODATA("asm/main/nonmatchings/m2_3", D_80029F9C);
-INCLUDE_RODATA("asm/main/nonmatchings/m2_3", D_80029FA0);
-INCLUDE_RODATA("asm/main/nonmatchings/m2_3", D_80029FA4);
-INCLUDE_RODATA("asm/main/nonmatchings/m2_3", D_80029FA8);
-INCLUDE_RODATA("asm/main/nonmatchings/m2_3", D_80029FAC);
+INCLUDE_RODATA("asm/main/nonmatchings/m2_3", g_mapNameC05);
+INCLUDE_RODATA("asm/main/nonmatchings/m2_3", g_mapNameA12);
+INCLUDE_RODATA("asm/main/nonmatchings/m2_3", g_mapNameI26);
+INCLUDE_RODATA("asm/main/nonmatchings/m2_3", g_mapNameI27);
+INCLUDE_RODATA("asm/main/nonmatchings/m2_3", g_mapNameI28);
+INCLUDE_RODATA("asm/main/nonmatchings/m2_3", g_mapNameI29);
 
-s32 func_800335D4(void) {
-    s32 var_a0;
+s32 Event_FuncRequestDayMusicBank(void) {
+    s32 bank;
 
-    switch (D_8003635C->unk_00) {
+    switch (g_eventClock->day) {
     case 3:
     case 8:
-        var_a0 = 6;
+        bank = 6;
         break;
     case 16:
     case 24:
-        var_a0 = 7;
+        bank = 7;
         break;
     case 25:
     case 26:
     case 29:
-        var_a0 = 8;
+        bank = 8;
         break;
     default:
         return;
     }
-    func_8001DB90(var_a0);
+    Snd_RequestMusicBank(bank);
 }
 
-s32 func_80033644(void) {
-    switch (D_8003635C->unk_00) {
+s32 Event_FuncStartDayMusic(void) {
+    switch (g_eventClock->day) {
     case 3:
     case 8:
     case 16:
@@ -2217,459 +2107,460 @@ s32 func_80033644(void) {
     case 25:
     case 26:
     case 29:
-        func_8001D320(0, 0, D_8002958B);
-        D_80035F37 = 1;
+        Snd_StartSong(0, 0, g_dayMusicVolume);
+        g_eventMusicOn = 1;
         break;
     }
 }
 
-void func_800336B8(s16 arg0) {
+void Event_SetStar(s16 star) {
     s32 temp;
     s32 shift;
 
-    if (arg0 >= 8) {
-        shift = arg0 - 8;
+    if (star >= 8) {
+        shift = star - 8;
         temp = 0xEE;
     } else {
-        shift = arg0;
+        shift = star;
         temp = 0xED;
     }
-    D_80035E48[temp] |= 1 << shift;
+    g_eventVars[temp] |= 1 << shift;
 }
 
-void func_80033700(void) {
-    D_80024BA4 = 1;
-    D_80036600 = 0;
-    D_80036602 = 0;
-    ((func_80033700_t *)D_80027778[0])->unk_32 = 0x800;
+void Event_FuncPlayerRedSinkStart(void) {
+    g_farColorHeld = 1;
+    g_playerSinkDepthCue = 0;
+    g_playerSinkAnimStarted = 0;
+    ((PlayerFarRedView *)g_actors[0])->farR = 0x800;
 }
 
-s32 func_80033730(void) {
-    func_80033730_t *temp = (func_80033730_t *)D_80027778[0];
+s32 Event_FuncPlayerRedSink(void) {
+    PlayerTintView *temp = (PlayerTintView *)g_actors[0];
 
-    if (D_80036600 < 0x800) {
-        D_80036600 += 8;
-        temp->unk_30 = D_80036600;
+    if (g_playerSinkDepthCue < 0x800) {
+        g_playerSinkDepthCue += 8;
+        temp->depthCue = g_playerSinkDepthCue;
         return 0;
     }
-    if (D_80036602 == 0) {
-        func_80018134(0, 4);
-        func_8001526C(D_80027778[0], 0x15, 5);
-        D_80036602 = 1;
+    if (g_playerSinkAnimStarted == 0) {
+        Actor_Bind(0, 4);
+        Actor_BlendAnim(g_actors[0], 0x15, 5);
+        g_playerSinkAnimStarted = 1;
     }
-    if (temp->unk_04 < 0x640) {
-        temp->unk_04 += 4;
+    if (temp->y < 0x640) {
+        temp->y += 4;
         return 0;
     }
-    D_80024BA4 = 0;
+    g_farColorHeld = 0;
     return 1;
 }
 
-void func_800337EC(s16 arg0) {
-    D_80036370 = arg0 / 100;
-    D_80035F48 = arg0 % 100;
+void Event_FuncSetTimeCap(s16 hhmm) {
+    g_timeCapHour = hhmm / 100;
+    g_timeCapMinute = hhmm % 100;
 }
 
-s32 func_8003383C(void) {
-    s32 temp = D_80028FC0.unk_01 >= 19;
-    s32 temp2 = (D_80028FC0.unk_00 - 1) * 2;
-    return D_8002958C[temp2 + temp];
+s32 Event_GetDailyAnimPick(void) {
+    s32 temp = g_clockEntered.hour >= 19;
+    s32 temp2 = (g_clockEntered.day - 1) * 2;
+    return g_dailyAnimPicks[temp2 + temp];
 }
 
-void func_80033878(s32 arg0) {
+void Bg_ShowOnlyAnim(s32 anim) {
     s32 i;
 
     for (i = 0; i < 13; i++) {
-        if (i == arg0) {
-            func_8002AE30(i);
-            func_8002ACF8(i);
+        if (i == anim) {
+            Bg_ShowAnim(i);
+            Bg_RestartAnim(i);
         } else {
-            func_8002AE7C(i);
+            Bg_HideAnim(i);
         }
     }
 }
 
-s32 func_800338DC(s32 arg0) {
-    if (arg0 < 4) {
+s32 Event_ClassifyDailyAnimPick(s32 pick) {
+    if (pick < 4) {
         return 0;
     }
-    if (arg0 >= 7) {
+    if (pick >= 7) {
         return 1;
     }
     return 2;
 }
 
-void func_80033904(void) {
-    s32 temp = func_8003383C();
+void Event_FuncShowDailyAnim(void) {
+    s32 temp = Event_GetDailyAnimPick();
 
-    switch (func_800338DC(temp)) {
+    switch (Event_ClassifyDailyAnimPick(temp)) {
     case 0:
-        func_80033878(temp);
+        Bg_ShowOnlyAnim(temp);
         break;
     case 1:
-        func_80033878(12);
+        Bg_ShowOnlyAnim(12);
         break;
     case 2:
-        func_80033878(-1);
+        Bg_ShowOnlyAnim(-1);
         break;
     }
 }
 
-void func_80033978(void) {
+void Event_FuncGetDailyAnimPick(void) {
     s32 temp;
     s32 temp2;
 
-    temp = func_8003383C();
-    D_80035F47 = temp;
-    temp2 = func_800338DC(temp);
+    temp = Event_GetDailyAnimPick();
+    g_eventVarResult = temp;
+    temp2 = Event_ClassifyDailyAnimPick(temp);
     if (temp2 < 3) {
         if (temp2 > 0) {
-            func_80033878(temp);
+            Bg_ShowOnlyAnim(temp);
         }
     }
 }
 
-void func_800339CC(void) {
-    switch (func_800338DC(func_8003383C())) {
+void Event_FuncEndDailyAnim(void) {
+    switch (Event_ClassifyDailyAnimPick(Event_GetDailyAnimPick())) {
     case 1:
-        func_80033878(0xC);
+        Bg_ShowOnlyAnim(0xC);
         break;
     case 2:
-        func_80033878(-1);
+        Bg_ShowOnlyAnim(-1);
         break;
     }
 }
 
-void func_80033A20(s16 arg0) {
+void Event_FuncSetHouseTex(s16 value) {
     s32 temp;
     s16 temp2;
 
-    temp = (s16)(arg0 / 100);
-    temp2 = arg0 % 100;
-    func_8001E8DC(D_80027778[temp2], temp);
+    temp = (s16)(value / 100);
+    temp2 = value % 100;
+    Actor_SetHouseTex(g_actors[temp2], temp);
 }
 
-void func_80033A98(void) {
+void Event_FuncWaitAsyncLoadStart(void) {
 }
 
-s32 func_80033AA0(void) {
-    return func_80012B10(1) == 0;
+s32 Event_FuncWaitAsyncLoad(void) {
+    return File_GetAsyncLeft(1) == 0;
 }
 
-void func_80033AC0(s16 arg0) {
-    func_80014714(arg0);
+void Event_FuncFadeOutMusic(s16 step) {
+    Snd_FadeOutMusic(step);
 }
 
-void func_80033AE4(s16 arg0) {
-    func_80014700(arg0);
+void Event_FuncFadeInMusic(s16 step) {
+    Snd_FadeInMusic(step);
 }
 
-void func_80033B08(void) {
-    func_8003D1DC();
+void Event_FuncVibrate(void) {
+    Pad_StartScriptVibration();
 }
 
-s32 func_80033B28(void) {
-    if (strstr(D_80028FA4, D_8002A08C) != 0) {
-        if (D_80035EA8 == 0) {
-            D_80035790[8].unk_06 |= 1;
+s32 Event_FuncHideD07Piece8(void) {
+    if (strstr(g_clockMapName, g_mapNameD07) != 0) {
+        if (g_eventVar60 == 0) {
+            g_bgPlacements[8].flags |= 1;
         }
     }
 }
 
-void func_80033B8C(s16 arg0) {
-    D_80036603 = arg0;
-    D_80035790[arg0].unk_00 = 0x34;
-    D_80035790[arg0].unk_02 = 0x77;
-    D_80035790[arg0].unk_04 = 0x12C;
-    D_80035790[arg0].unk_06 &= 0xFFFE;
+void Event_FuncPieceArcStart(s16 piece) {
+    g_arcPiece = piece;
+    g_bgPlacements[piece].x = 0x34;
+    g_bgPlacements[piece].y = 0x77;
+    g_bgPlacements[piece].depth = 0x12C;
+    g_bgPlacements[piece].flags &= 0xFFFE;
 }
 
-s32 func_80033BD0(void) {
-    D_80035790_t *temp2;
+/* Moves the piece right 8 a frame along a falling parabola: y grows by 42 over the 109 pixels from x 0x34. */
+s32 Event_FuncPieceArc(void) {
+    BgPlacement *temp2;
     s32 temp;
 
-    temp2 = (D_80035790_t *)((D_80036603 << 3) + (s32)D_80035790);
+    temp2 = (BgPlacement *)((g_arcPiece << 3) + (s32)g_bgPlacements);
 
-    temp = temp2->unk_00;
+    temp = temp2->x;
     temp += 8;
-    temp2->unk_00 = temp;
-    temp2->unk_02 = ((temp - 0x34) * (temp - 0x34) * 0x2A) / 11881 + 0x77;
+    temp2->x = temp;
+    temp2->y = ((temp - 0x34) * (temp - 0x34) * 0x2A) / 11881 + 0x77;
     if (temp > 0xA0) {
-        temp2->unk_06 |= 1;
+        temp2->flags |= 1;
         return 1;
     }
     return 0;
 }
 
-void func_80033C64(s16 arg0) {
-    D_80036373 = arg0;
-    if (arg0 != 0) {
-        func_8002E5BC();
+void Event_FuncSetCameraOrbit(s16 on) {
+    g_cameraOrbitOn = on;
+    if (on != 0) {
+        Event_SaveCamera();
     }
 }
 
-s32 func_80033C94(void) {
-    D_80036344 = 2;
+s32 Event_FuncAllowVoiceSkip(void) {
+    g_voiceLineState = 2;
     return 0;
 }
 
-void func_80033CA8(void) {
-    func_800175B4();
+void Event_FuncLoadSumoData(void) {
+    Sumo_LoadDataAsync();
 }
 
-void func_80033CC8(void) {
+void Event_FuncWaitSumoLoadStart(void) {
 }
 
-s32 func_80033CD0(void) {
-    return func_80012B10(1) == 0;
+s32 Event_FuncWaitSumoLoad(void) {
+    return File_GetAsyncLeft(1) == 0;
 }
 
-void func_80033CF0(s16 arg0) {
-    func_80020D80(&D_800295CC[arg0]);
+void Pad_StartVibPreset(s16 preset) {
+    Pad_StartVibSequence(&g_vibPresets[preset]);
 }
 
-void func_80033D20(void) {
+void Event_UnusedEmpty2(void) {
 }
 
-void func_80033D28(void) {
+void Event_FuncWaitConfirmAnyStart(void) {
 }
 
-s32 func_80033D30(void) {
-    return ((D_80072766 | D_800237DC) & 0x60) != 0;
+s32 Event_FuncWaitConfirmAny(void) {
+    return ((g_pad1Pressed | g_pad1PressedRaw) & 0x60) != 0;
 }
 
-u8 *func_80033D54(u32 *arg0, u32 arg1) {
+u8 *Archive_GetEntry(u32 *archive, u32 index) {
     u32 temp;
 
-    if (arg1 < *arg0++) {
-        temp = arg0[arg1 * 2];
+    if (index < *archive++) {
+        temp = archive[index * 2];
         if (temp == 0) {
             return 0;
         }
-        return (u8 *)(temp + (u32)arg0 - 4);
+        return (u8 *)(temp + (u32)archive - 4);
     }
     return 0;
 }
 
-s32 func_80033D98(u32 *arg0, u32 arg1) {
-    u32 temp = *arg0++;
+s32 Archive_GetEntrySize(u32 *archive, u32 index) {
+    u32 temp = *archive++;
 
-    if (arg1 < temp) {
-        return ((func_80033D98_t *)arg0)[arg1].unk_04;
+    if (index < temp) {
+        return ((ArchiveEntry *)archive)[index].size;
     }
     return 0;
 }
 
-s32 func_80033DC8(s32 *arg0) {
-    return *arg0;
+s32 Archive_GetCount(s32 *archive) {
+    return *archive;
 }
 
-void func_80033DD4(void) {
+void Debug_VarEditorInit(void) {
 }
 
-INCLUDE_RODATA("asm/main/nonmatchings/m2_3", D_8002A08C);
-INCLUDE_RODATA("asm/main/nonmatchings/m2_3", D_8002A090);
-INCLUDE_RODATA("asm/main/nonmatchings/m2_3", D_8002A094);
-INCLUDE_RODATA("asm/main/nonmatchings/m2_3", D_8002A098);
-INCLUDE_RODATA("asm/main/nonmatchings/m2_3", D_8002A09C);
+INCLUDE_RODATA("asm/main/nonmatchings/m2_3", g_mapNameD07);
+INCLUDE_RODATA("asm/main/nonmatchings/m2_3", g_varEditorLabelMsg);
+INCLUDE_RODATA("asm/main/nonmatchings/m2_3", g_varEditorLabelMinute);
+INCLUDE_RODATA("asm/main/nonmatchings/m2_3", g_varEditorLabelHour);
+INCLUDE_RODATA("asm/main/nonmatchings/m2_3", g_varEditorLabelDay);
 
-void func_80033DDC(void) {
+void Debug_VarEditorDraw(void) {
     s32 j;
     s32 i;
     s32 temp;
-    s32 var_s1;
+    s32 value;
     s32 temp2;
-    func_80033DDC_t *p;
+    CursorTile *p;
 
     for (i = 0; i < 26; i++) {
         do {
-            func_800221AC(0x60, 0x60, 0x40);
-            func_80022C38(0, i + 2, "%03d", i * 10);
+            Debug_SetTextColor(0x60, 0x60, 0x40);
+            Debug_PrintCell(0, i + 2, "%03d", i * 10);
             for (j = 0; j < 10; j++) {
-                func_800221AC(0x80, 0x80, 0x80);
+                Debug_SetTextColor(0x80, 0x80, 0x80);
                 temp = i * 10 + j;
-                var_s1 = D_80035E48[temp];
+                value = g_eventVars[temp];
                 temp2 = 0x80;
-                if (var_s1 == 0) {
+                if (value == 0) {
                     temp2 = 0x40;
                 }
-                func_800221AC(temp2, temp2, temp2);
+                Debug_SetTextColor(temp2, temp2, temp2);
                 if (temp < 0x100) {
                     if (temp == 0xED || temp == 0xEE) {
-                        func_800221AC(0x40, 0x80, 0x80);
-                        func_80022C38(j * 3 + 4, i + 2, "%02X", var_s1);
+                        Debug_SetTextColor(0x40, 0x80, 0x80);
+                        Debug_PrintCell(j * 3 + 4, i + 2, "%02X", value);
                         continue;
                     }
                 } else {
-                    func_800221AC(0x40, 0x80, 0x80);
+                    Debug_SetTextColor(0x40, 0x80, 0x80);
                     switch (temp) {
                     case 0x100:
-                        var_s1 = D_80028FA0[0];
+                        value = g_clock[0];
                         break;
                     case 0x101:
-                        var_s1 = D_80028FA0[1];
+                        value = g_clock[1];
                         break;
                     case 0x102:
-                        var_s1 = D_80028FA0[2];
+                        value = g_clock[2];
                         break;
                     case 0x103:
-                        var_s1 = D_80025915;
+                        value = g_optionTextOff;
                         break;
                     }
                 }
-                func_80022C38(j * 3 + 4, i + 2, "%02d", var_s1);
+                Debug_PrintCell(j * 3 + 4, i + 2, "%02d", value);
             }
         } while (0);
     }
-    func_800221AC(0x80, 0x80, 0x80);
-    i = D_800295D4[1];
-    j = D_800295D4[0];
+    Debug_SetTextColor(0x80, 0x80, 0x80);
+    i = g_varEditorCursor[1];
+    j = g_varEditorCursor[0];
     temp = i * 10 + j;
     if (temp < 0x100) {
-        func_80022C38(0x21, 2, "[%3d]", temp);
+        Debug_PrintCell(0x21, 2, "[%3d]", temp);
     } else {
-        func_80022C38(0x21, 2, "[%s]", D_800295D8[temp - 0x100]);
+        Debug_PrintCell(0x21, 2, "[%s]", g_varEditorClockLabels[temp - 0x100]);
     }
-    p = (func_80033DDC_t *)D_800258F0;
+    p = (CursorTile *)g_primNext;
     SetTile(p);
     SetSemiTrans(p, 1);
-    p->unk_04 = 0x80;
-    p->unk_05 = 0x80;
-    p->unk_06 = 0;
-    p->unk_08 = j * 24 + 0x20;
-    p->unk_0C = 0x10;
-    p->unk_0A = 0;
-    p->unk_0E = 0xF0;
-    AddPrim(D_8002593C + 100, p);
+    p->r0 = 0x80;
+    p->g0 = 0x80;
+    p->b0 = 0;
+    p->x0 = j * 24 + 0x20;
+    p->w = 0x10;
+    p->y0 = 0;
+    p->h = 0xF0;
+    AddPrim(g_ot + 100, p);
     p++;
     SetTile(p);
     SetSemiTrans(p, 1);
-    p->unk_04 = 0x80;
-    p->unk_05 = 0x80;
-    p->unk_06 = 0;
-    p->unk_0A = i * 8 + 0x10;
-    p->unk_0C = 0x140;
-    p->unk_08 = 0;
-    p->unk_0E = 8;
-    AddPrim(D_8002593C + 100, p);
+    p->r0 = 0x80;
+    p->g0 = 0x80;
+    p->b0 = 0;
+    p->y0 = i * 8 + 0x10;
+    p->w = 0x140;
+    p->x0 = 0;
+    p->h = 8;
+    AddPrim(g_ot + 100, p);
     p++;
     SetDrawTPage(p, 0, 1, 0x20);
-    AddPrim(D_8002593C + 100, p);
-    D_800258F0 = (s32)((u8 *)p + 8);
+    AddPrim(g_ot + 100, p);
+    g_primNext = (s32)((u8 *)p + 8);
 }
 
-void func_80034110(void) {
+void Debug_VarEditorUpdate(void) {
     s32 temp;
     u8 *temp2;
     u16 *temp3;
     u16 *temp4;
     volatile u16 *temp5;
 
-    temp3 = D_80072760;
+    temp3 = g_pads;
 
     if (temp3[3] & 2) {
-        func_80011A98(D_800237E5);
+        Game_SetMode(g_prevMode);
     }
-    if ((temp3[5] & 0x1000) && D_800295D4[1] != 0) {
-        D_800295D4[1]--;
+    if ((temp3[5] & 0x1000) && g_varEditorCursor[1] != 0) {
+        g_varEditorCursor[1]--;
     }
-    if ((D_8007276A & 0x4000) && D_800295D4[1] < 25) {
-        D_800295D4[1]++;
+    if ((g_pad1Repeat & 0x4000) && g_varEditorCursor[1] < 25) {
+        g_varEditorCursor[1]++;
     }
-    if ((D_8007276A & 0x8000) && D_800295D4[0] != 0) {
-        D_800295D4[0]--;
+    if ((g_pad1Repeat & 0x8000) && g_varEditorCursor[0] != 0) {
+        g_varEditorCursor[0]--;
     }
-    if ((D_8007276A & 0x2000) && D_800295D4[0] < 9) {
-        D_800295D4[0]++;
+    if ((g_pad1Repeat & 0x2000) && g_varEditorCursor[0] < 9) {
+        g_varEditorCursor[0]++;
     }
-    temp = D_800295D4[1] * 10 + D_800295D4[0];
-    temp2 = &D_80035E48[temp];
+    temp = g_varEditorCursor[1] * 10 + g_varEditorCursor[0];
+    temp2 = &g_eventVars[temp];
     if (temp < 0x100) {
-        if ((D_8007276A & 0x80) && *temp2 != 0) {
+        if ((g_pad1Repeat & 0x80) && *temp2 != 0) {
             (*temp2)--;
         }
-        if (D_8007276A & 0x10) {
+        if (g_pad1Repeat & 0x10) {
             if (temp == 0xED || temp == 0xEE) {
-                if (D_80035E48[temp] < 0xFF) {
-                    D_80035E48[temp]++;
+                if (g_eventVars[temp] < 0xFF) {
+                    g_eventVars[temp]++;
                 }
             } else {
-                if (D_80035E48[temp] < 99) {
-                    D_80035E48[temp]++;
+                if (g_eventVars[temp] < 99) {
+                    g_eventVars[temp]++;
                 }
             }
         }
     } else {
         if (temp == 0x100) {
-            if ((D_8007276A & 0x80) && D_80028FA0[0] >= 2) {
-                D_80028FA0[0]--;
-                D_80028FB0[0]--;
-                D_80028FC0.unk_00--;
+            if ((g_pad1Repeat & 0x80) && g_clock[0] >= 2) {
+                g_clock[0]--;
+                g_clockNext[0]--;
+                g_clockEntered.day--;
             }
-            if ((D_8007276A & 0x10) && D_80028FA0[0] < 31) {
-                D_80028FA0[0]++;
-                D_80028FB0[0]++;
-                D_80028FC0.unk_00++;
+            if ((g_pad1Repeat & 0x10) && g_clock[0] < 31) {
+                g_clock[0]++;
+                g_clockNext[0]++;
+                g_clockEntered.day++;
             }
         }
         if (temp == 0x101) {
-            if ((D_8007276A & 0x80) && D_80028FA0[1] >= 8) {
-                D_80028FA0[1]--;
+            if ((g_pad1Repeat & 0x80) && g_clock[1] >= 8) {
+                g_clock[1]--;
             }
-            if ((D_8007276A & 0x10) && D_80028FA0[1] < 22) {
-                D_80028FA0[1]++;
+            if ((g_pad1Repeat & 0x10) && g_clock[1] < 22) {
+                g_clock[1]++;
             }
         }
         if (temp == 0x102) {
-            temp4 = D_80072760;
+            temp4 = g_pads;
             if (temp4[5] & 0x80) {
-                D_80028FA0[2]--;
+                g_clock[2]--;
             }
             if (temp4[5] & 0x10) {
-                D_80028FA0[2]++;
+                g_clock[2]++;
             }
-            if (D_80028FA0[2] == 0xFF) {
-                D_80028FA0[2] = 59;
+            if (g_clock[2] == 0xFF) {
+                g_clock[2] = 59;
             }
-            if (D_80028FA0[2] == 60) {
-                D_80028FA0[2] = 0;
+            if (g_clock[2] == 60) {
+                g_clock[2] = 0;
             }
         }
         if (temp == 0x103) {
-            temp5 = D_80072760;
+            temp5 = g_pads;
             if (temp5[3] & 0x80) {
-                D_80025915 = 0;
+                g_optionTextOff = 0;
             }
             if (temp5[3] & 0x10) {
-                D_80025915 = 1;
+                g_optionTextOff = 1;
             }
         }
     }
-    func_80033DDC();
+    Debug_VarEditorDraw();
 }
 
-void func_800344D8(s16 arg0) {
-    D_800295F6 = arg0;
+void Movie_SetSkipButtons(s16 buttons) {
+    g_movieSkipButtons = buttons;
 }
 
-void func_800344E4(s32 arg0) {
-    printf(D_8002A0C8, arg0);
-    D_800366D4 = arg0;
-    arg0 += D_800295F8 << 11;
-    D_800366DC = arg0;
-    arg0 += 0x28000;
-    D_800366E0 = arg0;
-    arg0 += 0x28000;
-    D_800366E4 = arg0;
-    arg0 += D_800295F2 * 0x30;
-    D_800366E8 = arg0;
-    arg0 += D_800295F2 * 0x30;
-    D_800366D8 = arg0;
-    printf(D_8002A0E4, arg0 + 0x10000);
+void Movie_SetBuffers(s32 addr) {
+    printf(g_movieStartAddrText, addr);
+    g_movieRing = addr;
+    addr += g_movieRingSectors << 11;
+    g_movieVlcBuf0 = addr;
+    addr += 0x28000;
+    g_movieVlcBuf1 = addr;
+    addr += 0x28000;
+    g_movieImgBuf0 = addr;
+    addr += g_movieHeight * 0x30;
+    g_movieImgBuf1 = addr;
+    addr += g_movieHeight * 0x30;
+    g_movieVlcTableBuf = addr;
+    printf(g_movieEndAddrText, addr + 0x10000);
 }
 
-s32 func_80034594(u8 *arg0) {
-    func_80034594_t2 temp;
+s32 Movie_Play(MovieEntry *record) {
+    MovieVolume temp;
     s32 temp1;
     u16 temp2;
     s32 temp3;
@@ -2680,254 +2571,255 @@ s32 func_80034594(u8 *arg0) {
     u16 temp8;
     s32 temp9;
 
-    D_800295F4 = 0x110;
-    temp1 = *(s32 *)(arg0 + 0x00);
-    temp2 = *(u16 *)(arg0 + 0x04);
-    temp3 = *(s32 *)(arg0 + 0x08);
-    temp4 = *(s32 *)(arg0 + 0x0C);
-    temp5 = *(u16 *)(arg0 + 0x10);
-    temp6 = *(u16 *)(arg0 + 0x12);
-    temp7 = *(u16 *)(arg0 + 0x14);
-    temp8 = *(u16 *)(arg0 + 0x16);
-    temp.unk_00 = 0x7F;
-    D_800366F2 = 0x7F;
-    D_800366F0 = 0xFF;
-    D_80036680 = temp1;
-    D_80036684 = temp2;
-    D_800295EC = temp3;
-    D_80036688 = temp4;
-    D_8003668C = temp5;
-    D_8003668E = temp6;
-    D_800295F0 = temp7;
-    D_800295F2 = temp8;
-    D_800366F4 = temp4 - 3;
+    g_movieBufferY = 0x110;
+    temp1 = record->name;
+    temp2 = record->fileNo;
+    temp3 = record->startFrame;
+    temp4 = record->endFrame;
+    temp5 = record->x;
+    temp6 = record->y;
+    temp7 = record->width;
+    temp8 = record->height;
+    temp.volume = 0x7F;
+    g_movieVolume = 0x7F;
+    g_movieFadeCount = 0xFF;
+    g_movieName = temp1;
+    g_movieFileNo = temp2;
+    g_movieStartFrame = temp3;
+    g_movieEndFrame = temp4;
+    g_movieX = temp5;
+    g_movieY = temp6;
+    g_movieWidth = temp7;
+    g_movieHeight = temp8;
+    g_movieFadeFrame = temp4 - 3;
     do {
-        temp9 = func_80034668();
+        temp9 = Movie_PlayStream();
     } while (temp9 == 0);
-    func_800656C0(temp.unk_00, temp.unk_00);
+    Snd_SetCdVolume(temp.volume, temp.volume);
     return temp9;
 }
 
-s32 func_80034668(void) {
-    func_80034668_disp sp18;
-    func_80034668_draw sp30;
-    func_80034668_loc sp90;
-    func_80034668_loc *var_s2;
-    func_80034AF4_t *var_a0;
-    func_80034AF4_t *var_s1;
-    s32 var_s6;
+s32 Movie_PlayStream(void) {
+    MovieDispEnv disp;
+    MovieDrawEnv draw;
+    CdLoc loc;
+    CdLoc *file;
+    MovieDecEnvView *env;
+    MovieDecEnvView *dec;
+    s32 skipped;
     s32 temp;
     s32 temp3;
     s32 temp2;
 
-    var_s6 = 0;
-    if (D_800295E8 != 0) {
-        while ((temp3 = DsSearchFile(&D_80036668, D_80036680)) == -1) {
+    skipped = 0;
+    if (g_movieByName != 0) {
+        while ((temp3 = DsSearchFile(&g_movieFileInfo, g_movieName)) == -1) {
         }
         if (temp3 == 0) {
             return -1;
         }
-        var_s2 = &D_80036668;
+        file = &g_movieFileInfo;
     } else {
-        var_s2 = func_80012CFC(D_80036684);
+        file = File_GetCdPos(g_movieFileNo);
     }
-    var_a0 = &D_80036698;
-    func_80034A08(var_a0, (s16)D_8003668C, (s16)D_8003668E, (s16)D_8003668C, (s16)D_8003668E + D_800295F4);
-    func_80034A7C((s32)var_s2, (s32)func_80034AF4);
-    DecDCTvlcBuild(D_800366D8);
-    while (func_80034C2C((func_80034C2C_arg0 *)&D_80036698) == -1) {
-        printf(D_8002A100);
-        sp90 = *var_s2;
-        func_80034F30(&sp90);
+    env = &g_movieDec;
+    Movie_InitDecEnv(env, (s16)g_movieX, (s16)g_movieY, (s16)g_movieX, (s16)g_movieY + g_movieBufferY);
+    Movie_StartStream((s32)file, (s32)Movie_SliceCallback);
+    DecDCTvlcBuild(g_movieVlcTableBuf);
+    while (Movie_NextVlc((MovieDecVlcView *)&g_movieDec) == -1) {
+        printf(g_movieNextTimeoutText);
+        loc = *file;
+        Movie_KickCd(&loc);
     }
-    D_800366EC = 0;
+    g_movieEnded = 0;
     while (1) {
-        var_s1 = &D_80036698;
-        DecDCTin(((s32 *)var_s1)[((s32 *)var_s1)[2]], 3);
-        DecDCTout(var_s1->unk_0C[var_s1->unk_14], var_s1->unk_2C.unk_04 * var_s1->unk_2C.unk_06 / 2);
-        while (func_80034C2C((func_80034C2C_arg0 *)&D_80036698) == -1) {
-            temp2 = StGetBackloc(&sp90);
-            printf(D_8002A118, temp2);
-            if (D_80036688 < temp2 || temp2 <= 0) {
-                sp90 = *var_s2;
+        dec = &g_movieDec;
+        DecDCTin(dec->vlcBuf[dec->vlcId], 3);
+        DecDCTout(dec->imgBuf[dec->imgId], dec->slice.w * dec->slice.h / 2);
+        while (Movie_NextVlc((MovieDecVlcView *)&g_movieDec) == -1) {
+            temp2 = StGetBackloc(&loc);
+            printf(g_movieNextTimeoutTextN, temp2);
+            if (g_movieEndFrame < temp2 || temp2 <= 0) {
+                loc = *file;
             }
-            func_80034F30(&sp90);
+            Movie_KickCd(&loc);
         }
-        func_80034E70(var_s1, 0);
+        Movie_WaitDecode(dec, 0);
         VSync(0);
-        temp = var_s1->unk_28;
+        temp = dec->rectId;
         temp = temp == 0;
-        SetDefDispEnv(&sp18, 0, temp * D_800295F4, (s16)D_800295F0 * 3 / 2, D_800295F2);
+        SetDefDispEnv(&disp, 0, temp * g_movieBufferY, (s16)g_movieWidth * 3 / 2, g_movieHeight);
         temp ^= 1;
-        SetDefDrawEnv(&sp30, 0, temp * D_800295F4, (s16)D_800295F0 * 3 / 2, D_800295F2);
-        sp18.unk_11 = 1;
-        sp18.unk_04 = sp18.unk_04 * 2 / 3;
-        PutDispEnv(&sp18);
-        PutDrawEnv(&sp30);
+        SetDefDrawEnv(&draw, 0, temp * g_movieBufferY, (s16)g_movieWidth * 3 / 2, g_movieHeight);
+        disp.isRgb24 = 1;
+        disp.dispW = disp.dispW * 2 / 3;
+        PutDispEnv(&disp);
+        PutDrawEnv(&draw);
         SetDispMask(1);
-        if (D_800366EC == 1) {
+        if (g_movieEnded == 1) {
             break;
         }
-        if (D_800366F0 == 0xFF) {
-            func_8005BD9C();
-            func_80011B08();
-            if (D_80072766 & D_800295F6) {
-                D_800366F0 = 3;
+        if (g_movieFadeCount == 0xFF) {
+            Pad_Read();
+            Pad_ApplyButtonConfig();
+            if (g_pad1Pressed & g_movieSkipButtons) {
+                g_movieFadeCount = 3;
             }
-        } else if (D_800366F0 == 0) {
-            var_s6 = 1;
+        } else if (g_movieFadeCount == 0) {
+            skipped = 1;
             break;
         }
     }
     DecDCToutCallback(0);
     StUnSetRing();
-    func_800526EC(9, 0, 0);
-    if (var_s6 != 0) {
+    DsControl(9, 0, 0);
+    if (skipped != 0) {
         return 2;
     }
-    return D_800366EC != 0;
+    return g_movieEnded != 0;
 }
 
-void func_80034A08(func_80034A08_arg *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
-    arg0->unk_18 = arg1;
-    arg0->unk_2C = arg1;
-    arg0->unk_1A = arg2;
-    arg0->unk_2E = arg2;
-    arg0->unk_20 = arg3;
-    arg0->unk_08 = 0;
-    arg0->unk_14 = 0;
-    arg0->unk_28 = 0;
-    arg0->unk_30 = 0x18;
-    arg0->unk_38 = 0;
-    arg0->unk_00 = D_800366DC;
-    arg0->unk_04 = D_800366E0;
-    arg0->unk_0C = D_800366E4;
-    arg0->unk_10 = D_800366E8;
-    arg0->unk_22 = arg4;
-    arg0->unk_34 = D_800295F2;
+void Movie_InitDecEnv(MovieDecEnv *dec, s16 x0, s16 y0, s16 x1, s16 y1) {
+    dec->rect0X = x0;
+    dec->sliceX = x0;
+    dec->rect0Y = y0;
+    dec->sliceY = y0;
+    dec->rect1X = x1;
+    dec->vlcId = 0;
+    dec->imgId = 0;
+    dec->rectId = 0;
+    dec->sliceW = 0x18;
+    dec->isDone = 0;
+    dec->vlcBuf0 = g_movieVlcBuf0;
+    dec->vlcBuf1 = g_movieVlcBuf1;
+    dec->imgBuf0 = g_movieImgBuf0;
+    dec->imgBuf1 = g_movieImgBuf1;
+    dec->rect1Y = y1;
+    dec->frameHeight = g_movieHeight;
 }
 
-void func_80034A7C(s32 arg0, s32 arg1) {
+void Movie_StartStream(s32 loc, s32 callback) {
     DecDCTReset(0);
-    DecDCToutCallback(arg1);
-    StSetRing(D_800366D4, D_800295F8);
-    StSetStream(1, D_800295EC, -1, 0, 0);
-    func_80034F30(arg0);
+    DecDCToutCallback(callback);
+    StSetRing(g_movieRing, g_movieRingSectors);
+    StSetStream(1, g_movieStartFrame, -1, 0, 0);
+    Movie_KickCd(loc);
 }
 
-void func_80034AF4(void) {
-    func_80034AF4_r sp10;
+/* MDEC output callback: one 16-pixel column slice is ready; ask for the next one or end the frame, then upload the slice. */
+void Movie_SliceCallback(void) {
+    MovieRect slice;
     u32 temp;
 
-    if (D_800799A4) {
+    if (StCdIntrFlag) {
         StCdInterrupt();
-        D_800799A4 = 0;
+        StCdIntrFlag = 0;
     }
-    temp = D_80036698.unk_14;
-    sp10 = D_80036698.unk_2C;
-    D_80036698.unk_14 = D_80036698.unk_14 == 0;
-    D_80036698.unk_2C.unk_00 += D_80036698.unk_2C.unk_04;
-    if (D_80036698.unk_2C.unk_00 < D_80036698.unk_18[D_80036698.unk_28].unk_00 + D_80036698.unk_18[D_80036698.unk_28].unk_04) {
-        DecDCTout(D_80036698.unk_0C[D_80036698.unk_14], D_80036698.unk_2C.unk_04 * D_80036698.unk_2C.unk_06 / 2);
+    temp = g_movieDec.imgId;
+    slice = g_movieDec.slice;
+    g_movieDec.imgId = g_movieDec.imgId == 0;
+    g_movieDec.slice.x += g_movieDec.slice.w;
+    if (g_movieDec.slice.x < g_movieDec.rect[g_movieDec.rectId].x + g_movieDec.rect[g_movieDec.rectId].w) {
+        DecDCTout(g_movieDec.imgBuf[g_movieDec.imgId], g_movieDec.slice.w * g_movieDec.slice.h / 2);
     } else {
-        D_80036698.unk_38 = 1;
-        D_80036698.unk_28 = D_80036698.unk_28 ? 0 : 1;
-        D_80036698.unk_2C.unk_00 = D_80036698.unk_18[D_80036698.unk_28].unk_00;
-        D_80036698.unk_2C.unk_02 = D_80036698.unk_18[D_80036698.unk_28].unk_02;
+        g_movieDec.isDone = 1;
+        g_movieDec.rectId = g_movieDec.rectId ? 0 : 1;
+        g_movieDec.slice.x = g_movieDec.rect[g_movieDec.rectId].x;
+        g_movieDec.slice.y = g_movieDec.rect[g_movieDec.rectId].y;
     }
-    sp10.unk_06 = D_80036698.unk_34;
-    LoadImage(&sp10, D_80036698.unk_0C[temp]);
+    slice.h = g_movieDec.frameHeight;
+    LoadImage(&slice, g_movieDec.imgBuf[temp]);
 }
 
-s32 func_80034C2C(func_80034C2C_arg0 *arg0) {
+s32 Movie_NextVlc(MovieDecVlcView *dec) {
     s32 p;
     s32 i = 2000;
 
     while (1) {
-        p = func_80034CB0(arg0);
+        p = Movie_NextFrame(dec);
         i--;
         if (p == 0) {
             if (i == 0) {
                 return -1;
             }
         } else {
-            arg0->unk_08 = arg0->unk_08 == 0;
-            func_80067F20(p, arg0->unk_00[arg0->unk_08]);
+            dec->vlcId = dec->vlcId == 0;
+            Movie_DecodeFrame(p, dec->vlcBuf[dec->vlcId]);
             return StFreeRing(p);
         }
     }
 }
 
-s32 func_80034CB0(func_80034CB0_arg0_t *arg0) {
-    func_80034CB0_rect_t sp10;
-    s32 sp18;
-    func_80034CB0_sp1C_t *sp1C;
+s32 Movie_NextFrame(MovieDecRectView *dec) {
+    ClearRect rect;
+    s32 addr;
+    MovieSectorHeader *header;
     s32 i;
     s16 temp;
 
     i = 2000;
-    while (StGetNext(&sp18, &sp1C) != 0) {
+    while (StGetNext(&addr, &header) != 0) {
         if (--i == 0) {
             return 0;
         }
     }
-    func_800350F8(sp1C->unk_08);
-    if (sp1C->unk_08 >= (u32)D_80036688) {
-        D_800366EC = 1;
+    Movie_UpdateVolume(header->frameNo);
+    if (header->frameNo >= (u32)g_movieEndFrame) {
+        g_movieEnded = 1;
     }
-    if (D_800295FC != sp1C->unk_10 || D_80029600 != sp1C->unk_12) {
-        sp10.unk_00 = 0;
-        sp10.unk_02 = 0;
-        sp10.unk_04 = (s16)D_800295F0 * 3 / 2;
-        sp10.unk_06 = D_800295F2;
-        ClearImage(&sp10, 0, 0, 0);
-        sp10.unk_00 = 0;
-        sp10.unk_02 = D_800295F4;
-        sp10.unk_04 = (s16)D_800295F0 * 3 / 2;
-        sp10.unk_06 = D_800295F2;
-        ClearImage(&sp10, 0, 0, 0);
-        D_800295FC = sp1C->unk_10;
-        D_80029600 = sp1C->unk_12;
+    if (g_movieFrameWidth != header->width || g_movieFrameHeight != header->height) {
+        rect.x = 0;
+        rect.y = 0;
+        rect.w = (s16)g_movieWidth * 3 / 2;
+        rect.h = g_movieHeight;
+        ClearImage(&rect, 0, 0, 0);
+        rect.x = 0;
+        rect.y = g_movieBufferY;
+        rect.w = (s16)g_movieWidth * 3 / 2;
+        rect.h = g_movieHeight;
+        ClearImage(&rect, 0, 0, 0);
+        g_movieFrameWidth = header->width;
+        g_movieFrameHeight = header->height;
     }
-    arg0->unk_1C = arg0->unk_24 = D_800295FC * 3 / 2;
-    temp = (D_80029600 + 0xF) >> 4 << 4;
-    arg0->unk_1E = arg0->unk_26 = temp;
-    arg0->unk_34 = D_80029600;
-    arg0->unk_32 = temp;
-    return sp18;
+    dec->rect0W = dec->rect1W = g_movieFrameWidth * 3 / 2;
+    temp = (g_movieFrameHeight + 0xF) >> 4 << 4;
+    dec->rect0H = dec->rect1H = temp;
+    dec->frameHeight = g_movieFrameHeight;
+    dec->sliceH = temp;
+    return addr;
 }
 
-void func_80034E70(func_80034E70_t *arg0) {
+void Movie_WaitDecode(MovieDecSyncView *dec) {
     volatile s32 temp = 0x800000;
 
-    while (arg0->unk_38 == 0) {
+    while (dec->isDone == 0) {
         temp--;
         if (temp == 0) {
-            printf(D_8002A134);
-            arg0->unk_38 = 1;
-            arg0->unk_28 = arg0->unk_28 == 0;
-            arg0->unk_2C = arg0->unk_18[arg0->unk_28].unk_00;
-            arg0->unk_2E = arg0->unk_18[arg0->unk_28].unk_02;
+            printf(g_movieDecodeTimeoutText);
+            dec->isDone = 1;
+            dec->rectId = dec->rectId == 0;
+            dec->sliceX = dec->rect[dec->rectId].x;
+            dec->sliceY = dec->rect[dec->rectId].y;
         }
     }
-    arg0->unk_38 = 0;
+    dec->isDone = 0;
 }
 
-void func_80034F30(u8 *arg0) {
-    u8 sp10[8];
+void Movie_KickCd(u8 *loc) {
+    u8 param[8];
 
-    sp10[0] = 0x80;
+    param[0] = 0x80;
     do {
-        while (func_8005267C(2, arg0, 0) == 0) {
+        while (DsControlB(2, loc, 0) == 0) {
         }
-        while (func_8005267C(0xE, sp10, 0) == 0) {
+        while (DsControlB(0xE, param, 0) == 0) {
         }
         VSync(3);
-    } while (DsRead2(arg0, 0x1E0) == 0);
+    } while (DsRead2(loc, 0x1E0) == 0);
 }
 
-INCLUDE_RODATA("asm/main/nonmatchings/m2_3", D_8002A0C8);
-INCLUDE_RODATA("asm/main/nonmatchings/m2_3", D_8002A0E4);
-INCLUDE_RODATA("asm/main/nonmatchings/m2_3", D_8002A100);
-INCLUDE_RODATA("asm/main/nonmatchings/m2_3", D_8002A118);
-INCLUDE_RODATA("asm/main/nonmatchings/m2_3", D_8002A134);
+INCLUDE_RODATA("asm/main/nonmatchings/m2_3", g_movieStartAddrText);
+INCLUDE_RODATA("asm/main/nonmatchings/m2_3", g_movieEndAddrText);
+INCLUDE_RODATA("asm/main/nonmatchings/m2_3", g_movieNextTimeoutText);
+INCLUDE_RODATA("asm/main/nonmatchings/m2_3", g_movieNextTimeoutTextN);
+INCLUDE_RODATA("asm/main/nonmatchings/m2_3", g_movieDecodeTimeoutText);

@@ -1,242 +1,209 @@
 #include "common.h"
+#include "insect.h"
+#include "musi.h"
 
-typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-} D_8003E098_t;
-typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-    u8 pad_02[4];
-    u8 unk_06;
-    u8 unk_07;
-    u8 pad_08[4];
-} D_8003DB38_t;
-typedef struct {
-    u8 pad_00[4];
-    u8 unk_04;
-    u8 pad_05;
-    s16 unk_06;
-    u8 pad_08[2];
-    u8 unk_0A;
-    u8 unk_0B;
-    u8 unk_0C;
-    u8 unk_0D;
-    u8 unk_0E;
-    u8 unk_0F;
-    s16 unk_10;
-    s16 unk_12;
-    u8 pad_14[0xE];
-    s16 unk_22;
-    s16 unk_24;
-} D_8008EF78_t;
-extern s32 D_8003DE10;
-extern D_8003E098_t D_8003E098;
-extern D_8003DB38_t D_8003DB38[];
-extern D_8003DB38_t D_8003DC28[];
-extern D_8003DB38_t D_8003DD20[];
-extern D_8008EF78_t D_8008EF78;
-void func_80081018();
-void func_80022C38();
-void func_800811DC(void);
-void func_80081238(u8 arg0, u8 arg1);
-void func_80085D00(s16 arg0, s16 arg1);
-void func_80085E4C(u8 arg0, s16 arg1, s16 arg2, s16 arg3);
+extern s32 g_ovlScreen;
+extern InsectRecord g_sumoPlayerInsect;
+extern InsectRecord g_sumoMiddleTier[];
+extern InsectRecord g_sumoWeakTier[];
+extern InsectRecord g_sumoKingTier[];
+extern SumoState g_sumo;
+void Sumo_InitBout();
+void Debug_PrintCell();
+void Sumo_SetPlayerFighter(void);
+void Sumo_SetOpponentFighter(u8 arg0, u8 arg1);
+void Sumo_LoadFighterModel(s16 arg0, s16 arg1);
+void Sumo_SetFighterSize(u8 arg0, s16 arg1, s16 arg2, s16 arg3);
 typedef struct {
     u8 pad_00[6];
-    u16 unk_06;
+    u16 pressed;
     u8 pad_08[2];
-    u16 unk_0A;
-} D_80072760_t;
-typedef struct {
-    u8 pad_00[8];
-    u8 unk_08;
-    u8 unk_09;
-} D_800278F0_t;
-extern D_80072760_t D_80072760;
-extern D_800278F0_t *D_800278F0;
-extern s16 D_8008F388;
-extern s16 D_8008F38A;
-extern s16 D_8008F38C;
-extern s16 D_8008F390;
-extern s16 D_8008F392;
-extern s16 D_8008F394;
-extern s16 D_8008F396;
-extern s16 D_8008F398;
-extern u8 D_8008EF93;
-extern u8 D_8007A480;
-extern u8 D_8007A490;
-void func_80022C6C();
-void func_80037BA8();
-void func_8003FDA8();
-void func_800858C4();
+    u16 repeat;
+} PadState;
+extern PadState g_pads;
+extern InsectData *g_musiData;
+extern s16 g_sumoDebugPage;
+extern s16 g_sumoDebugCursor;
+extern s16 g_sumoDebugPlayerSize;
+extern s16 g_sumoDebugEnemySize;
+extern s16 g_sumoDebugPlayerPick;
+extern s16 g_sumoDebugUnusedFlag;
+extern s16 g_sumoDebugPlayerRow;
+s16 g_sumoDebugEnemyRow = 0; /* the file's last halfword (MUSI is 2 mod 4 bytes long) */
+extern u8 g_sumoAutoSwapOff;
+extern u8 g_sumoGiantSizeMin;
+extern u8 g_sumoGiantSizeMax;
+void Debug_PrintXY();
+void Insect_DrawName();
+void Insect_DrawSexMark();
+void Sumo_DebugEditParams();
 
-void func_8008E3E4(void) {
-    s16 sp18[13] = { 0x17, 0x18, 0x19, 0x1A, 0x1B, 0x1C, 0x1D, 0x1E, 0x38, 0x39, 0x3A, 0x3B, 0x3C };
-    u16 temp_s3;
-    u16 temp_s0;
+void Sumo_DebugMenu(void) {
+    s16 species[13] = { 0x17, 0x18, 0x19, 0x1A, 0x1B, 0x1C, 0x1D, 0x1E, 0x38, 0x39, 0x3A, 0x3B, 0x3C };
+    u16 pressed;
+    u16 repeat;
 
-    temp_s3 = D_80072760.unk_06;
-    temp_s0 = D_80072760.unk_0A;
-    switch (D_8008F388) {
+    pressed = g_pads.pressed;
+    repeat = g_pads.repeat;
+    switch (g_sumoDebugPage) {
     case 0:
-        func_80022C38(0x10, 0xA, "%k\xBA\xDD\xC4\xDB\xB0\xD9");
-        if (temp_s0 & 0x1000) {
-            D_8008F38A--;
+        Debug_PrintCell(0x10, 0xA, "%k\xBA\xDD\xC4\xDB\xB0\xD9");
+        if (repeat & 0x1000) {
+            g_sumoDebugCursor--;
         }
-        if (temp_s0 & 0x4000) {
-            D_8008F38A++;
+        if (repeat & 0x4000) {
+            g_sumoDebugCursor++;
         }
-        D_8008F38A = (D_8008F38A + 4) % 4;
-        if (temp_s3 & 0x20) {
-            D_8008F388 = D_8008F38A + 1;
+        g_sumoDebugCursor = (g_sumoDebugCursor + 4) % 4;
+        if (pressed & 0x20) {
+            g_sumoDebugPage = g_sumoDebugCursor + 1;
         }
-        func_80022C38(0x10, 0xE, "%kPC \xD1\xBC \xBA\xB3\xC0\xB2");
-        func_80022C38(0x10, 0x10, "%k\xC3\xB7 \xD1\xBC \xBA\xB3\xC0\xB2");
-        func_80022C38(0x10, 0x12, "%kPARAM \xCD\xDD\xBA\xB3");
-        if (D_8008EF93 == 1) {
-            func_80022C38(0x10, 0x14, "%k\xBC\xDE\xC4\xDE\xB3 \xC3\xB7 \xBA\xB3\xC0\xB2 <off>");
+        Debug_PrintCell(0x10, 0xE, "%kPC \xD1\xBC \xBA\xB3\xC0\xB2");
+        Debug_PrintCell(0x10, 0x10, "%k\xC3\xB7 \xD1\xBC \xBA\xB3\xC0\xB2");
+        Debug_PrintCell(0x10, 0x12, "%kPARAM \xCD\xDD\xBA\xB3");
+        if (g_sumoAutoSwapOff == 1) {
+            Debug_PrintCell(0x10, 0x14, "%k\xBC\xDE\xC4\xDE\xB3 \xC3\xB7 \xBA\xB3\xC0\xB2 <off>");
         } else {
-            func_80022C38(0x10, 0x14, "%k\xBC\xDE\xC4\xDE\xB3 \xC3\xB7 \xBA\xB3\xC0\xB2 <on>");
+            Debug_PrintCell(0x10, 0x14, "%k\xBC\xDE\xC4\xDE\xB3 \xC3\xB7 \xBA\xB3\xC0\xB2 <on>");
         }
-        func_80022C38(0xC, D_8008F38A * 2 + 0xE, ">>");
-        if (temp_s3 & 0x40) {
-            D_8008F394 = 0;
-            D_8003DE10 = 8;
+        Debug_PrintCell(0xC, g_sumoDebugCursor * 2 + 0xE, ">>");
+        if (pressed & 0x40) {
+            g_sumoDebugUnusedFlag = 0;
+            g_ovlScreen = 8;
         }
-        func_80022C38(0x10, 0x1A, "%k\xCF\xD9\xCE\xDE\xC0\xDD \xB9\xAF\xC3\xB2");
+        Debug_PrintCell(0x10, 0x1A, "%k\xCF\xD9\xCE\xDE\xC0\xDD \xB9\xAF\xC3\xB2");
         break;
     case 1:
-        func_80022C38(0x10, 0xA, "%k\xD1\xBC \xBA\xB3\xC0\xB2");
-        if (D_8008F396 == 0) {
-            if (temp_s0 & 0x8000) {
-                D_8008F392 = ((s16)(D_8008F392 - 1) + 12) % 12;
-                D_8008F38C = D_800278F0[sp18[D_8008F392]].unk_08;
+        Debug_PrintCell(0x10, 0xA, "%k\xD1\xBC \xBA\xB3\xC0\xB2");
+        if (g_sumoDebugPlayerRow == 0) {
+            if (repeat & 0x8000) {
+                g_sumoDebugPlayerPick = ((s16)(g_sumoDebugPlayerPick - 1) + 12) % 12;
+                g_sumoDebugPlayerSize = g_musiData[species[g_sumoDebugPlayerPick]].sizeMin;
             }
-            if (temp_s0 & 0x2000) {
-                D_8008F392 = ((s16)(D_8008F392 + 1) + 12) % 12;
-                D_8008F38C = D_800278F0[sp18[D_8008F392]].unk_08;
+            if (repeat & 0x2000) {
+                g_sumoDebugPlayerPick = ((s16)(g_sumoDebugPlayerPick + 1) + 12) % 12;
+                g_sumoDebugPlayerSize = g_musiData[species[g_sumoDebugPlayerPick]].sizeMin;
             }
-            func_80022C6C(0x5A, 0x2D, "L <");
-            func_80022C6C(0xE6, 0x2D, "> R");
+            Debug_PrintXY(0x5A, 0x2D, "L <");
+            Debug_PrintXY(0xE6, 0x2D, "> R");
         } else {
-            if ((temp_s0 & 0x8000) && D_800278F0[sp18[D_8008F392]].unk_08 < D_8008F38C) {
-                D_8008F38C--;
+            if ((repeat & 0x8000) && g_musiData[species[g_sumoDebugPlayerPick]].sizeMin < g_sumoDebugPlayerSize) {
+                g_sumoDebugPlayerSize--;
             }
-            if ((temp_s0 & 0x2000) && D_8008F38C < D_800278F0[sp18[D_8008F392]].unk_09) {
-                D_8008F38C++;
+            if ((repeat & 0x2000) && g_sumoDebugPlayerSize < g_musiData[species[g_sumoDebugPlayerPick]].sizeMax) {
+                g_sumoDebugPlayerSize++;
             }
-            func_80022C6C(0x5F, 0x5A, "L <");
-            func_80022C6C(0xC3, 0x5A, "> R");
+            Debug_PrintXY(0x5F, 0x5A, "L <");
+            Debug_PrintXY(0xC3, 0x5A, "> R");
         }
-        if (temp_s0 & 0x1000) {
-            D_8008F396--;
+        if (repeat & 0x1000) {
+            g_sumoDebugPlayerRow--;
         }
-        if (temp_s0 & 0x4000) {
-            D_8008F396++;
+        if (repeat & 0x4000) {
+            g_sumoDebugPlayerRow++;
         }
-        D_8008F396 = (D_8008F396 + 2) % 2;
-        func_80037BA8(sp18[D_8008F392], 0x78, 0x28, 0, 0);
-        func_8003FDA8(sp18[D_8008F392] + 1, 0xD8, 0x28, 0x80);
-        func_80022C6C(0x78, 0x5A, "SIZE = %d", D_8008F38C);
-        if (temp_s3 & 0x800) {
-            D_8003E098.unk_00 = sp18[D_8008F392];
-            func_80085D00(D_8008F392, 0);
-            func_80085E4C(D_8008F38C, 0, 0, 0);
-            func_800811DC();
-            func_80081018(D_8003E098.unk_00);
+        g_sumoDebugPlayerRow = (g_sumoDebugPlayerRow + 2) % 2;
+        Insect_DrawName(species[g_sumoDebugPlayerPick], 0x78, 0x28, 0, 0);
+        Insect_DrawSexMark(species[g_sumoDebugPlayerPick] + 1, 0xD8, 0x28, 0x80);
+        Debug_PrintXY(0x78, 0x5A, "SIZE = %d", g_sumoDebugPlayerSize);
+        if (pressed & 0x800) {
+            g_sumoPlayerInsect.species = species[g_sumoDebugPlayerPick];
+            Sumo_LoadFighterModel(g_sumoDebugPlayerPick, 0);
+            Sumo_SetFighterSize(g_sumoDebugPlayerSize, 0, 0, 0);
+            Sumo_SetPlayerFighter();
+            Sumo_InitBout(g_sumoPlayerInsect.species);
         }
-        if (temp_s3 & 0x40) {
-            D_8008F388 = 0;
+        if (pressed & 0x40) {
+            g_sumoDebugPage = 0;
         }
-        func_80022C38(0x14, 0x19, "%kSTART\xCE\xDE\xC0\xDD \xB9\xAF\xC3\xB2");
+        Debug_PrintCell(0x14, 0x19, "%kSTART\xCE\xDE\xC0\xDD \xB9\xAF\xC3\xB2");
         break;
     case 2:
-        func_80022C38(0x10, 0xA, "%k\xD1\xBC \xBA\xB3\xC0\xB2");
-        if (D_8008F398 == 0) {
-            if (temp_s0 & 0x8000) {
-                (&D_8008F38C)[1] = ((s16)((&D_8008F38C)[1] - 1) + 13) % 13;
-                if ((&D_8008F38C)[1] != 12) {
-                    D_8008F390 = D_800278F0[sp18[(&D_8008F38C)[1]]].unk_08;
+        Debug_PrintCell(0x10, 0xA, "%k\xD1\xBC \xBA\xB3\xC0\xB2");
+        if (g_sumoDebugEnemyRow == 0) {
+            if (repeat & 0x8000) {
+                (&g_sumoDebugPlayerSize)[1] = ((s16)((&g_sumoDebugPlayerSize)[1] - 1) + 13) % 13;
+                if ((&g_sumoDebugPlayerSize)[1] != 12) {
+                    g_sumoDebugEnemySize = g_musiData[species[(&g_sumoDebugPlayerSize)[1]]].sizeMin;
                 } else {
-                    D_8008F390 = D_8007A480;
+                    g_sumoDebugEnemySize = g_sumoGiantSizeMin;
                 }
             }
-            if (temp_s0 & 0x2000) {
-                (&D_8008F38C)[1] = ((s16)((&D_8008F38C)[1] + 1) + 13) % 13;
-                if ((&D_8008F38C)[1] != 12) {
-                    D_8008F390 = D_800278F0[sp18[(&D_8008F38C)[1]]].unk_08;
+            if (repeat & 0x2000) {
+                (&g_sumoDebugPlayerSize)[1] = ((s16)((&g_sumoDebugPlayerSize)[1] + 1) + 13) % 13;
+                if ((&g_sumoDebugPlayerSize)[1] != 12) {
+                    g_sumoDebugEnemySize = g_musiData[species[(&g_sumoDebugPlayerSize)[1]]].sizeMin;
                 } else {
-                    D_8008F390 = D_8007A480;
+                    g_sumoDebugEnemySize = g_sumoGiantSizeMin;
                 }
             }
-            func_80022C6C(0x5A, 0x2D, "L <");
-            func_80022C6C(0xE6, 0x2D, "> R");
+            Debug_PrintXY(0x5A, 0x2D, "L <");
+            Debug_PrintXY(0xE6, 0x2D, "> R");
         } else {
-            if (temp_s0 & 0x8000) {
-                if ((&D_8008F38C)[1] != 12) {
-                    if (D_800278F0[sp18[(&D_8008F38C)[1]]].unk_08 < D_8008F390) {
-                        D_8008F390--;
+            if (repeat & 0x8000) {
+                if ((&g_sumoDebugPlayerSize)[1] != 12) {
+                    if (g_musiData[species[(&g_sumoDebugPlayerSize)[1]]].sizeMin < g_sumoDebugEnemySize) {
+                        g_sumoDebugEnemySize--;
                     }
-                } else if (D_8007A480 < D_8008F390) {
-                    D_8008F390--;
+                } else if (g_sumoGiantSizeMin < g_sumoDebugEnemySize) {
+                    g_sumoDebugEnemySize--;
                 }
             }
-            if (temp_s0 & 0x2000) {
-                if ((&D_8008F38C)[1] != 12) {
-                    if (D_8008F390 < D_800278F0[sp18[(&D_8008F38C)[1]]].unk_09) {
-                        D_8008F390++;
+            if (repeat & 0x2000) {
+                if ((&g_sumoDebugPlayerSize)[1] != 12) {
+                    if (g_sumoDebugEnemySize < g_musiData[species[(&g_sumoDebugPlayerSize)[1]]].sizeMax) {
+                        g_sumoDebugEnemySize++;
                     }
-                } else if (D_8008F390 < D_8007A490) {
-                    D_8008F390++;
+                } else if (g_sumoDebugEnemySize < g_sumoGiantSizeMax) {
+                    g_sumoDebugEnemySize++;
                 }
             }
-            func_80022C6C(0x5F, 0x5A, "L <");
-            func_80022C6C(0xC3, 0x5A, "> R");
+            Debug_PrintXY(0x5F, 0x5A, "L <");
+            Debug_PrintXY(0xC3, 0x5A, "> R");
         }
-        if (temp_s0 & 0x1000) {
-            D_8008F398--;
+        if (repeat & 0x1000) {
+            g_sumoDebugEnemyRow--;
         }
-        if (temp_s0 & 0x4000) {
-            D_8008F398++;
+        if (repeat & 0x4000) {
+            g_sumoDebugEnemyRow++;
         }
-        D_8008F398 = (D_8008F398 + 2) % 2;
-        func_80037BA8(sp18[(&D_8008F38C)[1]], 0x78, 0x28, 0, 0);
-        func_8003FDA8(sp18[(&D_8008F38C)[1]] + 1, 0xD8, 0x28, 0x80);
-        func_80022C6C(0x78, 0x5A, "SIZE = %d", D_8008F390);
-        if (temp_s3 & 0x800) {
-            switch (D_8008EF78.unk_0E) {
+        g_sumoDebugEnemyRow = (g_sumoDebugEnemyRow + 2) % 2;
+        Insect_DrawName(species[(&g_sumoDebugPlayerSize)[1]], 0x78, 0x28, 0, 0);
+        Insect_DrawSexMark(species[(&g_sumoDebugPlayerSize)[1]] + 1, 0xD8, 0x28, 0x80);
+        Debug_PrintXY(0x78, 0x5A, "SIZE = %d", g_sumoDebugEnemySize);
+        if (pressed & 0x800) {
+            switch (g_sumo.tier) {
             case 0:
-                D_8003DC28[D_8008EF78.unk_0F].unk_00 = sp18[(&D_8008F38C)[1]];
+                g_sumoWeakTier[g_sumo.opponent].species = species[(&g_sumoDebugPlayerSize)[1]];
                 break;
             case 1:
-                D_8003DB38[D_8008EF78.unk_0F].unk_00 = sp18[(&D_8008F38C)[1]];
+                g_sumoMiddleTier[g_sumo.opponent].species = species[(&g_sumoDebugPlayerSize)[1]];
                 break;
             case 2:
-                D_8003DD20[D_8008EF78.unk_0F].unk_00 = sp18[(&D_8008F38C)[1]];
+                g_sumoKingTier[g_sumo.opponent].species = species[(&g_sumoDebugPlayerSize)[1]];
                 break;
             }
-            func_80085D00((&D_8008F38C)[1], 1);
-            func_80085E4C(D_8008F390, D_8008EF78.unk_0E, D_8008EF78.unk_0F, 1);
-            func_80081238(D_8008EF78.unk_0E, D_8008EF78.unk_0F);
-            func_80081018(D_8003E098.unk_00);
+            Sumo_LoadFighterModel((&g_sumoDebugPlayerSize)[1], 1);
+            Sumo_SetFighterSize(g_sumoDebugEnemySize, g_sumo.tier, g_sumo.opponent, 1);
+            Sumo_SetOpponentFighter(g_sumo.tier, g_sumo.opponent);
+            Sumo_InitBout(g_sumoPlayerInsect.species);
         }
-        if (temp_s3 & 0x40) {
-            D_8008F388 = 0;
+        if (pressed & 0x40) {
+            g_sumoDebugPage = 0;
         }
-        func_80022C38(0x14, 0x19, "%kSTART\xCE\xDE\xC0\xDD \xB9\xAF\xC3\xB2");
+        Debug_PrintCell(0x14, 0x19, "%kSTART\xCE\xDE\xC0\xDD \xB9\xAF\xC3\xB2");
         break;
     case 3:
-        func_80022C38(0x10, 5, "%kPARAM \xCD\xDD\xBA\xB3");
-        func_800858C4();
-        if (temp_s3 & 0x40) {
-            D_8008F388 = 0;
+        Debug_PrintCell(0x10, 5, "%kPARAM \xCD\xDD\xBA\xB3");
+        Sumo_DebugEditParams();
+        if (pressed & 0x40) {
+            g_sumoDebugPage = 0;
         }
         break;
     case 4:
-        D_8008F388 = 0;
-        D_8008EF78.pad_14[7] ^= 1;
+        g_sumoDebugPage = 0;
+        g_sumo.autoSwapOff ^= 1;
         break;
     }
-    func_80022C38(0x10, 0x19, "%k\xCA\xDE\xC2\xCE\xDE\xC0\xDD \xB7\xAC\xDD\xBE\xD9");
+    Debug_PrintCell(0x10, 0x19, "%k\xCA\xDE\xC2\xCE\xDE\xC0\xDD \xB7\xAC\xDD\xBE\xD9");
 }
