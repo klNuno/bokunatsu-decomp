@@ -12,7 +12,7 @@ A matching decompilation of Boku no Natsuyasumi (PlayStation, Sony Computer Ente
 
 The goal is C that rebuilds the retail executable `SCPS_100.88` and the seven overlays of `\_DATA\*.OVL` byte for byte, then readable code that explains how the game works: August 32nd, the ★ and the endings, sumo, luck, fishing, the clock and the memory card. Each finding is written for players, with the functions and addresses that prove it.
 
-What this repository is not: it ships no game asset (see [Legal](#legal)), and Sony's PSY-Q libraries are linked as Sony shipped them, never decompiled.
+What this repository is not: it includes no game file (see [Legal](#legal)), and Sony's PSY-Q libraries are linked as Sony shipped them, never decompiled.
 
 ## At a glance
 
@@ -89,9 +89,9 @@ The C, the names, the docs and the emulator checks were written by AI agents, mo
 
 ## Legal
 
-Fan project, not affiliated with Sony Interactive Entertainment or Millennium Kitchen. It ships no game asset: no executable, no disc data, no audio, no dump of the game's text or images; the screenshots in `docs/img/game/` are emulator captures that illustrate the findings. You need your own copy of the game to build anything.
+Fan project, not affiliated with Sony Interactive Entertainment or Millennium Kitchen. No game file is included: no executable, no disc data, no audio, no dump of the game's text or images. What is published from the game: the emulator screenshots in `docs/img/game/` and short quotations in the findings, to illustrate them. You need your own copy of the game to build anything.
 
-The project's own tools and build scripts are under the MIT licence (see [LICENSING.md](LICENSING.md)); the reconstructed game code, the headers, the game data and the screenshots are not covered.
+Licensing in short, with the file list in [LICENSING.md](LICENSING.md): the project's own tools and build scripts are under the MIT licence; four generated headers from splat and rabbitizer keep their own MIT licences ([THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)); the reconstructed game code and game headers, the configuration, the docs and the screenshots carry no licence.
 
 ## Credits
 
