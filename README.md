@@ -3,12 +3,12 @@
 A matching decompilation of Boku no Natsuyasumi (PlayStation, Sony Computer Entertainment / Millennium Kitchen, 2000), retail release SCPS-10088 (the PlayStation the Best reprint SCPS-91232 is the same disc image, redump 4890).
 
 <p>
-<img src="docs/img/game/august32-day36-breakfast.png" width="24%" alt="Counter day 36, breakfast: most of the family is covered in noise">
+<img src="docs/img/game/glitch-family-program-bytes.png" width="24%" alt="Breakfast on counter day 35: the family's bodies are covered in purple and red stripes made of program bytes">
 <img src="docs/img/game/glitch-day255-calendar.png" width="24%" alt="Pause menu on counter day 255: red lines cross the calendar and run out over the desk">
-<img src="docs/img/game/sumo-giant-mantis-bout.png" width="24%" alt="A King-tier bout against Guts' giant praying mantis: 255 wins, 0 losses, 80 mm, against a 70 mm rhinoceros beetle">
+<img src="docs/img/game/sumo-giant-mantis-255-wins.png" width="24%" alt="Sumo King tier: Guts' 255-win giant, a praying mantis, 80 mm, 255 wins 0 losses">
 <img src="docs/img/game/unused-map-i11.png" width="24%" alt="Unused area I11: Boku hanging on a rope inside a stone well">
 </p>
-<p><sub>From left: breakfast on counter day 36, most of the family covered in noise; the pause menu on counter day 255, red lines crossing the calendar; a King-tier bout against Guts' 255-win praying mantis; unused area I11, Boku hanging on a rope inside a stone well</sub></p>
+<p><sub>From left: breakfast on counter day 35, the family covered in stripes made of program bytes; the pause menu on counter day 255, red lines crossing the calendar; Guts' 255-win praying mantis in the King tier; unused area I11, Boku hanging on a rope inside a stone well</sub></p>
 
 The goal is C that rebuilds the retail executable `SCPS_100.88` and the seven overlays of `\_DATA\*.OVL` byte for byte, then readable code that explains how the game works: August 32nd, the ★ and the endings, sumo, luck, fishing, the clock and the memory card. Each finding is written for players, with the functions and addresses that prove it.
 

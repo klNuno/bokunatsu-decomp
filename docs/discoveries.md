@@ -140,14 +140,12 @@ Status: 🎮 partly checked: the diary pages and dates of counter days 32 to 34 
 
 <p>
 <img src="img/game/august32-diary-day33.png" alt="Diary on counter day 33: the date's number is a broken glyph" width="49%">
-<img src="img/game/august32-diary-day34.png" alt="Diary on counter day 34: noise around the book, the date's number is a block of noise" width="49%">
 </p>
-<p><sub>(left) Diary on counter day 33: the date's number is a broken glyph<br>(right) Diary on counter day 34: noise around the book, the date's number is a block of noise</sub></p>
+<p><sub>Diary on counter day 33: the date's number is a broken glyph</sub></p>
 <p>
-<img src="img/game/august32-calendar-day31.png" alt="The desk calendar on the 31st: days 1 to 30 crossed" width="32%">
 <img src="img/game/august32-calendar-day36.png" alt="The desk calendar on counter day 36: all 31 days crossed and a stray red line at the top left of the screen" width="32%">
 </p>
-<p><sub>(left) The desk calendar on the 31st: days 1 to 30 crossed<br>(right) The desk calendar on counter day 36: all 31 days crossed and a stray red line at the top left of the screen</sub></p>
+<p><sub>The desk calendar on counter day 36: all 31 days crossed and a stray red line at the top left of the screen</sub></p>
 
 <details><summary>Technical details</summary>
 
@@ -174,12 +172,6 @@ The mornings before it match the reports: on counter day 33 the kitchen is empty
 Status: 🎮 checked in the game, twice: once sleeping day after day from day 32, once jumping straight to day 36. Both froze on the morning of counter day 37 with the same error.
 
 <p>
-<img src="img/game/august32-day33-kitchen.png" alt="Counter day 33, morning: the kitchen and the breakfast table are empty, only Boku is there" width="32%">
-<img src="img/game/august32-day34-breakfast.png" alt="Counter day 34, breakfast: the family is back, some bodies wrongly textured" width="32%">
-<img src="img/game/august32-day36-breakfast.png" alt="Counter day 36, breakfast: most of the family is covered in noise" width="32%">
-</p>
-<p><sub>(left) Counter day 33, morning: the kitchen and the breakfast table are empty, only Boku is there<br>(middle) Counter day 34, breakfast: the family is back, some bodies wrongly textured<br>(right) Counter day 36, breakfast: most of the family is covered in noise</sub></p>
-<p>
 <img src="img/game/august32-day37-wakeup-movie.png" alt="The wake-up movie that plays just before counter day 37 loads" width="49%">
 <img src="img/game/august32-day37-frozen.png" alt="Counter day 37: black screen after the model loader's error, for good" width="49%">
 </p>
@@ -204,9 +196,8 @@ Status: 🎮 checked in the game with memory edits: the blank diary date of day 
 
 <p>
 <img src="img/game/glitch-catch-label-day255.png" alt="Capture label of a specimen stored with day 255: 8月25日, the last 5 drawn over 日" width="49%">
-<img src="img/game/glitch-catch-label-day100.png" alt="Capture label of a specimen stored with day 100: 8月10日, the 0 drawn over 日" width="49%">
 </p>
-<p><sub>(left) Capture label of a specimen stored with day 255: 8月25日, the last 5 drawn over 日<br>(right) Capture label of a specimen stored with day 100: 8月10日, the 0 drawn over 日</sub></p>
+<p><sub>Capture label of a specimen stored with day 255: 8月25日, the last 5 drawn over 日</sub></p>
 
 <details><summary>Technical details</summary>
 
@@ -322,11 +313,6 @@ When the staff roll ends, the game counts the ★ of the summer and nothing else
 The ★ are kept as 16 bits, but only 15 events exist. The first bit is set by nothing in the game, yet the count reads all 16: forcing that bit on made it count like any other ★. An event worth a 16th ★ was planned and then cut, or never written.
 
 Status: 🎮 checked in the game for the five films, each at the low edge of its band (0, 4, 7, 10 and 13 ★); the unused bit counted in the 4 ★ run.
-
-<p>
-<img src="img/game/stars-five-endings.png" alt="The five ending films, one frame each: 0 to 3 ★ the village under the dam, 4 to 6 ★ the programmer's office, 7 to 9 ★ the sunflower, 10 to 12 ★ the potter's wheel, 13 to 15 ★ the New York flat" width="100%">
-</p>
-<p><sub>The five ending films, one frame each: 0 to 3 ★ the village under the dam, 4 to 6 ★ the programmer's office, 7 to 9 ★ the sunflower, 10 to 12 ★ the potter's wheel, 13 to 15 ★ the New York flat</sub></p>
 
 | ★ | Ending index | Film on the disc | What it shows |
 |---|---|---|---|
@@ -542,12 +528,10 @@ After you beat the King rhino, Guts has a second secret: a giant praying mantis 
 Status: 🎮 checked in the game with memory edits: the giant came after the second talk's variable and, without it, from the 28th but not on the 27th; bouts against it were played to their end, its kept stamina, the closed King tier and the ★ on leaving were seen. In Hunt 6 both talks played in the game by their own events, each the morning after the one before, with the days turned by the game's own nights; only the King rhino win was a memory edit. In Hunt 7 the same run went on: after the 18th's talk Boku walked by the pad to the sumo board, the sumo set 0x44 to 2, and the King tier gave the giant at full stamina (4064). The game's own bout ended with our beetle pushed out, the giant left at 3556, and the King tier closed. With the giant's stamina written to 0 instead, the win set 0x45, and back at A18 CIRCLE started Guts' talk (event 1754), which went on to A07 and E02 and set the ★.
 
 <p>
-<img src="img/game/sumo-giant-mantis-bout.png" alt="A King-tier bout against Guts' giant praying mantis: 255 wins, 0 losses, 80 mm, against a 70 mm rhinoceros beetle" width="49%">
 <img src="img/game/sumo-guts-second-talk-day18.png" alt="Guts' second talk at A18 on the 18th: フフフフ、ついにオレの秘密兵器が登場だぜ!" width="49%">
-<img src="img/game/sumo-giant-after-talks-push-out.png" alt="The giant fought on the 18th after both real talks: 決まり手 押し出し, our 70 mm beetle pushed out by the 255-win mantis" width="49%">
 <img src="img/game/sumo-giant-won-guts-talk-day18.png" alt="After the giant is beaten on the 18th, Guts and his friends at A18 in event 1754" width="49%">
 </p>
-<p><sub>Left to right, top to bottom.<br>(1) A King-tier bout against Guts' giant praying mantis: 255 wins, 0 losses, 80 mm, against a 70 mm rhinoceros beetle<br>(2) Guts' second talk at A18 on the 18th: フフフフ、ついにオレの秘密兵器が登場だぜ!<br>(3) The giant fought on the 18th after both real talks: 決まり手 押し出し, our 70 mm beetle pushed out by the 255-win mantis<br>(4) After the giant is beaten on the 18th, Guts and his friends at A18 in event 1754</sub></p>
+<p><sub>(left) Guts' second talk at A18 on the 18th: フフフフ、ついにオレの秘密兵器が登場だぜ!<br>(right) After the giant is beaten on the 18th, Guts and his friends at A18 in event 1754</sub></p>
 
 <details><summary>Technical details</summary>
 
@@ -572,9 +556,8 @@ Status: 🎮 partly checked: the last step was played to its end with memory edi
 
 <p>
 <img src="img/game/wolf-photo-g17-day23.png" alt="The wolf photo scene at G17 on the 23rd: Boku says ニホンオオカミだぁ! やったね、おねえちゃん!" width="49%">
-<img src="img/game/wolf-b13-saori-talk-day20.png" alt="Step 4 at B13 on the 20th at 14:00: Saori by her camera ends her talk, 沙織「てな感じ」" width="49%">
 </p>
-<p><sub>(left) The wolf photo scene at G17 on the 23rd: Boku says ニホンオオカミだぁ! やったね、おねえちゃん!<br>(right) Step 4 at B13 on the 20th at 14:00: Saori by her camera ends her talk, 沙織「てな感じ」</sub></p>
+<p><sub>The wolf photo scene at G17 on the 23rd: Boku says ニホンオオカミだぁ! やったね、おねえちゃん!</sub></p>
 
 <details><summary>Technical details</summary>
 
@@ -608,10 +591,9 @@ The big yamame (ぬし) lives in one pool only, at A01. From the 9th, on your fi
 Status: 🎮 checked in the game with memory edits: the big fish placed first in the pool on the 9th, then on 5 of 40 later visits and on none once caught, was seen in memory. In Hunt 7 a fishing session at A01 on the 12th was played by the pad, with only the rod and the fly written: the fly picked in the field menu, the cast, and CIRCLE when the big fish swam under the float. It was hooked and landed, and the catch set 0x75 with a size of 625 (62.5 cm). Its 30 % turn toward the fly was not seen: in its 4 bite checks with the fly it never turned (with the plain lure it cannot).
 
 <p>
-<img src="img/game/fish-a01-pool-day9.png" alt="The A01 pool on the 9th at 10:00, the visit on which the game placed three fish there, the big yamame first" width="49%">
 <img src="img/game/fish-a01-yamame-hooked.png" alt="Fishing at A01 on the 12th with the fly: the big yamame hooked, its shadow under the float and the line drawn tight" width="49%">
 </p>
-<p><sub>(left) The A01 pool on the 9th at 10:00, the visit on which the game placed three fish there, the big yamame first<br>(right) Fishing at A01 on the 12th with the fly: the big yamame hooked, its shadow under the float and the line drawn tight</sub></p>
+<p><sub>Fishing at A01 on the 12th with the fly: the big yamame hooked, its shadow under the float and the line drawn tight</sub></p>
 
 <details><summary>Technical details</summary>
 
@@ -669,11 +651,10 @@ The 17 screens: A02, A04, A10, A13, B01, B14, B16, C01, C04, C11, D02, D04, E01,
 Status: 🎮 checked in the game: on the 5th, two unlisted screens held the clock at 17:00, the walk into H08 at 17:04 brought the fetch, then dinner at 18:00 and the family at 19:00.
 
 <p>
-<img src="img/game/time-fetch-h08-1704.png" alt="Day 5, entering H08 at 17:04: the 'play time is over' message, the house in view" width="32%">
-<img src="img/game/time-dinner-1800.png" alt="Day 5, 18:00: the family at dinner in the kitchen" width="32%">
-<img src="img/game/time-family-1900.png" alt="Day 5, 19:00: the family talk after dinner" width="32%">
+<img src="img/game/time-fetch-h08-1704.png" alt="Day 5, entering H08 at 17:04: the 'play time is over' message, the house in view" width="49%">
+<img src="img/game/time-dinner-1800.png" alt="Day 5, 18:00: the family at dinner in the kitchen" width="49%">
 </p>
-<p><sub>(left) Day 5, entering H08 at 17:04: the 'play time is over' message, the house in view<br>(middle) Day 5, 18:00: the family at dinner in the kitchen<br>(right) Day 5, 19:00: the family talk after dinner</sub></p>
+<p><sub>(left) Day 5, entering H08 at 17:04: the 'play time is over' message, the house in view<br>(right) Day 5, 18:00: the family at dinner in the kitchen</sub></p>
 
 <details><summary>Technical details</summary>
 
@@ -692,11 +673,6 @@ Every door out of the house stays shut while the hour is 7, and again while it i
 
 Status: 🎮 checked in the game, on a normal day 5 and on counter day 33.
 
-<p>
-<img src="img/game/house-g08-0730-door-shut.png" alt="Day 5, 07:30, in the room next to the entrance: the way out does nothing" width="49%">
-<img src="img/game/house-g09-genkan-0804.png" alt="Day 5, the same way out at 08:00 leads to the entrance, 08:04" width="49%">
-</p>
-<p><sub>(left) Day 5, 07:30, in the room next to the entrance: the way out does nothing<br>(right) Day 5, the same way out at 08:00 leads to the entrance, 08:04</sub></p>
 <p>
 <img src="img/game/house-day33-kitchen-0700.png" alt="Counter day 33, 07:00: empty kitchen, no breakfast, the back door shut" width="49%">
 <img src="img/game/house-day33-outside-0808.png" alt="Counter day 33, 08:08: Boku outside the kitchen's back door after 15 room changes" width="49%">
@@ -780,9 +756,8 @@ Status: 🎮 checked in the game, with memory edits: nothing turns the bytes on 
 
 <p>
 <img src="img/game/debug-panel-breakfast.png" alt="The debug panel over breakfast on the 1st: YAJI_POS and YAJI_ANG, six [nn,nn] character entries, then 0006_01, EVENT 6, FLAG 0" width="49%">
-<img src="img/game/debug-kite-tuning.png" alt="The kite with the second debug byte: the wind lines and the tuning list INIT_SPD, BACK_SPD, KASOKU, KIHON_W and more" width="49%">
 </p>
-<p><sub>(left) The debug panel over breakfast on the 1st: YAJI_POS and YAJI_ANG, six [nn,nn] character entries, then 0006_01, EVENT 6, FLAG 0<br>(right) The kite with the second debug byte: the wind lines and the tuning list INIT_SPD, BACK_SPD, KASOKU, KIHON_W and more</sub></p>
+<p><sub>The debug panel over breakfast on the 1st: YAJI_POS and YAJI_ANG, six [nn,nn] character entries, then 0006_01, EVENT 6, FLAG 0</sub></p>
 <p>
 <img src="img/game/debug-launcher-screens.png" alt="The developer launcher: the map picker INPUT MAP NUMBER, AREA NUMBER H02000.TXT, GAME, 1DAY; the KAGO list; DEMO GAME, AMI OFF" width="100%">
 </p>
@@ -839,13 +814,10 @@ The disc holds 165 map areas in 555 map files. Four of them, I11, I17, I30 and J
 Status: 🎮 partly checked: each area was forced in by changing the target of an event's own map change, and J00 also needed the variant routine skipped; that no door or event leads there is read in the code. In Hunt 6 event 2805 ran in I30 at 19:30 and set its variable, but its move to G14 did not come in the time watched; and Boku walked by pad input into a door whose target was renamed J00 in memory, which stopped the game at the same misaligned read.
 
 <p>
-<img src="img/game/unused-map-i11.png" alt="Unused area I11: Boku hanging on a rope inside a stone well" width="24%">
-<img src="img/game/unused-map-i17.png" alt="Unused area I17: a mountain range under a summer sky, Boku standing in the air in front of it" width="24%">
-<img src="img/game/unused-map-i30.png" alt="Unused area I30: a house at night with two lit windows, Boku standing on its roof" width="24%">
-<img src="img/game/unused-map-i30-event2805.png" alt="I30 at 19:30 after event 2805 started: the same house, Boku moved off the roof" width="24%">
-<img src="img/game/unused-map-j00.png" alt="Unused area J00: a hand with a red ribbon round the wrist in front of a car dashboard and radio" width="24%">
+<img src="img/game/unused-map-i11.png" alt="Unused area I11: Boku hanging on a rope inside a stone well" width="49%">
+<img src="img/game/unused-map-i30.png" alt="Unused area I30: a house at night with two lit windows, Boku standing on its roof" width="49%">
 </p>
-<p><sub>Left to right, top to bottom.<br>(1) Unused area I11: Boku hanging on a rope inside a stone well<br>(2) Unused area I17: a mountain range under a summer sky, Boku standing in the air in front of it<br>(3) Unused area I30: a house at night with two lit windows, Boku standing on its roof<br>(4) I30 at 19:30 after event 2805 started: the same house, Boku moved off the roof<br>(5) Unused area J00: a hand with a red ribbon round the wrist in front of a car dashboard and radio</sub></p>
+<p><sub>(left) Unused area I11: Boku hanging on a rope inside a stone well<br>(right) Unused area I30: a house at night with two lit windows, Boku standing on its roof</sub></p>
 
 <details><summary>Technical details</summary>
 
