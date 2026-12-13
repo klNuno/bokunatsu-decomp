@@ -40,13 +40,13 @@ Five parts, each `[rodata][text][data]`: four game modules m1 to m4, then the li
 | data | `asm/main/data/m3.data.s` | 0x8003D200..0x8003E518 | 4,888 |  | m3 data (fish, sumo and record tables) and glyph texts the TITLE overlay draws (`g_cardMessageTexts`, `g_settingsLabels`) |
 | rodata | `src/m4.c` | 0x8003E518..0x8003E5E4 | 204 |  | 2 jump tables, cage and debug format strings |
 | text | `src/m4.c` | 0x8003E5E4..0x800459B0 | 29,644 | 143 | `Menu_` field menu and desk (modes 3 and 4), `Cage_` insect cage screen, `Insect_` view and specimens (`Insect_PutInCage`), `Text_DrawNumber`, `Debug_` cage list |
-| data | `asm/main/data/m4.data.s` | 0x800459B0..0x80048E90 | 13,536 |  | m4 data (`g_cageStateFuncs`, `g_insectCage`, `g_pendingCatch`), then the library part's rdata (anti-modchip messages, PSY-Q jump tables) |
+| data | `asm/main/data/m4.data.s` | 0x800459B0..0x80048E90 | 13,536 |  | m4 data (`g_cageStateFuncs`, `g_insectCage`, `g_pendingCatch`), then the library part's rdata (boot-time disc check messages, PSY-Q jump tables) |
 | rodata | `src/repeat.c` | 0x80048E90..0x80048EEC | 92 |  | the jump table of `Pad_ReadButtons` and the REPEAT.C RCS header |
 | rodata | `src/snd.c` | 0x80048EEC..0x800490DC | 496 |  | 2 jump tables of the sound driver and `g_sndInitBlock` |
 | data | `asm/main/data/psyq4.data.s` | 0x800490DC..0x8004914C | 112 |  | PSY-Q rdata after the sound driver's |
 | text | `asm/main/psyq.s` | 0x8004914C..0x80049200 | 180 |  | 2MBYTE, Sony's startup: `__main`, `__SN_ENTRY_POINT` (clears the bss, sets $gp, calls `InitHeap` and `main`) |
 | data | `asm/main/data/psyq1.data.s` | 0x80049200..0x80049210 | 16 |  | 2MBYTE's 4 words 0x00200000 (`D_80049200`, the RAM size the startup reads), split as data since they are not code |
-| text | `asm/main/psyq1.s` | 0x80049210..0x8005BBBC | 76,204 |  | Sony code kept as assembly: the SCE anti-modchip check (`ModCheck_`), LIBAPI, LIBC, LIBC2, LIBETC, LIBDS, LIBCD, LIBGPU, LIBGTE, LIBMCRD, LIBCARD, LIBSN, LIBPAD up to PDRESRES |
+| text | `asm/main/psyq1.s` | 0x80049210..0x8005BBBC | 76,204 |  | Sony code kept as assembly: the SCE boot-time disc check (`ModCheck_`), LIBAPI, LIBC, LIBC2, LIBETC, LIBDS, LIBCD, LIBGPU, LIBGTE, LIBMCRD, LIBCARD, LIBSN, LIBPAD up to PDRESRES |
 | text | `src/repeat.c` | 0x8005BBBC..0x8005BFDC | 1,056 | 2 | `Pad_` read of both ports (`Pad_Read`), REPEAT.C (rcsid 98/01/29 TAGUCHI) |
 | text | `src/cont.c` | 0x8005BFDC..0x8005C144 | 360 | 6 | `Pad_` actuator setup (`Pad_Init`, `Pad_GetActBuf`), CONT.C |
 | text | `asm/main/psyq2.s` | 0x8005C144..0x8005CD44 | 3,072 |  | LIBPAD from `PadStartCom` |

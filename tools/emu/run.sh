@@ -9,7 +9,7 @@
 #   BOKU_EMU_OUT     capture folder (default captures, ignored by git)
 # Also: BOKU_BIOS (default disks/bios.bin), BOKU_DISC (default disks/bokunatsu.cue), BOKU_EMU_TIMEOUT (seconds, default 300),
 #   BOKU_EMU (emulator AppRun, default tools/src/pcsx-redux/AppRun).
-# The game's boot-time anti-modchip check sends CD Test 19h,04h then 19h,05h. PCSX-Redux builds older than
+# The game's boot-time disc check sends CD Test 19h,04h then 19h,05h. PCSX-Redux builds older than
 # upstream commit 5666dad4 (2026-10-20), such as 9aa98a90, answer 19h,04h with INT5 error 10h; the check
 # then restarts forever and the screen stays black. tools/versions.env pins a build with the fix.
 set -euo pipefail

@@ -88,7 +88,7 @@ segments:
       - { start: 0x398DC, type: data, name: psyq4, linker_section_order: .text }     # 0x800490DC PSY-Q rdata after snd's
       - [0x3994C, asm, psyq]                 # 0x8004914C __main, __SN_ENTRY_POINT
       - { start: 0x39A00, type: data, name: psyq1, linker_section_order: .text }   # 0x80049200 4 words 0x00200000 the startup reads (RAM size): data, else the entry point is disassembled as .word
-      - [0x39A10, asm, psyq1]                # 0x80049210 SCE anti-modchip check, PSY-Q 4.6/4.7
+      - [0x39A10, asm, psyq1]                # 0x80049210 SCE boot-time disc check, PSY-Q 4.6/4.7
       - [0x4C3BC, c, repeat]   # 0x8005BBBC REPEAT.C pad helpers (rcsid 98/01/29), not PSY-Q
       - [0x4C7DC, c, cont]     # 0x8005BFDC CONT.C pad helpers (same author and date)
       - [0x4C944, asm, psyq2]  # 0x8005C144 LIBPAD PadStartCom onward
